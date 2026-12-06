@@ -11,10 +11,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const TOKENS_CSS = path.join(ROOT, 'dist/tokens.css');
-const TOKENS_JSON = path.join(ROOT, 'tokens/tokens.json');
 
 // Files that may define raw values (they ARE the source of values).
 const TOKEN_SOURCE_DIRS = ['dist/', 'tokens/', 'directions/'];
@@ -49,12 +49,20 @@ function contrast(fg, bg) {
 }
 
 // ---------- token lookup ----------
-function loadTokens() {
-  const map = {};
-  if (fs.existsSync(TOKENS_CSS)) {
-    for (const m of fs.readFileSync(TOKENS_CSS, 'utf8').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) map[m[1]] = m[2].trim();
+// dist/tokens.css has one shared `:root` block and one block per color mode
+// (dark, light). Returns one complete token map per mode, so contrast is
+// checked in every mode instead of only the last one defined.
+function loadTokenModes() {
+  if (!fs.existsSync(TOKENS_CSS)) return [{ mode: 'default', map: {} }];
+  const css = fs.readFileSync(TOKENS_CSS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const read = body => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+  let shared = {}; const modes = [];
+  for (const b of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = b[1].trim();
+    if (sel === ':root') shared = { ...shared, ...read(b[2]) };
+    else modes.push({ mode: (sel.match(/\.theme-([\w-]+)/) || [, sel])[1], body: read(b[2]) });
   }
-  return map;
+  return modes.length ? modes.map(m => ({ mode: m.mode, map: { ...shared, ...m.body } })) : [{ mode: 'default', map: shared }];
 }
 function resolve(value, tokens, depth = 0) {
   if (depth > 10 || value == null) return null;
@@ -109,7 +117,14 @@ function checkDeclaration(prop, rawValue, isTokenSource) {
   return problems;
 }
 
-function checkContrastInRule(decls, tokens) {
+function checkContrastInRule(decls, modes) {
+  for (const { mode, map } of modes) {
+    const c = checkContrastInMode(decls, map);
+    if (c) return { ...c, mode };
+  }
+  return null;
+}
+function checkContrastInMode(decls, tokens) {
   const get = p => { const d = decls.find(d => d.prop === p); return d && d.value; };
   const fgRaw = get('color');
   const bgRaw = get('background-color') || get('background');
@@ -149,20 +164,17 @@ function checkFile(file) {
 
 function checkDesign(file, rel, ext) {
   const findings = [];
-  const tokens = loadTokens();
+  const modes = loadTokenModes();
 
-  // Token source edits: check the declared contrast pairs in tokens.json.
+  // Token source edits: the build script owns the contrast pairs. It checks every
+  // pair in $contrastPairs in every mode, and that dist/tokens.css is up to date.
   if (rel === 'tokens/tokens.json' || rel === 'dist/tokens.css') {
-    if (!fs.existsSync(TOKENS_JSON)) return [];
-    let pairs = [];
-    try { pairs = JSON.parse(fs.readFileSync(TOKENS_JSON, 'utf8')).$contrastPairs || []; } catch (e) { return [[rel, 1, 'invalid JSON', e.message, 'fix the JSON syntax']]; }
-    for (const p of pairs) {
-      const fg = parseColor(resolve(`var(${p.fg})`, tokens) || ''), bg = parseColor(resolve(`var(${p.bg})`, tokens) || '');
-      if (!fg || !bg) { findings.push([rel, 1, 'contrast pair not resolvable', `${p.fg} on ${p.bg}`, 'rebuild dist/tokens.css or fix the token names']); continue; }
-      const r = contrast(fg, bg), need = p.min ?? 4.5;
-      if (r < need) findings.push([rel, 1, 'failing contrast', `${p.fg} on ${p.bg} = ${r.toFixed(2)}:1 (needs ${need}:1)`, 'adjust one of the two colors']);
-    }
-    return findings;
+    const build = path.join(ROOT, 'scripts/build-tokens.mjs');
+    if (!fs.existsSync(build)) return [];
+    const r = spawnSync(process.execPath, [build, '--check'], { cwd: ROOT, encoding: 'utf8' });
+    if (r.status === 0) return [];
+    const out = (r.stdout + r.stderr).trim().split('\n').filter(l => /FAIL|out of date|Error|Unknown/.test(l));
+    return (out.length ? out : ['build-tokens --check failed']).map(l => [rel, 1, 'tokens', l.trim(), 'fix tokens.json, then run node scripts/build-tokens.mjs']);
   }
   if (ext !== '.css' && ext !== '.html') return [];
 
@@ -172,9 +184,11 @@ function checkDesign(file, rel, ext) {
     const clean = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')); // drop comments, keep line numbers
     // Explicit contrast annotations: /* contrast: --color-a on --color-b */
     for (const m of css.matchAll(/contrast:\s*(--[\w-]+)\s+on\s+(--[\w-]+)(?:\s+min\s+([\d.]+))?/g)) {
-      const fg = parseColor(resolve(`var(${m[1]})`, tokens) || ''), bg = parseColor(resolve(`var(${m[2]})`, tokens) || '');
       const line = startLine + css.slice(0, m.index).split('\n').length - 1;
-      if (fg && bg) { const r = contrast(fg, bg), need = +(m[3] || 4.5); if (r < need) findings.push([rel, line, 'failing contrast', `${m[1]} on ${m[2]} = ${r.toFixed(2)}:1 (needs ${need}:1)`, 'pick a different token pair']); }
+      for (const { mode, map } of modes) {
+        const fg = parseColor(resolve(`var(${m[1]})`, map) || ''), bg = parseColor(resolve(`var(${m[2]})`, map) || '');
+        if (fg && bg) { const r = contrast(fg, bg), need = +(m[3] || 4.5); if (r < need) { findings.push([rel, line, 'failing contrast', `${m[1]} on ${m[2]} = ${r.toFixed(2)}:1 in ${mode} mode (needs ${need}:1)`, 'pick a different token pair']); break; } }
+      }
     }
     for (const rule of clean.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
       const selector = rule[1].trim();
@@ -191,8 +205,8 @@ function checkDesign(file, rel, ext) {
         }
         offset += part.length + 1;
       }
-      const c = checkContrastInRule(decls, tokens);
-      if (c) findings.push([rel, decls[0]?.line ?? startLine, 'failing contrast', `${selector.slice(0, 40)}: ${c.fgRaw} on ${c.bgRaw} = ${c.ratio.toFixed(2)}:1 (needs ${c.need}:1)`, 'pick a passing token pair']);
+      const c = checkContrastInRule(decls, modes);
+      if (c) findings.push([rel, decls[0]?.line ?? startLine, 'failing contrast', `${selector.slice(0, 40)}: ${c.fgRaw} on ${c.bgRaw} = ${c.ratio.toFixed(2)}:1 in ${c.mode} mode (needs ${c.need}:1)`, 'pick a passing token pair']);
     }
   }
   // A /* token-ok: reason */ comment silences design findings on its own line.

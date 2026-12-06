@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tokens: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/tokens.css" />
+  <style>
+    /* Every value below is a token from dist/tokens.css. This page renders
+       tokens.json and reads the live CSS values, so it can't drift from them. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-family-body);
+      font-size: var(--font-size-200);
+      line-height: var(--line-height-normal);
+    }
+    :focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .skip-link {
+      position: absolute; left: var(--space-4); top: var(--space-4);
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-accent); color: var(--color-on-accent);
+      border-radius: var(--radius-sm);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+
+    header.wrap { padding-top: var(--space-12); padding-bottom: var(--space-9); }
+    .eyebrow {
+      font-family: var(--font-family-mono); font-size: var(--font-size-100);
+      letter-spacing: var(--letter-spacing-label); text-transform: uppercase;
+      color: var(--color-text-muted); margin: 0 0 var(--space-4);
+    }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0; }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-6); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-3); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); margin-bottom: var(--space-4); }
+    .intro { font-size: var(--font-size-400); color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0; }
+    .intro mark { background: var(--color-highlight-bg); color: var(--color-highlight-text); }
+    a { color: var(--color-link); text-underline-offset: var(--space-1); }
+    a:hover { color: var(--color-link-hover); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+
+    section { padding: var(--space-11) 0; border-top: 1px solid var(--color-border-subtle); }
+    .section-note { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-7); }
+
+    /* ---- colors ---- */
+    .modes { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .modes { grid-template-columns: 1fr 1fr; } }
+    .mode { background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); }
+    .swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+    .swatch { display: grid; grid-template-columns: var(--space-11) 1fr; gap: var(--space-4); align-items: center; }
+    .chip { height: var(--space-11); border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); }
+    .swatch-name { font-family: var(--font-family-mono); font-size: var(--font-size-100); display: block; overflow-wrap: anywhere; }
+    .swatch-meta { font-size: var(--font-size-100); color: var(--color-text-muted); display: block; }
+
+    /* ---- tables ---- */
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: var(--font-size-100); }
+    caption { text-align: left; color: var(--color-text-muted); padding-bottom: var(--space-3); }
+    th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+    th { font-weight: var(--font-weight-medium); }
+    td code { overflow-wrap: anywhere; }
+    .pass { color: var(--color-text); }
+    .pass::before { content: "✓ "; }
+
+    /* ---- type ---- */
+    .type-list { list-style: none; margin: 0; padding: 0; container-type: inline-size; }
+    .type-row { display: grid; gap: var(--space-1); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); }
+    @media (min-width: 768px) { .type-row { grid-template-columns: var(--space-12) var(--space-12) 1fr; gap: var(--space-6); align-items: baseline; } }
+    .type-row code { color: var(--color-text-muted); }
+    .type-sample { font-family: var(--font-family-display); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); overflow-wrap: anywhere; }
+    .weights { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+    .weights p { margin: 0; font-size: var(--font-size-400); }
+
+    /* ---- space, radius ---- */
+    .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+    .bars li { display: grid; grid-template-columns: var(--space-12) 1fr; gap: var(--space-4); align-items: center; }
+    .bar { height: var(--space-4); background: var(--color-text-muted); }
+    .radii { display: flex; flex-wrap: wrap; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+    .radii li { display: grid; gap: var(--space-2); justify-items: start; }
+    .radius-box { width: var(--space-12); height: var(--space-11); background: var(--color-surface); border: 1px solid var(--color-border); }
+
+    /* ---- focus + buttons ---- */
+    .demo-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .btn {
+      font: inherit; font-weight: var(--font-weight-medium);
+      min-height: var(--size-target); padding: 0 var(--space-6);
+      background: var(--color-accent); color: var(--color-on-accent);
+      border: 0; border-radius: var(--radius-sm); cursor: pointer;
+      transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+    }
+    .btn:hover { background: var(--color-accent-hover); }
+    .btn.secondary { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
+
+    /* ---- motion ---- */
+    .motion-list { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-4); }
+    .track { position: relative; height: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+    .dot {
+      position: absolute; left: 0; top: 0; width: var(--space-6); height: var(--space-6);
+      border-radius: var(--radius-full); background: var(--color-emphasis);
+      transition-property: left, transform;
+      transition-duration: var(--d); transition-timing-function: var(--e);
+    }
+    .play .dot { left: 100%; transform: translateX(-100%); }
+    .motion-label { font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-1); }
+    .reduced-note { display: none; color: var(--color-text-muted); margin: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .dot { transition: none; }
+      .reduced-note { display: block; }
+    }
+
+    footer { padding: var(--space-9) 0 var(--space-12); color: var(--color-text-muted); font-size: var(--font-size-100); border-top: 1px solid var(--color-border-subtle); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · Phase 4a</p>
+    <h1>Tokens</h1>
+    <p class="intro">Every color, size, space and timing in the system, from direction C4. One file, <code>tokens/tokens.json</code>, becomes <code>dist/tokens.css</code>. <mark>This page reads the live CSS</mark>, so it can't drift from it.</p>
+  </header>
+
+  <main id="main">
+    <section class="wrap" aria-labelledby="colors-h">
+      <h2 id="colors-h">Color roles</h2>
+      <p class="section-note">Two modes. Dark for brand surfaces, light for reading. Components only use role names, so the same component works in either. Pink means you can click it; yellow means emphasis, focus or the highlighter.</p>
+      <div class="modes">
+        <div class="mode theme-dark" aria-labelledby="dark-h"><h3 id="dark-h">Dark: brand surfaces</h3><ul class="swatches" data-mode="dark"></ul></div>
+        <div class="mode theme-light" aria-labelledby="light-h"><h3 id="light-h">Light: reading surfaces</h3><ul class="swatches" data-mode="light"></ul></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="contrast-h">
+      <h2 id="contrast-h">Contrast</h2>
+      <p class="section-note">Every pair listed in <code>$contrastPairs</code>, checked in both modes by the build script with the WCAG formula. The build refuses to write the CSS if one fails.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="contrast-h">
+        <table>
+          <caption>Measured from the live CSS on this page.</caption>
+          <thead><tr><th scope="col">Text or line</th><th scope="col">On</th><th scope="col">Dark</th><th scope="col">Light</th><th scope="col">Needs</th></tr></thead>
+          <tbody id="contrast-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="type-h">
+      <h2 id="type-h">Type</h2>
+      <p class="section-note">Geist throughout, Geist Mono for labels and data. Nothing is bold: medium (500) is the heaviest weight.</p>
+      <ul class="type-list" id="type-rows"></ul>
+      <div class="weights">
+        <p style="font-weight: var(--font-weight-light)">Light 300: intros, 20px and up, light surfaces only</p>
+        <p style="font-weight: var(--font-weight-regular)">Regular 400: body text</p>
+        <p style="font-weight: var(--font-weight-medium)">Medium 500: headings, labels, buttons</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="space-h">
+      <h2 id="space-h">Space and radius</h2>
+      <p class="section-note">A 4px grid. Radii stay small: C4 is crisp, not soft.</p>
+      <ul class="bars" id="space-rows"></ul>
+      <h3 style="margin-top: var(--space-9)">Radius</h3>
+      <ul class="radii" id="radius-rows"></ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="focus-h">
+      <h2 id="focus-h">Focus</h2>
+      <p class="section-note">Tab to these buttons. The ring is <span data-token="--focus-ring-width"></span> wide and sits <span data-token="--focus-ring-offset"></span> away from the button, on the page background. That gap is a rule, not a style: yellow on the pink button is only 3.06:1.</p>
+      <div class="modes">
+        <div class="mode theme-dark"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
+        <div class="mode theme-light"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="motion-h">
+      <h2 id="motion-h">Motion</h2>
+      <p class="section-note">Starting values. The motion study in the next step tunes them.</p>
+      <ul class="motion-list" id="motion-rows"></ul>
+      <button class="btn" type="button" id="play">Play</button>
+      <p class="reduced-note">Your system asks for reduced motion, so the dots jump instead of moving.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">Generated from <code>tokens/tokens.json</code> by <code>scripts/build-tokens.mjs</code>.</footer>
+
+  <script type="module">
+    const json = await (await fetch('./tokens.json')).json();
+    const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
+    const root = document.documentElement;
+    const el = (tag, attrs = {}, ...kids) => { const n = Object.assign(document.createElement(tag), attrs); n.append(...kids); return n; };
+
+    // Colors, read from each mode's container.
+    for (const list of document.querySelectorAll('.swatches')) {
+      const mode = list.closest('.mode');
+      for (const [key, t] of Object.entries(json.color)) {
+        if (key.startsWith('$')) continue;
+        const name = `--color-${key}`;
+        const chip = el('span', { className: 'chip', ariaHidden: 'true' });
+        chip.style.background = `var(${name})`;
+        list.append(el('li', { className: 'swatch' }, chip,
+          el('span', {}, el('span', { className: 'swatch-name', textContent: name }),
+            el('span', { className: 'swatch-meta', textContent: [css(mode, name), t.$description].filter(Boolean).join(' · ') }))));
+      }
+    }
+
+    // Contrast, recomputed from the rendered values.
+    const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const [h, l] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (l + 0.05); };
+    const [dark, light] = document.querySelectorAll('#colors-h ~ .modes .mode');
+    const seen = new Map();
+    for (const p of json.$contrastPairs) {
+      const id = `${p.fg}|${p.bg}`;
+      if (!seen.has(id)) seen.set(id, { ...p, modes: new Set() });
+      for (const m of p.modes || ['dark', 'light']) seen.get(id).modes.add(m);
+    }
+    for (const p of seen.values()) {
+      const cell = (m, box) => {
+        if (!p.modes.has(m)) return el('td', { textContent: 'n/a' });
+        const r = ratio(css(box, p.fg), css(box, p.bg));
+        return el('td', { className: r >= p.min ? 'pass' : '', textContent: `${r.toFixed(2)}:1` });
+      };
+      document.getElementById('contrast-rows').append(el('tr', {},
+        el('td', {}, el('code', { textContent: p.fg })), el('td', {}, el('code', { textContent: p.bg })),
+        cell('dark', dark), cell('light', light), el('td', { textContent: `${p.min}:1` })));
+    }
+
+    // Type scale.
+    for (const [key, t] of Object.entries(json['font-size'])) {
+      if (key.startsWith('$')) continue;
+      const name = `--font-size-${key}`;
+      const sample = el('span', { className: 'type-sample', textContent: t.$description ? t.$description.replace(/\.$/, '') : 'Histocompatibility' });
+      sample.style.fontSize = `var(${name})`;
+      document.getElementById('type-rows').append(el('li', { className: 'type-row' },
+        el('code', { textContent: name }), el('code', { textContent: css(root, name) }), sample));
+    }
+
+    // Space and radius.
+    for (const key of Object.keys(json.space).filter(k => !k.startsWith('$'))) {
+      const bar = el('span', { className: 'bar', ariaHidden: 'true' }); bar.style.width = `var(--space-${key})`;
+      document.getElementById('space-rows').append(el('li', {}, el('code', { textContent: `--space-${key} · ${css(root, `--space-${key}`)}` }), bar));
+    }
+    for (const [key, t] of Object.entries(json.radius)) {
+      const box = el('span', { className: 'radius-box', ariaHidden: 'true' }); box.style.borderRadius = `var(--radius-${key})`;
+      document.getElementById('radius-rows').append(el('li', {}, box, el('code', { textContent: `--radius-${key} · ${css(root, `--radius-${key}`)}` }), el('span', { className: 'swatch-meta', textContent: t.$description || '' })));
+    }
+
+    // Focus ring values in the copy.
+    for (const s of document.querySelectorAll('[data-token]')) s.textContent = css(root, s.dataset.token);
+
+    // Motion: one track per duration × easing pair worth comparing.
+    const combos = [['fast', 'standard'], ['base', 'standard'], ['slow', 'standard'], ['slow', 'emphasized']];
+    for (const [d, e] of combos) {
+      const dot = el('span', { className: 'dot', ariaHidden: 'true' });
+      dot.style.setProperty('--d', `var(--motion-duration-${d})`);
+      dot.style.setProperty('--e', `var(--motion-easing-${e})`);
+      document.getElementById('motion-rows').append(el('li', {},
+        el('p', { className: 'motion-label' }, el('code', { textContent: `--motion-duration-${d} (${css(root, `--motion-duration-${d}`)}) · --motion-easing-${e}` })),
+        el('div', { className: 'track' }, dot)));
+    }
+    const play = document.getElementById('play');
+    play.addEventListener('click', () => {
+      const on = document.getElementById('motion-rows').classList.toggle('play');
+      play.textContent = on ? 'Reset' : 'Play';
+    });
+  </script>
+</body>
+</html>

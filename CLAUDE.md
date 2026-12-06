@@ -20,7 +20,7 @@ This repo is a design system and visual revamp of alesiagil.com, designed and bu
 
 ## Design rules
 
-- **Tokens are the only source of values.** Colors, font sizes, weights, line heights, spacing, radii, shadows, durations and easings come from `tokens/tokens.json`, are compiled to `dist/tokens.css`, and are used as `var(--…)`.
+- **Tokens are the only source of values.** Colors, font sizes, weights, line heights, spacing, radii, shadows, durations and easings come from `tokens/tokens.json`, are compiled to `dist/tokens.css` by `node scripts/build-tokens.mjs`, and are used as `var(--…)`. Never edit `dist/tokens.css` by hand.
 - **No hard-coded values** in component or page CSS. Allowed literals: `0`, `1px` hairline borders, `100%`, `auto`, `none`, `inherit`, `currentColor`, unitless `1`, and values inside `@media` conditions. Anything else needs a token, or a `/* token-ok: reason */` comment on the same line.
 - **No transparency for text color.** Muted text gets its own solid token that passes contrast; never fade a color with `rgba()` to make it "secondary".
 - **Mobile first.** Base styles target 375px; add `min-width` breakpoints using the breakpoint tokens.
@@ -32,13 +32,14 @@ Pattern: `--{category}-{role}-{variant}`. Name by role, never by appearance (`--
 
 | Category | Examples |
 |---|---|
-| Color | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-accent`, `--color-accent-hover`, `--color-on-accent`, `--color-focus` |
-| Type | `--font-family-display`, `--font-family-body`, `--font-size-100 … 900`, `--font-weight-regular / medium / bold`, `--line-height-tight / normal / loose`, `--letter-spacing-…` |
+| Color | `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-border-subtle`, `--color-link`, `--color-accent`, `--color-on-accent`, `--color-emphasis`, `--color-highlight-bg / -text`, `--color-focus`, `--color-disabled-bg / -text`. Two modes: dark on `:root` / `.theme-dark`, light on `.theme-light` |
+| Type | `--font-family-display`, `--font-family-body`, `--font-size-100 … 900`, `--font-weight-light / regular / medium` (light only at 20px+ on light surfaces; nothing is bold), `--line-height-tight / snug / normal`, `--letter-spacing-display / normal / label` |
 | Spacing | `--space-1 … --space-12` on a 4px grid (`--space-1` = 4px) |
 | Radius | `--radius-sm`, `--radius-md`, `--radius-full` |
-| Shadow | `--shadow-sm`, `--shadow-md` |
+| Shadow | `--shadow-sm`, `--shadow-md` (overlays only: C4 is flat) |
+| Focus | `--focus-ring-width`, `--focus-ring-offset` (the offset is required) |
 | Motion | `--motion-duration-fast / base / slow`, `--motion-easing-standard / emphasized` |
-| Layout | `--layout-max-width`, `--layout-gutter`, `--breakpoint-md / lg` |
+| Layout | `--layout-max-width`, `--layout-measure`, `--layout-gutter / -lg`, `--size-target`, `--breakpoint-md / lg` (768 / 1024; repeat the number inside `@media`) |
 
 ## Component states checklist
 
