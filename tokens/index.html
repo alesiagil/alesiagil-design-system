@@ -79,6 +79,7 @@
     .type-row code { color: var(--color-text-muted); }
     .type-sample { font-family: var(--font-family-display); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); overflow-wrap: anywhere; }
     .weights { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+    .load-error { color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); }
     .weights p { margin: 0; font-size: var(--font-size-400); }
 
     /* ---- space, radius ---- */
@@ -135,15 +136,15 @@
       <h2 id="colors-h">Color roles</h2>
       <p class="section-note">Two modes. Dark for brand surfaces, light for reading. Components only use role names, so the same component works in either. Pink means you can click it; yellow means emphasis, focus or the highlighter.</p>
       <div class="modes">
-        <div class="mode theme-dark" aria-labelledby="dark-h"><h3 id="dark-h">Dark: brand surfaces</h3><ul class="swatches" data-mode="dark"></ul></div>
-        <div class="mode theme-light" aria-labelledby="light-h"><h3 id="light-h">Light: reading surfaces</h3><ul class="swatches" data-mode="light"></ul></div>
+        <div class="mode theme-dark" role="group" aria-labelledby="dark-h"><h3 id="dark-h">Dark: brand surfaces</h3><ul class="swatches" data-mode="dark"></ul></div>
+        <div class="mode theme-light" role="group" aria-labelledby="light-h"><h3 id="light-h">Light: reading surfaces</h3><ul class="swatches" data-mode="light"></ul></div>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="contrast-h">
       <h2 id="contrast-h">Contrast</h2>
       <p class="section-note">Every pair listed in <code>$contrastPairs</code>, checked in both modes by the build script with the WCAG formula. The build refuses to write the CSS if one fails.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="contrast-h">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast table">
         <table>
           <caption>Measured from the live CSS on this page.</caption>
           <thead><tr><th scope="col">Text or line</th><th scope="col">On</th><th scope="col">Dark</th><th scope="col">Light</th><th scope="col">Needs</th></tr></thead>
@@ -156,7 +157,7 @@
       <h2 id="type-h">Type</h2>
       <p class="section-note">Geist throughout, Geist Mono for labels and data. Nothing is bold: medium (500) is the heaviest weight.</p>
       <ul class="type-list" id="type-rows"></ul>
-      <div class="weights">
+      <div class="weights mode theme-light" role="group" aria-label="Weights, on a light surface">
         <p style="font-weight: var(--font-weight-light)">Light 300: intros, 20px and up, light surfaces only</p>
         <p style="font-weight: var(--font-weight-regular)">Regular 400: body text</p>
         <p style="font-weight: var(--font-weight-medium)">Medium 500: headings, labels, buttons</p>
@@ -175,8 +176,8 @@
       <h2 id="focus-h">Focus</h2>
       <p class="section-note">Tab to these buttons. The ring is <span data-token="--focus-ring-width"></span> wide and sits <span data-token="--focus-ring-offset"></span> away from the button, on the page background. That gap is a rule, not a style: yellow on the pink button is only 3.06:1.</p>
       <div class="modes">
-        <div class="mode theme-dark"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
-        <div class="mode theme-light"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
+        <div class="mode theme-dark" role="group" aria-label="Dark mode buttons"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
+        <div class="mode theme-light" role="group" aria-label="Light mode buttons"><div class="demo-row"><button class="btn" type="button">Primary</button><button class="btn secondary" type="button">Secondary</button></div></div>
       </div>
     </section>
 
@@ -192,7 +193,14 @@
   <footer class="wrap">Generated from <code>tokens/tokens.json</code> by <code>scripts/build-tokens.mjs</code>.</footer>
 
   <script type="module">
-    const json = await (await fetch('./tokens.json')).json();
+    let json;
+    try { json = await (await fetch('./tokens.json')).json(); }
+    catch {
+      const msg = Object.assign(document.createElement('p'), { className: 'load-error', role: 'alert',
+        textContent: "The tokens couldn't load. This page reads tokens.json, which browsers block on file:// links. Serve the repo (python3 -m http.server from its root) and open /tokens/ there." });
+      document.querySelector('header').append(msg);
+      throw new Error('tokens.json did not load');
+    }
     const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
     const root = document.documentElement;
     const el = (tag, attrs = {}, ...kids) => { const n = Object.assign(document.createElement(tag), attrs); n.append(...kids); return n; };

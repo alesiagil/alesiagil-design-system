@@ -23,6 +23,8 @@ This repo is a design system and visual revamp of alesiagil.com, designed and bu
 - **Tokens are the only source of values.** Colors, font sizes, weights, line heights, spacing, radii, shadows, durations and easings come from `tokens/tokens.json`, are compiled to `dist/tokens.css` by `node scripts/build-tokens.mjs`, and are used as `var(--…)`. Never edit `dist/tokens.css` by hand.
 - **No hard-coded values** in component or page CSS. Allowed literals: `0`, `1px` hairline borders, `100%`, `auto`, `none`, `inherit`, `currentColor`, unitless `1`, and values inside `@media` conditions. Anything else needs a token, or a `/* token-ok: reason */` comment on the same line.
 - **No transparency for text color.** Muted text gets its own solid token that passes contrast; never fade a color with `rgba()` to make it "secondary".
+- **Links in running text keep their underline.** Link pink is under 3:1 against body text, so color alone can't mark a link (WCAG 1.4.1).
+- **Modes go on containers, not controls.** `.theme-light` / `.theme-dark` go on an element that paints its own background, so every focus ring lands on its own mode. Never set `outline-offset` to 0.
 - **Mobile first.** Base styles target 375px; add `min-width` breakpoints using the breakpoint tokens.
 - **One component, one file.** `components/<name>/<name>.css` + `components/<name>/index.html` (a demo page showing every state).
 
