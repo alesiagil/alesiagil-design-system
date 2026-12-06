@@ -295,7 +295,7 @@
 
     /* Hero sample (dark) */
     .hero-title { font-size: clamp(var(--d-size-2xl), var(--d-hero-fluid), var(--d-size-4xl)); margin-bottom: var(--d-gap-md); }
-    .hero-intro { font-size: var(--d-size-intro); font-weight: var(--d-weight-light); line-height: var(--d-line-body); color: var(--d-muted); margin: 0 0 var(--d-gap-lg); max-width: 34em; } /* token-ok: reading measure */
+    .hero-intro { font-size: var(--d-size-intro); font-weight: var(--d-weight-body); line-height: var(--d-line-body); color: var(--d-muted); margin: 0 0 var(--d-gap-lg); max-width: 34em; } /* token-ok: reading measure */
     .hero-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--d-gap-md); margin: 0 0 var(--d-gap-lg); padding: var(--d-gap-md) 0; border-top: 1px solid var(--d-border-subtle); border-bottom: 1px solid var(--d-border-subtle); } /* token-ok: meta column floor */
     .hero-meta dt { font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); }
     .hero-meta dd { margin: 0; font-size: var(--d-size-sm); font-weight: var(--d-weight-strong); }
@@ -352,7 +352,7 @@
 
   <header class="page-header">
     <h1>Visual directions, round 3: B2, C3 and a hybrid</h1>
-    <p>Round 2 narrowed it to B2 and C2. This round applies your two notes to all three columns: <strong>quieter type</strong> (16px body instead of 17–18, light 20px intros, 500 instead of 600 for labels and buttons) and, for the warm palette, <strong>a darker, less saturated background</strong> so your screenshots look their best.</p>
+    <p>Round 2 narrowed it to B2 and C2. This round applies your two notes to all three columns: <strong>quieter type</strong> (16px body instead of 17–18, 20px intros, light weight on reading surfaces, 500 instead of 600 for labels and buttons) and, for the warm palette, <strong>a darker, less saturated background</strong> so your screenshots look their best.</p>
     <p><strong>C3</strong> is C2 refined: charcoal instead of plum, tighter corners, no shadows. <strong>C3 + Geist</strong> is the hybrid: C3's colors with B2's type. Compare it with C3 to decide the type; compare it with B2 to decide the color.</p>
     <p class="baseline">Brand surfaces stay dark; case-study reading stays light. Every color pair passes WCAG 2.2 AA in both modes.</p>
     <p><a href="round-2.html">See round 2 (B1, B2, C2)</a> · <a href="index.html">round 1 (A, B, C)</a></p>
@@ -375,31 +375,31 @@
       <h2 class="row-title">The idea</h2>
       <p class="row-desc">What each variant says about you, and what changed since round 1</p>
 
-      <div role="group" class="cell fam-b dir-b2" aria-labelledby="b2-name">
-        <span class="cell-tag">Variant B2</span>
+      <div role="group" class="cell fam-b dir-b2" aria-labelledby="b2-tag b2-name">
+        <span class="cell-tag" id="b2-tag">Variant B2</span>
         <h3 class="display dir-name" id="b2-name">Night Editorial · Sans</h3>
         <p class="dir-idea">Navy, hot pink and yellow in a sleek interface sans, now with a quieter, lighter type system.</p>
         <ul class="dir-list">
           <li><strong>Type:</strong> Geist, a 2024 grotesk built for interfaces: headlines at 500 with tight tracking (were 600), Geist Mono for labels and numbers.</li>
-          <li><strong>Quieter type:</strong> Body text drops to 16px (was 17–18) and intros to 20px with a light weight. Labels, buttons and links go from 600 to 500. Headlines keep their size.</li>
+          <li><strong>Quieter type:</strong> Body text drops to 16px (was 17–18) and intros to 20px, set in a light weight on the light reading surface. Labels, buttons and links go from 600 to 500. Headlines keep their size.</li>
           <li><strong>Color:</strong> Unchanged from round 2: original pink <code>#ff1493</code> for actions, yellow <code>#ffff00</code> for emphasis, data and focus. Light reading surface with deep-pink links.</li>
         </ul>
         <p class="tradeoff"><strong>Trade-off:</strong> Closest to what the interviewers already saw. The electric pink and yellow keep it loud, even with quieter type.</p>
       </div>
-      <div role="group" class="cell fam-c3 dir-c3" aria-labelledby="c3-name">
-        <span class="cell-tag">Variant C3</span>
+      <div role="group" class="cell fam-c3 dir-c3" aria-labelledby="c3-tag c3-name">
+        <span class="cell-tag" id="c3-tag">Variant C3</span>
         <h3 class="display dir-name" id="c3-name">Warm Systems · Charcoal</h3>
         <p class="dir-idea">C2 refined: warm charcoal instead of plum, lighter type, crisper shapes.</p>
         <ul class="dir-list">
           <li><strong>Type:</strong> Bricolage Grotesque headlines at 600 (were 700), over IBM Plex Sans at 400 and a light 300 for intros. Plex Mono for numbers.</li>
-          <li><strong>Quieter type:</strong> Body text drops to 16px (was 17–18) and intros to 20px with a light weight. Labels, buttons and links go from 600 to 500. Headlines keep their size.</li>
+          <li><strong>Quieter type:</strong> Body text drops to 16px (was 17–18) and intros to 20px, set in a light weight on the light reading surface. Labels, buttons and links go from 600 to 500. Headlines keep their size.</li>
           <li><strong>Color:</strong> The plum background was 76% saturated and tinted your screenshots. It is now warm charcoal <code>#1c1719</code> (18%), so the blues and greens in your work read true. The reading surface is a near-neutral <code>#f6f4f1</code> instead of cream. Pink for actions and honey for emphasis stay.</li>
           <li><strong>Shape:</strong> Corners tighten from 16px to 8px and the shadows are gone, which reads more current than soft rounded cards.</li>
         </ul>
         <p class="tradeoff"><strong>Trade-off:</strong> Bricolage keeps some personality and warmth, so it reads less "engineered" than Geist. That is the reason the hybrid exists.</p>
       </div>
-      <div role="group" class="cell fam-c3 dir-c3g" aria-labelledby="c3g-name">
-        <span class="cell-tag">Variant C3 + Geist</span>
+      <div role="group" class="cell fam-c3 dir-c3g" aria-labelledby="c3g-tag c3g-name">
+        <span class="cell-tag" id="c3g-tag">Variant C3 + Geist</span>
         <h3 class="display dir-name" id="c3g-name">Warm Systems · Geist</h3>
         <p class="dir-idea">The hybrid: C3's charcoal, pink and honey, set in B2's Geist.</p>
         <ul class="dir-list">
@@ -515,9 +515,9 @@
       <div role="group" class="cell fam-b dir-b2" aria-label="B2 typography">
         <p class="display type-specimen" aria-hidden="true">Aa <span class="emph">99%</span></p>
         <dl class="type-families">
-          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros</dd>
+          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros on light</dd>
           <dt>Labels + data</dt><dd>Geist Mono 400 / 500</dd>
-          <dt>Body</dt><dd>16px (was 18) · labels and buttons 500 (were 600)</dd>
+          <dt>Sizes</dt><dd>16px body (was 18) · labels and buttons 500 (were 600)</dd>
         </dl>
         <ul class="scale">
           <li><code>4xl 56</code><span class="display s-4xl">Transplant</span></li>
@@ -534,9 +534,9 @@
         <p class="display type-specimen" aria-hidden="true">Aa <span class="emph">99%</span></p>
         <dl class="type-families">
           <dt>Display</dt><dd>Bricolage Grotesque 600 (was 700)</dd>
-          <dt>Body</dt><dd>IBM Plex Sans 400 · 300 intros</dd>
+          <dt>Body</dt><dd>IBM Plex Sans 400 · 300 intros on light</dd>
           <dt>Labels + data</dt><dd>IBM Plex Mono 400 / 500</dd>
-          <dt>Body</dt><dd>16px (was 17) · labels and buttons 500 (were 600)</dd>
+          <dt>Sizes</dt><dd>16px body (was 17) · labels and buttons 500 (were 600)</dd>
         </dl>
         <ul class="scale">
           <li><code>4xl 50</code><span class="display s-4xl">Transplant</span></li>
@@ -552,7 +552,7 @@
       <div role="group" class="cell fam-c3 dir-c3g" aria-label="C3 + Geist typography">
         <p class="display type-specimen" aria-hidden="true">Aa <span class="emph">99%</span></p>
         <dl class="type-families">
-          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros</dd>
+          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros on light</dd>
           <dt>Labels + data</dt><dd>Geist Mono 400 / 500</dd>
           <dt>Same as</dt><dd>B2's type, on C3's colors</dd>
         </dl>

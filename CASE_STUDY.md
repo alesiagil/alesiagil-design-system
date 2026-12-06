@@ -79,4 +79,19 @@ On light reading pages, links deepen to `#c2006b` so they pass on white, and yel
 2. *Sideways scrolling at 320px, on both pages.* Round 2's checks ran at 320px wide, the width the skill gained after round 1. They found that a long word in the type-scale rows ("Histocompatibility") pushed the page 25px wider than the screen. Round 1 had the same bug, and nobody had caught it before. Both pages are fixed.
 3. *The color rule broke on its own page.* Design-review noticed that decorative spacing bars and quote rules were pink, which contradicts "pink means clickable". They now use neutral colors.
 
+**Round 2 feedback.**
+- The choice is between B2 and C2.
+- Body text still reads too big, and too much is bold. I want smaller, thinner body styles for a more elevated look.
+- I love C2, but I'm unsure it reads as modern.
+- C2's plum background competes with the screenshots instead of showing them in their best light.
+
+**Claude's take.** Modernity comes mostly from type and restraint, not from palette. What made C2 feel older were the heavy weights, the large body text and the soft rounded cards with shadows, and all of those can be fixed. The plum was 76% saturated, which tinted every screenshot placed on it.
+
+**Round 3** ([`directions/round-3.html`](directions/round-3.html)): all three columns share a quieter type system.
+- **Type:** body 16px (was 17–18), 20px intros, labels and buttons at 500 (were 600), headlines at 500–600 (were 600–700).
+- **C3:** C2 with a warm charcoal `#1c1719` (18% saturation), a near-neutral reading surface, 8px corners and no shadows.
+- **C3 + Geist:** a hybrid with C3's colors and B2's type, so type and color can be judged separately.
+
+The a11y-reviewer flagged that thin 300-weight intros on dark backgrounds look fainter than their contrast ratio suggests. So the light weight is now used only on light reading surfaces.
+
 **My choice.** *Pending.*
