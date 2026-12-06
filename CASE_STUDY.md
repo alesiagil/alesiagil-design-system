@@ -43,3 +43,40 @@ A running log written for hiring managers. One entry per phase: what Alesia aske
 2. *Cleaning up history needed my call.* Removing the names from the current files left them in the first commit. Claude tried to rewrite that commit, and Claude Code's safety layer blocked the step as destructive. Instead of working around it, Claude added a normal fix commit and asked me how to handle the history. **My call:** squash-merge the PR, so the main branch never contains the old commit. The names only stay in a closed PR's history, under a "do not use" rule, which is an acceptable trade-off against deleting and recreating the repo two days before the interview.
 3. *A spot-check corrected the audit.* The review re-verifies three audit claims independently. One came back different: the color count was 95, not 91. The first scan read one line at a time and missed four gradient colors written across several lines. The audit now says 95.
 4. *Small setup snags.* Git had no identity on this Mac, so Claude set my name with GitHub's private "noreply" email rather than my real address, keeping it out of public history. The screenshots were 20 MB, so they were scaled down to 11 MB.
+
+---
+
+## Phase 3: Visual directions (in progress: choice pending)
+
+**What I asked for.** Two or three complete visual directions (type pairing, palette, spacing scale), each with Claude's rationale, shown side by side in the browser. Claude was not to pick one for me.
+
+**What Claude proposed (round 1).** Three directions built on the same real MatchX content (hero, outcome block, work card), each answering the design feedback ("type isn't modern", "palette isn't cohesive") in a different way:
+- **A, Clinical Precision:** light, Geist, one raspberry accent.
+- **B, Night Editorial:** my current dark identity, grown up. It used a serif headline face, pink lifted to a softer tone, and yellow dropped.
+- **C, Warm Systems:** plum and paper, with a teal accent.
+
+Every color pair passed WCAG AA, with the ratios printed on the page.
+
+**What I changed and why.**
+- *A is too plain* for my taste and style.
+- *B is closest*, and that matters: the company I'm interviewing with has already seen my portfolio, so a drastic change days before would be odd. But I didn't love that the yellow was gone and the pink made duller. It felt like an over-correction.
+- *C's teal competes* with my case studies, most of which use a different blue.
+- *A constraint Claude hadn't accounted for:* my case studies are on light backgrounds on purpose, because long-form reading is easier there. That stays, even with a dark brand.
+
+**The insight that unlocked round 2.** The pink was never the problem; the text on it was. My original `#ff1493` passes as text on navy (5.3:1), and navy text on a pink button passes too (5.3:1). Only white text on pink failed (3.64:1). Pink and yellow felt like they were competing because both did everything. Round 2 gives each one job:
+- **Pink means "you can click this".**
+- **Yellow means "look at this":** numbers, emphasis and the focus ring.
+
+On light reading pages, links deepen to `#c2006b` so they pass on white, and yellow becomes a highlighter behind dark text.
+
+**Round 2** ([`directions/round-2.html`](directions/round-2.html)): every variant has a dark brand palette and a light reading palette, and the page adds a "case study body" row on a light surface.
+- **B1:** B with the original pink and yellow restored, in a serif.
+- **B2:** the same colors in Geist, the sleekest, most "modern" read. B1 vs B2 is a type-only decision.
+- **C2:** Warm Systems with pink and honey instead of teal.
+
+**What broke, and how we fixed it.**
+1. *A focus ring hidden at 400% zoom (round 1).* The direction switcher was pinned to the top. At 400% zoom it wrapped into a tall block that covered whatever you had just tabbed to. The design-review skill missed this; the a11y-reviewer subagent caught it. This is why the setup has two reviewers: a generalist and a specialist. The fix: the bar only pins where it fits in one short row. The design-review skill now repeats the keyboard walk at 400% zoom.
+2. *Sideways scrolling at 320px, on both pages.* Round 2's checks ran at 320px wide, the width the skill gained after round 1. They found that a long word in the type-scale rows ("Histocompatibility") pushed the page 25px wider than the screen. Round 1 had the same bug, and nobody had caught it before. Both pages are fixed.
+3. *The color rule broke on its own page.* Design-review noticed that decorative spacing bars and quote rules were pink, which contradicts "pink means clickable". They now use neutral colors.
+
+**My choice.** *Pending.*
