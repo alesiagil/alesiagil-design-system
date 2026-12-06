@@ -59,6 +59,7 @@
       --page-quote-rule: 3px;
       --page-lift: -2px;
       --page-press: 1px;
+      --page-scroll-pad: 80px; /* sticky bar (69px) + focus ring and gap (5px) + breathing room */
     }
 
     /* Family B: navy, hot pink, yellow. Shared by B1 and B2. */
@@ -173,7 +174,7 @@
        it wraps into a tall block that would hide focused items (WCAG 2.4.11). */
     @media (min-width: 1100px) and (min-height: 600px) {
       .view-switch { position: sticky; top: var(--page-sticky-top); z-index: var(--page-z-sticky); }
-      html { scroll-padding-top: var(--page-space-8); }
+      html { scroll-padding-top: var(--page-scroll-pad); }
     }
     .view-switch-inner {
       max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-3) var(--page-space-5);
@@ -272,8 +273,7 @@
     .scale li { padding: var(--d-gap-xs) 0; border-bottom: 1px solid var(--d-border-subtle); }
     .scale li > span { display: block; overflow-wrap: anywhere; }
     .scale code { display: block; font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); }
-    .scale .display { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .s-sm { font-size: var(--d-size-sm); } .s-base { font-size: var(--d-size-base); } .s-lg { font-size: var(--d-size-lg); }
+        .s-sm { font-size: var(--d-size-sm); } .s-base { font-size: var(--d-size-base); } .s-lg { font-size: var(--d-size-lg); }
     .s-xl { font-size: var(--d-size-xl); } .s-2xl { font-size: var(--d-size-2xl); } .s-3xl { font-size: var(--d-size-3xl); } .s-4xl { font-size: var(--d-size-4xl); }
 
     /* Spacing */
@@ -752,7 +752,7 @@
           <article class="card">
             <div class="card-media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <p class="eyebrow">Transplant analytics</p>
-            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX case study, variant B1">MatchX</a></h3>
+            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX: read the case study, variant B1">MatchX</a></h3>
             <p class="card-sub">The full immunogenetic story of every patient.</p>
             <p class="card-desc"><span class="emph">99%</span> acceptance across usability sessions; FDA cleared.</p>
             <span class="card-cta" aria-hidden="true">Read the case study →</span>
@@ -770,7 +770,7 @@
           <article class="card">
             <div class="card-media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <p class="eyebrow">Transplant analytics</p>
-            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX case study, variant B2">MatchX</a></h3>
+            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX: read the case study, variant B2">MatchX</a></h3>
             <p class="card-sub">The full immunogenetic story of every patient.</p>
             <p class="card-desc"><span class="emph">99%</span> acceptance across usability sessions; FDA cleared.</p>
             <span class="card-cta" aria-hidden="true">Read the case study →</span>
@@ -788,7 +788,7 @@
           <article class="card">
             <div class="card-media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <p class="eyebrow">Transplant analytics</p>
-            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX case study, variant C2">MatchX</a></h3>
+            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX: read the case study, variant C2">MatchX</a></h3>
             <p class="card-sub">The full immunogenetic story of every patient.</p>
             <p class="card-desc"><span class="emph">99%</span> acceptance across usability sessions; FDA cleared.</p>
             <span class="card-cta" aria-hidden="true">Read the case study →</span>
