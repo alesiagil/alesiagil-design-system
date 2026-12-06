@@ -43,3 +43,70 @@ A running log written for hiring managers. One entry per phase: what Alesia aske
 2. *Cleaning up history needed my call.* Removing the names from the current files left them in the first commit. Claude tried to rewrite that commit, and Claude Code's safety layer blocked the step as destructive. Instead of working around it, Claude added a normal fix commit and asked me how to handle the history. **My call:** squash-merge the PR, so the main branch never contains the old commit. The names only stay in a closed PR's history, under a "do not use" rule, which is an acceptable trade-off against deleting and recreating the repo two days before the interview.
 3. *A spot-check corrected the audit.* The review re-verifies three audit claims independently. One came back different: the color count was 95, not 91. The first scan read one line at a time and missed four gradient colors written across several lines. The audit now says 95.
 4. *Small setup snags.* Git had no identity on this Mac, so Claude set my name with GitHub's private "noreply" email rather than my real address, keeping it out of public history. The screenshots were 20 MB, so they were scaled down to 11 MB.
+
+---
+
+## Phase 3: Visual directions
+
+**What I asked for.** Two or three complete visual directions (type pairing, palette, spacing scale), each with Claude's rationale, shown side by side in the browser. Claude was not to pick one for me.
+
+**What Claude proposed (round 1).** Three directions built on the same real MatchX content (hero, outcome block, work card), each answering the design feedback ("type isn't modern", "palette isn't cohesive") in a different way:
+- **A, Clinical Precision:** light, Geist, one raspberry accent.
+- **B, Night Editorial:** my current dark identity, grown up. It used a serif headline face, pink lifted to a softer tone, and yellow dropped.
+- **C, Warm Systems:** plum and paper, with a teal accent.
+
+Every color pair passed WCAG AA, with the ratios printed on the page.
+
+**What I changed and why.**
+- *A is too plain* for my taste and style.
+- *B is closest*, and that matters: the company I'm interviewing with has already seen my portfolio, so a drastic change days before would be odd. But I didn't love that the yellow was gone and the pink made duller. It felt like an over-correction.
+- *C's teal competes* with my case studies, most of which use a different blue.
+- *A constraint Claude hadn't accounted for:* my case studies are on light backgrounds on purpose, because long-form reading is easier there. That stays, even with a dark brand.
+
+**The insight that unlocked round 2.** The pink was never the problem; the text on it was. My original `#ff1493` passes as text on navy (5.3:1), and navy text on a pink button passes too (5.3:1). Only white text on pink failed (3.64:1). Pink and yellow felt like they were competing because both did everything. Round 2 gives each one job:
+- **Pink means "you can click this".**
+- **Yellow means "look at this":** numbers, emphasis and the focus ring.
+
+On light reading pages, links deepen to `#c2006b` so they pass on white, and yellow becomes a highlighter behind dark text.
+
+**Round 2** ([`directions/round-2.html`](directions/round-2.html)): every variant has a dark brand palette and a light reading palette, and the page adds a "case study body" row on a light surface.
+- **B1:** B with the original pink and yellow restored, in a serif.
+- **B2:** the same colors in Geist, the sleekest, most "modern" read. B1 vs B2 is a type-only decision.
+- **C2:** Warm Systems with pink and honey instead of teal.
+
+**What broke, and how we fixed it.**
+1. *A focus ring hidden at 400% zoom (round 1).* The direction switcher was pinned to the top. At 400% zoom it wrapped into a tall block that covered whatever you had just tabbed to. The design-review skill missed this; the a11y-reviewer subagent caught it. This is why the setup has two reviewers: a generalist and a specialist. The fix: the bar only pins where it fits in one short row. The design-review skill now repeats the keyboard walk at 400% zoom.
+2. *Sideways scrolling at 320px, on both pages.* Round 2's checks ran at 320px wide, the width the skill gained after round 1. They found that a long word in the type-scale rows ("Histocompatibility") pushed the page 25px wider than the screen. Round 1 had the same bug, and nobody had caught it before. Both pages are fixed.
+3. *The color rule broke on its own page.* Design-review noticed that decorative spacing bars and quote rules were pink, which contradicts "pink means clickable". They now use neutral colors.
+
+**Round 2 feedback.**
+- The choice is between B2 and C2.
+- Body text still reads too big, and too much is bold. I want smaller, thinner body styles for a more elevated look.
+- I love C2, but I'm unsure it reads as modern.
+- C2's plum background competes with the screenshots instead of showing them in their best light.
+
+**Claude's take.** Modernity comes mostly from type and restraint, not from palette. What made C2 feel older were the heavy weights, the large body text and the soft rounded cards with shadows, and all of those can be fixed. The plum was 76% saturated, which tinted every screenshot placed on it.
+
+**Round 3** ([`directions/round-3.html`](directions/round-3.html)): all three columns share a quieter type system.
+- **Type:** body 16px (was 17–18), 20px intros, labels and buttons at 500 (were 600), headlines at 500–600 (were 600–700).
+- **C3:** C2 with a warm charcoal `#1c1719` (18% saturation), a near-neutral reading surface, 8px corners and no shadows.
+- **C3 + Geist:** a hybrid with C3's colors and B2's type, so type and color can be judged separately.
+
+The a11y-reviewer flagged that thin 300-weight intros on dark backgrounds look fainter than their contrast ratio suggests. So the light weight is now used only on light reading surfaces.
+
+**Round 3 feedback.** I liked B2, especially the yellow highlighter, and C3 + Geist, and couldn't decide. I asked which was more modern and less cliché, knowing I don't fit the "sleek modern portfolio" mold.
+
+**Claude's take.** B2 was closer to the cliché: a dark ground, a grotesk with tight tracking and a neon accent is the current formula, even if the navy and pink are mine. The warm charcoal is less common. What's actually distinctive is the yellow highlighter: it reads like marking up a lab report, which fits clinical, data-heavy work. Claude recommended combining them and noted that not fitting the mold is an advantage, because hiring managers remember the portfolio that looks like a person.
+
+**Round 4** ([`directions/round-4.html`](directions/round-4.html)) put B2 against **C4**: C3 + Geist with B2's electric yellow for emphasis, focus and the highlighter. One detail came out of the contrast check: my original pink `#ff1493` measures 4.4:1 as link text on charcoal cards, just under the 4.5 minimum. So C4's action pink is `#ff3d9a`, one notch lighter, and the deeper `#c2006b` is still used for links on light pages.
+
+**My choice: C4.**
+- **Brand surfaces:** warm charcoal.
+- **Type:** Geist.
+- **Pink:** only on things you can click.
+- **Yellow:** for emphasis, focus and the highlighter.
+- **Reading:** case studies stay light.
+
+It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground that looks less like everyone else's, and it fixes what the audit found: contrast failures, type sprawl, and colors doing too many jobs.
+
+**How many rounds it took.** Four rounds in one day, each one a full side-by-side page with every color pair checked, reviewed by both reviewers and committed to the same PR. Every round answered specific feedback, and none started from scratch. That pace is the argument for designing in code: changing "body text 16px, labels 500" means editing one token in three columns, not redrawing frames.

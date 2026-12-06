@@ -53,7 +53,8 @@ For each interactive element, confirm the CSS and the demo page cover every item
 
 Go through the **Accessibility checklist** in `CLAUDE.md` item by item. Read the HTML for semantics, names, headings, landmarks and dialogs. If a page can be served, open it in the browser pane (`python3 -m http.server` from the repo root on 127.0.0.1) and:
 - Tab through it, and confirm the order is logical and every focus ring is visible and not hidden behind the sticky nav;
-- check widths 375, 768 and 1440 for overflow and layout breaks;
+- **repeat the Tab walk at 400% zoom (a 320×256 viewport)**: sticky or fixed bars that look small at 100% can cover most of the screen when zoomed. Any focused element fully hidden behind author content is a **Blocker** (WCAG 2.4.11);
+- check widths 320, 375, 768 and 1440 for overflow and layout breaks;
 - measure the rendered contrast of anything over images or gradients, where the script can't see.
 
 ### 6. Docs and config (other files)
