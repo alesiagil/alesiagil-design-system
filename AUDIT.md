@@ -9,7 +9,7 @@
 ## The 5 biggest problems (plain language)
 
 1. **There is no single source of truth.** Each page carries its own copy of the styles (about 760 to 1,370 lines each). The copies have drifted: the content width is 1100px on Home, 960px on Work and 1200px on MatchX, and the nav, pop-up and footer styles differ on all three pages.
-2. **The palette is 91 colors, not a palette.** About 10 base colors are stretched into 91 unique values, mostly by fading the same lavender (`#dde0ff`) to 16 different transparency levels. Three variable names hold the exact same color. This is the "not cohesive" feedback in numbers.
+2. **The palette is 95 colors, not a palette.** About 10 base colors are stretched into 95 unique values, mostly by fading the same lavender (`#dde0ff`) to 16 different transparency levels. Three variable names hold the exact same color. This is the "not cohesive" feedback in numbers.
 3. **The type has no scale.** There are 32 different font sizes (11px to 82px) and 6 weights. Many are one-offs (17, 23, 33, 37, 43, 49, 52, 58, 74, 82px). Headlines lean on Inter Black (900) and decorative Playfair italic, which reads as more "2019 portfolio" than "modern product designer".
 4. **The brand pink fails contrast in both directions.** White text on the pink button is 3.64:1 and pink links on white are 3.64:1; both need 4.5:1. In total, 13 kinds of text fail WCAG AA, mostly faded "secondary" text that is too faint to read.
 5. **Keyboard and screen-reader basics are missing.** Links and buttons have no designed focus style (only the browser's default blue ring). Closed pop-ups are only made invisible, so screen readers and the Tab key can still reach their hidden forms. There is no "skip to content" link, no `<main>` region, and the logo link has no name.
@@ -42,7 +42,7 @@ Contrast is shown against the two main backgrounds. **Bold** = passes 4.5:1 for 
 
 ### 1.2 Everything else (hard-coded)
 
-- **91 unique color values** across 3 pages. 25 uses of `#dde0ff`, 13 of yellow, 13 of `white`, and then a long tail.
+- **95 unique color values** across 3 pages (counting the 4 stops in the MatchX hero gradient: `rgba(78,13,46,.55)`, `rgba(48,8,60,.45)`, `rgba(10,14,68,.5)`, `rgba(10,14,68,.3)`). 25 uses of `#dde0ff`, 13 of yellow, 13 of `white`, and then a long tail.
 - **16 transparency levels of the same lavender:** `rgba(221,224,255, …)` at .04, .06, .08, .10, .18, .22, .25, .28, .35, .45, .50, .55, .60, .70, .75 and 1. These are the "muted text" and "subtle border" colors. They were never decided once, so they were re-decided each time.
 - **7 transparency levels of the dark background** (`rgba(5,7,27, .1 / .7 / .72 / .82 / .85 / .88)`) and **9 of white**, used for overlays.
 - **The same color spelled two ways:** `rgba(221,224,255,0.25)` and `rgba(221, 224, 255, 0.25)` are counted as different values by any tool. `#FFC0E2` and `#ffc0e2` too.
@@ -163,7 +163,7 @@ I didn't change anything in `~/alesiagil`. Suggested cleanups:
 
 The audit points straight at the token work in Phase 4:
 
-- **Color:** collapse 91 values into about 12 named roles (background, surface, text, text-muted, border, accent, focus…). Replace the 16 lavender transparency levels with 2 or 3 solid "muted" steps that pass contrast. Find a pink that passes 4.5:1 for buttons and links.
+- **Color:** collapse 95 values into about 12 named roles (background, surface, text, text-muted, border, accent, focus…). Replace the 16 lavender transparency levels with 2 or 3 solid "muted" steps that pass contrast. Find a pink that passes 4.5:1 for buttons and links.
 - **Type:** one scale of about 8 steps instead of 32 sizes, 3 weights instead of 6, and one body size.
 - **Spacing:** formalize the 4px grid that's already there (4 → 160).
 - **Radius:** 3 values (small, medium, full). **Motion:** 3 durations and 2 curves, always wrapped in reduced-motion.

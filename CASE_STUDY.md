@@ -22,4 +22,24 @@ A running log written for hiring managers. One entry per phase: what Alesia aske
 
 **What we found that I didn't expect.** The MatchX hero image is broken on the live site (a missing `../` in the file path). I also learned that my brand pink fails contrast both as a button fill and as a link color.
 
-**Result.** [`AUDIT.md`](AUDIT.md): 91 colors, 32 font sizes, 34 spacing values, 61 transitions, 13 contrast failures, and 9 components scored on every state.
+**Result.** [`AUDIT.md`](AUDIT.md): 95 colors, 32 font sizes, 34 spacing values, 61 transitions, 13 contrast failures, and 9 components scored on every state.
+
+---
+
+## Phase 2: Repo setup and the Claude Code environment
+
+**What I asked for.** A public GitHub repo, plus the tools that make the system enforce itself: a rules file (`CLAUDE.md`), an automatic check after every edit (hook), a reusable review procedure (skill), an accessibility specialist (subagent), and a PR template. Every change goes through a pull request that I approve and merge.
+
+**What Claude proposed.**
+- **`CLAUDE.md`** turns my design rules into instructions every session follows: role-based token names (`--color-accent`, not `--color-pink`), no hard-coded values, no faded text, the states checklist and the WCAG 2.2 AA checklist.
+- **The hook** is a ~250-line script with nothing to install. After every edit it flags hard-coded colors, sizes, weights and timings, and any text/background pair below 4.5:1. The message goes straight back to Claude, so problems get fixed in the same step instead of being found later in review.
+- **The design-review skill** rates findings Blocker / Major / Minor, in plain language, and posts the review on the PR.
+- **The a11y-reviewer subagent** is deliberately read-only, so the reviewer can't quietly "fix" what it's reviewing.
+
+**Proof it works.** In a live test, Claude wrote a button with my current pink. The hook fired on its own and reported the same 3.64:1 contrast failure the audit had found on my real site.
+
+**What broke, and how we fixed it.**
+1. *The review caught Claude's own mistake.* The first version of the rules named the confidential clients, written as "never use X". In a public repo, that would have published exactly what it was meant to protect. The design-review confidentiality gate flagged it as a Blocker on the very first PR. Fix: the names now live in a local file that git ignores, the public rules refer to that file, and the hook now checks every edit against the list. It reports the file and line but never repeats the name.
+2. *Cleaning up history needed my call.* Removing the names from the current files left them in the first commit. Claude tried to rewrite that commit, and Claude Code's safety layer blocked the step as destructive. Instead of working around it, Claude added a normal fix commit and asked me how to handle the history.
+3. *A spot-check corrected the audit.* The review re-verifies three audit claims independently. One came back different: the color count was 95, not 91. The first scan read one line at a time and missed four gradient colors written across several lines. The audit now says 95.
+4. *Small setup snags.* Git had no identity on this Mac, so Claude set my name with GitHub's private "noreply" email rather than my real address, keeping it out of public history. The screenshots were 20 MB, so they were scaled down to 11 MB.
