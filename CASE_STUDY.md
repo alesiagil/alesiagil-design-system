@@ -46,7 +46,7 @@ A running log written for hiring managers. One entry per phase: what Alesia aske
 
 ---
 
-## Phase 3: Visual directions (in progress: choice pending)
+## Phase 3: Visual directions
 
 **What I asked for.** Two or three complete visual directions (type pairing, palette, spacing scale), each with Claude's rationale, shown side by side in the browser. Claude was not to pick one for me.
 
@@ -94,4 +94,19 @@ On light reading pages, links deepen to `#c2006b` so they pass on white, and yel
 
 The a11y-reviewer flagged that thin 300-weight intros on dark backgrounds look fainter than their contrast ratio suggests. So the light weight is now used only on light reading surfaces.
 
-**My choice.** *Pending.*
+**Round 3 feedback.** I liked B2, especially the yellow highlighter, and C3 + Geist, and couldn't decide. I asked which was more modern and less cliché, knowing I don't fit the "sleek modern portfolio" mold.
+
+**Claude's take.** B2 was closer to the cliché: a dark ground, a grotesk with tight tracking and a neon accent is the current formula, even if the navy and pink are mine. The warm charcoal is less common. What's actually distinctive is the yellow highlighter: it reads like marking up a lab report, which fits clinical, data-heavy work. Claude recommended combining them and noted that not fitting the mold is an advantage, because hiring managers remember the portfolio that looks like a person.
+
+**Round 4** ([`directions/round-4.html`](directions/round-4.html)) put B2 against **C4**: C3 + Geist with B2's electric yellow for emphasis, focus and the highlighter. One detail came out of the contrast check: my original pink `#ff1493` measures 4.4:1 as link text on charcoal cards, just under the 4.5 minimum. So C4's action pink is `#ff3d9a`, one notch lighter, and the deeper `#c2006b` is still used for links on light pages.
+
+**My choice: C4.**
+- **Brand surfaces:** warm charcoal.
+- **Type:** Geist.
+- **Pink:** only on things you can click.
+- **Yellow:** for emphasis, focus and the highlighter.
+- **Reading:** case studies stay light.
+
+It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground that looks less like everyone else's, and it fixes what the audit found: contrast failures, type sprawl, and colors doing too many jobs.
+
+**How many rounds it took.** Four rounds in one day, each one a full side-by-side page with every color pair checked, reviewed by both reviewers and committed to the same PR. Every round answered specific feedback, and none started from scratch. That pace is the argument for designing in code: changing "body text 16px, labels 500" means editing one token in three columns, not redrawing frames.
