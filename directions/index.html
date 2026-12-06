@@ -163,6 +163,7 @@
     .view-switch button:hover { border-color: var(--page-text); }
     .view-switch button[aria-pressed="true"] { background: var(--page-chip-active); color: var(--page-on-chip-active); border-color: var(--page-chip-active); }
 
+    [id] { scroll-margin-top: var(--page-space-8); }
     main { max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-5); }
 
     /* Comparison grid: rows are decisions, columns are directions */
@@ -258,10 +259,10 @@
       transition: background-color var(--d-duration) var(--d-easing), border-color var(--d-duration) var(--d-easing), color var(--d-duration) var(--d-easing);
     }
     .btn-primary { background: var(--d-accent); color: var(--d-on-accent); }
-    .btn-primary:hover { background: var(--d-accent-hover); }
+    .btn-primary:not([aria-disabled="true"]):hover { background: var(--d-accent-hover); }
     .btn-secondary { background: transparent; color: var(--d-text); border-color: var(--d-border-strong); }
-    .btn-secondary:hover { border-color: var(--d-text); }
-    .btn:active { transform: translateY(1px); } /* token-ok: press nudge */
+    .btn-secondary:not([aria-disabled="true"]):hover { border-color: var(--d-text); }
+    .btn:not([aria-disabled="true"]):active { transform: translateY(1px); } /* token-ok: press nudge */
     .btn[aria-disabled="true"] { background: var(--d-border-subtle); color: var(--d-muted); border-color: transparent; cursor: not-allowed; }
     .text-link { display: inline-block; padding-block: var(--page-space-1); color: var(--d-accent); font-weight: var(--d-weight-strong); text-underline-offset: 0.2em; text-decoration-thickness: 1px; } /* token-ok: underline metrics */
     .text-link:hover { color: var(--d-accent-hover); text-decoration-thickness: 2px; } /* token-ok: underline metrics */
