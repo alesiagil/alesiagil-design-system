@@ -57,7 +57,7 @@ Every interactive component ships with, and its demo page shows:
 
 - [ ] **Text contrast**: 4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold) (1.4.3)
 - [ ] **Non-text contrast**: 3:1 for borders of inputs, icons and focus rings (1.4.11)
-- [ ] **Focus visible and not covered** by sticky or fixed elements (2.4.7, 2.4.11)
+- [ ] **Focus visible and not covered** by sticky or fixed elements, including at 400% zoom (320×256). Sticky bars only stick where they fit in one short row (2.4.7, 2.4.11)
 - [ ] **Target size**: interactive targets at least 24×24px (2.5.8)
 - [ ] **Keyboard**: everything works with Tab / Shift+Tab / Enter / Space / Esc; no traps; logical order (2.1.1, 2.4.3)
 - [ ] **Semantics**: real `<button>` for actions, `<a href>` for navigation; one `<h1>`; no skipped heading levels; `<main>`, `<nav>`, `<footer>` landmarks; a skip link (1.3.1, 2.4.1)
