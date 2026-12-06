@@ -5,7 +5,7 @@ This repo is a design system and visual revamp of alesiagil.com, designed and bu
 ## Hard boundaries
 
 - **The source site `~/alesiagil` is read-only.** Never edit, commit to, push or delete anything there. Suggested fixes for it go in AUDIT.md under "Cleanup recommendations".
-- **Never read, copy or mention** `~/alesiagil/angiojet`, `~/alesiagil/_private`, or any AutoElite / Boston Scientific material. They are client-confidential.
+- **Confidential client work is off-limits.** The protected folders and client names are listed in `.claude/confidential.local.txt`. That file is gitignored, so it never leaves Alesia's machine. Never read, copy or mention anything on that list, and never write the names themselves into this public repo, including in commit messages and PR text. The hook checks every edit against the list.
 - Copy images from the source site only when a page in this repo references them, and only from public case studies (MatchX).
 
 ## How we work

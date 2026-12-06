@@ -18,7 +18,7 @@
 - [ ] Checked at 375, 768 and 1440px
 - [ ] Keyboard only: everything reachable and visible
 - [ ] Respects `prefers-reduced-motion`
-- [ ] Nothing confidential (no AngioJet, AutoElite or Boston Scientific material)
+- [ ] Nothing confidential: no term from the local list `.claude/confidential.local.txt`, in files, commits or this description
 - [ ] `CASE_STUDY.md` updated if this finishes a phase
 
 ## Reviews

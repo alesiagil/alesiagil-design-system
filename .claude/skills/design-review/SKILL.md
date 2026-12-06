@@ -24,7 +24,13 @@ A repeatable design QA pass. It answers one question: **does this work follow th
 
 ### 2. Confidentiality gate (every review)
 
-Search the diff, including file names and image paths, case-insensitive, for: `angiojet`, `_private`, `autoelite`, `boston scientific`, `bsci`. Any hit is a **Blocker**: this repo is public.
+Search the diff, the PR title and body, and the commit messages, including file names and image paths, for every term in the local, gitignored list `.claude/confidential.local.txt`:
+
+```bash
+grep -v '^#' .claude/confidential.local.txt > /tmp/terms && gh pr diff <n> | grep -n -i -F -f /tmp/terms
+```
+
+Any hit is a **Blocker**: this repo is public. In the report, say *which file and line* matched, but **never quote the matched term**.
 
 ### 3. Token check (UI and token files)
 

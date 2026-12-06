@@ -125,10 +125,29 @@ function checkContrastInRule(decls, tokens) {
   return ratio < need ? { ratio, need, fgRaw, bgRaw } : null;
 }
 
+// ---------- confidentiality ----------
+// Terms live in a gitignored local file so the names themselves never enter the public repo.
+const CONFIDENTIAL_LIST = path.join(ROOT, '.claude/confidential.local.txt');
+function checkConfidential(file, rel) {
+  if (!fs.existsSync(CONFIDENTIAL_LIST) || path.resolve(file) === CONFIDENTIAL_LIST || /\.local\./.test(rel)) return [];
+  const terms = fs.readFileSync(CONFIDENTIAL_LIST, 'utf8').split('\n').map(t => t.trim().toLowerCase()).filter(t => t && !t.startsWith('#'));
+  let text; try { text = fs.readFileSync(file, 'utf8'); } catch { return []; }
+  const out = [];
+  text.split('\n').forEach((line, i) => {
+    const l = line.toLowerCase();
+    if (terms.some(t => l.includes(t))) out.push([rel, i + 1, 'CONFIDENTIAL', 'this line contains a term from .claude/confidential.local.txt', 'remove it: this repo is public']);
+  });
+  return out;
+}
+
 function checkFile(file) {
   const rel = path.relative(ROOT, path.resolve(file)).split(path.sep).join('/');
   const ext = path.extname(file).toLowerCase();
   if (SKIP_DIRS.some(d => rel.startsWith(d))) return [];
+  return [...checkConfidential(file, rel), ...checkDesign(file, rel, ext)];
+}
+
+function checkDesign(file, rel, ext) {
   const findings = [];
   const tokens = loadTokens();
 
@@ -176,7 +195,7 @@ function checkFile(file) {
       if (c) findings.push([rel, decls[0]?.line ?? startLine, 'failing contrast', `${selector.slice(0, 40)}: ${c.fgRaw} on ${c.bgRaw} = ${c.ratio.toFixed(2)}:1 (needs ${c.need}:1)`, 'pick a passing token pair']);
     }
   }
-  // A /* token-ok: reason */ comment silences findings on its own line.
+  // A /* token-ok: reason */ comment silences design findings on its own line.
   const okLines = new Set(text.split('\n').flatMap((l, i) => /token-ok/.test(l) ? [i + 1] : []));
   return findings.filter(f => !(f[2] !== 'failing contrast' && okLines.has(f[1])));
 }
@@ -185,6 +204,7 @@ function report(findings) {
   const lines = findings.slice(0, 40).map(([f, l, kind, what, fix]) => `  ${f}:${l}  [${kind}] ${what}  → ${fix}`);
   if (findings.length > 40) lines.push(`  …and ${findings.length - 40} more`);
   return `token-check found ${findings.length} problem${findings.length === 1 ? '' : 's'}:\n${lines.join('\n')}\n` +
+    (findings.some(f => f[2] === 'CONFIDENTIAL') ? 'CONFIDENTIAL lines must be removed before anything is committed.\n' : '') +
     `Fix them with tokens from dist/tokens.css, or add /* token-ok: reason */ on the line if the value is intentional.`;
 }
 
