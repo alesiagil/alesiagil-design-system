@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual directions, round 4: B2 vs C4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ------------------------------------------------------------------
+       Proposal tokens. This folder is a token source (see CLAUDE.md):
+       raw values are defined here once, and everything below uses var().
+       Each palette family has two modes: dark (brand surfaces) and
+       light (reading surfaces). Components only use the role names.
+       ------------------------------------------------------------------ */
+    :root {
+      /* Page chrome: neutral, so it doesn't bias the comparison */
+      --page-bg: #eceef2;
+      --page-text: #15171c;
+      --page-muted: #4f5561;
+      --page-rule: #c9cdd5;
+      --page-chip: #ffffff;
+      --page-chip-active: #15171c;
+      --page-on-chip-active: #ffffff;
+      --page-focus: #1d4ed8;
+      --page-link: #1d4ed8;
+      --page-font: 'Geist', system-ui, sans-serif;
+      --page-mono: 'Geist Mono', ui-monospace, monospace;
+      --page-size-sm: 14px;
+      --page-size-md: 16px;
+      --page-size-lg: 20px;
+      --page-size-xl: 36px;
+      --page-weight-regular: 400;
+      --page-weight-medium: 500;
+      --page-weight-bold: 600;
+      --page-line: 1.55;
+      --page-line-tight: 1.15;
+      --page-tracking-tight: -0.02em;
+      --page-space-1: 4px;
+      --page-space-2: 8px;
+      --page-space-3: 12px;
+      --page-space-4: 16px;
+      --page-space-5: 24px;
+      --page-space-6: 32px;
+      --page-space-7: 48px;
+      --page-space-8: 64px;
+      --page-radius: 999px;
+      --page-radius-card: 12px;
+      --page-focus-width: 3px;
+      --page-focus-offset: 2px;
+      --page-max: 1680px;
+      --page-measure: 72ch;
+      --page-sticky-top: 0;
+      --page-z-sticky: 10;
+      --page-target: 44px;
+      --page-bar-height: 12px;
+      --page-swatch: 48px;
+      --page-quote-rule: 3px;
+      --page-lift: -2px;
+      --page-press: 1px;
+      --page-scroll-pad: 80px; /* sticky bar (69px) + focus ring and gap (5px) + breathing room */
+    }
+
+    /* Family B: navy, hot pink, yellow. */
+    .fam-b {
+      --d-bg: #0b0d1f; --d-surface: #16192f; --d-text: #ecebff; --d-muted: #a9abcb;
+      --d-border-subtle: #262a47; --d-border-strong: #6c7099;
+      --d-link: #ff1493; --d-link-hover: #ff4fae;
+      --d-btn: #ff1493; --d-btn-hover: #ff4fae; --d-on-btn: #0b0d1f;
+      --d-emph: #ffff00; --d-mark-bg: transparent; --d-mark-ink: #ffff00;
+      --d-focus: #ffff00; --d-disabled-bg: #262a47;
+      --d-shadow: none;
+      --d-radius-sm: 2px; --d-radius-md: 4px; --d-radius-full: 999px;
+      --d-duration: 300ms; --d-easing: cubic-bezier(0.16, 1, 0.3, 1);
+      --d-gap-xs: 8px; --d-gap-sm: 16px; --d-gap-md: 24px; --d-gap-lg: 32px; --d-gap-xl: 64px;
+      --d-s1: 8px; --d-s2: 16px; --d-s3: 24px; --d-s4: 32px; --d-s5: 48px; --d-s6: 64px; --d-s7: 96px; --d-s8: 128px;
+    }
+    .fam-b.light, .fam-b .light {
+      --d-bg: #fbfaff; --d-surface: #ffffff; --d-text: #0b0d1f; --d-muted: #4c4f6b;
+      --d-border-subtle: #e4e3f0; --d-border-strong: #7c7f9c;
+      --d-link: #c2006b; --d-link-hover: #8f004f;
+      --d-btn: #ff1493; --d-btn-hover: #ff4fae; --d-on-btn: #0b0d1f;
+      --d-emph: #0b0d1f; --d-mark-bg: #ffff00; --d-mark-ink: #0b0d1f;
+      --d-focus: #0b0d1f; --d-disabled-bg: #e4e3f0;
+      --d-shadow: none;
+    }
+
+    /* Family C4: warm charcoal, hot pink, electric yellow. */
+    .fam-c4 {
+      --d-bg: #1c1719; --d-surface: #272022; --d-text: #f3efe9; --d-muted: #bfb4b8;
+      --d-border-subtle: #3a3134; --d-border-strong: #8a7d82;
+      --d-link: #ff3d9a; --d-link-hover: #ff6fa8;
+      --d-btn: #ff3d9a; --d-btn-hover: #ff6fa8; --d-on-btn: #1c1719;
+      --d-emph: #ffff00; --d-mark-bg: transparent; --d-mark-ink: #ffff00;
+      --d-focus: #ffff00; --d-disabled-bg: #3a3134;
+      --d-shadow: none;
+      --d-radius-sm: 4px; --d-radius-md: 8px; --d-radius-full: 999px;
+      --d-duration: 200ms; --d-easing: cubic-bezier(0.2, 0, 0, 1);
+      --d-gap-xs: 4px; --d-gap-sm: 8px; --d-gap-md: 16px; --d-gap-lg: 24px; --d-gap-xl: 40px;
+      --d-s1: 4px; --d-s2: 8px; --d-s3: 12px; --d-s4: 16px; --d-s5: 24px; --d-s6: 32px; --d-s7: 40px; --d-s8: 56px; --d-s9: 80px;
+    }
+    .fam-c4.light, .fam-c4 .light {
+      --d-bg: #f6f4f1; --d-surface: #ffffff; --d-text: #1c1719; --d-muted: #625a5d;
+      --d-border-subtle: #e6e2dd; --d-border-strong: #8a8083;
+      --d-link: #c2006b; --d-link-hover: #8f004f;
+      --d-btn: #ff3d9a; --d-btn-hover: #ff6fa8; --d-on-btn: #1c1719;
+      --d-emph: #1c1719; --d-mark-bg: #ffff00; --d-mark-ink: #1c1719;
+      --d-focus: #1c1719; --d-disabled-bg: #e6e2dd;
+      --d-shadow: none;
+    }
+
+    /* Type per variant. Round 3: 16px body, 20px light intros, 500 for labels and buttons. */
+    .dir-b2, .dir-c4 {
+      --d-font-display: 'Geist', system-ui, sans-serif;
+      --d-font-body: 'Geist', system-ui, sans-serif;
+      --d-font-mono: 'Geist Mono', ui-monospace, monospace;
+      --d-weight-display: 500; --d-weight-body: 400; --d-weight-strong: 500; --d-weight-light: 300;
+      --d-tracking-display: -0.035em; --d-tracking-label: 0.06em; --d-label-case: uppercase;
+      --d-line-tight: 1.05; --d-line-body: 1.6;
+      --d-size-sm: 14px; --d-size-base: 16px; --d-size-lg: 18px; --d-size-intro: 20px; --d-size-xl: 28px; --d-size-2xl: 35px; --d-size-3xl: 44px; --d-size-4xl: 56px;
+      --d-hero-fluid: 9cqi;
+    }
+    /* ---------------- Page ---------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--page-text);
+      font-family: var(--page-font);
+      font-size: var(--page-size-md);
+      line-height: var(--page-line);
+    }
+    .skip-link {
+      position: absolute; left: var(--page-space-4); top: var(--page-space-4);
+      padding: var(--page-space-2) var(--page-space-4);
+      background: var(--page-chip-active); color: var(--page-on-chip-active);
+      border-radius: var(--page-radius);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; z-index: var(--page-z-sticky); }
+    :focus-visible { outline: var(--page-focus-width) solid var(--page-focus); outline-offset: var(--page-focus-offset); }
+
+    .page-header { max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-7) var(--page-space-5) var(--page-space-5); }
+    .page-header h1 { font-size: var(--page-size-xl); line-height: var(--page-line-tight); font-weight: var(--page-weight-bold); margin: 0 0 var(--page-space-3); letter-spacing: var(--page-tracking-tight); }
+    .page-header p { max-width: var(--page-measure); margin: 0 0 var(--page-space-3); color: var(--page-muted); }
+    .page-header strong { color: var(--page-text); font-weight: var(--page-weight-bold); }
+    .page-header a { color: var(--page-link); display: inline-block; padding-block: var(--page-space-1); }
+    .baseline { font-family: var(--page-mono); font-size: var(--page-size-sm); }
+
+    .view-switch { background: var(--page-bg); border-bottom: 1px solid var(--page-rule); }
+    /* Pin the switch only where it fits in one short row. On narrow or zoomed screens
+       it wraps into a tall block that would hide focused items (WCAG 2.4.11). */
+    @media (min-width: 1100px) and (min-height: 600px) {
+      .view-switch { position: sticky; top: var(--page-sticky-top); z-index: var(--page-z-sticky); }
+      html { scroll-padding-top: var(--page-scroll-pad); }
+    }
+    .view-switch-inner {
+      max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-3) var(--page-space-5);
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--page-space-2);
+    }
+    .view-switch-label { font-size: var(--page-size-sm); color: var(--page-muted); margin-right: var(--page-space-2); }
+    .view-switch button {
+      min-height: var(--page-target); padding: 0 var(--page-space-4);
+      font: inherit; font-size: var(--page-size-sm); font-weight: var(--page-weight-medium);
+      color: var(--page-text); background: var(--page-chip);
+      border: 1px solid var(--page-rule); border-radius: var(--page-radius); cursor: pointer;
+    }
+    .view-switch button:hover { border-color: var(--page-text); }
+    .view-switch button[aria-pressed="true"] { background: var(--page-chip-active); color: var(--page-on-chip-active); border-color: var(--page-chip-active); }
+
+    main { max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-5); }
+
+    /* Comparison grid: rows are decisions, columns are variants */
+    .compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--page-space-2); }
+    .row-title {
+      grid-column: 1 / -1; margin: var(--page-space-6) 0 var(--page-space-1);
+      font-size: var(--page-size-lg); font-weight: var(--page-weight-bold);
+    }
+    .row-desc { grid-column: 1 / -1; margin: 0 0 var(--page-space-2); font-size: var(--page-size-sm); color: var(--page-muted); max-width: var(--page-measure); }
+    @media (min-width: 900px) {
+      .compare[data-view="all"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .compare[data-view="b2"] .cell:not(.dir-b2),
+    .compare[data-view="c4"] .cell:not(.dir-c4) { display: none; }
+
+    /* ---------------- A variant cell ---------------- */
+    .cell, .panel {
+      background: var(--d-bg); color: var(--d-text);
+    }
+    .cell {
+      container-type: inline-size;
+      font-family: var(--d-font-body); font-weight: var(--d-weight-body);
+      font-size: var(--d-size-base); line-height: var(--d-line-body);
+      padding: var(--d-gap-md);
+      border-radius: var(--page-radius-card);
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 768px) { .cell { padding: var(--d-gap-lg); } }
+    .light.cell { border: 1px solid var(--page-rule); }
+    .panel { margin-top: var(--d-gap-lg); padding: var(--d-gap-md); border-radius: var(--d-radius-md); }
+    .cell :focus-visible { outline: var(--page-focus-width) solid var(--d-focus); outline-offset: var(--page-focus-offset); }
+    .cell-tag {
+      display: inline-block; font-family: var(--d-font-mono); font-size: var(--d-size-sm);
+      color: var(--d-muted); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case);
+      margin-bottom: var(--d-gap-sm);
+    }
+    .eyebrow {
+      font-family: var(--d-font-mono); font-size: var(--d-size-sm); font-weight: var(--d-weight-strong);
+      letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); color: var(--d-muted);
+      margin: 0 0 var(--d-gap-sm);
+    }
+    .display {
+      font-family: var(--d-font-display); font-weight: var(--d-weight-display);
+      letter-spacing: var(--d-tracking-display); line-height: var(--d-line-tight); margin: 0;
+    }
+    .emph { color: var(--d-emph); }
+    .mark { background: var(--d-mark-bg); color: var(--d-mark-ink); padding-inline: var(--d-gap-xs); border-radius: var(--d-radius-sm); }
+
+    /* Rationale */
+    .dir-name { font-size: var(--d-size-2xl); margin-bottom: var(--d-gap-xs); }
+    .dir-idea { font-size: var(--d-size-lg); color: var(--d-muted); margin: 0 0 var(--d-gap-lg); line-height: var(--d-line-tight); }
+    .dir-list { margin: 0 0 var(--d-gap-md); padding-left: var(--d-gap-lg); }
+    .dir-list li { margin-bottom: var(--d-gap-xs); }
+    .dir-list strong, .tradeoff strong { font-weight: var(--d-weight-strong); }
+    .tradeoff {
+      margin: 0; padding: var(--d-gap-md); background: var(--d-surface);
+      border: 1px solid var(--d-border-subtle); border-radius: var(--d-radius-md);
+    }
+
+    /* Palette */
+    .set-title { font-family: var(--d-font-mono); font-size: var(--d-size-sm); font-weight: var(--d-weight-strong); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); color: var(--d-muted); margin: 0 0 var(--d-gap-sm); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--d-gap-sm); margin: 0; padding: 0; list-style: none; } /* token-ok: swatch column floor */
+    .swatch { display: flex; gap: var(--d-gap-sm); align-items: center; }
+    .chip {
+      flex: none; width: var(--page-swatch); height: var(--page-swatch);
+      border-radius: var(--d-radius-sm); border: 1px solid var(--d-border-strong);
+    }
+    .swatch-meta { font-size: var(--d-size-sm); line-height: var(--d-line-tight); min-width: 0; }
+    .swatch-meta b { display: block; font-weight: var(--d-weight-strong); }
+    .swatch-meta code { font-family: var(--d-font-mono); color: var(--d-muted); }
+    .ratio { display: block; color: var(--d-muted); }
+    .palette-note { font-size: var(--d-size-sm); color: var(--d-muted); margin: var(--d-gap-md) 0 0; }
+
+    /* Type */
+    .type-specimen { font-size: var(--d-size-4xl); margin-bottom: var(--d-gap-md); }
+    .type-families { margin: 0 0 var(--d-gap-md); font-size: var(--d-size-sm); }
+    .type-families dt { font-family: var(--d-font-mono); color: var(--d-muted); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); }
+    .type-families dd { margin: 0 0 var(--d-gap-sm); font-weight: var(--d-weight-strong); }
+    .scale { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--d-border-subtle); }
+    .scale li { padding: var(--d-gap-xs) 0; border-bottom: 1px solid var(--d-border-subtle); }
+    .scale li > span { display: block; overflow-wrap: anywhere; }
+    .scale code { display: block; font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); }
+        .s-sm { font-size: var(--d-size-sm); } .s-base { font-size: var(--d-size-base); } .s-lg { font-size: var(--d-size-lg); } .s-intro { font-size: var(--d-size-intro); font-weight: var(--d-weight-light); }
+    .s-xl { font-size: var(--d-size-xl); } .s-2xl { font-size: var(--d-size-2xl); } .s-3xl { font-size: var(--d-size-3xl); } .s-4xl { font-size: var(--d-size-4xl); }
+
+    /* Spacing */
+    .space-scale { list-style: none; margin: 0; padding: 0; }
+    .space-scale li { display: flex; align-items: center; gap: var(--d-gap-md); margin-bottom: var(--d-gap-xs); font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); }
+    .space-scale code { flex: none; width: 3em; } /* token-ok: label column */
+    .bar { height: var(--page-bar-height); background: var(--d-border-strong); border-radius: var(--d-radius-sm); }
+    .shape-row { display: flex; gap: var(--d-gap-md); margin-top: var(--d-gap-lg); font-size: var(--d-size-sm); color: var(--d-muted); }
+    .shape { width: var(--page-swatch); height: var(--page-swatch); background: var(--d-surface); border: 1px solid var(--d-border-strong); margin-bottom: var(--d-gap-xs); }
+
+    /* Buttons and links (with states) */
+    .btn-row { display: flex; flex-wrap: wrap; gap: var(--d-gap-sm); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--d-gap-xs);
+      min-height: var(--page-target); padding: 0 var(--d-gap-lg);
+      font-family: var(--d-font-body); font-size: var(--d-size-base); font-weight: var(--d-weight-strong);
+      text-decoration: none; border-radius: var(--d-radius-sm); border: 1px solid transparent; cursor: pointer;
+      transition: background-color var(--d-duration) var(--d-easing), border-color var(--d-duration) var(--d-easing), color var(--d-duration) var(--d-easing);
+    }
+    .btn-primary { background: var(--d-btn); color: var(--d-on-btn); }
+    .btn-primary:not([aria-disabled="true"]):hover { background: var(--d-btn-hover); }
+    .btn-secondary { background: transparent; color: var(--d-text); border-color: var(--d-border-strong); }
+    .btn-secondary:not([aria-disabled="true"]):hover { border-color: var(--d-text); }
+    .btn:not([aria-disabled="true"]):active { transform: translateY(var(--page-press)); }
+    .btn[aria-disabled="true"] { background: var(--d-disabled-bg); color: var(--d-muted); border-color: transparent; cursor: not-allowed; }
+    .text-link { display: inline-block; padding-block: var(--page-space-1); color: var(--d-link); font-weight: var(--d-weight-strong); text-underline-offset: 0.2em; text-decoration-thickness: 1px; } /* token-ok: underline metrics */
+    .text-link:hover { color: var(--d-link-hover); text-decoration-thickness: 2px; } /* token-ok: underline metrics */
+    .state-note { font-size: var(--d-size-sm); color: var(--d-muted); margin: var(--d-gap-sm) 0 0; }
+
+    /* Hero sample (dark) */
+    .hero-title { font-size: clamp(var(--d-size-2xl), var(--d-hero-fluid), var(--d-size-4xl)); margin-bottom: var(--d-gap-md); }
+    .hero-intro { font-size: var(--d-size-intro); font-weight: var(--d-weight-body); line-height: var(--d-line-body); color: var(--d-muted); margin: 0 0 var(--d-gap-lg); max-width: 34em; } /* token-ok: reading measure */
+    .hero-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--d-gap-md); margin: 0 0 var(--d-gap-lg); padding: var(--d-gap-md) 0; border-top: 1px solid var(--d-border-subtle); border-bottom: 1px solid var(--d-border-subtle); } /* token-ok: meta column floor */
+    .hero-meta dt { font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); }
+    .hero-meta dd { margin: 0; font-size: var(--d-size-sm); font-weight: var(--d-weight-strong); }
+    .hero-figure { margin: var(--d-gap-lg) 0 0; border-top: 1px solid var(--d-border-strong); padding-top: var(--d-gap-md); }
+    .hero-figure img, .card-media img { display: block; width: 100%; height: auto; }
+    .hero-figure img { border-radius: var(--d-radius-sm); }
+    .hero-figure figcaption { font-size: var(--d-size-sm); color: var(--d-muted); margin-top: var(--d-gap-sm); }
+
+    /* Case study body (light) */
+    .body-heading { font-size: var(--d-size-2xl); margin-bottom: var(--d-gap-sm); }
+    .lede { font-size: var(--d-size-intro); font-weight: var(--d-weight-light); line-height: var(--d-line-body); color: var(--d-muted); margin: 0 0 var(--d-gap-lg); max-width: 34em; } /* token-ok: reading measure */
+    .outcome-stat { display: flex; align-items: baseline; gap: var(--d-gap-md); flex-wrap: wrap; padding: var(--d-gap-lg); background: var(--d-surface); border-radius: var(--d-radius-md); border: 1px solid var(--d-border-subtle); margin-bottom: var(--d-gap-lg); box-shadow: var(--d-shadow); }
+    .outcome-number { font-size: var(--d-size-4xl); }
+    .outcome-label { font-size: var(--d-size-base); max-width: 18em; } /* token-ok: label measure */
+    .outcome-heading { font-size: var(--d-size-xl); margin-bottom: var(--d-gap-sm); }
+    .light.cell > p:not(.eyebrow):not(.lede) { margin: 0 0 var(--d-gap-md); max-width: 38em; } /* token-ok: reading measure */
+    .light blockquote { margin: var(--d-gap-lg) 0; padding-left: var(--d-gap-md); border-left: var(--page-quote-rule) solid var(--d-text); }
+    .light blockquote p { font-family: var(--d-font-display); font-size: var(--d-size-xl); line-height: var(--d-line-tight); margin: 0 0 var(--d-gap-xs); }
+    .light cite { font-style: normal; font-size: var(--d-size-sm); color: var(--d-muted); }
+
+    /* Work card sample (dark): one link per card, whole card clickable */
+    .card {
+      position: relative; display: grid; gap: var(--d-gap-md);
+      background: var(--d-surface); border: 1px solid var(--d-border-subtle); border-radius: var(--d-radius-md);
+      padding: var(--d-gap-md); box-shadow: var(--d-shadow);
+      transition: border-color var(--d-duration) var(--d-easing), transform var(--d-duration) var(--d-easing);
+    }
+    .card:not(.card-empty):hover { border-color: var(--d-border-strong); transform: translateY(var(--page-lift)); }
+    .card:focus-within { border-color: var(--d-focus); }
+    .card-media { border-radius: var(--d-radius-sm); overflow: hidden; border: 1px solid var(--d-border-subtle); }
+    .card-title { font-size: var(--d-size-2xl); }
+    .card-title a { color: inherit; text-decoration: none; }
+    .card-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--d-radius-md); }
+    .card-title a:focus-visible { outline: none; }
+    .card-title a:focus-visible::after { outline: var(--page-focus-width) solid var(--d-focus); outline-offset: var(--page-focus-offset); }
+    .card-sub { font-size: var(--d-size-lg); font-weight: var(--d-weight-strong); margin: 0; line-height: var(--d-line-tight); }
+    .card-desc { margin: 0; color: var(--d-muted); }
+    .card-cta { font-weight: var(--d-weight-strong); color: var(--d-link); }
+    .card:hover .card-cta { color: var(--d-link-hover); }
+    .card-empty .card-media { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--d-bg); color: var(--d-muted); font-size: var(--d-size-sm); border-style: dashed; border-color: var(--d-border-strong); }
+    .card-pair { display: grid; gap: var(--d-gap-md); }
+
+    .page-footer { max-width: var(--page-max); margin: 0 auto; padding: var(--page-space-6) var(--page-space-5) var(--page-space-8); color: var(--page-muted); font-size: var(--page-size-sm); }
+    .page-footer a { color: var(--page-link); display: inline-block; padding-block: var(--page-space-1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .card { transition: none; }
+      .card:not(.card-empty):hover, .btn:not([aria-disabled="true"]):active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#compare">Skip to the comparison</a>
+
+  <header class="page-header">
+    <h1>Visual directions, round 4: B2 versus C4</h1>
+    <p>The final two. Both use the same Geist type system from round 3, the same color roles (<strong>pink means clickable, yellow means look here</strong>) and the same yellow highlighter on light reading pages.</p>
+    <p>The real decision is the ground: <strong>B2's navy</strong> with your original hot pink, or <strong>C4's warm charcoal</strong> with a slightly lighter hot pink, which keeps the links readable on charcoal cards. They also differ in rhythm: B2 is airier and sharper (8px grid, 2–4px corners), C4 tighter and softer (4px grid, 8px corners). Either rhythm can go with either color.</p>
+    <p class="baseline">Brand surfaces stay dark; case-study reading stays light. Every color pair passes WCAG 2.2 AA in both modes.</p>
+    <p><a href="round-3.html">Round 3</a> · <a href="round-2.html">round 2</a> · <a href="index.html">round 1</a></p>
+  </header>
+
+  <div class="view-switch" role="group" aria-labelledby="view-label">
+    <div class="view-switch-inner">
+      <span class="view-switch-label" id="view-label">View:</span>
+      <button type="button" data-view="all" aria-pressed="true">All side by side</button>
+      <button type="button" data-view="b2" aria-pressed="false">B2 · Night Editorial · Sans</button>
+      <button type="button" data-view="c4" aria-pressed="false">C4 · Warm Systems · Highlighter</button>
+    </div>
+  </div>
+
+  <main id="compare">
+    <div class="compare" data-view="all">
+
+      <!-- ============ ROW: Idea ============ -->
+      <h2 class="row-title">The idea</h2>
+      <p class="row-desc">What each variant says about you, and what changed since round 1</p>
+
+      <div role="group" class="cell fam-b dir-b2" aria-labelledby="b2-tag b2-name">
+        <span class="cell-tag" id="b2-tag">Variant B2</span>
+        <h3 class="display dir-name" id="b2-name">Night Editorial · Sans</h3>
+        <p class="dir-idea">Navy, hot pink and yellow in a sleek interface sans, now with a quieter, lighter type system.</p>
+        <ul class="dir-list">
+          <li><strong>Type:</strong> Geist, a 2024 grotesk built for interfaces: headlines at 500 with tight tracking (were 600), Geist Mono for labels and numbers.</li>
+          <li><strong>Quieter type:</strong> Body text drops to 16px (was 17–18) and intros to 20px, set in a light weight on the light reading surface. Labels, buttons and links go from 600 to 500. Headlines keep their size.</li>
+          <li><strong>Color:</strong> Unchanged from round 2: original pink <code>#ff1493</code> for actions, yellow <code>#ffff00</code> for emphasis, data and focus. Light reading surface with deep-pink links.</li>
+        </ul>
+        <p class="tradeoff"><strong>Trade-off:</strong> Closest to what the interviewers already saw. The electric pink and yellow keep it loud, even with quieter type.</p>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" aria-labelledby="c4-tag c4-name">
+        <span class="cell-tag" id="c4-tag">Variant C4</span>
+        <h3 class="display dir-name" id="c4-name">Warm Systems · Highlighter</h3>
+        <p class="dir-idea">C3 + Geist with your yellow highlighter: warm charcoal, hot pink, electric yellow.</p>
+        <ul class="dir-list">
+          <li><strong>Type:</strong> Same as B2: Geist headlines at 500, Geist body, Geist Mono labels and numbers.</li>
+          <li><strong>Color:</strong> Warm charcoal <code>#1c1719</code> instead of navy, so your screenshots read true. Hot pink <code>#ff3d9a</code> for anything clickable. It is a notch lighter than your original <code>#ff1493</code>, which drops to 4.4 : 1 on charcoal cards. Electric yellow <code>#ffff00</code> for emphasis, focus and the highlighter.</li>
+          <li><strong>Light reading:</strong> Near-neutral <code>#f6f4f1</code> page, deep-pink links <code>#c2006b</code>, and the yellow highlighter behind dark text, as in B2.</li>
+          <li><strong>Versus B2:</strong> The same type, roles and highlighter. The big difference is the ground: <strong>navy or warm charcoal</strong>. Smaller ones: C4 uses a tighter 4px spacing grid and 8px corners, while B2 uses an 8px grid and sharp 2–4px corners.</li>
+        </ul>
+        <p class="tradeoff"><strong>Trade-off:</strong> Keeps the pink-and-yellow DNA people recognize, on a ground that is less common than the dark-navy-and-neon look. Charcoal is quieter than navy, so the yellow does more of the talking.</p>
+      </div>
+
+      <!-- ============ ROW: Palette ============ -->
+      <h2 class="row-title">Palette: brand surfaces and reading surfaces</h2>
+      <p class="row-desc">Two coordinated sets. Dark for home, work, nav, footer and the case-study hero; light for case-study reading. Ratios are against that set's background (text 4.5 : 1, borders and focus 3 : 1)</p>
+
+      <div role="group" class="cell fam-b dir-b2" aria-label="B2 palette">
+        <h3 class="set-title">Dark · brand</h3>
+          <ul class="swatches">
+            <li class="swatch"><span class="chip" style="background: var(--d-bg)"></span><span class="swatch-meta"><b>Background</b><code>#0b0d1f</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-surface)"></span><span class="swatch-meta"><b>Surface</b><code>#16192f</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-text)"></span><span class="swatch-meta"><b>Text</b><code>#ecebff</code><span class="ratio">16.4 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-muted)"></span><span class="swatch-meta"><b>Muted text</b><code>#a9abcb</code><span class="ratio">8.6 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn)"></span><span class="swatch-meta"><b>Action (pink)</b><code>#ff1493</code><span class="ratio">5.3 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn-hover)"></span><span class="swatch-meta"><b>Action hover</b><code>#ff4fae</code><span class="ratio">6.4 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-emph)"></span><span class="swatch-meta"><b>Emphasis + focus (yellow)</b><code>#ffff00</code><span class="ratio">17.9 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-strong)"></span><span class="swatch-meta"><b>Input border</b><code>#6c7099</code><span class="ratio">4.0 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-subtle)"></span><span class="swatch-meta"><b>Divider</b><code>#262a47</code><span class="ratio">decorative</span></span></li>
+          </ul>
+        <p class="palette-note">Navy text on the pink button: 5.3 : 1. Yellow focus ring against the pink button: 3.4 : 1.</p>
+        <div class="panel light">
+          <h3 class="set-title">Light · reading</h3>
+          <ul class="swatches">
+            <li class="swatch"><span class="chip" style="background: var(--d-bg)"></span><span class="swatch-meta"><b>Background</b><code>#fbfaff</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-surface)"></span><span class="swatch-meta"><b>Surface</b><code>#ffffff</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-text)"></span><span class="swatch-meta"><b>Text</b><code>#0b0d1f</code><span class="ratio">18.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-muted)"></span><span class="swatch-meta"><b>Muted text</b><code>#4c4f6b</code><span class="ratio">7.7 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-link)"></span><span class="swatch-meta"><b>Link (deep pink)</b><code>#c2006b</code><span class="ratio">5.8 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-link-hover)"></span><span class="swatch-meta"><b>Link hover</b><code>#8f004f</code><span class="ratio">8.9 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn)"></span><span class="swatch-meta"><b>Button (pink)</b><code>#ff1493</code><span class="ratio">navy text 5.3</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-mark-bg)"></span><span class="swatch-meta"><b>Highlighter (yellow)</b><code>#ffff00</code><span class="ratio">navy text 17.9</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-strong)"></span><span class="swatch-meta"><b>Input border</b><code>#7c7f9c</code><span class="ratio">3.8 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-focus)"></span><span class="swatch-meta"><b>Focus ring</b><code>#0b0d1f</code><span class="ratio">18.5 : 1</span></span></li>
+          </ul>
+          <p class="palette-note">The bright pink stays on buttons (navy text, 5.3 : 1). As text on white it would fail, so links use the deeper pink.</p>
+        </div>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" aria-label="C4 palette">
+        <h3 class="set-title">Dark · brand</h3>
+          <ul class="swatches">
+            <li class="swatch"><span class="chip" style="background: var(--d-bg)"></span><span class="swatch-meta"><b>Background</b><code>#1c1719</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-surface)"></span><span class="swatch-meta"><b>Surface</b><code>#272022</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-text)"></span><span class="swatch-meta"><b>Text</b><code>#f3efe9</code><span class="ratio">15.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-muted)"></span><span class="swatch-meta"><b>Muted text</b><code>#bfb4b8</code><span class="ratio">8.8 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn)"></span><span class="swatch-meta"><b>Action (hot pink)</b><code>#ff3d9a</code><span class="ratio">5.4 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn-hover)"></span><span class="swatch-meta"><b>Action hover</b><code>#ff6fa8</code><span class="ratio">6.8 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-emph)"></span><span class="swatch-meta"><b>Emphasis + focus (yellow)</b><code>#ffff00</code><span class="ratio">16.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-strong)"></span><span class="swatch-meta"><b>Input border</b><code>#8a7d82</code><span class="ratio">4.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-subtle)"></span><span class="swatch-meta"><b>Divider</b><code>#3a3134</code><span class="ratio">decorative</span></span></li>
+          </ul>
+        <p class="palette-note">Hot pink as text on cards: 4.85 : 1 (your original #ff1493 would be 4.4, below the minimum). Charcoal on the pink button: 5.4 : 1. Yellow focus ring against the button: 3.1 : 1.</p>
+        <div class="panel light">
+          <h3 class="set-title">Light · reading</h3>
+          <ul class="swatches">
+            <li class="swatch"><span class="chip" style="background: var(--d-bg)"></span><span class="swatch-meta"><b>Background</b><code>#f6f4f1</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-surface)"></span><span class="swatch-meta"><b>Surface</b><code>#ffffff</code></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-text)"></span><span class="swatch-meta"><b>Text</b><code>#1c1719</code><span class="ratio">16.1 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-muted)"></span><span class="swatch-meta"><b>Muted text</b><code>#625a5d</code><span class="ratio">6.1 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-link)"></span><span class="swatch-meta"><b>Link (deep pink)</b><code>#c2006b</code><span class="ratio">5.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-link-hover)"></span><span class="swatch-meta"><b>Link hover</b><code>#8f004f</code><span class="ratio">8.4 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-btn)"></span><span class="swatch-meta"><b>Button (hot pink)</b><code>#ff3d9a</code><span class="ratio">charcoal text 5.4</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-mark-bg)"></span><span class="swatch-meta"><b>Highlighter (yellow)</b><code>#ffff00</code><span class="ratio">charcoal text 16.5</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-border-strong)"></span><span class="swatch-meta"><b>Input border</b><code>#8a8083</code><span class="ratio">3.5 : 1</span></span></li>
+            <li class="swatch"><span class="chip" style="background: var(--d-focus)"></span><span class="swatch-meta"><b>Focus ring</b><code>#1c1719</code><span class="ratio">16.1 : 1</span></span></li>
+          </ul>
+          <p class="palette-note">The same pattern as B2: bright pink on buttons, deep pink for links on white, and yellow as a highlighter behind dark text.</p>
+        </div>
+      </div>
+
+      <!-- ============ ROW: Typography ============ -->
+      <h2 class="row-title">Typography</h2>
+      <p class="row-desc">The pairing and the full size scale: 8 steps instead of today's 32 sizes. Identical in both; shown on each ground</p>
+
+      <div role="group" class="cell fam-b dir-b2" aria-label="B2 typography">
+        <p class="display type-specimen" aria-hidden="true">Aa <span class="emph">99%</span></p>
+        <dl class="type-families">
+          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros on light</dd>
+          <dt>Labels + data</dt><dd>Geist Mono 400 / 500</dd>
+          <dt>Sizes</dt><dd>16px body (was 18) · labels and buttons 500 (were 600)</dd>
+        </dl>
+        <ul class="scale">
+          <li><code>4xl 56</code><span class="display s-4xl">Transplant</span></li>
+          <li><code>3xl 44</code><span class="display s-3xl">Transplant analytics</span></li>
+          <li><code>2xl 35</code><span class="display s-2xl">Transplant analytics</span></li>
+          <li><code>xl 28</code><span class="display s-xl">Transplant analytics</span></li>
+          <li><code>intro 20 · light</code><span class="s-intro">Histocompatibility labs, unified for the first time.</span></li>
+          <li><code>lg 18</code><span class="s-lg">Histocompatibility labs, unified</span></li>
+          <li><code>base 16</code><span class="s-base">Histocompatibility labs have always worked in fragments: results in one tool, history in another.</span></li>
+          <li><code>sm 14</code><span class="s-sm">Lead UX/UI Product Designer · 2021–2025</span></li>
+        </ul>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" aria-label="C4 typography">
+        <p class="display type-specimen" aria-hidden="true">Aa <span class="emph">99%</span></p>
+        <dl class="type-families">
+          <dt>Display + body</dt><dd>Geist 500 headlines · 400 body · 300 intros on light</dd>
+          <dt>Labels + data</dt><dd>Geist Mono 400 / 500</dd>
+          <dt>Same as</dt><dd>B2: only the colors differ</dd>
+        </dl>
+        <ul class="scale">
+          <li><code>4xl 56</code><span class="display s-4xl">Transplant</span></li>
+          <li><code>3xl 44</code><span class="display s-3xl">Transplant analytics</span></li>
+          <li><code>2xl 35</code><span class="display s-2xl">Transplant analytics</span></li>
+          <li><code>xl 28</code><span class="display s-xl">Transplant analytics</span></li>
+          <li><code>intro 20 · light</code><span class="s-intro">Histocompatibility labs, unified for the first time.</span></li>
+          <li><code>lg 18</code><span class="s-lg">Histocompatibility labs, unified</span></li>
+          <li><code>base 16</code><span class="s-base">Histocompatibility labs have always worked in fragments: results in one tool, history in another.</span></li>
+          <li><code>sm 14</code><span class="s-sm">Lead UX/UI Product Designer · 2021–2025</span></li>
+        </ul>
+      </div>
+
+      <!-- ============ ROW: Spacing ============ -->
+      <h2 class="row-title">Spacing, shape and motion</h2>
+      <p class="row-desc">One spacing scale instead of today's 34 values; 3 radii instead of 11; 1 timing instead of 61</p>
+
+      <div role="group" class="cell fam-b dir-b2" aria-label="B2 spacing">
+        <ul class="space-scale">
+          <li><code>8</code><span class="bar" style="width: var(--d-s1)"></span></li>
+          <li><code>16</code><span class="bar" style="width: var(--d-s2)"></span></li>
+          <li><code>24</code><span class="bar" style="width: var(--d-s3)"></span></li>
+          <li><code>32</code><span class="bar" style="width: var(--d-s4)"></span></li>
+          <li><code>48</code><span class="bar" style="width: var(--d-s5)"></span></li>
+          <li><code>64</code><span class="bar" style="width: var(--d-s6)"></span></li>
+          <li><code>96</code><span class="bar" style="width: var(--d-s7)"></span></li>
+          <li><code>128</code><span class="bar" style="width: var(--d-s8)"></span></li>
+        </ul>
+        <div class="shape-row">
+          <div><div class="shape" style="border-radius: var(--d-radius-sm)"></div>sm 2</div>
+          <div><div class="shape" style="border-radius: var(--d-radius-md)"></div>md 4</div>
+          <div><div class="shape" style="border-radius: var(--d-radius-full)"></div>full</div>
+        </div>
+        <p class="state-note">Motion: 300ms, slow settle. No shadows; depth comes from rules and surfaces.</p>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" aria-label="C4 spacing">
+        <ul class="space-scale">
+          <li><code>4</code><span class="bar" style="width: var(--d-s1)"></span></li>
+          <li><code>8</code><span class="bar" style="width: var(--d-s2)"></span></li>
+          <li><code>12</code><span class="bar" style="width: var(--d-s3)"></span></li>
+          <li><code>16</code><span class="bar" style="width: var(--d-s4)"></span></li>
+          <li><code>24</code><span class="bar" style="width: var(--d-s5)"></span></li>
+          <li><code>32</code><span class="bar" style="width: var(--d-s6)"></span></li>
+          <li><code>40</code><span class="bar" style="width: var(--d-s7)"></span></li>
+          <li><code>56</code><span class="bar" style="width: var(--d-s8)"></span></li>
+          <li><code>80</code><span class="bar" style="width: var(--d-s9)"></span></li>
+        </ul>
+        <div class="shape-row">
+          <div><div class="shape" style="border-radius: var(--d-radius-sm)"></div>sm 4</div>
+          <div><div class="shape" style="border-radius: var(--d-radius-md)"></div>md 8</div>
+          <div><div class="shape" style="border-radius: var(--d-radius-full)"></div>full</div>
+        </div>
+        <p class="state-note">Motion: 200ms, gentle settle. 8px corners, no shadows: depth comes from surface color.</p>
+      </div>
+
+      <!-- ============ ROW: Hero (dark) ============ -->
+      <h2 class="row-title">Case study hero · dark brand surface</h2>
+      <p class="row-desc">Real MatchX content. Yellow marks the one emphasised word; pink is only on things you can click. Tab to the buttons to see the focus ring; the third button shows the disabled state</p>
+
+      <div role="group" class="cell fam-b dir-b2" aria-label="B2 hero sample">
+        <p class="eyebrow">MatchX Platform</p>
+        <h3 class="display hero-title">Revolutionizing organ transplant <span class="emph">analytics</span></h3>
+        <p class="hero-intro">Transforming fragmented, burdensome workflows into a unified platform that simplifies complexity and sets a new standard in histocompatibility analysis.</p>
+        <dl class="hero-meta">
+          <div><dt>Role</dt><dd>Lead UX/UI Product Designer</dd></div>
+          <div><dt>Client</dt><dd>Immucor (now Werfen)</dd></div>
+          <div><dt>Timeline</dt><dd>2021–2025</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#b2-body" aria-label="See the outcomes, variant B2">See the outcomes</a>
+          <a class="btn btn-secondary" href="#b2-card" aria-label="Other work, variant B2">Other work</a>
+          <span class="btn btn-secondary" role="link" aria-disabled="true">Prototype (soon)</span>
+        </div>
+        <figure class="hero-figure">
+          <img src="../assets/matchx/hero.png" alt="MatchX Antibody History screen: a table of antigens with current and peak MFI values beside a line chart of antibody levels over time for one patient." width="1600" height="900" />
+          <figcaption>Antibody History: the full picture of a patient in one view.</figcaption>
+        </figure>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" aria-label="C4 hero sample">
+        <p class="eyebrow">MatchX Platform</p>
+        <h3 class="display hero-title">Revolutionizing organ transplant <span class="emph">analytics</span></h3>
+        <p class="hero-intro">Transforming fragmented, burdensome workflows into a unified platform that simplifies complexity and sets a new standard in histocompatibility analysis.</p>
+        <dl class="hero-meta">
+          <div><dt>Role</dt><dd>Lead UX/UI Product Designer</dd></div>
+          <div><dt>Client</dt><dd>Immucor (now Werfen)</dd></div>
+          <div><dt>Timeline</dt><dd>2021–2025</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#c4-body" aria-label="See the outcomes, variant C4">See the outcomes</a>
+          <a class="btn btn-secondary" href="#c4-card" aria-label="Other work, variant C4">Other work</a>
+          <span class="btn btn-secondary" role="link" aria-disabled="true">Prototype (soon)</span>
+        </div>
+        <figure class="hero-figure">
+          <img src="../assets/matchx/hero.png" alt="MatchX Antibody History screen: a table of antigens with current and peak MFI values beside a line chart of antibody levels over time for one patient." width="1600" height="900" />
+          <figcaption>Antibody History: the full picture of a patient in one view.</figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ ROW: Case study body (light) ============ -->
+      <h2 class="row-title">Case study body · light reading surface</h2>
+      <p class="row-desc">Where people actually read. Same brand, flipped to light: the highlighter carries the yellow, deep pink carries the links. Buttons show default, hover, focus and disabled on light</p>
+
+      <div role="group" class="cell fam-b dir-b2 light" id="b2-body" aria-label="B2 case study body sample">
+        <p class="eyebrow">The problem</p>
+        <h3 class="display body-heading">Histocompatibility labs have always worked in fragments</h3>
+        <p class="lede">Results lived in one tool, history in another, and crossmatch decisions in spreadsheets. MatchX brings the full immunogenetic story of every patient into one place.</p>
+        <div class="outcome-stat"><span class="display outcome-number"><span class="mark">99%</span></span><span class="outcome-label">acceptance rate across usability sessions</span></div>
+        <h4 class="display outcome-heading">Validation</h4>
+        <p>A summative usability study supported the product's submission and successful FDA clearance. The platform is now under review for EU IVDR validation.</p>
+        <p><a class="text-link" href="https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk241067-matchx" aria-label="FDA 510(k) clearance BK241067, variant B2">FDA 510(k) clearance BK241067</a></p>
+        <blockquote><p>“If this becomes available the way you're showing it, my lab would adopt it fully.”</p><cite>Formative-study participant</cite></blockquote>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#b2-card" aria-label="Next case study, variant B2">Next case study</a>
+          <span class="btn btn-secondary" role="link" aria-disabled="true">Download (soon)</span>
+        </div>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4 light" id="c4-body" aria-label="C4 case study body sample">
+        <p class="eyebrow">The problem</p>
+        <h3 class="display body-heading">Histocompatibility labs have always worked in fragments</h3>
+        <p class="lede">Results lived in one tool, history in another, and crossmatch decisions in spreadsheets. MatchX brings the full immunogenetic story of every patient into one place.</p>
+        <div class="outcome-stat"><span class="display outcome-number"><span class="mark">99%</span></span><span class="outcome-label">acceptance rate across usability sessions</span></div>
+        <h4 class="display outcome-heading">Validation</h4>
+        <p>A summative usability study supported the product's submission and successful FDA clearance. The platform is now under review for EU IVDR validation.</p>
+        <p><a class="text-link" href="https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk241067-matchx" aria-label="FDA 510(k) clearance BK241067, variant C4">FDA 510(k) clearance BK241067</a></p>
+        <blockquote><p>“If this becomes available the way you're showing it, my lab would adopt it fully.”</p><cite>Formative-study participant</cite></blockquote>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#c4-card" aria-label="Next case study, variant C4">Next case study</a>
+          <span class="btn btn-secondary" role="link" aria-disabled="true">Download (soon)</span>
+        </div>
+      </div>
+
+      <!-- ============ ROW: Work card (dark) ============ -->
+      <h2 class="row-title">Work card · dark brand surface</h2>
+      <p class="row-desc">One link per card. Hover lifts it; Tab shows one focus ring around the whole card. The second card shows the empty state: no image yet, and not clickable</p>
+
+      <div role="group" class="cell fam-b dir-b2" id="b2-card" aria-label="B2 work card sample">
+        <div class="card-pair">
+          <article class="card">
+            <div class="card-media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <p class="eyebrow">Transplant analytics</p>
+            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX: read the case study, variant B2">MatchX</a></h3>
+            <p class="card-sub">The full immunogenetic story of every patient.</p>
+            <p class="card-desc"><span class="emph">99%</span> acceptance across usability sessions; FDA cleared.</p>
+            <span class="card-cta" aria-hidden="true">Read the case study →</span>
+          </article>
+          <article class="card card-empty">
+            <div class="card-media">Image coming soon</div>
+            <p class="eyebrow">Next case study</p>
+            <h3 class="display card-title">In progress</h3>
+            <p class="card-desc">Empty state: a calm placeholder instead of a broken image.</p>
+          </article>
+        </div>
+      </div>
+      <div role="group" class="cell fam-c4 dir-c4" id="c4-card" aria-label="C4 work card sample">
+        <div class="card-pair">
+          <article class="card">
+            <div class="card-media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <p class="eyebrow">Transplant analytics</p>
+            <h3 class="display card-title"><a href="https://alesiagil.com/matchx/" aria-label="MatchX: read the case study, variant C4">MatchX</a></h3>
+            <p class="card-sub">The full immunogenetic story of every patient.</p>
+            <p class="card-desc"><span class="emph">99%</span> acceptance across usability sessions; FDA cleared.</p>
+            <span class="card-cta" aria-hidden="true">Read the case study →</span>
+          </article>
+          <article class="card card-empty">
+            <div class="card-media">Image coming soon</div>
+            <p class="eyebrow">Next case study</p>
+            <h3 class="display card-title">In progress</h3>
+            <p class="card-desc">Empty state: a calm placeholder instead of a broken image.</p>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Phase 3 of the alesiagil.com design system, round 4. These are proposals; nothing is final until a variant is chosen. Built in Claude Code, no Figma. <a href="round-3.html">Round 3</a> · <a href="round-2.html">Round 2</a> · <a href="index.html">Round 1</a></p>
+  </footer>
+
+  <script>
+    // View switch: show all three side by side, or one variant at full width.
+    const grid = document.querySelector('.compare');
+    const buttons = document.querySelectorAll('.view-switch button');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      grid.dataset.view = btn.dataset.view;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+  </script>
+</body>
+</html>
