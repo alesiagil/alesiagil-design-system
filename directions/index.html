@@ -144,6 +144,7 @@
     .page-header p { max-width: var(--page-measure); margin: 0 0 var(--page-space-3); color: var(--page-muted); }
     .page-header strong { color: var(--page-text); font-weight: var(--page-weight-bold); }
     .baseline { font-family: var(--page-mono); font-size: var(--page-size-sm); }
+    .page-header .round-link { color: var(--page-focus); display: inline-block; padding-block: var(--page-space-1); font-weight: var(--page-weight-bold); }
 
     .view-switch { background: var(--page-bg); border-bottom: 1px solid var(--page-rule); }
     /* Pin the switch only where it fits in one short row. On narrow or zoomed screens
@@ -188,9 +189,11 @@
       background: var(--d-bg); color: var(--d-text);
       font-family: var(--d-font-body); font-weight: var(--d-weight-body);
       font-size: var(--d-size-base); line-height: var(--d-line-body);
-      padding: var(--d-gap-lg);
+      padding: var(--d-gap-md);
       border-radius: var(--page-radius-card);
+      overflow-wrap: break-word;
     }
+    @media (min-width: 768px) { .cell { padding: var(--d-gap-lg); } }
     .cell :focus-visible { outline: var(--page-focus-width) solid var(--d-focus); outline-offset: var(--page-focus-offset); }
     .cell-tag {
       display: inline-block; font-family: var(--d-font-mono); font-size: var(--d-size-sm);
@@ -237,8 +240,8 @@
     .type-families dt { font-family: var(--d-font-mono); color: var(--d-muted); letter-spacing: var(--d-tracking-label); text-transform: var(--d-label-case); }
     .type-families dd { margin: 0 0 var(--d-gap-sm); font-weight: var(--d-weight-strong); }
     .scale { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--d-border-subtle); }
-    .scale li { display: flex; align-items: baseline; gap: var(--d-gap-md); padding: var(--d-gap-xs) 0; border-bottom: 1px solid var(--d-border-subtle); }
-    .scale li > span { min-width: 0; }
+    .scale li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--d-gap-md); padding: var(--d-gap-xs) 0; border-bottom: 1px solid var(--d-border-subtle); }
+    .scale li > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     .scale code { flex: none; width: 4.5em; font-family: var(--d-font-mono); font-size: var(--d-size-sm); color: var(--d-muted); } /* token-ok: label column */
     .scale .display { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .s-sm { font-size: var(--d-size-sm); } .s-base { font-size: var(--d-size-base); } .s-lg { font-size: var(--d-size-lg); }
@@ -335,6 +338,7 @@
     <p>Each column is one complete direction: <strong>type pairing, palette, spacing scale</strong>, and the same real MatchX content built three ways. Read <strong>across a row</strong> to compare like with like. Use the switch to see one direction at full width.</p>
     <p class="baseline">Today (from AUDIT.md): 95 colors · 32 font sizes · 6 weights · 34 spacing values · 13 contrast failures. Each direction: ≤ 11 colors · 7 sizes · 2–3 weights · 1 spacing scale · 0 failures.</p>
     <p>Every color pair shown passes WCAG 2.2 AA. Ratios are printed next to each swatch.</p>
+    <p><a class="round-link" href="round-2.html">Round 2: B1, B2 and C2, with light reading surfaces →</a></p>
   </header>
 
   <div class="view-switch" role="group" aria-labelledby="view-label">
