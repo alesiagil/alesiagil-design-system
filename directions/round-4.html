@@ -343,7 +343,7 @@
     <p>The final two. Both use the same Geist type system from round 3, the same color roles (<strong>pink means clickable, yellow means look here</strong>) and the same yellow highlighter on light reading pages.</p>
     <p>The real decision is the ground: <strong>B2's navy</strong> with your original hot pink, or <strong>C4's warm charcoal</strong> with a slightly lighter hot pink, which keeps the links readable on charcoal cards. They also differ in rhythm: B2 is airier and sharper (8px grid, 2–4px corners), C4 tighter and softer (4px grid, 8px corners). Either rhythm can go with either color.</p>
     <p class="baseline">Brand surfaces stay dark; case-study reading stays light. Every color pair passes WCAG 2.2 AA in both modes.</p>
-    <p><a href="round-3.html">Round 3</a> · <a href="round-2.html">round 2</a> · <a href="index.html">round 1</a></p>
+    <nav aria-label="Earlier rounds"><p><a href="round-3.html">Round 3</a> · <a href="round-2.html">round 2</a> · <a href="index.html">round 1</a></p></nav>
   </header>
 
   <div class="view-switch" role="group" aria-labelledby="view-label">
@@ -360,7 +360,7 @@
 
       <!-- ============ ROW: Idea ============ -->
       <h2 class="row-title">The idea</h2>
-      <p class="row-desc">What each variant says about you, and what changed since round 1</p>
+      <p class="row-desc">What each variant says about you, and what changed since round 3</p>
 
       <div role="group" class="cell fam-b dir-b2" aria-labelledby="b2-tag b2-name">
         <span class="cell-tag" id="b2-tag">Variant B2</span>
@@ -661,7 +661,7 @@
   </footer>
 
   <script>
-    // View switch: show all three side by side, or one variant at full width.
+    // View switch: show both side by side, or one variant at full width.
     const grid = document.querySelector('.compare');
     const buttons = document.querySelectorAll('.view-switch button');
     buttons.forEach(btn => btn.addEventListener('click', () => {
