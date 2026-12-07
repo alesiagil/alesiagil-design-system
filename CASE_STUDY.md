@@ -110,3 +110,24 @@ The a11y-reviewer flagged that thin 300-weight intros on dark backgrounds look f
 It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground that looks less like everyone else's, and it fixes what the audit found: contrast failures, type sprawl, and colors doing too many jobs.
 
 **How many rounds it took.** Four rounds in one day, each one a full side-by-side page with every color pair checked, reviewed by both reviewers and committed to the same PR. Every round answered specific feedback, and none started from scratch. That pace is the argument for designing in code: changing "body text 16px, labels 500" means editing one token in three columns, not redrawing frames.
+
+## Phase 4a: Tokens
+
+**What I asked for.** Turn C4 into the real system, and look at interactions and motion next, because I think they're key to a modern, AI-driven portfolio.
+
+**What Claude proposed.** Tokens first, then a motion study, then components. Motion values are tokens too, so a motion study with nothing underneath it would just be hard-coded numbers.
+
+**What changed.**
+- **One source file:** [`tokens/tokens.json`](tokens/tokens.json). Raw colors live in a `palette` that is never output to CSS. Components only see role names like `--color-link` or `--color-emphasis`, so a palette change never touches a component.
+- **Two modes:** every color role has a dark value (brand surfaces) and a light value (reading surfaces). A light case-study section can sit inside a dark page by adding `.theme-light`.
+- **A build script:** [`scripts/build-tokens.mjs`](scripts/build-tokens.mjs), plain Node with no packages. It writes `dist/tokens.css` and checks 36 contrast pairs (18 pairs in each mode). If any pair fails, it refuses to write the file.
+- **Phase 3 lessons, now rules in the tokens:**
+  - The focus ring offset is a required token, because yellow on pink is only 3.06:1.
+  - The light weight is documented as 20px and up, light surfaces only.
+  - `#ff3d9a` is recorded with the reason `#ff1493` was rejected.
+- **A reference page:** [`tokens/index.html`](tokens/index.html). It reads the live CSS and recomputes every contrast ratio in the browser, so it can't drift from the source.
+
+**What broke, and how we fixed it.**
+1. *The hook only checked one mode.* It read `dist/tokens.css` into a single list, so the light values overwrote the dark ones and every contrast check ran in light mode only. A planted test proved it: dark text on a dark divider measured 1.41:1 in dark mode, and the old hook couldn't see it. It now checks each mode separately, and hands the token file itself over to the build script, so the contrast rules live in one place.
+2. *Replaying the Phase 3 mistake.* As a test, putting `#ff1493` back made the hook fail with the same 4.39:1 that ruled it out in Phase 3. Now the system remembers that decision, not just the people who made it.
+
