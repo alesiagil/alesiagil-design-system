@@ -4,8 +4,10 @@
    - A wide feature, not a grid tile: Home shows two of these, one after the other (IA Option 4).
      Stacked on phones and tablets; image and text side by side from 1024px.
    - One link per card. The live site's card had three links to the same page (three Tab stops).
-     Here the title is the only link, and it stretches over the whole card, so the card is one
-     click target and one Tab stop, and a screen reader hears the title as the link's name.
+     Here the title is the only link: one Tab stop, and a screen reader hears the title as its name.
+   - The whole card is clickable, and its text can still be selected. work-card.js opens the title
+     link when you click anywhere on the card, unless you were selecting text (the "redundant click"
+     pattern from Inclusive Components). Without the script, the title link works on its own.
    - Hover: the border turns pink, the image eases in by 3% over 400ms, and "Read the case study"
      gets the pink highlighter mark, the same one text links use. Pink means you can click it.
    - The image is decorative (alt=""): everything it shows is said in the text. So while it loads,
@@ -64,12 +66,15 @@
 }
 
 /* ---------- the one link ---------- */
-/* The title link's ::after covers the whole card, so a click anywhere opens the case study.
-   The focus ring is drawn on that ::after, so it rings the whole card. */
+/* Keyboard focus rings the whole card. Browsers that can't do that (no :has) ring the title. */
 .work-card__link { color: inherit; text-decoration: none; }
-.work-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); }
-.work-card__link:focus-visible { outline: none; }
-.work-card__link:focus-visible::after { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.work-card__link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+@supports selector(:has(a)) {
+  .work-card__link:focus-visible { outline: none; }
+  .work-card:has(.work-card__link:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+}
+/* work-card.js marks the page once the whole card is clickable */
+.has-card-click .work-card:has(.work-card__link) { cursor: pointer; }
 
 /* ---------- hover and press ---------- */
 /* Only on devices that really hover: on touch, a tap would leave the card stuck in its hover look. */

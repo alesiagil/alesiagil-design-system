@@ -442,3 +442,22 @@ The circle still follows the pointer under reduced motion. The reviewer judged t
 - **Voice control.** The card shows "Read the case study", but the link was named only "MatchX", so saying "click Read the case study" did nothing. The link now carries those words as hidden text: "MatchX, read the case study".
 - **Keyboard users get the pink mark too.** Before, the "this opens" cue on "Read the case study" showed only on mouse hover.
 - **Left as a trade-off:** the stretched link covers the card's text, so it can't be selected and copied. Lifting the text above the link would fix that, but clicks on the text would no longer open the case study. That's my call to make, not a rule.
+
+## Phase 5c, follow-up: work card text you can select
+
+**What I asked for.** The whole card was one link, so I couldn't select and copy its text, and I found that annoying. I asked for the more conventional approach.
+
+**What Claude proposed.** The "redundant click" pattern from Heydon Pickering's *Inclusive Components* (the "Cards" chapter):
+- **The title stays the only real link,** so keyboard and screen-reader users still get one stop with a clear name.
+- **A small script** passes a click anywhere else on the card to that link, unless you were selecting text. Cmd-click and middle-click open a new tab, as on a normal link.
+- **Without the script,** the title link still works.
+
+**What changed.**
+- The invisible layer that covered the card is gone, so the text is normal text again.
+- [`work-card.js`](components/work-card/work-card.js) adds the card click.
+- Keyboard focus still rings the whole card. Browsers too old for that ring the title instead.
+
+**Checked in the browser.**
+- A click on the image opened the case study.
+- Dragging across the summary selected the text and opened nothing.
+- Tab still lands once per card, with the ring around all of it.
