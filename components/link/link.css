@@ -1,0 +1,39 @@
+/* Text link. Needs dist/tokens.css. Demo: components/link/index.html.
+
+   Applies to every link inside running text (.prose a), or to any link with .link.
+   Nav links and buttons have their own styles and don't use this.
+
+   - Always underlined: pink alone isn't enough to tell a link from body text (WCAG 1.4.1).
+   - Hover (decided in the motion study): a pink highlighter mark draws behind the link, left to
+     right, like the yellow highlighter. The text turns dark on the pink so it stays readable (5.4:1).
+     Yellow marks what matters; pink marks what you can click.
+   - Works in both modes: the mark is the same pink, and dark text on it passes in both. */
+
+.prose a, .link {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--space-1);
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: var(--radius-sm);
+  transition: background-size var(--motion-duration-base) var(--motion-easing-standard),
+              color var(--motion-duration-base) var(--motion-easing-standard);
+}
+.prose a:hover, .link:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-color: currentColor; }
+.prose a:active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
+.prose a:focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* reduced motion: the mark appears at once instead of drawing in */
+@media (prefers-reduced-motion: reduce) {
+  .prose a, .link { transition: none; }
+}
+
+/* Windows High Contrast: the system's link color and underline do the work */
+@media (forced-colors: active) {
+  .prose a, .link { background-image: none; }
+  .prose a:hover, .link:hover { color: LinkText; } /* token-ok: system color for forced-colors mode */
+}

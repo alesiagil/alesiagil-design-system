@@ -347,3 +347,19 @@ The study page now uses the real tokens, so it shows the system as it will ship.
   2. **The timing race hid its visible labels from screen readers.**
 
   Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.
+
+## Phase 5b: Components, button and link
+
+**What I asked for.** On the nav, "Get in touch" was a pill with no pointer circle, and "Back to the top" had no pink highlighter. I asked why, and asked Claude to build it the way it's supposed to be built, and to explain.
+
+**Why it happened.** The pointer circle and the link highlighter were only decided in the motion study, which is a sketchpad. No shared component had them yet. When Claude built the nav, it gave "Get in touch" its own one-off pill instead of waiting for a button component. That was the mistake: a design system works because each thing is defined once and reused. A copy drifts, and this one had already drifted, in shape and in hover.
+
+**The fix, in order:**
+1. **Button** ([`components/button/`](components/button/)):
+   - **Primary:** pink fill, dark text, 4px corners. A crisp lighter-pink circle sits exactly under the pointer.
+   - **Secondary:** an outline with a pink border on hover.
+   - **Compact:** for the nav, still 44px tall.
+   - **Disabled:** grey, with no reaction.
+   - **The circle is switched on by a small script,** only for a real mouse or trackpad. Without it, on touch or by keyboard, hover is a plain color shift. That way the effect is an extra, not something the button depends on.
+2. **Link** ([`components/link/`](components/link/)): every link in running text is underlined, and gets the pink highlighter mark on hover, in both modes. A wrapped link gets the mark on every line.
+3. **Then the nav** uses them instead of its own copy, in a separate update.
