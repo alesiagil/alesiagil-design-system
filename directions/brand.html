@@ -13,8 +13,9 @@
        (ambient light, grain, mock sizes) are defined once here: this folder
        is a token source. If chosen, they move into tokens.json. */
     :root {
-      --study-glow: #33272b;          /* warm charcoal, one step lighter than --color-bg */
-      --study-glow-size: 70%;
+      --study-glow: #4a1f33;          /* plum: the pink neon in your portrait, spilling onto the page. Was #33272b, too close to the bg to see */
+      --study-glow-soft: #2c2024;     /* a second, wider warm light so the edge of the glow never shows as a ring */
+      --study-glow-size: 55%;
       --study-grain-opacity: 0.07;
       --study-mark-xl: 200px;
       --study-mark-nav: 40px;
@@ -93,6 +94,24 @@
     .pros dt { font-weight: var(--font-weight-medium); }
     .pros dd { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
 
+    /* ---------- the A alone ---------- */
+    .small-a { margin-top: var(--space-11); }
+    .a-variants { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .a-variants { grid-template-columns: repeat(3, 1fr); } }
+    .a-variants figure { margin: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
+    .a-variants figcaption { font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .a-variants strong { font-weight: var(--font-weight-medium); color: var(--color-text); }
+    .a-row { display: flex; align-items: end; gap: var(--space-5); }
+    .a-tile { display: block; aspect-ratio: 1; width: var(--space-12); padding: var(--space-3); border-radius: var(--radius-md); flex: none; }
+    .a-tile.fav-32 { width: var(--study-fav-lg); padding: var(--space-1); border-radius: var(--radius-sm); }
+    .a-tile.fav-16 { width: var(--study-fav-sm); padding: 1px; border-radius: 0; }
+    .a-tile .mark { width: 100%; }
+    .a-yellow { background: var(--study-mark-yellow); }
+    .a-yellow .mark { --logo-ink: var(--color-on-accent); --logo-counter: var(--study-mark-yellow); }
+    .a-dark { background: var(--color-bg); outline: 1px solid var(--color-border-subtle); }
+    .a-dark .mark { --logo-counter: var(--color-bg); }
+    .a-bare { padding: 0; }
+
     /* ---------- brand board ---------- */
     .board { display: grid; gap: var(--space-6); }
     @media (min-width: 1024px) { .board { grid-template-columns: 1fr 1fr; } }
@@ -129,7 +148,9 @@
       position: relative; isolation: isolate;
       display: grid; gap: var(--space-8); align-items: center;
       min-height: var(--study-hero-min); padding: var(--space-11) var(--space-6);
-      background: radial-gradient(circle at var(--glow-x, 30%) var(--glow-y, 45%), var(--study-glow), var(--color-bg) var(--study-glow-size));
+      background:
+        radial-gradient(circle at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow), transparent var(--study-glow-size)),
+        radial-gradient(ellipse at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow-soft), var(--color-bg) 90%);
     }
     .hero.flat { background: var(--color-bg); }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--study-grain-opacity);
@@ -140,7 +161,8 @@
     .hero-copy { container-type: inline-size; }
     .hero .lede { font-size: var(--font-size-400); max-width: var(--layout-measure); margin: 0 0 var(--space-4); }
     .hero .body { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0; }
-    .photo { aspect-ratio: var(--study-photo-ratio); border-radius: var(--radius-md); background: var(--color-surface); border: 1px dashed var(--color-border); display: grid; place-items: center; text-align: center; padding: var(--space-6); color: var(--color-text-muted); font-size: var(--font-size-100); }
+    .photo { margin: 0; }
+    .photo img { display: block; width: 100%; height: auto; aspect-ratio: var(--study-photo-ratio); object-fit: cover; object-position: 50% 80%; border-radius: var(--radius-md); }
 
     /* ---------- applications ---------- */
     .apps { display: grid; gap: var(--space-6); }
@@ -168,6 +190,11 @@
       <path d="M186.698 66.5303V20.1003C195.699 23.9604 202.004 32.9016 202.004 43.3153C202.004 53.729 195.699 62.6702 186.698 66.5303Z" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
       <path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z" fill="var(--logo-ink)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
       <circle cx="57.05" cy="88.54" r="27.55" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
+    </symbol>
+    <!-- The A alone: triangle + circle, for favicons and small sizes. -->
+    <symbol id="a-mark" viewBox="-4 -4 120 125">
+      <path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z" fill="var(--logo-ink)"/>
+      <circle cx="57.05" cy="88.54" r="27.55" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="7" paint-order="stroke"/>
     </symbol>
   </svg>
 
@@ -203,7 +230,7 @@
           </div>
           <div class="pros"><dl>
             <dt>Strength</dt><dd>Continuity: the interviewers have seen this mark. It looks deliberate and cleaner, not replaced.</dd>
-            <dt>Risk</dt><dd>It's wide (about 2:1), so at 16px the G's slot closes up. It needs the single-color version for favicons.</dd>
+            <dt>Risk</dt><dd>It's wide (about 2:1), so at 16px the G's slot closes up. Solved below: the A alone takes over at small sizes.</dd>
           </dl></div>
         </article>
 
@@ -221,8 +248,8 @@
             <figure><span class="ag-tile fav-16" role="img" aria-label="Option B favicon at 16 pixels">ag</span><figcaption>16px</figcaption></figure>
           </div>
           <div class="pros"><dl>
-            <dt>Strength</dt><dd>The most current of the three, and the most "you": it says marked-up research, not tech startup. It's also the easiest to animate well.</dd>
-            <dt>Risk</dt><dd>It drops a mark people know. A wordmark is also only as distinctive as its typeface, and Geist is popular.</dd>
+            <dt>Strength</dt><dd>Reads at every size with no extra versions, and shares one gesture with the case studies. The highlighter draw-in is a simple animation to get right.</dd>
+            <dt>Risk</dt><dd>It drops a mark people know, and a wordmark is only as distinctive as its typeface. Geist is popular, so on its own it can feel plain.</dd>
           </dl></div>
         </article>
 
@@ -244,6 +271,25 @@
             <dt>Risk</dt><dd>The quietest option. Without color, the mark depends on its shape, and the shape is complex.</dd>
           </dl></div>
         </article>
+      </div>
+
+      <div class="small-a">
+        <h3 id="small-a-h">Option A at small sizes: the A alone</h3>
+        <p class="note">Your idea. Full logos often have a short form for tight spaces: the full mark in the nav and on the link card, and the A (triangle and circle) for the favicon, the app icon and the mobile nav. The A is nearly square, so it fills the tab icon instead of shrinking to a sliver. Three treatments:</p>
+        <div class="a-variants">
+          <figure>
+            <div class="a-row"><span class="a-tile a-yellow"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-32"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-16"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A1, yellow tile.</strong> Charcoal A on the highlighter yellow, the circle cut out with a yellow gap. The box you liked from Option B, with your own mark in it.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-dark"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A2, dark tile.</strong> Cream A with the pink circle, the same two colors as the full mark. Closest to the logo, but quieter in a row of tabs.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-bare"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A3, no tile.</strong> The shape alone. Lightest, but browsers show it on light or dark tab bars, so the cream triangle disappears on light ones.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -280,7 +326,7 @@
     <!-- ================= HERO PREVIEW ================= -->
     <section class="wrap" aria-labelledby="hero-h">
       <h2 id="hero-h">Your landing hero, rebuilt</h2>
-      <p class="note">This applies the four changes you agreed to: ambient light instead of the two-color gradient, fine grain, a natural photo, and lighter type. The cursor-following glow comes in the motion study. Switch the logo and the light to compare.</p>
+      <p class="note">This applies the four changes you agreed to: ambient light instead of the two-color gradient, fine grain, your natural-color photo, and lighter type. The light now comes from your portrait: the pink neon behind you spills onto the page as one soft plum glow. The first version was a charcoal only one step lighter than the background, too close to see on most screens. The cursor-following glow comes in the motion study. Switch the logo and the light to compare.</p>
       <div role="group" aria-label="Preview settings">
         <ul class="switch" aria-label="Logo">
           <li><button class="chip" type="button" data-logo="a" aria-pressed="true">Logo A</button></li>
@@ -303,7 +349,7 @@
             <p class="lede">I design complex enterprise systems with clarity and intention.</p>
             <p class="body">Lead product designer in regulated MedTech, where the stakes are real and the workflows are unforgiving.</p>
           </div>
-          <div class="photo">Your portrait, in natural color or a warm black and white. Needs your OK to copy it from your site.</div>
+          <figure class="photo"><img src="img/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" /></figure>
         </div>
       </div>
     </section>
@@ -315,6 +361,7 @@
       <div class="apps">
         <div class="tab-row" aria-label="Browser tabs" role="group">
           <div class="tab"><svg viewBox="-4 -4 212 126" class="mark fav-16 on-surface" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option A · Alesia Gil</span></div>
+          <div class="tab"><span class="a-tile a-yellow fav-16" aria-hidden="true"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span>A1, the A alone · Alesia Gil</span></div>
           <div class="tab"><span class="ag-tile fav-16" aria-hidden="true">ag</span><span>Option B · Alesia Gil</span></div>
           <div class="tab on-surface"><svg viewBox="-4 -4 212 126" class="mark ink fav-16" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option C · Alesia Gil</span></div>
         </div>
