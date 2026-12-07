@@ -16,6 +16,7 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { display: flow-root; } /* keeps the hero's pull-up inside main, so main's focus ring isn't hidden under the nav */
     main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring on the full-width main */
     .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
     @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
@@ -115,8 +116,8 @@
       <h2>Get in touch</h2>
       <p class="muted">Contact details go here. <a href="#main">Back to the top</a></p>
     </div>
+    <p class="note">Home preview built from the components: nav, hero, button, link and work card. Placeholder text is marked as such.</p>
   </footer>
-  <p class="note">Home preview built from the components: nav, hero, button, link and work card. Placeholder text is marked as such.</p>
 
   <script src="../button/button.js" defer></script>
   <script src="../nav/nav.js" defer></script>

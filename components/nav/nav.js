@@ -9,14 +9,17 @@
   const nav = document.querySelector('.site-nav--over-hero');
   if (!nav) return;
   const root = document.documentElement;
-  root.classList.add('has-nav-js');
 
   const measure = () => root.style.setProperty('--nav-h', nav.offsetHeight + 'px');
   measure();
-  new ResizeObserver(measure).observe(nav);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(nav);
+  else addEventListener('resize', measure);
 
   let ticking = false;
   const update = () => { nav.classList.toggle('is-solid', window.scrollY > 0); ticking = false; };
   update();
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+
+  // last: only once everything above works does the bar go see-through at the top
+  root.classList.add('has-nav-js');
 })();

@@ -560,3 +560,15 @@ It never merges, never force pushes and never discards work.
 1. **The see-through nav's first rule would have stopped it sticking** on desktop. It set a position that overrode the sticky rule. It's now scoped to small screens, where the bar doesn't stick anyway.
 2. **The photo had hard edges** under the nav and on the left. Fades were added on both.
 3. **At tablet width, the text ran into the photo's faded edge,** so the text column is narrower there.
+
+**Reviews of the new hero.**
+- **a11y-reviewer:** 1 Blocker, 1 Major and 6 Minor.
+  - **The Blocker:** the plum light follows the pointer, so it can sit right behind "More about me". Pink on full plum is 4.2:1, under the 4.5:1 minimum. The contrast checker couldn't see it, because it only compares flat colors, not a light that moves. *Fix:* the links in the hero are cream with an underline (11.9:1), and keep the pink mark on hover.
+  - **The Major:** the photo's width was tied to the hero's height, so enlarged text would make the hero taller and slide the photo under the copy. *Fix:* the photo takes a fixed share of the width (40%, or 32% on wide screens, which also brings back head-and-shoulders instead of a close-up). Checked with the text column ending at 384px and the photo starting at 461px, even in a much taller hero.
+  - **The Minors, all fixed:**
+    - The bar's fade now switches off under reduced motion.
+    - The space kept clear under the sticky nav uses its measured height.
+    - The see-through bar only switches on after the whole script has worked.
+    - `main` keeps its focus ring visible after "Skip to content".
+    - A failed photo drops its fade, so its description stays readable.
+    - The demo note moved inside the footer.

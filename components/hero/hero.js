@@ -7,6 +7,12 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // a photo that fails to load: drop its fade so the description isn't faded out
+  document.querySelectorAll('.hero__photo img').forEach(img => {
+    const miss = () => img.closest('.hero__photo').classList.add('is-missing');
+    if (img.complete && img.naturalWidth === 0) miss(); else img.addEventListener('error', miss);
+  });
+
   document.querySelectorAll('.hero').forEach(hero => {
     let target = { ...HOME }, pos = { ...HOME }, raf = 0, last = 0;
     const paint = () => {

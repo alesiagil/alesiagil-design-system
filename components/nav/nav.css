@@ -29,6 +29,8 @@
   .site-nav { position: sticky; top: 0; z-index: 1; }
   /* keeps anything reached by Tab or a #link from sliding under the bar */
   html:has(.site-nav) { scroll-padding-top: calc(var(--size-target) + var(--space-9)); }
+  /* with nav.js: the real, measured height, so a taller or wrapped nav still never covers focus */
+  html.has-nav-js:has(.site-nav) { scroll-padding-top: calc(var(--nav-h) + var(--space-4)); }
 }
 
 /* ---------- over the hero ----------
@@ -104,6 +106,6 @@
    Everything lands in its final state at once. `.motion-off` does the same on demand
    (the demo page uses it to preview). */
 @media (prefers-reduced-motion: reduce) {
-  .site-nav *, .site-nav *::before, .site-nav *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+  .site-nav, .site-nav *, .site-nav *::before, .site-nav *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 }
-.site-nav.motion-off *, .site-nav.motion-off *::before, .site-nav.motion-off *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.site-nav.motion-off, .site-nav.motion-off *, .site-nav.motion-off *::before, .site-nav.motion-off *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */

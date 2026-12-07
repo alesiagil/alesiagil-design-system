@@ -56,6 +56,12 @@
 .hero__body { margin: 0; max-width: var(--layout-measure); color: var(--color-text-muted); line-height: var(--line-height-normal); }
 /* shortcuts under the text, e.g. "See the work" and "About me" */
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
+/* Text links here are cream, not pink: the plum light can sit right behind them, and pink on full
+   plum is 4.2:1. Cream stays 11.9:1. The underline marks them as links; hover keeps the pink mark. */
+.hero__actions .link { color: var(--color-text); }
+
+/* if the photo fails, hero.js adds .is-missing: no fade, so the browser's description stays readable */
+.hero .hero__photo.is-missing { -webkit-mask-image: none; mask-image: none; }
 
 /* ---------- portrait ---------- */
 /* Phones: on top, full width, fading into the name. */
@@ -91,16 +97,20 @@
     top: 0;
     right: 0;
     bottom: 0;
+    width: 40%; /* token-ok: a fixed share of the width, so taller text never pushes the photo under the copy */
     height: auto;
     max-height: none;
     margin: 0;
     -webkit-mask-image: linear-gradient(to right, transparent, black 55%); /* token-ok: fade stops */
     mask-image: linear-gradient(to right, transparent, black 55%); /* token-ok: fade stops */
   }
-  .hero__photo img { width: auto; height: 100%; object-fit: initial; }
+  .hero__photo img { object-position: 50% 55%; } /* token-ok: head and shoulders in the wide crop */
 }
 
-@media (min-width: 1024px) { .hero__copy { max-width: 55%; } } /* token-ok: more room for the copy on wide screens */
+@media (min-width: 1024px) {
+  .hero__copy { max-width: 55%; } /* token-ok: more room for the copy on wide screens */
+  .hero__photo { width: 32%; } /* token-ok: head and shoulders, not a close-up, on wide screens */
+}
 
 /* ---------- under a see-through nav ---------- */
 /* The hero runs up behind the nav. The photo starts below the nav, so its bright lights never sit
