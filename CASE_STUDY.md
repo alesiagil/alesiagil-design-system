@@ -160,3 +160,30 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 1. *The hook caught a contrast failure before it shipped.* The "ag" favicon tile used the emphasis token. In light mode that token is charcoal, so the tile would have been charcoal on charcoal (1:1). The tile now uses the highlighter yellow in both modes.
 2. *The logos rendered at the wrong size.* Each copy of the logo lacked its own size information, so the browser fell back to a default 2:1 box. Option C's lockup stretched apart, and option A's favicons were wrong. Each copy now carries the logo's proportions.
 3. *The preview nav didn't fit at 320px.* "Get in touch" was cut off. The nav now wraps.
+
+### Round 2 of the brand study, plus an information architecture study
+
+**My feedback.**
+- I still like my own logo and see room for motion in it.
+- Option B works in the header, but it isn't special.
+- The "ag" yellow box works best as the favicon. Could the A alone (triangle and circle) do that job for my own mark?
+- I could see the grain but not the ambient light.
+- I shared a color portrait to use.
+- I asked for an information architecture study. My landing page doubles as my About page, which is unusual, and I'm not sure it's right.
+
+**What Claude owned.** Claude's notes on Option B said it read as "not tech startup", which implied my mark did. That was a weak argument against a mark with history, so the notes were rewritten. The case for B was practical: one version works at every size, and it shares the highlighter gesture. My A-only idea removes B's main advantage, A's 16px problem.
+
+**What changed.**
+- **The A alone,** a short form for favicons and small sizes, in three treatments: on a yellow tile, on a dark tile, and with no tile.
+- **The ambient light** is now plum, taken from the pink neon behind me in the portrait, so it reads as light from the photo. The first glow was a charcoal one step lighter than the background, too close to see on most screens.
+- **My portrait** is in the hero, cropped to 4:5.
+- **A new page,** [`directions/ia.html`](directions/ia.html), maps the current site and compares three structures:
+  1. keep it
+  2. work first, with an About page
+  3. one long page
+
+  It ends with Claude's recommendation, and a note that the structure doesn't need to change before Wednesday.
+
+**What broke, and how we fixed it.**
+1. *The A tiles rendered empty.* A centered grid gave the logo no width to fill. The tiles are now simple blocks.
+2. *The portrait ignored its crop.* The image's height attribute overrode the 4:5 ratio, so the full tall photo showed and pushed the text below the fold. The CSS now sets the height to auto.
