@@ -225,4 +225,10 @@ The G is now a rounded square with one pink pill. The page also adds:
 
   Claude's recommendation moved from Option 2 to Option 4. The issue was never where the About content lives; it was a page compensating for thin work. Depth reads as curation, and locked cards read as gaps.
 
-**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
+**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon is the pink tile: it matches the logo, and the yellow tile nearly disappears on light tab bars (1.02:1).
+
+**Decided: what Play and the second case study are.**
+- **Play** starts as a small toy made from the logo, with a score but no rules: "precise, but playful, and satisfying". My idea:
+  - **The circle** becomes a ball on a string that you punch as many times in a row as you can.
+  - **The pill** might slide out of the G and stretch into a snake.
+- **The second case study** is this repo: how I went from a vibe-coded site to a structured one, with rules, skills and checkpoints. It's also where I put into words, for the first time, how I work with Claude Code as a designer.
