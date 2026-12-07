@@ -187,3 +187,20 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 **What broke, and how we fixed it.**
 1. *The A tiles rendered empty.* A centered grid gave the logo no width to fill. The tiles are now simple blocks.
 2. *The portrait ignored its crop.* The image's height attribute overrode the 4:5 ratio, so the full tall photo showed and pushed the text below the fold. The CSS now sets the height to auto.
+
+### Round 3: the mark itself
+
+**My feedback.**
+- The redrawn mark wasn't right. The outline around the G's half-circle was thicker than the one around the A's circle, and it sat outside the shape, cutting the half-circle off from the G's slot.
+- What is the half-circle for anyway? Join it to the slot as one pink pill.
+- Replace the black outlines with plain gaps.
+- Is white the right ink?
+- Should the favicon be yellow if the logo is pink?
+- Is the stronger light back to the dated look?
+
+**What changed, and why the outline happened.** The "gaps" were strokes painted in the background color. They only look like gaps on that exact color, so on the glow they showed as dark rings, and their widths varied. They're now real cut-outs (SVG masks), all 4 units wide, so the background shows through.
+
+The G is now a rounded square with one pink pill. The page also adds:
+- an ink comparison: cream, muted, all pink, and the mark on the glow
+- a pink favicon tile next to the yellow one
+- a soft glow, at half the plum, as the hero's default. The plum version and Flat stay as toggles.
