@@ -132,7 +132,7 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 2. *Replaying the Phase 3 mistake.* As a test, putting `#ff1493` back made the hook fail with the same 4.39:1 that ruled it out in Phase 3. Now the system remembers that decision, not just the people who made it.
 
 
-## Phase 4a+: Brand and logo study (in progress)
+## Phase 4a+: Brand and logo study
 
 **What I asked for.**
 1. Is a gradient in the hero overkill? My landing page isn't bad, but I'm not sure it's current or top-notch.
