@@ -433,3 +433,12 @@ The circle still follows the pointer under reduced motion. The reviewer judged t
 **What broke.** On a touch screen, tapping a card left it stuck in its hover look. Hover effects now apply only on devices that really hover.
 
 **Kept honest.** The MatchX proof line uses only facts from the live case study: FDA cleared, with a summative usability study behind the submission.
+
+**Reviews.**
+- **design-review:** ready to merge, with 3 Minor notes.
+- **a11y-reviewer:** passes AA, with 3 Minor notes.
+
+**Fixes:**
+- **Voice control.** The card shows "Read the case study", but the link was named only "MatchX", so saying "click Read the case study" did nothing. The link now carries those words as hidden text: "MatchX, read the case study".
+- **Keyboard users get the pink mark too.** Before, the "this opens" cue on "Read the case study" showed only on mouse hover.
+- **Left as a trade-off:** the stretched link covers the card's text, so it can't be selected and copied. Lifting the text above the link would fix that, but clicks on the text would no longer open the case study. That's my call to make, not a rule.

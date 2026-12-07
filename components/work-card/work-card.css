@@ -81,6 +81,13 @@
 .work-card:has(.work-card__link):active { border-color: var(--color-accent-hover); }
 .work-card:has(.work-card__link):active .work-card__cta { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 
+/* Keyboard focus gets the same pink mark as hover, so "this opens" isn't a mouse-only signal. */
+.work-card:has(.work-card__link:focus-visible) .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+
+/* Hidden words inside the title link: the link is named "MatchX, read the case study", so a
+   voice-control user can say what they see ("click Read the case study"). */
+.work-card__hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---------- coming soon (empty state) ---------- */
 /* No link, no hover. The image panel shows on its own, and the note replaces the call to action. */
 .work-card--soon .work-card__media { border-style: dashed; border-color: var(--color-border); }

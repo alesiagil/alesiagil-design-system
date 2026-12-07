@@ -74,7 +74,7 @@
             <div class="work-card__media"><img src="../../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX</a></h3>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
               <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
               <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
               <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
@@ -84,7 +84,7 @@
             <div class="work-card__media"></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Design system · Built in code</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand</a></h3>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
               <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
               <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
               <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
@@ -101,7 +101,7 @@
             <div class="work-card__media"><img src="../../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX</a></h3>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
               <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
               <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
               <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
@@ -111,7 +111,7 @@
             <div class="work-card__media"></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Design system · Built in code</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand</a></h3>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
               <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
               <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
               <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
@@ -129,7 +129,7 @@
                 <div class="work-card__media"><img src="../../assets/matchx/missing-on-purpose.png" alt="" width="1600" height="900" /></div>
                 <div class="work-card__body">
                   <p class="work-card__eyebrow">Image failed to load</p>
-                  <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX</a></h3>
+                  <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
                   <p class="work-card__summary">The image is decorative, so the card still says everything without it.</p>
                   <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
                 </div>
@@ -157,7 +157,7 @@
           <tbody>
             <tr><th scope="row">Default</th><td>Surface panel, quiet border, image, then eyebrow, title, summary, proof line and "Read the case study" in pink</td></tr>
             <tr><th scope="row">Hover</th><td>Border turns pink (200ms), image eases in by 3% (400ms, <code>--motion-scale-lift</code>), and the call to action gets the pink mark with dark text (5.4:1). Hover adds nothing you can't already see.</td></tr>
-            <tr><th scope="row">Focus-visible</th><td>One 2px ring with a 2px gap around the whole card, in the page's focus color</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>One 2px ring with a 2px gap around the whole card, in the page's focus color, and the pink mark on "Read the case study", as on hover</td></tr>
             <tr><th scope="row">Active (pressed)</th><td>Border and mark turn the deeper pink</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. A case study that can't be opened is a "Coming soon" card: no link, no hover, nothing to Tab to.</td></tr>
             <tr><th scope="row">Loading, or image failed</th><td>A calm panel with the glow shows instead of the image. The image is decorative (<code>alt=""</code>), so nothing is lost.</td></tr>
@@ -172,14 +172,14 @@
       <ul class="notes">
         <li><strong>The title is the only link.</strong> Don't add another link or button inside the card: the stretched title link covers the whole card, so anything else inside it couldn't be clicked.</li>
         <li><strong>Keep the image decorative</strong> (<code>alt=""</code>) and say what matters in the text.</li>
-        <li><strong>"Read the case study →"</strong> is a visual cue, hidden from screen readers, because the title link already says where it goes.</li>
+        <li><strong>"Read the case study →"</strong> is a visual cue, hidden from screen readers. The same words are inside the title link as hidden text (<code>work-card__hint</code>), so the link is named "MatchX, read the case study" and voice control can find it by what's on screen.</li>
         <li><strong>Heading level</strong> follows the page: <code>h3</code> under a "Work" <code>h2</code> on Home.</li>
       </ul>
       <pre tabindex="0" aria-label="Work card markup"><code>&lt;article class="work-card"&gt;
   &lt;div class="work-card__media"&gt;&lt;img src="…" alt="" width="1600" height="900" loading="lazy"&gt;&lt;/div&gt;
   &lt;div class="work-card__body"&gt;
     &lt;p class="work-card__eyebrow"&gt;Transplant analytics&lt;/p&gt;
-    &lt;h3 class="work-card__title"&gt;&lt;a class="work-card__link" href="…"&gt;MatchX&lt;/a&gt;&lt;/h3&gt;
+    &lt;h3 class="work-card__title"&gt;&lt;a class="work-card__link" href="…"&gt;MatchX&lt;span class="work-card__hint"&gt;, read the case study&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;
     &lt;p class="work-card__summary"&gt;…&lt;/p&gt;
     &lt;p class="work-card__proof"&gt;…&lt;/p&gt;
     &lt;span class="work-card__cta" aria-hidden="true"&gt;Read the case study →&lt;/span&gt;
