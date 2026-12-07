@@ -106,6 +106,17 @@
     .ink-invert { --logo-ink: var(--color-accent); --logo-dot: var(--color-text); }
     .ink-stage { display: grid; place-items: center; padding: var(--space-7) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg); }
     .ink-stage .mark { max-width: var(--study-mark-xl); }
+    .ink-table-wrap { overflow-x: auto; }
+    .ink-table { border-collapse: collapse; width: 100%; min-width: calc(var(--layout-measure) + var(--space-12)); }
+    .ink-table th, .ink-table td { padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); text-align: left; vertical-align: middle; font-size: var(--font-size-100); }
+    .ink-table thead th { font-weight: var(--font-weight-medium); font-size: var(--font-size-200); border-top: 0; }
+    .ink-table tbody th { font-weight: var(--font-weight-regular); color: var(--color-text-muted); width: 18%; } /* token-ok: label column share */
+    .ink-table td { color: var(--color-text-muted); }
+    .ink-nav { justify-items: start; padding: var(--space-4); }
+    .ink-nav .mark { width: auto; height: var(--study-mark-nav); }
+    .ink-small { display: flex; align-items: end; gap: var(--space-5); padding: var(--space-4); }
+    .ink-24 { display: block; height: var(--space-6); }
+    .ink-24 .mark { width: auto; height: 100%; }
     .ink-stage.glow { background: radial-gradient(circle at 60% 40%, var(--study-glow), var(--color-bg) 80%); }
     .a-variants figure { margin: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
     .a-variants figcaption { font-size: var(--font-size-100); color: var(--color-text-muted); }
@@ -325,12 +336,19 @@
 
       <div class="small-a">
         <h3 id="ink-h">Option A: which ink?</h3>
-        <p class="note">The redrawn mark: one pink pill in the G, and every gap the same width and truly cut out, so there's no black outline anywhere. The ink is cream, not white: it's the same off-white as your text. Four inks to compare, the last one on the ambient light to show the gaps are see-through.</p>
-        <div class="a-variants four">
-          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>Cream and pink.</strong> The text color plus the accent. Highest contrast; the pink reads as the "dots".</figcaption></figure>
-          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>Muted and pink.</strong> The secondary text color. Calmer, and the pink pops more, but the shape softens at small sizes.</figcaption></figure>
-          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>All pink.</strong> The boldest and most ownable, and it matches the pink favicon. The gaps carry the shapes.</figcaption></figure>
-          <figure><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>On the ambient light.</strong> The glow shows through every gap. With the old painted outlines, a dark ring showed here.</figcaption></figure>
+        <p class="note">The redrawn mark: one pink pill in the G, and every gap the same width and truly cut out, so there's no black outline anywhere. The ink is cream, not white: it's the same off-white as your text. Three inks, each in every place the logo will live. The glow row shows the gaps are see-through. You can also switch the ink in the hero preview below.</p>
+        <div class="ink-table-wrap" role="region" aria-labelledby="ink-h" tabindex="0">
+        <table class="ink-table">
+          <thead><tr><th scope="col"><span class="visually-hidden">Context</span></th><th scope="col">Cream and pink</th><th scope="col">Muted and pink</th><th scope="col">All pink</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Large, on dark</th><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On the ambient light</th><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On a light page</th><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Nav size (40px tall)</th><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Small: full mark at 24px, the A at 32 and 16px</th><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td></tr>
+            <tr><th scope="row">Notes</th><td>The text color plus the accent. The most contrast; the pink reads as the "dots".</td><td>The secondary text color. Calmer and the pink pops more, but the shape softens at small sizes.</td><td>The boldest and most ownable. The gaps do the drawing. Pink also means "click me" across the site.</td></tr>
+          </tbody>
+        </table>
         </div>
       </div>
     </section>
@@ -374,6 +392,11 @@
           <li><button class="chip" type="button" data-logo="a" aria-pressed="true">Logo A</button></li>
           <li><button class="chip" type="button" data-logo="b" aria-pressed="false">Logo B</button></li>
           <li><button class="chip" type="button" data-logo="c" aria-pressed="false">Logo C</button></li>
+        </ul>
+        <ul class="switch" aria-label="Ink">
+          <li><button class="chip" type="button" data-ink="ink-cream" aria-pressed="true">Cream ink</button></li>
+          <li><button class="chip" type="button" data-ink="ink-muted" aria-pressed="false">Muted ink</button></li>
+          <li><button class="chip" type="button" data-ink="ink-pink" aria-pressed="false">All pink</button></li>
         </ul>
         <ul class="switch" aria-label="Background">
           <li><button class="chip" type="button" data-bg="gentle" aria-pressed="true">Soft light + grain</button></li>
@@ -419,15 +442,17 @@
   <footer class="wrap">Brand study for the alesiagil design system. Built with the tokens in <code>dist/tokens.css</code>.</footer>
 
   <script>
+    let ink = 'ink-cream', logo = 'a';
     const logos = {
-      a: '<svg viewBox="-4 -4 212 126" class="mark" aria-hidden="true"><use href="#ag-mark"/></svg>',
+      get a() { return `<svg viewBox="-4 -4 212 126" class="mark ${ink}" aria-hidden="true"><use href="#ag-mark"/></svg>`; },
       b: '<span class="wordmark">Alesia <span class="hl"><span>Gil</span></span></span>',
-      c: '<svg viewBox="-4 -4 212 126" class="mark ink" aria-hidden="true"><use href="#ag-mark"/></svg><span class="wordmark">Alesia Gil</span>',
+      get c() { return `<svg viewBox="-4 -4 212 126" class="mark ink ${ink}" aria-hidden="true"><use href="#ag-mark"/></svg><span class="wordmark">Alesia Gil</span>`; },
     };
     const slot = document.querySelector('[data-logo-slot]');
     const og = document.querySelector('[data-og-slot]');
     const hero = document.getElementById('hero');
     function setLogo(k) {
+      logo = k;
       slot.innerHTML = logos[k];
       og.querySelector('.og-logo')?.remove();
       og.insertAdjacentHTML('afterbegin', `<div class="og-logo" aria-hidden="true">${logos[k]}</div>`);
@@ -437,6 +462,8 @@
     const bgBtns = document.querySelectorAll('[data-bg]');
     logoBtns.forEach(b => b.addEventListener('click', () => { press(logoBtns, b); setLogo(b.dataset.logo); }));
     bgBtns.forEach(b => b.addEventListener('click', () => { press(bgBtns, b); hero.classList.toggle('flat', b.dataset.bg === 'flat'); hero.classList.toggle('gentle', b.dataset.bg === 'gentle'); }));
+    const inkBtns = document.querySelectorAll('[data-ink]');
+    inkBtns.forEach(b => b.addEventListener('click', () => { press(inkBtns, b); ink = b.dataset.ink; setLogo(logo); }));
     setLogo('a');
   </script>
 </body>
