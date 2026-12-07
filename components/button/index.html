@@ -37,6 +37,8 @@
     .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
     ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
     ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
     footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
   </style>
 </head>
@@ -46,10 +48,10 @@
     <p class="eyebrow">alesiagil design system · component</p>
     <h1>Button</h1>
     <p class="muted">Pink means you can click it. The primary button is pink with dark text. On hover, a crisp lighter-pink circle follows your pointer: the highlighter idea, in a control.</p>
-    <nav aria-label="Components" class="prose"><p><a href="../button/">Button</a> · <a href="../link/">Link</a></p></nav>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/" aria-current="page">Button</a></li><li><a class="link" href="../link/">Link</a></li></ul></nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap" aria-labelledby="try-h">
+    <section class="wrap">
       <h2 id="try-h">Try it</h2>
       <ul class="notes">
         <li><strong>Hover a pink button:</strong> a crisp lighter-pink circle sits exactly under your pointer.</li>
@@ -58,37 +60,41 @@
         <li><strong>Disabled buttons</strong> are greyed out and don't react.</li>
       </ul>
     </section>
-    <div class="surface" aria-labelledby="dark-h" role="region">
+    <section class="surface">
       <div class="wrap">
-        <h3 id="dark-h">On a dark page</h3>
+        <h2 id="dark-h">On a dark page</h2>
         <div class="row">
           <button class="btn" type="button">Get in touch</button>
           <button class="btn btn--secondary" type="button">Read the case study</button>
           <a class="btn btn--compact" href="#states-h">Compact link</a>
         </div>
         <div class="row">
-          <button class="btn" type="button" disabled>Sending…</button>
+          <button class="btn" type="button" aria-disabled="true">Sending…</button>
           <button class="btn btn--secondary" type="button" disabled>Not yet</button>
-          <a class="btn" role="link" aria-disabled="true">Coming soon</a>
+        </div>
+        <div class="prose">
+          <p>A button-styled link inside running text keeps its button look: <a class="btn btn--compact" href="#states-h">See the states</a></p>
         </div>
       </div>
-    </div>
-    <div class="surface theme-light" aria-labelledby="light-h" role="region">
+    </section>
+    <section class="surface theme-light">
       <div class="wrap">
-        <h3 id="light-h">On a light page</h3>
+        <h2 id="light-h">On a light page</h2>
         <div class="row">
           <button class="btn" type="button">Get in touch</button>
           <button class="btn btn--secondary" type="button">Read the case study</button>
           <a class="btn btn--compact" href="#states-h">Compact link</a>
         </div>
         <div class="row">
-          <button class="btn" type="button" disabled>Sending…</button>
+          <button class="btn" type="button" aria-disabled="true">Sending…</button>
           <button class="btn btn--secondary" type="button" disabled>Not yet</button>
-          <a class="btn" role="link" aria-disabled="true">Coming soon</a>
+        </div>
+        <div class="prose">
+          <p>A button-styled link inside running text keeps its button look: <a class="btn btn--compact" href="#states-h">See the states</a></p>
         </div>
       </div>
-    </div>
-    <section class="wrap" aria-labelledby="states-h">
+    </section>
+    <section class="wrap">
       <h2 id="states-h">States</h2>
       <div class="table-wrap" role="region" aria-label="Button states" tabindex="0">
         <table class="states">
@@ -99,13 +105,13 @@
             <tr><th scope="row">Hover, touch or no script</th><td>Lighter pink fill</td><td>Border turns pink</td></tr>
             <tr><th scope="row">Focus-visible</th><td colspan="2">2px ring with a 2px gap, in the page's focus color</td></tr>
             <tr><th scope="row">Active (pressed)</th><td colspan="2">Sinks 3% (<code>--motion-scale-press</code>)</td></tr>
-            <tr><th scope="row">Disabled</th><td colspan="2">Grey, no circle, no sink. <code>disabled</code> on a button; <code>aria-disabled="true"</code> and no <code>href</code> on a link</td></tr>
-            <tr><th scope="row">Reduced motion</th><td colspan="2">Instant changes, no sink. The circle still follows the pointer: it moves with your own hand, so it isn't motion on its own.</td></tr>
+            <tr><th scope="row">Disabled</th><td colspan="2">Grey, no circle, no sink. Unavailable: <code>disabled</code>. Busy ("Sending…"): <code>aria-disabled="true"</code>, so keyboard focus stays on it. A link that can't go anywhere is shown as text, not a disabled button.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td colspan="2">Instant changes, no sink. The circle still follows the pointer: it moves only with your own hand, with no animation of its own. Reviewed and judged acceptable; worth checking with someone sensitive to motion.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-    <section class="wrap" aria-labelledby="use-h">
+    <section class="wrap">
       <h2 id="use-h">Use it</h2>
       <ul class="notes">
         <li><strong>An action</strong> (send, replay, open): <code>&lt;button class="btn" type="button"&gt;</code></li>

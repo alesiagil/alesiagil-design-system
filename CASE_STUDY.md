@@ -400,4 +400,20 @@ The frames' extra Tab stops are explained in their caption. Real screen-reader a
 2. **Link** ([`components/link/`](components/link/)): every link in running text is underlined, and gets the pink highlighter mark on hover, in both modes. A wrapped link gets the mark on every line.
 3. **Then the nav** uses them instead of its own copy, in a separate update.
 
+**Reviews.**
+- **design-review:** ready to merge.
+- **a11y-reviewer:** passes AA, with 1 Major issue. A button-styled link placed inside running text would have taken the link style, because the link rule was more specific: pink text on a pink button, about 1:1. Nothing used that combination yet, but the nav was about to.
+
+**Fixes:**
+- **The Major issue:** the link style now skips anything with `.btn`. The button demo has a "button inside text" example, so the case stays tested.
+- **The link's text color** changes a beat after the mark starts, so it's never dark text on the dark page.
+- **Disabled buttons** show as greyed out in High Contrast mode.
+- **One rule for "can't use this":**
+  - `disabled` when it's unavailable.
+  - `aria-disabled` when it's busy, so keyboard focus isn't lost.
+  - A link that goes nowhere becomes plain text.
+- **Demo page structure:** cleaner headings and landmarks, and a small component nav that marks the current page.
+
+The circle still follows the pointer under reduced motion. The reviewer judged that acceptable, because it moves only with your own hand.
+
 **The nav, updated.** "Get in touch" is now `<a class="btn btn--compact">`, the shared primary button, and the nav's own pill styles are deleted. Text on example pages sits in `.prose`, so links like "Back to the top" get the pink highlighter. It still fits in one row at 375px and wraps at 320px. Merge order: button and link (#10) first, then the nav (#9).

@@ -1,7 +1,8 @@
 /* Text link. Needs dist/tokens.css. Demo: components/link/index.html.
 
    Applies to every link inside running text (.prose a), or to any link with .link.
-   Nav links and buttons have their own styles and don't use this.
+   Nav links and buttons have their own styles and don't use this: a button-styled link (.btn)
+   inside .prose is left alone, so it never turns into pink text on a pink button.
 
    - Always underlined: pink alone isn't enough to tell a link from body text (WCAG 1.4.1).
    - Hover (decided in the motion study): a pink highlighter mark draws behind the link, left to
@@ -9,7 +10,7 @@
      Yellow marks what matters; pink marks what you can click.
    - Works in both modes: the mark is the same pink, and dark text on it passes in both. */
 
-.prose a, .link {
+.prose a:not(.btn), .link {
   color: var(--color-link);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -21,19 +22,20 @@
   -webkit-box-decoration-break: clone;
   border-radius: var(--radius-sm);
   transition: background-size var(--motion-duration-base) var(--motion-easing-standard),
-              color var(--motion-duration-base) var(--motion-easing-standard);
+              color var(--motion-duration-fast) var(--motion-easing-standard) var(--motion-duration-fast);
+  /* the text turns dark a beat after the mark starts, once the mark is under most of it */
 }
-.prose a:hover, .link:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-color: currentColor; }
-.prose a:active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
-.prose a:focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.prose a:not(.btn):hover, .link:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-color: currentColor; }
+.prose a:not(.btn):active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
+.prose a:not(.btn):focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 
 /* reduced motion: the mark appears at once instead of drawing in */
 @media (prefers-reduced-motion: reduce) {
-  .prose a, .link { transition: none; }
+  .prose a:not(.btn), .link { transition: none; }
 }
 
 /* Windows High Contrast: the system's link color and underline do the work */
 @media (forced-colors: active) {
-  .prose a, .link { background-image: none; }
-  .prose a:hover, .link:hover { color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .prose a:not(.btn), .link { background-image: none; }
+  .prose a:not(.btn):hover, .link:hover { color: LinkText; } /* token-ok: system color for forced-colors mode */
 }
