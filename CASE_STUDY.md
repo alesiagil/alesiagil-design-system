@@ -417,3 +417,28 @@ The frames' extra Tab stops are explained in their caption. Real screen-reader a
 The circle still follows the pointer under reduced motion. The reviewer judged that acceptable, because it moves only with your own hand.
 
 **The nav, updated.** "Get in touch" is now `<a class="btn btn--compact">`, the shared primary button, and the nav's own pill styles are deleted. Text on example pages sits in `.prose`, so links like "Back to the top" get the pink highlighter. It still fits in one row at 375px and wraps at 320px. Merge order: button and link (#10) first, then the nav (#9).
+
+## Phase 5c: Components, the work card
+
+**What I asked for.** Start the work card next.
+
+**What Claude built** ([`components/work-card/`](components/work-card/)): a wide feature card, following the decisions from earlier studies, so there was nothing new to choose:
+- **Wide, not a grid tile.** IA Option 4 puts two features on Home, MatchX and this repo. They stack on phones and tablets, and sit image beside text from 1024px. The second one can flip sides (`work-card--reverse`), so the pair doesn't read as a repeat.
+- **One link per card.** The live card had three links to the same page, so three Tab stops (from the audit). Now the title is the only link, stretched over the whole card: one click target, one Tab stop, one ring around the whole card.
+- **Hover from the motion study.** The border turns pink, the image eases in by 3% over 400ms (a new token, `--motion-scale-lift`), and "Read the case study" gets the same pink highlighter as text links.
+- **Missing content.** The image is decorative, so while it loads or if it fails, a calm glow panel shows and nothing is lost. A project that can't be opened yet is a "Coming soon" card with no link at all, not a locked card.
+
+**Checked in the browser.** Hover, keyboard focus in both modes, and the failed-image state. No sideways scroll at 375 or 768.
+
+**What broke.** On a touch screen, tapping a card left it stuck in its hover look. Hover effects now apply only on devices that really hover.
+
+**Kept honest.** The MatchX proof line uses only facts from the live case study: FDA cleared, with a summative usability study behind the submission.
+
+**Reviews.**
+- **design-review:** ready to merge, with 3 Minor notes.
+- **a11y-reviewer:** passes AA, with 3 Minor notes.
+
+**Fixes:**
+- **Voice control.** The card shows "Read the case study", but the link was named only "MatchX", so saying "click Read the case study" did nothing. The link now carries those words as hidden text: "MatchX, read the case study".
+- **Keyboard users get the pink mark too.** Before, the "this opens" cue on "Read the case study" showed only on mouse hover.
+- **Left as a trade-off:** the stretched link covers the card's text, so it can't be selected and copied. Lifting the text above the link would fix that, but clicks on the text would no longer open the case study. That's my call to make, not a rule.

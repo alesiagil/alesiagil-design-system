@@ -52,6 +52,7 @@
   --motion-duration-swing: 1600ms;
   --motion-stagger: 70ms;
   --motion-scale-press: 0.97;
+  --motion-scale-lift: 1.03;
   --layout-max-width: 1200px;
   --layout-measure: 38em;
   --layout-gutter: 20px;

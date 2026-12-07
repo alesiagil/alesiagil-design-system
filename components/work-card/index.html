@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Work card: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="../work-card/work-card.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .stack { display: grid; gap: var(--space-7); }
+    .demo-label { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+    @media (min-width: 1024px) { .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); } .pair .work-card { grid-template-columns: 1fr; } }
+    pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); font-family: var(--font-family-mono); font-size: var(--font-size-100); line-height: var(--line-height-normal); }
+    pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+  </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Work card</h1>
+    <p class="muted">A wide feature for a case study. Home shows two, one after the other: a choice, not a grid with gaps. The whole card is one link.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/" aria-current="page">Work card</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="try-h">
+      <h2 id="try-h">Try it</h2>
+      <ul class="notes">
+        <li><strong>Hover a card:</strong> the border turns pink, the image eases in a little, and "Read the case study" gets the pink highlighter mark.</li>
+        <li><strong>Click anywhere on it:</strong> the whole card opens the case study.</li>
+        <li><strong>Tab to it:</strong> one stop per card, with one ring around the whole card.</li>
+        <li><strong>Make the window narrow:</strong> below 1024px the image sits on top of the text.</li>
+      </ul>
+    </section>
+    <section class="surface" aria-labelledby="dark-h">
+      <div class="wrap">
+        <h2 id="dark-h">On a dark page</h2>
+        <div class="stack">
+          <article class="work-card">
+            <div class="work-card__media"><img src="../../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
+              <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+          <article class="work-card work-card--reverse">
+            <div class="work-card__media"></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Design system · Built in code</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
+              <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="surface theme-light" aria-labelledby="light-h">
+      <div class="wrap">
+        <h2 id="light-h">On a light page</h2>
+        <div class="stack">
+          <article class="work-card">
+            <div class="work-card__media"><img src="../../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
+              <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+          <article class="work-card work-card--reverse">
+            <div class="work-card__media"></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Design system · Built in code</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
+              <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="missing-h">
+      <h2 id="missing-h">When content is missing</h2>
+      <div class="pair">
+        <div>
+          <p class="demo-label">Image failed to load</p>
+          <article class="work-card">
+                <div class="work-card__media"><img src="../../assets/matchx/missing-on-purpose.png" alt="" width="1600" height="900" /></div>
+                <div class="work-card__body">
+                  <p class="work-card__eyebrow">Image failed to load</p>
+                  <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+                  <p class="work-card__summary">The image is decorative, so the card still says everything without it.</p>
+                  <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+                </div>
+              </article>
+        </div>
+        <div>
+          <p class="demo-label">Coming soon</p>
+          <article class="work-card work-card--soon">
+                <div class="work-card__media"></div>
+                <div class="work-card__body">
+                  <p class="work-card__eyebrow">Regulated MedTech</p>
+                  <h3 class="work-card__title">Next case study</h3>
+                  <p class="work-card__summary">No link and no hover: there's nothing to open yet.</p>
+                  <p class="work-card__note">Coming soon</p>
+                </div>
+              </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" role="region" aria-label="Work card states" tabindex="0">
+        <table class="states">
+          <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>Surface panel, quiet border, image, then eyebrow, title, summary, proof line and "Read the case study" in pink</td></tr>
+            <tr><th scope="row">Hover</th><td>Border turns pink (200ms), image eases in by 3% (400ms, <code>--motion-scale-lift</code>), and the call to action gets the pink mark with dark text (5.4:1). Hover adds nothing you can't already see.</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>One 2px ring with a 2px gap around the whole card, in the page's focus color, and the pink mark on "Read the case study", as on hover</td></tr>
+            <tr><th scope="row">Active (pressed)</th><td>Border and mark turn the deeper pink</td></tr>
+            <tr><th scope="row">Disabled</th><td>Not used. A case study that can't be opened is a "Coming soon" card: no link, no hover, nothing to Tab to.</td></tr>
+            <tr><th scope="row">Loading, or image failed</th><td>A calm panel with the glow shows instead of the image. The image is decorative (<code>alt=""</code>), so nothing is lost.</td></tr>
+            <tr><th scope="row">Responsive</th><td>Stacked below 1024px; image and text side by side above. <code>work-card--reverse</code> flips the second one.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td>Border and mark change at once; the image doesn't move</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="use-h">
+      <h2 id="use-h">Use it</h2>
+      <ul class="notes">
+        <li><strong>The title is the only link.</strong> Don't add another link or button inside the card: the stretched title link covers the whole card, so anything else inside it couldn't be clicked.</li>
+        <li><strong>Keep the image decorative</strong> (<code>alt=""</code>) and say what matters in the text.</li>
+        <li><strong>"Read the case study →"</strong> is a visual cue, hidden from screen readers. The same words are inside the title link as hidden text (<code>work-card__hint</code>), so the link is named "MatchX, read the case study" and voice control can find it by what's on screen.</li>
+        <li><strong>Heading level</strong> follows the page: <code>h3</code> under a "Work" <code>h2</code> on Home.</li>
+      </ul>
+      <pre tabindex="0" aria-label="Work card markup"><code>&lt;article class="work-card"&gt;
+  &lt;div class="work-card__media"&gt;&lt;img src="…" alt="" width="1600" height="900" loading="lazy"&gt;&lt;/div&gt;
+  &lt;div class="work-card__body"&gt;
+    &lt;p class="work-card__eyebrow"&gt;Transplant analytics&lt;/p&gt;
+    &lt;h3 class="work-card__title"&gt;&lt;a class="work-card__link" href="…"&gt;MatchX&lt;span class="work-card__hint"&gt;, read the case study&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;
+    &lt;p class="work-card__summary"&gt;…&lt;/p&gt;
+    &lt;p class="work-card__proof"&gt;…&lt;/p&gt;
+    &lt;span class="work-card__cta" aria-hidden="true"&gt;Read the case study →&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">Work card component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
+  <script src="../button/button.js" defer></script>
+</body>
+</html>
