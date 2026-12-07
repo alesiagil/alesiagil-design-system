@@ -42,12 +42,13 @@
 @media (max-width: 767px), (max-height: 599px) { .site-nav--over-hero { position: relative; z-index: 1; } }
 .site-nav--over-hero { transition: background-color var(--motion-duration-base) var(--motion-easing-standard), border-color var(--motion-duration-base) var(--motion-easing-standard); }
 .has-nav-js .site-nav--over-hero:not(.is-solid) { background-color: transparent; border-bottom-color: transparent; }
-/* .site-nav--logo-in-hero (Home): the hero shows the big logo, so the small one steps aside until
-   you scroll, instead of two logos on screen at once. It keeps its space, so the links don't jump.
-   While hidden it's out of the Tab order too: you're already home. Without nav.js it stays. */
+/* .site-nav--logo-in-hero (Home): the hero shows the big logo, so the small one waits until the big
+   one has scrolled out of sight entirely (nav.js adds .is-logo-out). Never two logos on screen.
+   It keeps its space, so the links don't jump. While hidden it's out of the Tab order too: you're
+   already home. Without nav.js it stays. */
 .site-nav--logo-in-hero .site-nav__logo { transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility var(--motion-duration-base); }
 /* :not(:focus): never hide it while it has keyboard focus (e.g. Home pressed while on it, where the nav doesn't stick) */
-.has-nav-js .site-nav--logo-in-hero:not(.is-solid) .site-nav__logo:not(:focus) { opacity: 0; visibility: hidden; }
+.has-nav-js .site-nav--logo-in-hero:not(.is-logo-out) .site-nav__logo:not(:focus) { opacity: 0; visibility: hidden; }
 
 /* ---------- focus (shared) ---------- */
 .site-nav a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
@@ -91,11 +92,29 @@
 @keyframes nav-echo-pill { 0%, 100% { transform: none; } 35% { transform: scaleX(1.22) scaleY(0.9); } 62% { transform: scaleX(0.95) scaleY(1.04); } 82% { transform: scaleX(1.02); } }
 
 /* ---------- links ---------- */
-.site-nav__link { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-1); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-200); text-decoration: none; text-underline-offset: var(--space-2); text-decoration-thickness: 1px; transition: color var(--motion-duration-fast) var(--motion-easing-standard); }
-.site-nav__link:hover { color: var(--color-link); }  /* color only: the underline is kept for the current page */
-.site-nav__link:active { color: var(--color-link-hover); }
+/* Hover: the same pink highlighter mark as every text link (link.css), drawn left to right behind
+   the words, with the text turning dark on it. The link stays 44px tall for touch; the mark is
+   only as tall as the words, so it's drawn on ::before. */
+.site-nav__link { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-1); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-200); text-decoration: none; text-underline-offset: var(--space-2); text-decoration-thickness: 1px; transition: color var(--motion-duration-fast) var(--motion-easing-standard) var(--motion-duration-fast); }
+.site-nav__link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: 50%;
+  height: calc(1em * var(--line-height-normal)); /* token-ok: one line of the link text */
+  translate: 0 -50%;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--motion-duration-base) var(--motion-easing-standard);
+}
+.site-nav__link:hover { color: var(--color-on-accent); }
+.site-nav__link:hover::before { scale: 1 1; }
+.site-nav__link:active::before { background: var(--color-accent-hover); }
 /* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
-.site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thicker than the 1px hover one */
+.site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thick enough to read as a mark, not a link underline */
 
 /* ---------- call to action ----------
    "Get in touch" is the shared primary button (components/button), compact so it fits the bar:
@@ -106,6 +125,8 @@
 @media (forced-colors: active) {
   .site-nav__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
   .site-nav__logo .pink { fill: LinkText; }  /* token-ok: system color for forced-colors mode */
+  .site-nav__link::before { display: none; }
+  .site-nav__link:hover { color: LinkText; } /* token-ok: system color for forced-colors mode */
 }
 
 /* ---------- reduced motion ----------

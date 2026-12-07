@@ -5,6 +5,8 @@
 //    The nav wraps onto two rows on very narrow screens, so it re-measures on resize.
 // 2. Brings the nav's bar back (.is-solid) as soon as the page is scrolled at all, so the hero's
 //    text never slides under bare links. Back at the very top, the bar clears again.
+// 3. On Home (.site-nav--logo-in-hero), marks .is-logo-out once the hero's big logo has scrolled
+//    fully out from under the nav, so the small logo only appears when the big one is gone.
 (() => {
   const nav = document.querySelector('.site-nav--over-hero');
   if (!nav) return;
@@ -15,10 +17,19 @@
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(nav);
   else addEventListener('resize', measure);
 
+  const bigLogo = nav.classList.contains('site-nav--logo-in-hero') && document.querySelector('.hero__logo');
+  const logoOut = () => !bigLogo || bigLogo.getBoundingClientRect().bottom <= nav.getBoundingClientRect().bottom;
+
   let ticking = false;
-  const update = () => { nav.classList.toggle('is-solid', window.scrollY > 0); ticking = false; };
+  const update = () => {
+    nav.classList.toggle('is-solid', window.scrollY > 0);
+    nav.classList.toggle('is-logo-out', logoOut());
+    ticking = false;
+  };
   update();
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
 
   // last: only once everything above works does the bar go see-through at the top
   root.classList.add('has-nav-js');

@@ -604,3 +604,25 @@ It never merges, never force pushes and never discards work.
 - `button.css`: one circle rule for every button.
 
 **What broke:** the hero demo page didn't load `nav.css`, which holds the logo motion, so the logo would have sat still. The page now loads `nav.css` before `hero.css`. A shared logo component is worth pulling out when the Play prototype starts.
+
+### Second thoughts: the spotlight, the logo, and one hover for every text link
+
+**What Alesia said:**
+- She wasn't sure about having the moving spotlight and the big logo together.
+- She asked whether the big logo is childish.
+- "It's gotta be the play": the load motion alone doesn't justify the logo's size and placement.
+- The small nav logo should only appear once the big one has scrolled away completely.
+- Work and About are text links, but they didn't get the highlighter.
+
+**What changed now:**
+- **The small nav logo** appears only after the big logo has fully scrolled out from under the nav. `nav.js` checks this and adds `.is-logo-out`.
+- **Nav links get the pink mark** on hover, drawn behind the word, with the text turning dark on it. The mark is drawn on a `::before` that is only as tall as the words, so the link itself stays 44px tall.
+
+| Control | Hover | Meaning |
+|---|---|---|
+| Buttons (primary, outline, Get in touch) | Circle under the pointer | An action |
+| Every text link: in sentences, on its own line, in the nav | Pink highlighter mark | Somewhere to go |
+| Work card | Pink border, image eases in, the mark on its call to action | The whole card is one link |
+| Logo (nav, and the big one on Home) | Echo | The brand; Play builds on it |
+
+**Still open:** whether the big logo stays, and if it does, the Play toy in its place. See the next entry once decided.
