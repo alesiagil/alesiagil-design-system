@@ -77,17 +77,22 @@
 .has-card-click .work-card:has(.work-card__link) { cursor: pointer; }
 
 /* ---------- hover and press ---------- */
-/* Only on devices that really hover: on touch, a tap would leave the card stuck in its hover look. */
+/* The whole-card looks only show when work-card.js is running (.has-card-click), so the card
+   never looks clickable where it isn't. Without the script, only the title reacts.
+   Hover only on devices that really hover: on touch, a tap would leave the hover look stuck. */
 @media (hover: hover) {
-  .work-card:has(.work-card__link):hover { border-color: var(--color-accent); }
-  .work-card:has(.work-card__link):hover .work-card__media img { transform: scale(var(--motion-scale-lift)); }
-  .work-card:has(.work-card__link):hover .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+  .has-card-click .work-card:has(.work-card__link):hover { border-color: var(--color-accent); }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__media img { transform: scale(var(--motion-scale-lift)); }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+  .work-card__link:hover { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-1); }
 }
-.work-card:has(.work-card__link):active { border-color: var(--color-accent-hover); }
-.work-card:has(.work-card__link):active .work-card__cta { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
+.has-card-click .work-card:has(.work-card__link):active { border-color: var(--color-accent-hover); }
+.has-card-click .work-card:has(.work-card__link):active .work-card__cta { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 
-/* Keyboard focus gets the same pink mark as hover, so "this opens" isn't a mouse-only signal. */
+/* Keyboard focus: the pink mark on "Read the case study", as on hover, and an underline on the
+   title, so the cue stays next to the focused link even when the card is taller than the screen. */
 .work-card:has(.work-card__link:focus-visible) .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+.work-card__link:focus-visible { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: var(--space-1); } /* token-ok: 2px focus underline, matching the nav's current-page mark */
 
 /* Hidden words inside the title link: the link is named "MatchX, read the case study", so a
    voice-control user can say what they see ("click Read the case study"). */
@@ -113,13 +118,13 @@
 /* The border and the mark still change on hover, at once. The image doesn't move. */
 @media (prefers-reduced-motion: reduce) {
   .work-card, .work-card__media img, .work-card__cta { transition: none; }
-  .work-card:has(.work-card__link):hover .work-card__media img { transform: none; }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__media img { transform: none; }
 }
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {
   .work-card { border-color: CanvasText; } /* token-ok: system color for forced-colors mode */
-  .work-card:has(.work-card__link):hover { border-color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .has-card-click .work-card:has(.work-card__link):hover { border-color: LinkText; } /* token-ok: system color for forced-colors mode */
   .work-card__cta { background-image: none; color: LinkText; } /* token-ok: system color for forced-colors mode */
-  .work-card:has(.work-card__link):hover .work-card__cta { color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__cta { color: LinkText; } /* token-ok: system color for forced-colors mode */
 }

@@ -461,3 +461,22 @@ The circle still follows the pointer under reduced motion. The reviewer judged t
 - A click on the image opened the case study.
 - Dragging across the summary selected the text and opened nothing.
 - Tab still lands once per card, with the ring around all of it.
+
+**Reviews.**
+- **design-review:** ready to merge.
+- **a11y-reviewer:** passes AA, with 2 Major problems that my own browser test had missed, because I only tested dragging.
+
+**Fixes:**
+1. **Double-clicking a word opened the case study** instead of selecting it. The first click of a double-click looks like a normal click. Now a single click on text waits a quarter of a second to see whether a second click follows. Clicks on the image or empty space still open at once.
+2. **Without the script, the card still looked clickable everywhere,** but only the title worked. The whole-card hover and press looks now show only once the script is running. Without it, the title underlines on hover, like a plain link.
+3. **Smaller fixes:**
+   - Shift- and Alt-clicks are left to the title, like a real link.
+   - Clicks on any of the card's own controls are skipped.
+   - Middle-click no longer also starts auto-scroll on Windows.
+   - The title underlines on keyboard focus, so the cue stays next to the link when the card is taller than the screen.
+   - The demo intro is corrected.
+
+**What broke while fixing it.** Widening "skip the card's own controls" first matched the page's `<main>` (it has a `tabindex`, for the skip link), so no click opened anything. The check now only looks inside the card. Re-tested:
+- double-click selects
+- a single click on text opens
+- a click on the image opens
