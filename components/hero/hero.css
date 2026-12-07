@@ -160,5 +160,5 @@
 @media (forced-colors: active) {
   .hero::after { display: none; }
   .hero__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
-  .hero__logo .pink { fill: LinkText; }  /* token-ok: system color for forced-colors mode */
+  .hero__logo .pink { fill: CanvasText; } /* token-ok: system color; not LinkText, since this logo isn't a link */
 }

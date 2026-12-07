@@ -46,7 +46,8 @@
    you scroll, instead of two logos on screen at once. It keeps its space, so the links don't jump.
    While hidden it's out of the Tab order too: you're already home. Without nav.js it stays. */
 .site-nav--logo-in-hero .site-nav__logo { transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility var(--motion-duration-base); }
-.has-nav-js .site-nav--logo-in-hero:not(.is-solid) .site-nav__logo { opacity: 0; visibility: hidden; }
+/* :not(:focus): never hide it while it has keyboard focus (e.g. Home pressed while on it, where the nav doesn't stick) */
+.has-nav-js .site-nav--logo-in-hero:not(.is-solid) .site-nav__logo:not(:focus) { opacity: 0; visibility: hidden; }
 
 /* ---------- focus (shared) ---------- */
 .site-nav a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
