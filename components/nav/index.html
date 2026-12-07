@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
   <link rel="stylesheet" href="nav.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -71,7 +73,7 @@
       <ul class="site-nav__links">
         <li><a class="site-nav__link" href="/#work">Work</a></li>
         <li><a class="site-nav__link" href="/about/">About</a></li>
-        <li><a class="site-nav__cta" href="/#contact">Get in touch</a></li>
+        <li><a class="btn btn--compact" href="/#contact">Get in touch</a></li>
       </ul>
     </nav>
   </header>
@@ -80,7 +82,7 @@
     <div class="wrap">
       <p class="eyebrow">alesiagil design system · component</p>
       <h1>Nav</h1>
-      <p class="muted">The bar at the top of this page is the real component. It holds the logo (home), Work, About and Get in touch, the nav decided in the IA study, with the logo motion from the motion study.</p>
+      <p class="muted">The bar at the top of this page is the real component. "Get in touch" is the shared <a class="link" href="../button/">primary button</a>, compact. It holds the logo (home), Work, About and Get in touch, the nav decided in the IA study, with the logo motion from the motion study.</p>
 
       <section aria-labelledby="try-h">
         <h2 id="try-h">Try it</h2>
@@ -101,13 +103,13 @@
           <table class="states">
             <thead><tr><th scope="col">State</th><th scope="col">Logo</th><th scope="col">Work, About</th><th scope="col">Get in touch</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Default</th><td>Cream and pink, after the load motion</td><td>Cream text, no underline</td><td>Pink outline pill, cream text</td></tr>
-              <tr><th scope="row">Hover</th><td>Echo: the circle bobs, the pill stretches</td><td>Text turns pink (the underline is kept for the current page)</td><td>Fills pink, text turns dark (5.4:1)</td></tr>
+              <tr><th scope="row">Default</th><td>Cream and pink, after the load motion</td><td>Cream text, no underline</td><td>The primary button, compact: pink fill, dark text</td></tr>
+              <tr><th scope="row">Hover</th><td>Echo: the circle bobs, the pill stretches</td><td>Text turns pink (the underline is kept for the current page)</td><td>Crisp lighter-pink circle under the pointer</td></tr>
               <tr><th scope="row">Focus-visible</th><td>2px yellow ring with a gap, plus the echo</td><td>2px yellow ring with a gap</td><td>2px yellow ring with a gap</td></tr>
-              <tr><th scope="row">Active (pressed)</th><td>Follows the link</td><td>Lighter pink</td><td>Lighter pink, sinks 3%</td></tr>
+              <tr><th scope="row">Active (pressed)</th><td>Follows the link</td><td>Lighter pink</td><td>Sinks 3%</td></tr>
               <tr><th scope="row">Current page</th><td>n/a (Home has no separate link)</td><td>Cream underline, 2px, always visible, plus <code>aria-current="page"</code></td><td>n/a</td></tr>
               <tr><th scope="row">Disabled</th><td colspan="3">n/a: nav links always go somewhere. A page that isn't ready is left out, not greyed out.</td></tr>
-              <tr><th scope="row">Reduced motion</th><td>Appears finished, no swing and no echo</td><td>Colors change instantly</td><td>Fills instantly, no sink</td></tr>
+              <tr><th scope="row">Reduced motion</th><td>Appears finished, no swing and no echo</td><td>Colors change instantly</td><td>Instant, no sink</td></tr>
             </tbody>
           </table>
         </div>
@@ -139,7 +141,7 @@
 
       <section aria-labelledby="use-h">
         <h2 id="use-h">Use it</h2>
-        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
+        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code>, <code>components/button/button.css</code> and <code>components/nav/nav.css</code>, add <code>components/button/button.js</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
       </section>
     </div>
   </main>
@@ -154,5 +156,6 @@
     });
     document.getElementById('rm').addEventListener('change', e => navEl.classList.toggle('motion-off', e.target.checked));
   </script>
+  <script src="../button/button.js" defer></script>
 </body>
 </html>

@@ -399,3 +399,5 @@ The frames' extra Tab stops are explained in their caption. Real screen-reader a
    - **The circle is switched on by a small script,** only for a real mouse or trackpad. Without it, on touch or by keyboard, hover is a plain color shift. That way the effect is an extra, not something the button depends on.
 2. **Link** ([`components/link/`](components/link/)): every link in running text is underlined, and gets the pink highlighter mark on hover, in both modes. A wrapped link gets the mark on every line.
 3. **Then the nav** uses them instead of its own copy, in a separate update.
+
+**The nav, updated.** "Get in touch" is now `<a class="btn btn--compact">`, the shared primary button, and the nav's own pill styles are deleted. Text on example pages sits in `.prose`, so links like "Back to the top" get the pink highlighter. It still fits in one row at 375px and wraps at 320px. Merge order: button and link (#10) first, then the nav (#9).

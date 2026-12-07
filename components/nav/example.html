@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
   <link rel="stylesheet" href="nav.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -51,18 +53,18 @@
       <ul class="site-nav__links">
         <li><a class="site-nav__link" href="/#work">Work</a></li>
         <li><a class="site-nav__link" href="/about/" aria-current="page">About</a></li>
-        <li><a class="site-nav__cta" href="/#contact">Get in touch</a></li>
+        <li><a class="btn btn--compact" href="/#contact">Get in touch</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="wrap">
+    <div class="wrap prose">
       <h1>About</h1>
       <p>An example page, so the nav can be seen at real phone and tablet widths. "About" is the current page: it keeps a cream underline, so it's marked by more than color.</p>
     </div>
     <div class="reading theme-light">
-      <div class="wrap">
+      <div class="wrap prose">
         <h2>On a light page</h2>
         <p>The nav stays dark above light reading pages. It sets its own mode, so its focus ring is always yellow on charcoal, never yellow on paper.</p>
         <p>From 768px wide and 600px tall, the nav sticks to the top as you scroll. Shorter or narrower than that, as on phones or at 400% zoom, it scrolls away, so it can never cover what you're reading or the thing you've tabbed to.</p>
@@ -72,5 +74,6 @@
     </div>
   </main>
   <footer class="wrap demo-footer">Nav component · alesiagil design system. Built with <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>.</footer>
+  <script src="../button/button.js" defer></script>
 </body>
 </html>

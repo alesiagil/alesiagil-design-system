@@ -79,10 +79,9 @@
 /* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
 .site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thicker than the 1px hover one */
 
-/* ---------- call to action ---------- */
-.site-nav__cta { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-4); border: 1px solid var(--color-accent); border-radius: var(--radius-full); color: var(--color-text); font-size: var(--font-size-200); font-weight: var(--font-weight-medium); text-decoration: none; white-space: nowrap; transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), color var(--motion-duration-fast) var(--motion-easing-standard), transform var(--motion-duration-fast) var(--motion-easing-standard); }
-.site-nav__cta:hover { background: var(--color-accent); color: var(--color-on-accent); }
-.site-nav__cta:active { background: var(--color-accent-hover); color: var(--color-on-accent); transform: scale(var(--motion-scale-press)); }
+/* ---------- call to action ----------
+   "Get in touch" is the shared primary button (components/button), compact so it fits the bar:
+   <a class="btn btn--compact" href="…">. The nav doesn't restyle it, so it can't drift. */
 
 /* ---------- high contrast (Windows) ----------
    The logo uses fixed colors; in forced-colors mode it follows the user's theme instead. */
