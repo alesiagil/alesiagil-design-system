@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand and logo study: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/tokens.css" />
+  <style>
+    /* System values come from dist/tokens.css. The few study-only values
+       (ambient light, grain, mock sizes) are defined once here: this folder
+       is a token source. If chosen, they move into tokens.json. */
+    :root {
+      --study-glow: #4a1f33;          /* plum: the pink neon in your portrait, spilling onto the page. Was #33272b, too close to the bg to see */
+      --study-glow-gentle: #331b26;   /* half the plum: light you notice only next to Flat */
+      --study-glow-soft: #2c2024;     /* a second, wider warm light so the edge of the glow never shows as a ring */
+      --study-glow-size: 55%;
+      --study-grain-opacity: 0.07;
+      --study-mark-xl: 200px;
+      --study-mark-nav: 40px;
+      --study-fav-lg: 32px;
+      --study-fav-sm: 16px;
+      --study-hero-min: 520px;
+      --study-photo-ratio: 4 / 5;
+      --study-og-ratio: 1200 / 630;
+      --study-tab-width: 220px;
+      --study-skew: -2deg;
+      --study-mark-yellow: #ffff00;   /* the highlighter yellow in both modes; becomes a brand token if option B is chosen */
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    :focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .skip-link { position: absolute; left: var(--space-4); top: var(--space-4); padding: var(--space-2) var(--space-4); background: var(--color-accent); color: var(--color-on-accent); border-radius: var(--radius-sm); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
+    .skip-link:hover { color: var(--color-on-accent); background: var(--color-accent-hover); }
+    a { color: var(--color-link); text-underline-offset: var(--space-1); }
+    a:hover { color: var(--color-link-hover); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0; }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-6); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-3); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); margin-bottom: var(--space-2); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .intro { font-size: var(--font-size-400); color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-4); }
+    .note { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-7); }
+    mark { background: var(--color-highlight-bg); color: var(--color-highlight-text); }
+    header.wrap { padding-top: var(--space-12); padding-bottom: var(--space-9); }
+    header nav a { display: inline-block; padding-block: var(--space-2); margin-right: var(--space-6); }
+    section { padding: var(--space-11) 0; border-top: 1px solid var(--color-border-subtle); }
+
+    /* ---------- logo marks ---------- */
+    .mark { display: block; width: 100%; height: auto; overflow: visible; }
+    /* Two-tone: ink + pink dots. Single ink: dots take the ink color. The counter
+       is whatever sits behind the logo, so the gaps read as cuts. */
+    .mark { --logo-ink: var(--color-text); --logo-dot: var(--color-accent); }
+    .mark.ink { --logo-dot: var(--logo-ink); }
+
+    .wordmark { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); letter-spacing: var(--letter-spacing-display); line-height: var(--line-height-tight); white-space: nowrap; color: var(--color-text); }
+    .wordmark .hl { position: relative; padding: 0 var(--space-1); }
+    .wordmark .hl::before { content: ""; position: absolute; inset: 8% -2% 4% -2%; background: var(--study-mark-yellow); transform: skewX(var(--study-skew)); z-index: 0; border-radius: var(--radius-sm); }
+    .wordmark .hl span { position: relative; z-index: 1; color: var(--color-on-accent); }
+    .ag-tile { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-sm); background: var(--study-mark-yellow); color: var(--color-on-accent); font-family: var(--font-family-display); font-weight: var(--font-weight-medium); letter-spacing: var(--letter-spacing-display); line-height: 1; }
+
+    /* ---------- option cards ---------- */
+    .options { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .options { grid-template-columns: repeat(3, 1fr); } }
+    .option { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .option-head { padding: var(--space-6) var(--space-6) 0; }
+    .option-tag { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-1); }
+    .option-idea { color: var(--color-text-muted); margin: 0; }
+    .stage { display: grid; place-items: center; padding: var(--space-9) var(--space-6); container-type: inline-size; }
+    .stage.dark { background: var(--color-bg); }
+    .stage.light { background: var(--color-bg); }
+    .stage .mark { max-width: var(--study-mark-xl); }
+    .stage .wordmark { font-size: clamp(var(--font-size-600), 14cqi, var(--font-size-800)); }
+    .stage .p-logo { gap: var(--space-4); }
+    .stage .p-logo .mark { height: var(--space-11); }
+    .stage .p-logo .wordmark { font-size: var(--font-size-500); }
+    .stage .ag-tile { width: var(--study-mark-nav); font-size: var(--font-size-300); }
+    .sizes { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--color-border-subtle); flex-wrap: wrap; }
+    .sizes figure { margin: 0; display: grid; gap: var(--space-1); justify-items: center; }
+    .sizes figcaption { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .fav-32 { width: var(--study-fav-lg); }
+    .fav-16 { width: var(--study-fav-sm); }
+    .fav-32.ag-tile { font-size: var(--font-size-100); }
+    .fav-16.ag-tile { font-size: var(--space-2); border-radius: 0; } /* token-ok: 8px text exists only to show the 16px favicon */
+    .pros { padding: var(--space-4) var(--space-6) var(--space-6); border-top: 1px solid var(--color-border-subtle); margin-top: auto; }
+    .pros dl { margin: 0; display: grid; gap: var(--space-2); font-size: var(--font-size-100); }
+    .pros dt { font-weight: var(--font-weight-medium); }
+    .pros dd { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
+
+    /* ---------- the A alone ---------- */
+    .small-a { margin-top: var(--space-11); }
+    .a-variants { display: grid; gap: var(--space-6); }
+    @media (min-width: 768px) { .a-variants { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .a-variants.four { grid-template-columns: repeat(4, 1fr); } }
+    /* ink color study */
+    .ink-cream { --logo-ink: var(--color-text); }
+    .ink-muted { --logo-ink: var(--color-text-muted); }
+    .ink-pink { --logo-ink: var(--color-accent); --logo-dot: var(--color-accent); }
+    .ink-invert { --logo-ink: var(--color-accent); --logo-dot: var(--color-text); }
+    .ink-stage { display: grid; place-items: center; padding: var(--space-7) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg); }
+    .ink-stage .mark { max-width: var(--study-mark-xl); }
+    .ink-table-wrap { overflow-x: auto; }
+    .ink-table { border-collapse: collapse; width: 100%; min-width: calc(var(--layout-measure) + var(--space-12)); }
+    .ink-table th, .ink-table td { padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); text-align: left; vertical-align: middle; font-size: var(--font-size-100); }
+    .ink-table thead th { font-weight: var(--font-weight-medium); font-size: var(--font-size-200); border-top: 0; }
+    .ink-table tbody th { font-weight: var(--font-weight-regular); color: var(--color-text-muted); width: 18%; } /* token-ok: label column share */
+    .ink-table td { color: var(--color-text-muted); }
+    .ink-nav { justify-items: start; padding: var(--space-4); }
+    .ink-nav .mark { width: auto; height: var(--study-mark-nav); }
+    .ink-small { display: flex; align-items: end; gap: var(--space-5); padding: var(--space-4); }
+    .ink-24 { display: block; height: var(--space-6); }
+    .ink-24 .mark { width: auto; height: 100%; }
+    .ink-stage.glow { background: radial-gradient(circle at 60% 40%, var(--study-glow), var(--color-bg) 80%); }
+    .a-variants figure { margin: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
+    .a-variants figcaption { font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .a-variants strong { font-weight: var(--font-weight-medium); color: var(--color-text); }
+    .a-row { display: flex; align-items: end; gap: var(--space-5); }
+    .a-tile { display: block; aspect-ratio: 1; width: var(--space-12); padding: var(--space-3); border-radius: var(--radius-md); flex: none; }
+    .a-tile.fav-32 { width: var(--study-fav-lg); padding: var(--space-1); border-radius: var(--radius-sm); }
+    .a-tile.fav-16 { width: var(--study-fav-sm); padding: 1px; border-radius: 0; }
+    .a-tile .mark { width: 100%; }
+    .a-yellow { background: var(--study-mark-yellow); }
+    .a-yellow .mark, .a-pink .mark { --logo-ink: var(--color-on-accent); }
+    .a-pink { background: var(--color-accent); }
+    .a-dark { background: var(--color-bg); outline: 1px solid var(--color-border-subtle); }
+    .a-bare { padding: 0; }
+
+    /* ---------- brand board ---------- */
+    .board { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .board { grid-template-columns: 1fr 1fr; } }
+    .tile { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); }
+    .tile p { margin: 0 0 var(--space-3); }
+    .tile .muted { color: var(--color-text-muted); }
+    .ratio { display: flex; height: var(--space-11); border-radius: var(--radius-sm); overflow: hidden; margin: var(--space-4) 0 var(--space-2); border: 1px solid var(--color-border-subtle); }
+    .ratio span { display: block; }
+    .r-bg { flex: 78; background: var(--color-bg); }
+    .r-paper { flex: 14; background: var(--color-surface); }
+    .r-pink { flex: 5; background: var(--color-accent); }
+    .r-yellow { flex: 3; background: var(--color-emphasis); }
+    .ratio-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .specimen { font-family: var(--font-family-display); font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
+    .voice { display: grid; gap: var(--space-4); }
+    .voice blockquote { margin: 0; padding-left: var(--space-4); border-left: 1px solid var(--color-border); }
+    .voice .label { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); display: block; margin-bottom: var(--space-1); }
+
+    /* ---------- hero preview ---------- */
+    .switch { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+    .chip { font: inherit; font-size: var(--font-size-100); min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+    .chip:hover { border-color: var(--color-text); }
+    .chip:active { background: var(--color-border-subtle); }
+    .chip[aria-disabled="true"] { color: var(--color-disabled-text); background: var(--color-disabled-bg); border-color: var(--color-disabled-bg); cursor: not-allowed; }
+    .switch-label { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
+    .chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+    .preview { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    .p-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); background: var(--color-bg); }
+    .p-logo { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text); text-decoration: none; min-height: var(--size-target); }
+    .p-logo .mark { width: auto; height: var(--study-mark-nav); }
+    .p-logo .wordmark { font-size: var(--font-size-300); }
+    .p-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+        .p-cta { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-5); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--font-weight-medium); }
+        .hero {
+      position: relative; isolation: isolate;
+      display: grid; gap: var(--space-8); align-items: center;
+      min-height: var(--study-hero-min); padding: var(--space-11) var(--space-6);
+      background:
+        radial-gradient(circle at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow), transparent var(--study-glow-size)),
+        radial-gradient(ellipse at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow-soft), var(--color-bg) 90%);
+    }
+    .hero.gentle { --study-glow: var(--study-glow-gentle); }
+    .hero.flat { background: var(--color-bg); }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--study-grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .hero.flat::after { display: none; }
+    @media (min-width: 1024px) { .hero { grid-template-columns: 3fr 2fr; } }
+    .hero h3 { font-size: var(--font-size-900); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin: 0 0 var(--space-5); }
+    .hero-copy { container-type: inline-size; }
+    .hero .lede { font-size: var(--font-size-400); max-width: var(--layout-measure); margin: 0 0 var(--space-4); }
+    .hero .body { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0; }
+    .photo { margin: 0; }
+    .photo img { display: block; width: 100%; height: auto; aspect-ratio: var(--study-photo-ratio); object-fit: cover; object-position: 50% 80%; border-radius: var(--radius-md); }
+
+    /* ---------- applications ---------- */
+    .apps { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .apps { grid-template-columns: 1fr 2fr; } }
+    .tab { display: flex; align-items: center; gap: var(--space-2); max-width: var(--study-tab-width); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--color-surface); font-size: var(--font-size-100); }
+    .tab-row { display: grid; gap: var(--space-3); }
+    .og { aspect-ratio: var(--study-og-ratio); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle); padding: var(--space-7); display: flex; flex-direction: column; justify-content: space-between; container-type: inline-size; background: radial-gradient(circle at 25% 40%, var(--study-glow), var(--color-bg) var(--study-glow-size)); }
+    .og .mark { width: 22cqi; }
+    .og p { margin: 0; font-family: var(--font-family-display); font-weight: var(--font-weight-medium); font-size: clamp(var(--font-size-300), 5cqi, var(--font-size-600)); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    .og .wordmark { font-size: clamp(var(--font-size-300), 6cqi, var(--font-size-700)); }
+
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    footer { padding: var(--space-9) 0 var(--space-12); color: var(--color-text-muted); font-size: var(--font-size-100); border-top: 1px solid var(--color-border-subtle); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <!-- The mark, drawn once. Your current logo's geometry: an A (triangle + circle)
+       and a G (rounded square, slot, half-disc). Colors come from the custom
+       properties on each use, so one drawing serves every option. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Gaps are real cut-outs (masks), not strokes painted in the background
+         color, so the logo sits cleanly on the glow, a photo or any surface.
+         Every gap is the same width: the cut shapes are grown by 4 units. -->
+    <defs>
+      <path id="lg-square" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+      <path id="lg-tri" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+      <rect id="lg-pill" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+      <circle id="lg-dot" cx="57.05" cy="88.54" r="27.55"/>
+      <mask id="cut-square" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
+        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
+        <g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><use href="#lg-tri"/><use href="#lg-pill"/><use href="#lg-dot"/></g>
+      </mask>
+      <mask id="cut-tri" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
+        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
+        <use href="#lg-dot" fill="black" stroke="black" stroke-width="8"/>
+      </mask>
+    </defs>
+    <!-- Full mark: the A (triangle + circle) and the G (rounded square + one pink pill). -->
+    <symbol id="ag-mark" viewBox="-4 -4 212 126">
+      <use href="#lg-square" fill="var(--logo-ink)" mask="url(#cut-square)"/>
+      <use href="#lg-tri" fill="var(--logo-ink)" mask="url(#cut-tri)"/>
+      <use href="#lg-pill" fill="var(--logo-dot)"/>
+      <use href="#lg-dot" fill="var(--logo-dot)"/>
+    </symbol>
+    <!-- The A alone: triangle + circle, for favicons and small sizes. -->
+    <symbol id="a-mark" viewBox="-4 -4 120 125">
+      <use href="#lg-tri" fill="var(--logo-ink)" mask="url(#cut-tri)"/>
+      <use href="#lg-dot" fill="var(--logo-dot)"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · Phase 4a+ · brand study</p>
+    <h1>Logo and brand</h1>
+    <p class="intro">Three logo directions, then the brand system they sit in: color proportions, type, the highlighter, ambient light, photo treatment and voice. <mark>You choose the logo.</mark> The motion study animates whichever you pick.</p>
+    <nav aria-label="Related pages"><a href="round-4.html">Round 4: C4 chosen</a><a href="../tokens/">Tokens</a></nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= LOGO OPTIONS ================= -->
+    <section class="wrap" aria-labelledby="logo-h">
+      <h2 id="logo-h">Logo: three directions</h2>
+      <p class="note">Each option is shown large, on dark and light, and at favicon sizes (32px and 16px), where most logos fail. Your current mark uses six tones of plum and pink. C4 has one pink, so each option starts by cutting that down.</p>
+
+      <div class="options">
+        <!-- A -->
+        <article class="option" aria-labelledby="opt-a-h">
+          <div class="option-head">
+            <p class="option-tag">Option A</p>
+            <h3 id="opt-a-h">Evolve: your mark, redrawn for C4</h3>
+            <p class="option-idea">Same A and G geometry. Six tones become two: cream ink and pink. The G's slot and half-circle become one pink pill, and every outline becomes an equal, see-through gap.</p>
+          </div>
+          <div class="stage dark"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on dark: a cream triangle A with a pink circle at its base, beside a cream rounded-square G with a pink pill set into it"><use href="#ag-mark"/></svg></div>
+          <div class="stage light theme-light"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on light"><use href="#ag-mark"/></svg></div>
+          <div class="sizes">
+            <figure><svg viewBox="-4 -4 212 126" class="mark fav-32" role="img" aria-label="Option A at 32 pixels"><use href="#ag-mark"/></svg><figcaption>32px</figcaption></figure>
+            <figure><svg viewBox="-4 -4 212 126" class="mark fav-16" role="img" aria-label="Option A at 16 pixels"><use href="#ag-mark"/></svg><figcaption>16px</figcaption></figure>
+            <figure><svg viewBox="-4 -4 212 126" class="mark ink fav-32" role="img" aria-label="Option A in one color"><use href="#ag-mark"/></svg><figcaption>1 color</figcaption></figure>
+          </div>
+          <div class="pros"><dl>
+            <dt>Strength</dt><dd>Continuity: the interviewers have seen this mark. It looks deliberate and cleaner, not replaced.</dd>
+            <dt>Risk</dt><dd>It's wide (about 2:1), so at 16px the G's slot closes up. Solved below: the A alone takes over at small sizes.</dd>
+          </dl></div>
+        </article>
+
+        <!-- B -->
+        <article class="option" aria-labelledby="opt-b-h">
+          <div class="option-head">
+            <p class="option-tag">Option B</p>
+            <h3 id="opt-b-h">Wordmark: the highlighter is the logo</h3>
+            <p class="option-idea">Your name in Geist, with the yellow highlighter behind "Gil". The highlighter is already the system's most distinctive device, so the logo and the case studies share one gesture. The favicon is "ag" on a yellow tile.</p>
+          </div>
+          <div class="stage dark"><span class="wordmark" role="img" aria-label="Option B logo on dark: Alesia Gil">Alesia <span class="hl"><span>Gil</span></span></span></div>
+          <div class="stage light theme-light"><span class="wordmark" role="img" aria-label="Option B logo on light: Alesia Gil">Alesia <span class="hl"><span>Gil</span></span></span></div>
+          <div class="sizes">
+            <figure><span class="ag-tile fav-32" role="img" aria-label="Option B favicon at 32 pixels">ag</span><figcaption>32px</figcaption></figure>
+            <figure><span class="ag-tile fav-16" role="img" aria-label="Option B favicon at 16 pixels">ag</span><figcaption>16px</figcaption></figure>
+          </div>
+          <div class="pros"><dl>
+            <dt>Strength</dt><dd>Reads at every size with no extra versions, and shares one gesture with the case studies. The highlighter draw-in is a simple animation to get right.</dd>
+            <dt>Risk</dt><dd>It drops a mark people know, and a wordmark is only as distinctive as its typeface. Geist is popular, so on its own it can feel plain.</dd>
+          </dl></div>
+        </article>
+
+        <!-- C -->
+        <article class="option" aria-labelledby="opt-c-h">
+          <div class="option-head">
+            <p class="option-tag">Option C</p>
+            <h3 id="opt-c-h">Lockup: one-color mark with your name</h3>
+            <p class="option-idea">Option A's mark in a single ink, set small beside your name. Pink stays reserved for actions. The highlighter isn't in the static logo; it appears only in motion, when the logo first loads.</p>
+          </div>
+          <div class="stage dark"><span class="p-logo" role="img" aria-label="Option C logo on dark: mark and the name Alesia Gil"><svg viewBox="-4 -4 212 126" class="mark ink" aria-hidden="true"><use href="#ag-mark"/></svg><span class="wordmark">Alesia Gil</span></span></div>
+          <div class="stage light theme-light"><span class="p-logo" role="img" aria-label="Option C logo on light: mark and the name Alesia Gil"><svg viewBox="-4 -4 212 126" class="mark ink" aria-hidden="true"><use href="#ag-mark"/></svg><span class="wordmark">Alesia Gil</span></span></div>
+          <div class="sizes">
+            <figure><svg viewBox="-4 -4 212 126" class="mark ink fav-32" role="img" aria-label="Option C at 32 pixels"><use href="#ag-mark"/></svg><figcaption>32px</figcaption></figure>
+            <figure><svg viewBox="-4 -4 212 126" class="mark ink fav-16" role="img" aria-label="Option C at 16 pixels"><use href="#ag-mark"/></svg><figcaption>16px</figcaption></figure>
+          </div>
+          <div class="pros"><dl>
+            <dt>Strength</dt><dd>Keeps the recognizable mark, adds your name for clarity, and follows the color rules most strictly.</dd>
+            <dt>Risk</dt><dd>The quietest option. Without color, the mark depends on its shape, and the shape is complex.</dd>
+          </dl></div>
+        </article>
+      </div>
+
+      <div class="small-a">
+        <h3 id="small-a-h">Option A at small sizes: the A alone</h3>
+        <p class="note">Your idea. Full logos often have a short form for tight spaces: the full mark in the nav and on the link card, and the A (triangle and circle) for the favicon, the app icon and the mobile nav. The A is nearly square, so it fills the tab icon instead of shrinking to a sliver. Four treatments:</p>
+        <div class="a-variants four">
+          <figure>
+            <div class="a-row"><span class="a-tile a-yellow"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-32"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-16"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A1, yellow tile.</strong> Charcoal A on the highlighter yellow. The box you liked from Option B, with your own mark in it. Ties to the highlighter, not to the logo's pink.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-pink"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-pink fav-32"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-pink fav-16"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A4, pink tile.</strong> Charcoal A on the logo's pink. The favicon and the logo share one color, and the tile is as loud in a tab bar as the yellow one.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-dark"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A2, dark tile.</strong> Cream A with the pink circle, the same two colors as the full mark. Closest to the logo, but quieter in a row of tabs.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-bare"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A3, no tile.</strong> The shape alone. Lightest, but browsers show it on light or dark tab bars, so the cream triangle disappears on light ones.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="small-a">
+        <h3 id="ink-h">Option A: which ink?</h3>
+        <p class="note">The redrawn mark: one pink pill in the G, and every gap the same width and truly cut out, so there's no black outline anywhere. The ink is cream, not white: it's the same off-white as your text. Three inks, each in every place the logo will live. The glow row shows the gaps are see-through. You can also switch the ink in the hero preview below.</p>
+        <div class="ink-table-wrap" role="region" aria-labelledby="ink-h" tabindex="0">
+        <table class="ink-table">
+          <thead><tr><th scope="col"><span class="visually-hidden">Context</span></th><th scope="col">Cream and pink</th><th scope="col">Muted and pink</th><th scope="col">All pink</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Large, on dark</th><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On the ambient light</th><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On a light page</th><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, on a light page"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, on a light page"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, on a light page"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Nav size (40px tall)</th><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Small: full mark at 24px, the A at 32 and 16px</th><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td></tr>
+            <tr><th scope="row">Notes</th><td>The text color plus the accent. The most contrast; the pink reads as the "dots".</td><td>The secondary text color. Calmer and the pink pops more, but the shape softens at small sizes.</td><td>The boldest and most ownable. The gaps do the drawing. Pink also means "click me" across the site.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRAND BOARD ================= -->
+    <section class="wrap" aria-labelledby="board-h">
+      <h2 id="board-h">The brand around it</h2>
+      <p class="note">These hold whichever logo you choose.</p>
+      <div class="board">
+        <div class="tile">
+          <h3>Color proportions</h3>
+          <p class="muted">Mostly charcoal. Pink and yellow are rare on purpose: they mean something when they appear.</p>
+          <div class="ratio" aria-hidden="true"><span class="r-bg"></span><span class="r-paper"></span><span class="r-pink"></span><span class="r-yellow"></span></div>
+          <ul class="ratio-legend"><li>Charcoal about 78%</li><li>Paper about 14% (reading)</li><li>Pink about 5% (actions)</li><li>Yellow about 3% (emphasis)</li></ul>
+        </div>
+        <div class="tile">
+          <h3>Type</h3>
+          <p class="specimen">Clarity, with intention.</p>
+          <p class="muted">Geist 500 for headings, 400 for body, 300 only for large intros on light pages. Geist Mono for labels and data.</p>
+        </div>
+        <div class="tile theme-light" style="background: var(--color-bg); color: var(--color-text)">
+          <h3>The highlighter</h3>
+          <p>One per section, on the phrase a skimming reader should leave with: the result, not the adjective. <mark>Training time went from days to hours.</mark></p>
+          <p class="muted">It reads like a researcher marking up a report, which fits clinical, data-heavy work.</p>
+        </div>
+        <div class="tile voice">
+          <h3>Voice</h3>
+          <p class="muted">Short sentences, real numbers, and one human line per section: where you fell in love with something, not a list of adjectives.</p>
+          <blockquote><span class="label">Now</span>From device GUIs to enterprise platforms, I turn high-complexity, high-consequence systems into tools people trust — and actually want to use.</blockquote>
+          <blockquote><span class="label">Tighter</span>I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HERO PREVIEW ================= -->
+    <section class="wrap" aria-labelledby="hero-h">
+      <h2 id="hero-h">Your landing hero, rebuilt</h2>
+      <p class="note">This applies the four changes you agreed to: ambient light instead of the two-color gradient, fine grain, your natural-color photo, and lighter type. The light now comes from your portrait: the pink neon behind you spills onto the page as one soft plum glow. The first version was a charcoal only one step lighter than the background, too close to see on most screens. The cursor-following glow comes in the motion study. Switch the logo and the light to compare.</p>
+      <div role="group" aria-label="Preview settings">
+        <p class="switch-label" id="sw-logo">Logo</p>
+        <ul class="switch" role="group" aria-labelledby="sw-logo">
+          <li><button class="chip" type="button" data-logo="a" aria-pressed="true">Logo A</button></li>
+          <li><button class="chip" type="button" data-logo="b" aria-pressed="false">Logo B</button></li>
+          <li><button class="chip" type="button" data-logo="c" aria-pressed="false">Logo C</button></li>
+        </ul>
+        <p class="switch-label" id="sw-ink">Ink</p>
+        <ul class="switch" role="group" aria-labelledby="sw-ink" aria-describedby="ink-note">
+          <li><button class="chip" type="button" data-ink="ink-cream" aria-pressed="true">Cream ink</button></li>
+          <li><button class="chip" type="button" data-ink="ink-muted" aria-pressed="false">Muted ink</button></li>
+          <li><button class="chip" type="button" data-ink="ink-pink" aria-pressed="false">All pink</button></li>
+        </ul>
+        <p class="switch-label" id="ink-note" hidden>Ink applies to logos A and C.</p>
+        <p class="switch-label" id="sw-background">Background</p>
+        <ul class="switch" role="group" aria-labelledby="sw-background">
+          <li><button class="chip" type="button" data-bg="gentle" aria-pressed="true">Soft light + grain</button></li>
+          <li><button class="chip" type="button" data-bg="glow" aria-pressed="false">Plum light + grain</button></li>
+          <li><button class="chip" type="button" data-bg="flat" aria-pressed="false">Flat</button></li>
+        </ul>
+      </div>
+      <div class="preview">
+        <div class="p-nav">
+          <p class="visually-hidden">Preview of the site navigation: logo, Work, About and a Get in touch button. It's a picture, not working links.</p>
+          <span class="p-logo" data-logo-slot aria-hidden="true"></span>
+          <div class="p-links" aria-hidden="true"><span>Work</span><span>About</span><span class="p-cta">Get in touch</span></div>
+        </div>
+        <div class="hero gentle" id="hero">
+          <div class="hero-copy">
+            <h3>Alesia Gil</h3>
+            <p class="lede">I design complex enterprise systems with clarity and intention.</p>
+            <p class="body">Lead product designer in regulated MedTech, where the stakes are real and the workflows are unforgiving.</p>
+          </div>
+          <figure class="photo"><img src="img/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPLICATIONS ================= -->
+    <section class="wrap" aria-labelledby="apps-h">
+      <h2 id="apps-h">Where the logo has to work</h2>
+      <p class="note">A browser tab, and the card that shows when someone pastes your link into Slack or LinkedIn. Recruiters see these before they see your site.</p>
+      <div class="apps">
+        <div class="tab-row" aria-label="Browser tabs" role="group">
+          <div class="tab"><svg viewBox="-4 -4 212 126" class="mark fav-16 on-surface" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option A · Alesia Gil</span></div>
+          <div class="tab"><span class="a-tile a-yellow fav-16" aria-hidden="true"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span>A1, the A alone · Alesia Gil</span></div>
+          <div class="tab"><span class="a-tile a-pink fav-16" aria-hidden="true"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span>A4, pink tile · Alesia Gil</span></div>
+          <div class="tab"><span class="ag-tile fav-16" aria-hidden="true">ag</span><span>Option B · Alesia Gil</span></div>
+          <div class="tab on-surface"><svg viewBox="-4 -4 212 126" class="mark ink fav-16" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option C · Alesia Gil</span></div>
+        </div>
+        <div class="og" data-og-slot>
+          <p>Lead product designer for regulated MedTech.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Brand study for the alesiagil design system. Built with the tokens in <code>dist/tokens.css</code>.</footer>
+
+  <script>
+    let ink = 'ink-cream', logo = 'a';
+    const logos = {
+      get a() { return `<svg viewBox="-4 -4 212 126" class="mark ${ink}" aria-hidden="true"><use href="#ag-mark"/></svg>`; },
+      b: '<span class="wordmark">Alesia <span class="hl"><span>Gil</span></span></span>',
+      get c() { return `<svg viewBox="-4 -4 212 126" class="mark ink ${ink}" aria-hidden="true"><use href="#ag-mark"/></svg><span class="wordmark">Alesia Gil</span>`; },
+    };
+    const slot = document.querySelector('[data-logo-slot]');
+    const og = document.querySelector('[data-og-slot]');
+    const hero = document.getElementById('hero');
+    function setLogo(k) {
+      logo = k;
+      document.querySelectorAll('[data-ink]').forEach(b => b.setAttribute('aria-disabled', String(k === 'b')));
+      document.getElementById('ink-note').hidden = k !== 'b';
+      slot.innerHTML = logos[k];
+      og.querySelector('.og-logo')?.remove();
+      og.insertAdjacentHTML('afterbegin', `<div class="og-logo" aria-hidden="true">${logos[k]}</div>`);
+    }
+    function press(group, btn) { for (const b of group) b.setAttribute('aria-pressed', String(b === btn)); }
+    const logoBtns = document.querySelectorAll('[data-logo]');
+    const bgBtns = document.querySelectorAll('[data-bg]');
+    logoBtns.forEach(b => b.addEventListener('click', () => { press(logoBtns, b); setLogo(b.dataset.logo); }));
+    bgBtns.forEach(b => b.addEventListener('click', () => { press(bgBtns, b); hero.classList.toggle('flat', b.dataset.bg === 'flat'); hero.classList.toggle('gentle', b.dataset.bg === 'gentle'); }));
+    const inkBtns = document.querySelectorAll('[data-ink]');
+    inkBtns.forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') === 'true') return; press(inkBtns, b); ink = b.dataset.ink; setLogo(logo); }));
+    setLogo('a');
+  </script>
+</body>
+</html>
