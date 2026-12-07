@@ -29,6 +29,21 @@
 .prose a:not(.btn):active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 .prose a:not(.btn):focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 
+/* ---------- standalone link ----------
+   A link on its own, not inside a sentence: "Back to the top ↑", "See all work →". Same look as
+   the work card's "Read the case study →": no underline, an arrow, and on hover the pink mark
+   with a little room around the words. The underline isn't needed here: WCAG 1.4.1 is about
+   telling a link apart from the words around it, and this one stands alone, in pink, with an arrow.
+   Markup: <a class="link link--standalone" href="#top">Back to the top <span aria-hidden="true">↑</span></a> */
+.prose a.link--standalone, .link--standalone { /* the .prose a version matches the specificity of the running-text rule */
+  display: inline-block;
+  margin-inline: calc(-1 * var(--space-1)); /* the words line up with the text column; the mark spills past */
+  padding: 0 var(--space-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  text-decoration-line: none;
+}
+
 /* reduced motion: the mark appears at once instead of drawing in */
 @media (prefers-reduced-motion: reduce) {
   .prose a:not(.btn), .link { transition: none; }

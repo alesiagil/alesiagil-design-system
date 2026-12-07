@@ -47,7 +47,7 @@
   <header class="wrap">
     <p class="eyebrow">alesiagil design system · component</p>
     <h1>Link</h1>
-    <p class="muted">Links in running text. On hover, a pink highlighter mark draws behind the link: yellow marks what matters, pink marks what you can click.</p>
+    <p class="muted">Links in running text, and standalone links like "Back to the top". On hover, a pink highlighter mark draws behind the link: yellow marks what matters, pink marks what you can click.</p>
     <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/" aria-current="page">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li></ul></nav>
   </header>
   <main id="main" tabindex="-1">
@@ -56,7 +56,8 @@
       <ul class="notes">
         <li><strong>Hover a link:</strong> a pink mark draws behind it, left to right, and the text turns dark.</li>
         <li><strong>Tab to it:</strong> the focus ring, no mark.</li>
-        <li>Links are always underlined. Pink alone isn't different enough from body text to show what's a link.</li>
+        <li>Links in running text are always underlined. Pink alone isn't different enough from body text to show what's a link.</li>
+        <li><strong>Standalone links</strong> ("Back to the top ↑") have no underline and an arrow, like "Read the case study →" on the work card. The mark has a little room around the words.</li>
       </ul>
     </section>
     <section class="surface">
@@ -65,6 +66,7 @@
         <div class="prose">
           <p>Read the <a href="#states-h">full MatchX case study</a> for the research behind the shortlist.</p>
           <p>A long link wraps onto the next line and the mark follows it: <a href="#use-h">coordinators went from days of manual screening to a ranked shortlist of eligible patients in minutes</a>.</p>
+          <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
         </div>
       </div>
     </section>
@@ -74,6 +76,7 @@
         <div class="prose">
           <p>Read the <a href="#states-h">full MatchX case study</a> for the research behind the shortlist.</p>
           <p>A long link wraps onto the next line and the mark follows it: <a href="#use-h">coordinators went from days of manual screening to a ranked shortlist of eligible patients in minutes</a>.</p>
+          <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
         </div>
       </div>
     </section>
@@ -84,7 +87,8 @@
           <thead><tr><th scope="col">State</th><th scope="col">Dark page</th><th scope="col">Light page</th></tr></thead>
           <tbody>
             <tr><th scope="row">Default</th><td>Pink, underlined (5.4:1)</td><td>Deep pink, underlined (5.5:1)</td></tr>
-            <tr><th scope="row">Hover</th><td colspan="2">Pink mark draws in over 200ms; text turns dark on it (5.4:1); underline stays</td></tr>
+            <tr><th scope="row">Default, standalone</th><td colspan="2">Same pinks, medium weight, no underline, with an arrow. Only on its own line, never inside a sentence.</td></tr>
+            <tr><th scope="row">Hover</th><td colspan="2">Pink mark draws in over 200ms; text turns dark on it (5.4:1); in running text the underline stays</td></tr>
             <tr><th scope="row">Focus-visible</th><td>Yellow 2px ring with a gap</td><td>Near-black 2px ring with a gap</td></tr>
             <tr><th scope="row">Active (pressed)</th><td colspan="2">The mark turns a lighter pink</td></tr>
             <tr><th scope="row">Disabled</th><td colspan="2">n/a: a link that goes nowhere is just text. Remove the link instead.</td></tr>
@@ -97,6 +101,7 @@
       <h2 id="use-h">Use it</h2>
       <ul class="notes">
         <li>Put running text inside <code>class="prose"</code>, and every link in it gets this style. For a single link elsewhere, use <code>class="link"</code>.</li>
+        <li><strong>A link on its own line</strong> (Back to the top, See all work): <code>class="link link--standalone"</code>, with the arrow in <code>&lt;span aria-hidden="true"&gt;</code> so screen readers don't read "upwards arrow".</li>
         <li>Nav links and buttons don't use it; they have their own components.</li>
         <li><strong>File:</strong> <code>components/link/link.css</code>.</li>
       </ul>

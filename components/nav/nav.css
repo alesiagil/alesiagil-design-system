@@ -42,6 +42,11 @@
 @media (max-width: 767px), (max-height: 599px) { .site-nav--over-hero { position: relative; z-index: 1; } }
 .site-nav--over-hero { transition: background-color var(--motion-duration-base) var(--motion-easing-standard), border-color var(--motion-duration-base) var(--motion-easing-standard); }
 .has-nav-js .site-nav--over-hero:not(.is-solid) { background-color: transparent; border-bottom-color: transparent; }
+/* .site-nav--logo-in-hero (Home): the hero shows the big logo, so the small one steps aside until
+   you scroll, instead of two logos on screen at once. It keeps its space, so the links don't jump.
+   While hidden it's out of the Tab order too: you're already home. Without nav.js it stays. */
+.site-nav--logo-in-hero .site-nav__logo { transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility var(--motion-duration-base); }
+.has-nav-js .site-nav--logo-in-hero:not(.is-solid) .site-nav__logo { opacity: 0; visibility: hidden; }
 
 /* ---------- focus (shared) ---------- */
 .site-nav a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }

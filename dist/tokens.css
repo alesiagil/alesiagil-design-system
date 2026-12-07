@@ -59,6 +59,7 @@
   --layout-gutter-lg: 40px;
   --size-target: 44px;
   --size-pointer-glow: 24px;
+  --size-logo-hero: clamp(10rem, 40vw, 20rem);
   --size-glow-spread: 32%;
   --effect-grain-opacity: 0.07;
   --breakpoint-md: 768px;
@@ -79,6 +80,7 @@
   --color-accent: #ff3d9a;
   --color-accent-hover: #ff6fa8;
   --color-accent-soft: #ffa8cc;
+  --color-accent-subtle: #5c1a3c;
   --color-on-accent: #1c1719;
   --color-emphasis: #ffff00;
   --color-highlight-bg: transparent;
@@ -103,6 +105,7 @@
   --color-accent: #ff3d9a;
   --color-accent-hover: #ff6fa8;
   --color-accent-soft: #ffa8cc;
+  --color-accent-subtle: #ffdbea;
   --color-on-accent: #1c1719;
   --color-emphasis: #1c1719;
   --color-highlight-bg: #ffff00;

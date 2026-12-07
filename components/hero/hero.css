@@ -1,17 +1,22 @@
-/* Hero. Needs dist/tokens.css; hero.js moves the light. Demo: components/hero/index.html,
-   and with the nav on top: components/hero/example.html.
+/* Hero. Needs dist/tokens.css; hero.js moves the light. The big logo reuses the logo motion in
+   nav.css, which every page with a hero already links. Demo: components/hero/index.html,
+   and Home with the nav on top: components/hero/example.html.
 
-   Decisions behind it (directions/brand.html, directions/motion.html, and the hero comparison):
+   Two versions, from the hero comparison:
+   - Home: the big logo above your name, with room around it to play. The logo is the brand's
+     moment here; the Play prototype will build on it. Your name is the h1; the logo is decoration.
+   - About (.hero--portrait): your portrait in natural color, bleeding off the right edge and
+     fading into the dark, so the neon behind you becomes the hero's light. On phones it sits on
+     top, full width, and fades into the name below it.
+
+   Shared:
    - Always dark: put it on a .theme-dark container. It's the brand surface, like the nav.
-   - The portrait bleeds: in natural color, fitted to the hero's height, running off the right edge
-     and fading into the dark from the left, so the neon behind Alesia becomes the hero's light.
-     On phones it sits on top, full width, and fades into the name below it.
    - One plum light that follows the pointer, with a tight spread, in the hero only.
      On touch, without the script, and under reduced motion, it stays still.
    - Fine grain over the dark, so it doesn't look flat.
-   - Short: it gets people to the work fast.
-   - .hero--under-nav: the nav sits on the hero with no bar of its own (see nav.css,
-     .site-nav--over-hero). The hero runs up behind it by the nav's height, which nav.js measures. */
+   - No shortcut links: Work, About and Get in touch live in the nav, which sits on the hero
+     with no bar of its own (.hero--under-nav with nav.css .site-nav--over-hero).
+   - .hero--under-nav: the hero runs up behind the nav by the nav's height, which nav.js measures. */
 
 .hero {
   --hero-light-x: 75%;
@@ -54,11 +59,27 @@
 }
 .hero__lede { margin: 0 0 var(--space-3); max-width: var(--layout-measure); font-size: var(--font-size-400); line-height: var(--line-height-snug); }
 .hero__body { margin: 0; max-width: var(--layout-measure); color: var(--color-text-muted); line-height: var(--line-height-normal); }
-/* shortcuts under the text, e.g. "See the work" and "About me" */
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
-/* Text links here are cream, not pink: the plum light can sit right behind them, and pink on full
-   plum is 4.2:1. Cream stays 11.9:1. The underline marks them as links; hover keeps the pink mark. */
-.hero__actions .link { color: var(--color-text); }
+/* Anything clickable you add inside the hero: keep it cream, not pink. The plum light can sit
+   right behind it, and pink on full plum is 4.2:1; cream stays 11.9:1. */
+
+/* ---------- big logo (Home) ---------- */
+/* Same mark and motion as the nav logo: the circle swings into the A, the pill snaps into the G.
+   Pointer over it: the small echo. It's decoration (aria-hidden): the h1 below says the name. */
+.hero__logo { width: var(--size-logo-hero); margin-bottom: var(--space-7); }
+.hero__logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__logo .ink { fill: var(--color-text); }
+.hero__logo .pink { fill: var(--color-accent); }
+.hero__logo .dot-load, .hero__logo .dot-echo { transform-box: view-box; transform-origin: 57px 0; }              /* token-ok: the A's tip, in logo units */
+.hero__logo .pill-load, .hero__logo .pill-echo { transform-box: view-box; transform-origin: 122.43px 43.32px; } /* token-ok: the pill's left end, in logo units */
+.hero__logo .dot-load { animation: nav-swing-in var(--motion-duration-swing) var(--motion-easing-standard) both; } /* the full swing: it has room here */
+.hero__logo .pill-load { animation: nav-stretch var(--motion-duration-logo) var(--motion-easing-standard) both; animation-delay: calc(var(--motion-stagger) * 7); } /* token-ok: lands after the swing settles */
+@media (hover: hover) {
+  .hero__logo:hover .dot-echo { animation: nav-echo-dot calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+  .hero__logo:hover .pill-echo { animation: nav-echo-pill calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard) var(--motion-stagger); } /* token-ok: share of the logo duration */
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__logo * { animation: none !important; } /* token-ok: reduced motion must win over every rule */
+}
 
 /* if the photo fails, hero.js adds .is-missing: no fade, so the browser's description stays readable */
 .hero .hero__photo.is-missing { -webkit-mask-image: none; mask-image: none; }
@@ -90,7 +111,7 @@
     min-height: 34rem; /* token-ok: short hero, tall enough for the portrait to read */
     padding: var(--hero-top) max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))) var(--space-10);
   }
-  .hero__copy { max-width: 50%; } /* token-ok: the copy column beside the photo, kept off its faded edge */
+  .hero--portrait .hero__copy { max-width: 50%; } /* token-ok: the copy column beside the photo, kept off its faded edge */
   .hero__photo {
     position: absolute;
     z-index: -2;
@@ -108,7 +129,7 @@
 }
 
 @media (min-width: 1024px) {
-  .hero__copy { max-width: 55%; } /* token-ok: more room for the copy on wide screens */
+  .hero--portrait .hero__copy { max-width: 55%; } /* token-ok: more room for the copy on wide screens */
   .hero__photo { width: 32%; } /* token-ok: head and shoulders, not a close-up, on wide screens */
 }
 
@@ -138,4 +159,6 @@
 /* The system paints the background; the light and grain are dropped, the text keeps system colors. */
 @media (forced-colors: active) {
   .hero::after { display: none; }
+  .hero__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
+  .hero__logo .pink { fill: LinkText; }  /* token-ok: system color for forced-colors mode */
 }

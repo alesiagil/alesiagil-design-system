@@ -572,3 +572,35 @@ It never merges, never force pushes and never discards work.
     - `main` keeps its focus ring visible after "Skip to content".
     - A failed photo drops its fade, so its description stays readable.
     - The demo note moved inside the footer.
+
+### The logo takes the Home hero; the photo moves to About
+
+**What Alesia asked:** after seeing the bleed on the Home preview, she made four calls:
+- Save the portrait bleed for the About page.
+- Put the big logo above her name on Home, "not right side, so there's plenty of room to play."
+- Should the hero keep its own shortcut links, or leave them to the nav?
+- Clean up three inconsistencies:
+  - The pink highlighter was showing up on text buttons.
+  - The outline button had a different hover from everything else.
+  - "Back to the top" was underlined and had no arrow.
+
+**What I proposed, and she agreed to:**
+- **Two versions of one hero.** Home gets the big logo. About (`hero--portrait`) keeps the photo bleed. Everything else is shared: the light, the grain and the layout under the nav.
+- **No shortcut links in the hero.** The see-through nav already does what she pictured, with the links on the hero at the top and in the bar once you scroll. A second set would mean two copies of every link. Dropping them also removed the pink-on-plum contrast problem from the last review.
+- **One small logo or one big one, never both.** On Home, the nav logo steps aside while the big one is on screen and comes back with the bar. It keeps its space, so the links don't jump.
+- **Two hover behaviors, not three.** Buttons get the circle under the pointer. Text links get the highlighter mark.
+  - The outline button now has its own circle color: deep pink on dark (11:1 with cream text) and pale pink on light (14:1).
+  - "Back to the top" is now a standalone link: no underline, an arrow, and the same padded, rounded mark as "Read the case study →". Links inside sentences keep their underline, which WCAG 1.4.1 needs.
+
+**What changed:**
+- New tokens:
+  - `--color-accent-subtle`, the outline button's circle color, which adds two contrast checks
+  - `--size-logo-hero`, the big logo's width, from 10 to 20rem
+- `hero.css`:
+  - the `hero__logo`, which plays the nav's logo motion in full; pointer over it gives the echo
+  - `hero--portrait`
+- `nav.css`: `site-nav--logo-in-hero`.
+- `link.css`: `link--standalone`.
+- `button.css`: one circle rule for every button.
+
+**What broke:** the hero demo page didn't load `nav.css`, which holds the logo motion, so the logo would have sat still. The page now loads `nav.css` before `hero.css`. A shared logo component is worth pulling out when the Play prototype starts.
