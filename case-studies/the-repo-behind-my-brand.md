@@ -4,7 +4,7 @@
 
 Role: Lead UX/UI, directing and reviewing · Built by: Claude Code · Timeline: December 2026 · Repo: this one
 
-<!-- Draft 1. Quotes in this file are Alesia's own words from our interview. Lines marked [Alesia: …] need her. -->
+<!-- Draft 2. Quotes and first-person answers are Alesia's own words from our interview. -->
 
 ---
 
@@ -14,7 +14,7 @@ I put together a super quick mockup in Figma, showing the colors and style I wan
 
 Then I got feedback: the type didn't feel modern, and the palette wasn't cohesive. I was hesitant about my colors too, and I couldn't say why.
 
-[Alesia: one line on the moment you decided to fix it properly, rather than patch it.]
+Vibe coding was a fun exercise, but it doesn't work at scale, and the weaknesses and inconsistencies are hard to hide. It was best to create a structured repo, to make sure of a cohesive story and strong branding, even if it's simple.
 
 ## The audit put numbers on the feeling
 
@@ -73,10 +73,12 @@ Some moments where my eye changed the outcome:
 
 - **The logo gaps.** The first build drew the gaps as black outlines, uneven in thickness. I asked for real gaps instead, and for the G's half-circle to merge with the pill into a single pink shape.
 - **The logo in motion.** I didn't like the shapes starting with their holes already cut. Now the A and G start solid, and the pink parts cut into them as they arrive. I also asked for the pill to stretch in and snap into the G like glue.
+- **Keeping my logo.** Claude leaned toward a new wordmark, for practical reasons: it scales to any size and is simple to animate. Its notes also implied my mark read as "tech startup". I asked about it, and Claude agreed it was a weak argument against a mark people already know. I kept my logo and we refined it.
+- **The swing.** For the logo on page load, Claude recommended the quick pop and suggested keeping the swinging circle for Play. I chose the swing anyway. Now the logo and the toy are the same idea.
 - **Links.** My idea: on hover, a pink highlighter mark instead of a lighter shade, so links and the yellow highlighter feel like one family.
 - **The focus ring.** I asked whether pink would work in both modes. We kept the yellow, because pink already means "click here".
 
-[Alesia: one more moment, if you have one, where you overruled a recommendation.]
+Most of the time I didn't overrule a recommendation outright. I tweaked it, and the tweak is usually where it became mine.
 
 ## Where the system caught what we'd both missed
 
