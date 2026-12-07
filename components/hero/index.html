@@ -81,11 +81,11 @@
       <div class="framed">
         <section class="hero theme-dark" aria-label="Hero with a missing photo">
       <div class="hero__copy">
-        <h3 class="hero__title">Alesia Gil</h3>
+        <h3 class="hero__title">Alesia Gil <span class="muted">(photo missing)</span></h3>
         <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
         <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
       </div>
-      <figure class="hero__photo"><img src="../../assets/missing-on-purpose.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" fetchpriority="high" /></figure>
+      <figure class="hero__photo"><img src="../../assets/missing-on-purpose.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" /></figure>
     </section>
       </div>
     </section>
@@ -112,6 +112,7 @@
       <ul class="notes">
         <li><strong>Always dark:</strong> keep <code>theme-dark</code> on the hero, even on a light page.</li>
         <li><strong>The name is the page's <code>h1</code></strong> on Home and About. (On this demo page it's an <code>h2</code>, because the page already has one.)</li>
+        <li><strong>Labeling:</strong> on Home and About, give the hero <code>aria-labelledby</code> pointing at its <code>h1</code>, or no label at all. Don't copy the demo's "Hero example".</li>
         <li><strong>Only once per page,</strong> at the top. The light belongs to the hero, not to reading areas.</li>
         <li><strong>Files:</strong> link <code>components/hero/hero.css</code>, and add <code>components/hero/hero.js</code> once per page for the moving light.</li>
       </ul>

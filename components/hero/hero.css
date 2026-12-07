@@ -33,7 +33,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: var(--effect-grain-opacity);
+  opacity: var(--effect-grain-opacity, 0); /* if the tokens file is missing or stale: no grain, not a grey hero */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* token-ok: the grain texture itself */
 }
 
@@ -54,6 +54,8 @@
 /* The panel behind the photo shows while it loads; if it fails, the alt text sits on it. */
 .hero__photo {
   margin: 0;
+  aspect-ratio: 4 / 5; /* token-ok: the frame holds the 4:5 shape even if the photo fails */
+  overflow: hidden;
   max-width: 28rem; /* token-ok: keeps the 4:5 portrait from filling a phone screen on its own */
   border-radius: var(--radius-md);
   background: radial-gradient(circle at 50% 30%, var(--color-glow), var(--color-surface) 70%); /* token-ok: glow stop positions */
@@ -63,8 +65,7 @@
 .hero__photo img {
   display: block;
   width: 100%;
-  height: auto; /* the width/height attributes reserve space; this keeps the 4:5 crop in charge */
-  aspect-ratio: 4 / 5; /* token-ok: portrait crop decided in the brand study */
+  height: 100%; /* fills the 4:5 frame; the width/height attributes no longer decide the shape */
   object-fit: cover;
   object-position: 50% 80%; /* token-ok: keeps the face in frame when cropped */
   border-radius: var(--radius-md);

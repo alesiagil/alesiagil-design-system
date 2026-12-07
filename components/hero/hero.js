@@ -2,22 +2,26 @@
 // Include once per page, with `defer`. Without it, the light sits still, top right.
 // It only moves for a real mouse or trackpad, and never under reduced motion: then it stays put.
 (() => {
-  const EASE = 0.06;          // share of the remaining distance covered each frame: a slow, soft follow
+  const EASE = 0.06;          // share of the remaining distance covered per 60th of a second: a slow, soft follow
   const HOME = { x: 75, y: 40 }; // where the light rests, in % of the hero
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   document.querySelectorAll('.hero').forEach(hero => {
-    let target = { ...HOME }, pos = { ...HOME }, raf = 0;
+    let target = { ...HOME }, pos = { ...HOME }, raf = 0, last = 0;
     const paint = () => {
       hero.style.setProperty('--hero-light-x', pos.x.toFixed(2) + '%');
       hero.style.setProperty('--hero-light-y', pos.y.toFixed(2) + '%');
     };
-    const tick = () => {
-      pos.x += (target.x - pos.x) * EASE;
-      pos.y += (target.y - pos.y) * EASE;
+    // time-based, so the light moves at the same calm pace on 60Hz and 120Hz screens
+    const tick = now => {
+      const frames = last ? Math.min((now - last) / (1000 / 60), 4) : 1;
+      last = now;
+      const k = 1 - Math.pow(1 - EASE, frames);
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
       paint();
-      raf = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.05 ? requestAnimationFrame(tick) : 0;
+      raf = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.05 ? requestAnimationFrame(tick) : (last = 0);
     };
     const aim = (x, y) => {
       target = { x, y };

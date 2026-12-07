@@ -521,3 +521,14 @@ It never merges, never force pushes and never discards work.
 - Text first and portrait below on phones; side by side from 768px.
 
 **What broke.** The first look was grey all over. The browser had kept an old copy of the tokens file, which didn't have the new grain token yet, so the grain drew at full strength. A fresh reload fixed it. It's the same cache trap as the button circle in Phase 5b.
+
+**Reviews.**
+- **design-review:** ready to merge, with 3 Minor notes.
+- **a11y-reviewer:** passes AA, with 3 Minor notes. Contrast holds even at the light's brightest point with the grain on top: the lowest is 5.5:1, for the muted line.
+
+**Fixes:**
+- **A safety net for the grain:** if the tokens file is ever missing or stale, there's no grain, instead of a grey hero.
+- **The photo frame holds the 4:5 shape itself,** so if the photo fails, the panel keeps its size in every browser, not just Chrome.
+- **A labeling note** for Home and About: point the hero's label at the `h1`, or leave it unlabeled.
+- **The demo's second hero** reads "Alesia Gil (photo missing)", so the two headings can be told apart.
+- **The light moves at the same calm pace** on 60Hz and 120Hz screens. Before, it settled twice as fast on fast screens.
