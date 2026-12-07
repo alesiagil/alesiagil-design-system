@@ -4,8 +4,10 @@
    - A wide feature, not a grid tile: Home shows two of these, one after the other (IA Option 4).
      Stacked on phones and tablets; image and text side by side from 1024px.
    - One link per card. The live site's card had three links to the same page (three Tab stops).
-     Here the title is the only link, and it stretches over the whole card, so the card is one
-     click target and one Tab stop, and a screen reader hears the title as the link's name.
+     Here the title is the only link: one Tab stop, and a screen reader hears the title as its name.
+   - The whole card is clickable, and its text can still be selected. work-card.js opens the title
+     link when you click anywhere on the card, unless you were selecting text (the "redundant click"
+     pattern from Inclusive Components). Without the script, the title link works on its own.
    - Hover: the border turns pink, the image eases in by 3% over 400ms, and "Read the case study"
      gets the pink highlighter mark, the same one text links use. Pink means you can click it.
    - The image is decorative (alt=""): everything it shows is said in the text. So while it loads,
@@ -64,25 +66,33 @@
 }
 
 /* ---------- the one link ---------- */
-/* The title link's ::after covers the whole card, so a click anywhere opens the case study.
-   The focus ring is drawn on that ::after, so it rings the whole card. */
+/* Keyboard focus rings the whole card. Browsers that can't do that (no :has) ring the title. */
 .work-card__link { color: inherit; text-decoration: none; }
-.work-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); }
-.work-card__link:focus-visible { outline: none; }
-.work-card__link:focus-visible::after { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.work-card__link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+@supports selector(:has(a)) {
+  .work-card__link:focus-visible { outline: none; }
+  .work-card:has(.work-card__link:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+}
+/* work-card.js marks the page once the whole card is clickable */
+.has-card-click .work-card:has(.work-card__link) { cursor: pointer; }
 
 /* ---------- hover and press ---------- */
-/* Only on devices that really hover: on touch, a tap would leave the card stuck in its hover look. */
+/* The whole-card looks only show when work-card.js is running (.has-card-click), so the card
+   never looks clickable where it isn't. Without the script, only the title reacts.
+   Hover only on devices that really hover: on touch, a tap would leave the hover look stuck. */
 @media (hover: hover) {
-  .work-card:has(.work-card__link):hover { border-color: var(--color-accent); }
-  .work-card:has(.work-card__link):hover .work-card__media img { transform: scale(var(--motion-scale-lift)); }
-  .work-card:has(.work-card__link):hover .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+  .has-card-click .work-card:has(.work-card__link):hover { border-color: var(--color-accent); }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__media img { transform: scale(var(--motion-scale-lift)); }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+  .work-card__link:hover { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-1); }
 }
-.work-card:has(.work-card__link):active { border-color: var(--color-accent-hover); }
-.work-card:has(.work-card__link):active .work-card__cta { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
+.has-card-click .work-card:has(.work-card__link):active { border-color: var(--color-accent-hover); }
+.has-card-click .work-card:has(.work-card__link):active .work-card__cta { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 
-/* Keyboard focus gets the same pink mark as hover, so "this opens" isn't a mouse-only signal. */
+/* Keyboard focus: the pink mark on "Read the case study", as on hover, and an underline on the
+   title, so the cue stays next to the focused link even when the card is taller than the screen. */
 .work-card:has(.work-card__link:focus-visible) .work-card__cta { background-size: 100% 100%; color: var(--color-on-accent); }
+.work-card__link:focus-visible { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: var(--space-1); } /* token-ok: 2px focus underline, matching the nav's current-page mark */
 
 /* Hidden words inside the title link: the link is named "MatchX, read the case study", so a
    voice-control user can say what they see ("click Read the case study"). */
@@ -108,13 +118,13 @@
 /* The border and the mark still change on hover, at once. The image doesn't move. */
 @media (prefers-reduced-motion: reduce) {
   .work-card, .work-card__media img, .work-card__cta { transition: none; }
-  .work-card:has(.work-card__link):hover .work-card__media img { transform: none; }
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__media img { transform: none; }
 }
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {
   .work-card { border-color: CanvasText; } /* token-ok: system color for forced-colors mode */
-  .work-card:has(.work-card__link):hover { border-color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .has-card-click .work-card:has(.work-card__link):hover { border-color: LinkText; } /* token-ok: system color for forced-colors mode */
   .work-card__cta { background-image: none; color: LinkText; } /* token-ok: system color for forced-colors mode */
-  .work-card:has(.work-card__link):hover .work-card__cta { color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .has-card-click .work-card:has(.work-card__link):hover .work-card__cta { color: LinkText; } /* token-ok: system color for forced-colors mode */
 }

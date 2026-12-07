@@ -53,7 +53,7 @@
   <header class="wrap">
     <p class="eyebrow">alesiagil design system · component</p>
     <h1>Work card</h1>
-    <p class="muted">A wide feature for a case study. Home shows two, one after the other: a choice, not a grid with gaps. The whole card is one link.</p>
+    <p class="muted">A wide feature for a case study. Home shows two, one after the other: a choice, not a grid with gaps. The title is the link, and a click anywhere on the card opens it.</p>
     <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/" aria-current="page">Work card</a></li></ul></nav>
   </header>
   <main id="main" tabindex="-1">
@@ -61,7 +61,8 @@
       <h2 id="try-h">Try it</h2>
       <ul class="notes">
         <li><strong>Hover a card:</strong> the border turns pink, the image eases in a little, and "Read the case study" gets the pink highlighter mark.</li>
-        <li><strong>Click anywhere on it:</strong> the whole card opens the case study.</li>
+        <li><strong>Click anywhere on it:</strong> the whole card opens the case study. Cmd-click opens a new tab.</li>
+        <li><strong>Select some text in it</strong> by dragging, double-clicking a word or triple-clicking a line: it selects, so you can copy it, and nothing opens.</li>
         <li><strong>Tab to it:</strong> one stop per card, with one ring around the whole card.</li>
         <li><strong>Make the window narrow:</strong> below 1024px the image sits on top of the text.</li>
       </ul>
@@ -161,6 +162,7 @@
             <tr><th scope="row">Active (pressed)</th><td>Border and mark turn the deeper pink</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. A case study that can't be opened is a "Coming soon" card: no link, no hover, nothing to Tab to.</td></tr>
             <tr><th scope="row">Loading, or image failed</th><td>A calm panel with the glow shows instead of the image. The image is decorative (<code>alt=""</code>), so nothing is lost.</td></tr>
+            <tr><th scope="row">Selecting text</th><td>Works anywhere on the card. A click that ends a selection doesn't open anything.</td></tr>
             <tr><th scope="row">Responsive</th><td>Stacked below 1024px; image and text side by side above. <code>work-card--reverse</code> flips the second one.</td></tr>
             <tr><th scope="row">Reduced motion</th><td>Border and mark change at once; the image doesn't move</td></tr>
           </tbody>
@@ -170,7 +172,8 @@
     <section class="wrap" aria-labelledby="use-h">
       <h2 id="use-h">Use it</h2>
       <ul class="notes">
-        <li><strong>The title is the only link.</strong> Don't add another link or button inside the card: the stretched title link covers the whole card, so anything else inside it couldn't be clicked.</li>
+        <li><strong>The title is the only link.</strong> Add <code>components/work-card/work-card.js</code> once per page to make the rest of the card clickable too. Text stays selectable, and without the script the title still works.</li>
+        <li><strong>Avoid other links inside a card.</strong> They would work, but a card with two destinations is confusing.</li>
         <li><strong>Keep the image decorative</strong> (<code>alt=""</code>) and say what matters in the text.</li>
         <li><strong>"Read the case study →"</strong> is a visual cue, hidden from screen readers. The same words are inside the title link as hidden text (<code>work-card__hint</code>), so the link is named "MatchX, read the case study" and voice control can find it by what's on screen.</li>
         <li><strong>Heading level</strong> follows the page: <code>h3</code> under a "Work" <code>h2</code> on Home.</li>
@@ -189,5 +192,6 @@
   </main>
   <footer class="wrap">Work card component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
   <script src="../button/button.js" defer></script>
+  <script src="work-card.js" defer></script>
 </body>
 </html>

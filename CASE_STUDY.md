@@ -462,3 +462,41 @@ It never merges, never force pushes and never discards work.
 **First run.** On the work card merge (#11): main matched GitHub, there were no open PRs to update, the local branch was removed, and the case study entry was in place.
 
 **Why it matters.** The first three guardrails check the *work*. This one checks the *process*. It's the kind of rule a team writes down after the second time something trips them up.
+
+## Phase 5c, follow-up: work card text you can select
+
+**What I asked for.** The whole card was one link, so I couldn't select and copy its text, and I found that annoying. I asked for the more conventional approach.
+
+**What Claude proposed.** The "redundant click" pattern from Heydon Pickering's *Inclusive Components* (the "Cards" chapter):
+- **The title stays the only real link,** so keyboard and screen-reader users still get one stop with a clear name.
+- **A small script** passes a click anywhere else on the card to that link, unless you were selecting text. Cmd-click and middle-click open a new tab, as on a normal link.
+- **Without the script,** the title link still works.
+
+**What changed.**
+- The invisible layer that covered the card is gone, so the text is normal text again.
+- [`work-card.js`](components/work-card/work-card.js) adds the card click.
+- Keyboard focus still rings the whole card. Browsers too old for that ring the title instead.
+
+**Checked in the browser.**
+- A click on the image opened the case study.
+- Dragging across the summary selected the text and opened nothing.
+- Tab still lands once per card, with the ring around all of it.
+
+**Reviews.**
+- **design-review:** ready to merge.
+- **a11y-reviewer:** passes AA, with 2 Major problems that my own browser test had missed, because I only tested dragging.
+
+**Fixes:**
+1. **Double-clicking a word opened the case study** instead of selecting it. The first click of a double-click looks like a normal click. Now a single click on text waits a quarter of a second to see whether a second click follows. Clicks on the image or empty space still open at once.
+2. **Without the script, the card still looked clickable everywhere,** but only the title worked. The whole-card hover and press looks now show only once the script is running. Without it, the title underlines on hover, like a plain link.
+3. **Smaller fixes:**
+   - Shift- and Alt-clicks are left to the title, like a real link.
+   - Clicks on any of the card's own controls are skipped.
+   - Middle-click no longer also starts auto-scroll on Windows.
+   - The title underlines on keyboard focus, so the cue stays next to the link when the card is taller than the screen.
+   - The demo intro is corrected.
+
+**What broke while fixing it.** Widening "skip the card's own controls" first matched the page's `<main>` (it has a `tabindex`, for the skip link), so no click opened anything. The check now only looks inside the card. Re-tested:
+- double-click selects
+- a single click on text opens
+- a click on the image opens
