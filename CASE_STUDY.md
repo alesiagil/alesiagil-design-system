@@ -132,7 +132,7 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 2. *Replaying the Phase 3 mistake.* As a test, putting `#ff1493` back made the hook fail with the same 4.39:1 that ruled it out in Phase 3. Now the system remembers that decision, not just the people who made it.
 
 
-## Phase 4a+: Brand and logo study (in progress)
+## Phase 4a+: Brand and logo study
 
 **What I asked for.**
 1. Is a gradient in the hero overkill? My landing page isn't bad, but I'm not sure it's current or top-notch.
@@ -232,3 +232,118 @@ The G is now a rounded square with one pink pill. The page also adds:
   - **The circle** becomes a ball on a string that you punch as many times in a row as you can.
   - **The pill** might slide out of the G and stretch into a snake.
 - **The second case study** is this repo: how I went from a vibe-coded site to a structured one, with rules, skills and checkpoints. It's also where I put into words, for the first time, how I work with Claude Code as a designer.
+
+**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
+
+## Phase 4b: Motion study
+
+**What I asked for.** Motion that feels precise, playful and satisfying. The logo in motion. The hero light following the cursor, with a tighter spread so it's noticeable.
+
+**What changed.** [`directions/motion.html`](directions/motion.html):
+- **Four motion rules:**
+  - fast in, soft landing
+  - one thing at a time
+  - play is earned
+  - focus never animates
+- **Timing and curves:** the existing tokens raced side by side, plus a proposed "playful" overshoot curve.
+- **The logo in motion:**
+  - Assemble, on the first visit.
+  - Pop, on every load.
+  - Swing: the circle on a string, a teaser for the Play toy.
+  - Peek: the pill slides out of the G on hover or focus.
+
+  Because the gaps are real cut-outs, the empty holes show while the pink parts move into place.
+- **The highlighter drawn in:** sweep, word by word, or no motion.
+- **Small interactions:** button, disabled button, link and work card.
+- **A work card growing into its case study,** using the browser's view transitions, with focus moved to the new heading.
+- **The plum light following the pointer,** with a delay. It has tight and wide spreads, and stays still on touch screens.
+
+**How reduced motion works.** One switch, `--m`, multiplies every duration and delay. It's 1 normally and 0 when someone's device asks for reduced motion, so every change still happens, instantly. A checkbox on the page lets me preview that view.
+
+### Round 2: my feedback on the first motion pass
+
+**What I said.**
+- The highlighter wasn't playing at all.
+- Both pink shapes should move, but differently. The pill should come in stretched out, stick to the G like glue, and bounce into shape from the right. I wanted to see each of the three circle motions with that pill, to judge which pair works best.
+- I didn't like the A and G being cut out before the pink arrived. They should start whole and solid, and the pink should cut into them as it comes in.
+- The logo plays on every load. Should hover do something too?
+- Button hover: use the circle-and-highlighter idea. A light pink or cream circle sits under the pointer, exactly where the pointer is.
+- Borders that brighten on hover should turn pink, not cream.
+- The light follows the pointer, tight. Is that for the whole site?
+- I like the playful curve, maybe slower.
+
+**What broke, and the fix.**
+- **The highlighter.** Replay took the mark away *with* its transition and then added it straight back. The mark started to un-draw and reversed before it ever drew, so nothing seemed to happen. Word by word also left the browser's default yellow `<mark>` behind every word, so it showed up fully drawn. Now the reset happens with transitions off, the default `<mark>` style is cleared, and the sweep takes 600ms so it reads as a pen stroke. I checked by measuring the mark's fill over time: 0% → 49% → 79% → 100%.
+
+**What changed.**
+- **Each logo builds its own masks.** The holes inside those masks share their classes with the pink parts, so one animation moves the pink part and its hole together. The ink starts whole, and the pink cuts into it as it arrives.
+- **The pill (in all three versions):** it comes in from the right stretched to 1.5× and thinned, its left end lands on the G and stays, and it snaps back past its shape and settles.
+- **Three circles to compare:**
+  - **Drop:** falls through the A.
+  - **Pop:** grows from its own spot.
+  - **Swing:** let go from the side, on a string tied to the A's tip.
+- **Hover is a small echo, not a full replay.** A replay would make the logo vanish on every hover. Instead, the circle bobs and the pill stretches and snaps back.
+- **The button circle:** a soft circle placed exactly under the pointer, in light pink or cream to compare. It only appears with a real pointer; touch and keyboard get the plain color change.
+- **Hover borders are pink** on cards, chips and buttons, because pink already means "you can click this".
+- **The light:** decided as following the pointer, tight, in the hero only. Behind reading text it would compete with the words, and on the light case-study pages it would look like a stain.
+- **Playful at 600ms** added to the race, next to the 400ms version.
+
+**Still open:** which circle; light pink or cream; playful at 400 or 600ms; highlighter style.
+
+### Round 3: decisions
+
+**Decided.**
+- **Logo:** Swing + stretch, on every page load, with the small echo on hover. The swinging circle carries on into Play as the punching toy.
+- **Highlighter:** Sweep.
+- **Playful curve:** 400ms. I had asked for slower, but after racing the two I kept 400ms.
+
+**Changed.**
+- **The button circle has a crisp edge.** I preferred a solid edge to a soft glow, so the radius is now 24px.
+- **Circle color: three to compare.**
+  - The first light pink was too faint: only 1.27:1 against the button.
+  - Cream would read as a hole on light pages.
+  - So I added a lighter pink at 1.84:1 against the button. Text on it is 9.9:1.
+  - Yellow is there to compare, but flagged: it breaks the rule that pink means click and yellow means emphasis, and it's the focus-ring color.
+
+**Still open:** the circle color.
+
+### Round 4: button color, and an idea for links
+
+**Decided.** The button's pointer circle is the lighter pink (`#ffa8cc`) with a crisp edge. I loved the yellow ("very retro"), but it would have broken the color rule and been confused with the focus ring.
+
+**My idea.** What if links got a pink highlighter mark on hover, instead of just turning a lighter pink? Added to the study next to the current link. The mark draws in over 200ms. The text turns dark on the pink (5.4:1), and the underline stays. It's shown on a dark page and on a light case-study page.
+
+**Still open:** link hover, current or pink highlighter.
+
+### Round 5: the focus ring
+
+**What I said.** I saw the yellow focus ring for the first time. It felt thick. Should it be thinner? Should it be pink, so one color works on dark and light? I love the yellow, though.
+
+**What changed.** `--focus-ring-width` went from 3px to 2px in `tokens.json`. That's the minimum our accessibility checklist allows, so it can't go thinner. Every page that uses the token picked it up automatically: that's what tokens are for.
+
+**Why it stays yellow, not pink.**
+- The ring already changes per mode. It's yellow on dark (16.5:1) and near-black on light (16.1:1), so it already works on both.
+- Pink on the light paper is exactly 3.00:1, right on the line.
+- More importantly, pink already means "this is a link". A pink ring would make "you are here" look like "click here".
+
+### Round 6: links, and the tokens move in
+
+**Decided.** Links in running text get the pink highlighter on hover.
+
+**What changed.** The values I chose moved from the study page into `tokens.json`:
+- **Motion:** `--motion-easing-playful`, `--motion-duration-draw`, `--motion-duration-logo`, `--motion-duration-swing`, `--motion-stagger`, `--motion-scale-press`.
+- **Color:** `--color-accent-soft`, a new pink 200, and `--color-glow`, which is dark mode only.
+- **Size:** `--size-pointer-glow`.
+
+The study page now uses the real tokens, so it shows the system as it will ship. A new contrast pair checks dark text on the soft pink: 9.9:1.
+
+**What broke.** After the rebuild, the button circle disappeared in the browser. The local server had served an old, cached `tokens.css` that didn't have the new size token yet, so the circle's style didn't work. A hard reload fixed it. It's worth knowing: a missing token fails silently in CSS.
+
+### Reviews
+
+- **design-review:** ready to merge, with 4 Minor notes for the component phase.
+- **a11y-reviewer:** passes AA, with 2 Major issues:
+  1. **The work card never actually hid** when the case study opened. Its own `display: grid` overrode the `hidden` attribute, so keyboard users could still reach a leftover button, and the "card grows into the page" transition was probably being cancelled. It's a classic CSS trap. My earlier browser check had only confirmed where focus went, not that the card disappeared.
+  2. **The timing race hid its visible labels from screen readers.**
+
+  Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.
