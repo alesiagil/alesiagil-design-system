@@ -33,7 +33,9 @@
       --study-media-ratio: 16 / 9;
       --study-hero-min: 360px;
       --study-photo-ratio: 4 / 5;
-      --study-pill-peek: 12px;         /* how far the pill slides out of the G on hover, in logo units */
+      --study-duration-playful-slow: 600ms;  /* the playful curve, slowed down, for comparison */
+      --study-duration-draw: 600ms;    /* the highlighter sweep: slow enough to read as a pen stroke */
+      --study-btn-glow: 40px;          /* radius of the circle that follows the pointer on a button */
     }
     html.rm { --m: 0; }
     @media (prefers-reduced-motion: reduce) { :root { --m: 0; } }
@@ -72,12 +74,12 @@
     .chips label { position: relative; }
     .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
     .chip { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: var(--font-size-100); transition: background-color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard), border-color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
-    .chips label:hover .chip { border-color: var(--color-text); }
+    .chips label:hover .chip { border-color: var(--color-accent); }
     .chips input:checked + .chip { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
     .chips input:focus-visible + .chip { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
     .chips input:active + .chip { transform: scale(var(--study-press)); }
     .btn-ghost { font: inherit; font-size: var(--font-size-100); min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; }
-    .btn-ghost:hover { border-color: var(--color-text); }
+    .btn-ghost:hover { border-color: var(--color-accent); }
     .btn-ghost:active { transform: scale(var(--study-press)); }
     .rm-switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); cursor: pointer; }
     .rm-switch input { width: var(--space-5); height: var(--space-5); accent-color: var(--color-accent); margin: 0; }
@@ -112,27 +114,46 @@
     .logo-card h3 { margin-top: var(--space-5); }
     .logo-card .btn-ghost { margin-top: var(--space-3); }
 
-    /* 1. Assemble: the ink rises in, the circle drops into the A, the pill slides into the G. */
-    .play-assemble .p-tri, .play-assemble .p-sq { animation: rise calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-emphasized) both; }
-    .play-assemble .p-sq { animation-delay: calc(var(--study-stagger) * var(--m)); }
-    .play-assemble .p-dot { animation: drop calc(var(--study-duration-logo) * 0.65 * var(--m)) var(--motion-easing-standard) both; animation-delay: calc(var(--study-stagger) * 4 * var(--m)); } /* token-ok: share of the logo duration */
-    .play-assemble .p-pill { animation: slide-in calc(var(--motion-duration-slow) * var(--m)) var(--study-easing-playful) both; animation-delay: calc(var(--study-stagger) * 7 * var(--m)); } /* token-ok: stagger multiple */
-    @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } } /* token-ok: keyframe distances are in logo units */
-    @keyframes drop { 0% { transform: translateY(-120px); opacity: 0; } 15% { opacity: 1; } 60% { transform: translateY(5px); } 80% { transform: translateY(-3px); } 100% { transform: none; opacity: 1; } } /* token-ok: logo units */
-    @keyframes slide-in { from { transform: translateX(70px); opacity: 0; } to { transform: none; opacity: 1; } } /* token-ok: logo units */
+    /* The ink starts as two whole, solid shapes. Each logo carries its own masks, and the cut-outs
+       inside them have the same classes as the pink parts (p-dot, p-pill), so every animation below
+       moves the hole together with its pink part: the pink cuts into the ink as it arrives. */
+    .p-dot { transform-box: view-box; transform-origin: 57px 0; } /* token-ok: the A's tip, in logo units */
+    .p-pill { transform-box: view-box; transform-origin: 122.43px 43.32px; } /* token-ok: the pill's left end, where it glues to the G */
 
-    /* 2. Pop: the ink is there; the two pink parts pop in with a small overshoot. */
-    .play-pop .p-dot, .play-pop .p-pill { transform-box: fill-box; transform-origin: center; animation: pop calc(var(--motion-duration-slow) * var(--m)) var(--study-easing-playful) both; }
-    .play-pop .p-pill { animation-delay: calc(var(--study-stagger) * 2 * var(--m)); }
+    /* The pill, in every version: it arrives from the right stretched out like taffy, its left end
+       sticks to the G, and the rest snaps back into shape with a bounce. */
+    .play-drop .p-pill, .play-pop .p-pill, .play-swing .p-pill { animation: stretch calc(var(--study-duration-logo) * 0.8 * var(--m)) var(--motion-easing-standard) both; animation-delay: calc(var(--study-stagger) * 5 * var(--m)); } /* token-ok: share of the logo duration */
+    @keyframes stretch {
+      0%   { transform: translateX(110px) scaleX(0.3); opacity: 0; }  /* token-ok: logo units */
+      12%  { opacity: 1; }
+      45%  { transform: translateX(0) scaleX(1.5) scaleY(0.82); }      /* left end glued, still stretched */
+      64%  { transform: scaleX(0.9) scaleY(1.08); }                    /* snaps back past its shape */
+      82%  { transform: scaleX(1.04) scaleY(0.97); }
+      100% { transform: none; opacity: 1; }
+    }
+
+    /* Circle 1, Drop: falls into the A from above, cutting through it, with a small bounce. */
+    .play-drop .p-dot { animation: drop calc(var(--study-duration-logo) * 0.65 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the logo duration */
+    @keyframes drop { 0% { transform: translateY(-130px); opacity: 0; } 15% { opacity: 1; } 60% { transform: translateY(6px); } 80% { transform: translateY(-3px); } 100% { transform: none; opacity: 1; } } /* token-ok: logo units */
+
+    /* Circle 2, Pop: grows from its own center with the playful overshoot. */
+    .play-pop .p-dot { transform-box: fill-box; transform-origin: center; animation: pop calc(var(--motion-duration-slow) * var(--m)) var(--study-easing-playful) both; }
     @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 
-    /* 3. Swing: the circle hangs from the A's tip on a string and swings, then settles. The Play teaser. */
-    .p-dot { transform-box: view-box; transform-origin: 57px 0; } /* token-ok: the A's tip, in logo units */
-    .play-swing .p-dot { animation: swing calc(var(--study-duration-swing) * var(--m)) var(--motion-easing-standard) both; }
-    @keyframes swing { 0% { transform: rotate(0); } 12% { transform: rotate(26deg); } 32% { transform: rotate(-17deg); } 52% { transform: rotate(9deg); } 72% { transform: rotate(-4deg); } 88% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } } /* token-ok: swing angles */
+    /* Circle 3, Swing: released from the side on a string tied to the A's tip; swings in and settles. */
+    .play-swing .p-dot { animation: swing-in calc(var(--study-duration-swing) * 0.75 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the swing duration */
+    @keyframes swing-in { 0% { transform: rotate(-80deg); opacity: 0; } 8% { opacity: 1; } 34% { transform: rotate(22deg); } 54% { transform: rotate(-10deg); } 72% { transform: rotate(4deg); } 87% { transform: rotate(-1.5deg); } 100% { transform: none; opacity: 1; } } /* token-ok: swing angles */
 
-    /* 4. Peek (nav hover and focus): the pill slides out of the G a little, then back. */
-    .p-pill { transition: transform calc(var(--motion-duration-base) * var(--m)) var(--study-easing-playful); }
+    /* Hover on the nav logo: a small echo of the load. The circle bobs, the pill stretches and snaps back. */
+    @media (hover: hover) {
+      .nav-logo:hover .p-dot { animation: echo-dot calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+      .nav-logo:hover .p-pill { animation: echo-pill calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--study-stagger) * var(--m)); } /* token-ok: share of the logo duration */
+    }
+    .nav-logo:focus-visible .p-dot { animation: echo-dot calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+    .nav-logo:focus-visible .p-pill { animation: echo-pill calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--study-stagger) * var(--m)); } /* token-ok: share of the logo duration */
+    @keyframes echo-dot { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 80% { transform: translateY(-1px); } } /* token-ok: logo units */
+    @keyframes echo-pill { 0%, 100% { transform: none; } 35% { transform: scaleX(1.22) scaleY(0.9); } 62% { transform: scaleX(0.95) scaleY(1.04); } 82% { transform: scaleX(1.02); } }
+
     .nav-demo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-border-subtle); }
     .nav-logo { display: inline-flex; align-items: center; min-height: var(--size-target); border-radius: var(--radius-sm); }
     .nav-logo .logo { width: auto; height: var(--study-mark-nav); margin: 0; }
@@ -142,7 +163,9 @@
     /* ---------- highlighter ---------- */
     .hl-panel { background: var(--color-bg); color: var(--color-text); border-radius: var(--radius-md); padding: var(--space-7); }
     .hl-panel p { font-size: var(--font-size-400); font-weight: var(--font-weight-light); max-width: var(--layout-measure); margin: 0; }
-    .draw { background-color: transparent; color: var(--color-highlight-text); background-image: linear-gradient(var(--color-highlight-bg), var(--color-highlight-bg)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-emphasized); transition-delay: calc(var(--i, 0) * var(--study-stagger) * var(--m)); }
+    mark { background: none; color: inherit; }
+    .draw { background-color: transparent; color: var(--color-highlight-text); background-image: linear-gradient(var(--color-highlight-bg), var(--color-highlight-bg)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--study-duration-draw) * var(--m)) var(--motion-easing-standard); transition-delay: calc(var(--i, 0) * var(--study-stagger) * var(--m)); }
+    .words .draw { transition-duration: calc(var(--motion-duration-base) * var(--m)); }
     .draw.on { background-size: 100% 100%; }
     .draw.instant { transition: none; }
 
@@ -151,10 +174,19 @@
     .btn:hover { background: var(--color-accent-hover); }
     .btn:active { transform: scale(var(--study-press)); }
     .btn[aria-disabled="true"] { background: var(--color-disabled-bg); color: var(--color-disabled-text); cursor: not-allowed; transform: none; }
+    /* Pointer circle: a soft circle sits exactly under the pointer while it's over the button.
+       Only where there's a real pointer; touch and keyboard get the plain color shift. */
+    .btn.glow { position: relative; isolation: isolate; overflow: hidden; --glow-c: var(--color-accent-hover); }
+    .btn.glow.cream { --glow-c: var(--color-text); }
+    .btn.glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(circle var(--study-btn-glow) at var(--bx, 50%) var(--by, 50%), var(--glow-c) 65%, transparent); transition: opacity calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.glow:hover { background: var(--color-accent); }
+      .btn.glow:hover::before { opacity: 1; }
+    }
     .micro a { transition: text-decoration-thickness calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard), color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
     .micro a:hover { text-decoration-thickness: var(--study-underline-hover); }
     .mini-card { display: block; text-decoration: none; color: var(--color-text); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); transition: border-color calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard); }
-    .mini-card:hover { color: var(--color-text); border-color: var(--color-text); }
+    .mini-card:hover { color: var(--color-text); border-color: var(--color-accent); }
     .mini-card .media { aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--study-glow), var(--color-bg) 75%); transition: transform calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-standard); }
     .mini-card:hover .media { transform: scale(var(--study-lift)); }
     .mini-card .body { padding: var(--space-4); font-size: var(--font-size-100); }
@@ -164,7 +196,7 @@
     /* ---------- card to case study ---------- */
     .vt-stage { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); min-height: var(--study-hero-min); }
     .vt-card { display: grid; gap: var(--space-3); max-width: 22rem; width: 100%; padding: 0; text-align: left; font: inherit; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; } /* token-ok: card width in the demo */
-    .vt-card:hover { border-color: var(--color-text); }
+    .vt-card:hover { border-color: var(--color-accent); }
     .vt-media { view-transition-name: vt-media; aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--study-glow), var(--color-bg) 75%); border-radius: var(--radius-md) var(--radius-md) 0 0; }
     .vt-title { view-transition-name: vt-title; font-family: var(--font-family-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-300); line-height: var(--line-height-snug); padding: 0 var(--space-4); display: block; }
     .vt-card .meta { padding: 0 var(--space-4) var(--space-4); font-size: var(--font-size-100); color: var(--color-text-muted); }
@@ -198,22 +230,14 @@
   </style>
 </head>
 <body>
-  <!-- Logo parts, drawn once. Each demo places the four parts separately so they can move on their own.
-       Gaps are masks (see the brand study), so the holes stay put while a part moves into them. -->
+  <!-- Logo parts, drawn once. Each logo on the page gets its own masks (built by the script at the end),
+       and the holes in those masks move with the pink parts, so the pink cuts the ink as it arrives. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <path id="lg-square" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
       <path id="lg-tri" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
       <rect id="lg-pill" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
       <circle id="lg-dot" cx="57.05" cy="88.54" r="27.55"/>
-      <mask id="cut-square" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
-        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
-        <g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><use href="#lg-tri"/><use href="#lg-pill"/><use href="#lg-dot"/></g>
-      </mask>
-      <mask id="cut-tri" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
-        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
-        <use href="#lg-dot" fill="black" stroke="black" stroke-width="8"/>
-      </mask>
     </defs>
   </svg>
 
@@ -251,54 +275,55 @@
         <div class="lane"><span class="name">slow · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-standard)"></span></span></div>
         <div class="lane"><span class="name">emphasized · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-emphasized)"></span></span></div>
         <div class="lane"><span class="name">playful (new) · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--study-easing-playful)"></span></span></div>
+        <div class="lane"><span class="name">playful, slower · 600ms</span><span class="track"><span class="runner" style="--d: var(--study-duration-playful-slow); --e: var(--study-easing-playful)"></span></span></div>
       </div>
       <button class="btn-ghost" type="button" id="race-btn">Race</button>
-      <p class="why">Fast is for hover and press, base for state changes, and slow for things that travel, like the highlighter and panels. Emphasized starts hard and lands gently, for the big moves. Playful overshoots, so it's kept for the logo and Play.</p>
+      <p class="why">Fast is for hover and press, base for state changes, and slow for things that travel, like the highlighter and panels. Emphasized starts hard and lands gently, for the big moves. Playful overshoots, so it's kept for the logo and Play. The last lane is the same curve at 600ms, to see if slower feels better.</p>
     </section>
 
     <!-- ================= LOGO ================= -->
     <section class="wrap" aria-labelledby="logo-h">
       <h2 id="logo-h">Your logo in motion</h2>
-      <p class="note">Option A in cream and pink. The mark is built from four parts, so each one can move on its own. The holes are real cut-outs, so you can watch the pink parts find their place.</p>
+      <p class="note">Option A in cream and pink. The A and the G start as whole, solid shapes, and the pink parts cut their holes as they arrive. The pill does the same thing in all three versions: it comes in from the right stretched out, its end sticks to the G like glue, and the rest snaps back into shape with a bounce. What changes is the circle, so you can see which one plays best with the pill.</p>
       <div class="grid three">
         <div class="panel logo-card">
-          <div class="logo-stage"><svg class="logo" data-logo="assemble" viewBox="-4 -4 212 126" role="img" aria-label="Logo, assembling"><use href="#lg-square" class="ink p-sq" mask="url(#cut-square)"/><use href="#lg-tri" class="ink p-tri" mask="url(#cut-tri)"/><use href="#lg-pill" class="dot p-pill"/><use href="#lg-dot" class="dot p-dot"/></svg></div>
-          <h3>1. Assemble</h3>
-          <p class="muted">The A and the G rise in, the circle drops into the A with a small bounce, and the pill slides into the G last. About 900ms, once, on the first visit.</p>
-          <button class="btn-ghost" type="button" data-replay="assemble" aria-label="Replay: assemble">Replay</button>
+          <div class="logo-stage"><svg class="logo" data-logo="drop" viewBox="-4 -4 212 126" role="img" aria-label="Logo: the circle drops into the A, then the pill stretches into the G"></svg></div>
+          <h3>1. Drop + stretch</h3>
+          <p class="muted">The circle falls into the A from above, cutting through it, and bounces once. Then the pill. The two moves are opposites, down then sideways, so it reads as one story.</p>
+          <button class="btn-ghost" type="button" data-replay="drop" aria-label="Replay: drop and stretch">Replay</button>
         </div>
         <div class="panel logo-card">
-          <div class="logo-stage"><svg class="logo" data-logo="pop" viewBox="-4 -4 212 126" role="img" aria-label="Logo, pink parts popping in"><use href="#lg-square" class="ink p-sq" mask="url(#cut-square)"/><use href="#lg-tri" class="ink p-tri" mask="url(#cut-tri)"/><use href="#lg-pill" class="dot p-pill"/><use href="#lg-dot" class="dot p-dot"/></svg></div>
-          <h3>2. Pop</h3>
-          <p class="muted">The ink is already there. The two pink parts pop in, a beat apart. Quieter and quicker, about 500ms. It works on every page load, not just the first.</p>
-          <button class="btn-ghost" type="button" data-replay="pop" aria-label="Replay: pop">Replay</button>
+          <div class="logo-stage"><svg class="logo" data-logo="pop" viewBox="-4 -4 212 126" role="img" aria-label="Logo: the circle pops into the A, then the pill stretches into the G"></svg></div>
+          <h3>2. Pop + stretch</h3>
+          <p class="muted">The circle grows out of its own spot with a small overshoot. Quickest of the three, so the pill gets most of the attention.</p>
+          <button class="btn-ghost" type="button" data-replay="pop" aria-label="Replay: pop and stretch">Replay</button>
         </div>
         <div class="panel logo-card">
-          <div class="logo-stage"><svg class="logo" data-logo="swing" viewBox="-4 -4 212 126" role="img" aria-label="Logo, the circle swinging from the A's tip"><use href="#lg-square" class="ink p-sq" mask="url(#cut-square)"/><use href="#lg-tri" class="ink p-tri" mask="url(#cut-tri)"/><use href="#lg-pill" class="dot p-pill"/><use href="#lg-dot" class="dot p-dot"/></svg></div>
-          <h3>3. Swing</h3>
-          <p class="muted">The circle hangs from the A's tip on an invisible string, swings and settles. It's the teaser for the punching toy in Play: the first hint that the logo can be touched.</p>
-          <button class="btn-ghost" type="button" data-replay="swing" aria-label="Replay: swing">Replay</button>
+          <div class="logo-stage"><svg class="logo" data-logo="swing" viewBox="-4 -4 212 126" role="img" aria-label="Logo: the circle swings into the A on a string, then the pill stretches into the G"></svg></div>
+          <h3>3. Swing + stretch</h3>
+          <p class="muted">The circle is let go from the side on a string tied to the A's tip, swings in and settles. The most physical, and the closest to the punching toy in Play. Also the longest.</p>
+          <button class="btn-ghost" type="button" data-replay="swing" aria-label="Replay: swing and stretch">Replay</button>
         </div>
       </div>
 
       <div class="panel" style="margin-top: var(--space-6)">
-        <h3>4. Peek: the logo in the nav</h3>
-        <p class="muted">Hover over the logo, or Tab to it. The pill slides a little way out of the G and back: a small reward for noticing, at 200ms with the playful curve.</p>
+        <h3>4. Hover: a small echo in the nav</h3>
+        <p class="muted">Hover over the logo, or Tab to it. Replaying the full load on every hover would make the logo vanish and rebuild, which gets tiring fast. Instead, a small echo of it: the circle bobs and the pill stretches and snaps back.</p>
         <div class="nav-demo">
-          <a class="nav-logo" href="#logo-h" aria-label="Alesia Gil, home (demo)"><svg class="logo" viewBox="-4 -4 212 126" aria-hidden="true"><use href="#lg-square" class="ink p-sq" mask="url(#cut-square)"/><use href="#lg-tri" class="ink p-tri" mask="url(#cut-tri)"/><use href="#lg-pill" class="dot p-pill"/><use href="#lg-dot" class="dot p-dot"/></svg></a>
+          <a class="nav-logo" href="#logo-h" aria-label="Alesia Gil, home (demo)"><svg class="logo" viewBox="-4 -4 212 126" aria-hidden="true"></svg></a>
           <span class="links" aria-hidden="true"><span>Work</span><span>About</span></span>
         </div>
       </div>
 
       <fieldset class="choice" style="margin-top: var(--space-6)">
-        <legend>Your pick for page load</legend>
+        <legend>Which circle pairs best with the pill?</legend>
         <div class="chips">
-          <label><input type="radio" name="load" value="assemble" checked /><span class="chip">Assemble, first visit only</span></label>
-          <label><input type="radio" name="load" value="pop" /><span class="chip">Pop, every load</span></label>
-          <label><input type="radio" name="load" value="none" /><span class="chip">No load motion, peek only</span></label>
+          <label><input type="radio" name="load" value="drop" /><span class="chip">Drop</span></label>
+          <label><input type="radio" name="load" value="pop" checked /><span class="chip">Pop</span></label>
+          <label><input type="radio" name="load" value="swing" /><span class="chip">Swing</span></label>
         </div>
       </fieldset>
-      <p class="why">Choosing one replays it above. My take: Assemble on the first visit, then Peek on hover. Swing belongs to Play.</p>
+      <p class="why">Choosing one replays it above. You picked <strong>every page load</strong>, so the winner should be short. My take: Pop, because it lets the pill be the star; Swing stays in Play, where there's time for it.</p>
     </section>
 
     <!-- ================= HIGHLIGHTER ================= -->
@@ -317,7 +342,7 @@
         <p>MatchX replaced a spreadsheet-and-phone process for clinical trial matching. <mark class="draw" id="hl-mark">Coordinators went from days of manual screening to a ranked shortlist in minutes.</mark></p>
       </div>
       <button class="btn-ghost" type="button" id="hl-replay" style="margin-top: var(--space-4)">Replay highlighter</button>
-      <p class="why"><strong>Sweep:</strong> one stroke, 400ms, emphasized curve. <strong>Word by word:</strong> each word lands a beat after the last, like reading along; it's slower and more noticeable. <strong>No motion:</strong> the mark is just there. My take: Sweep. Word by word is lovely once, but tiring across a whole case study.</p>
+      <p class="why"><strong>Sweep:</strong> one stroke, 600ms, like a pen. <strong>Word by word:</strong> each word lands a beat after the last, like reading along; it's slower and more noticeable. <strong>No motion:</strong> the mark is just there. My take: Sweep. Word by word is lovely once, but tiring across a whole case study.</p>
     </section>
 
     <!-- ================= MICRO ================= -->
@@ -327,8 +352,15 @@
       <div class="grid four micro">
         <div class="panel">
           <p class="label">Primary button</p>
-          <button class="btn" type="button">Get in touch</button>
-          <p class="why">The color shifts on hover, and the button sinks 3% while pressed. 120ms.</p>
+          <button class="btn glow" type="button" id="glow-btn">Get in touch</button>
+          <fieldset class="choice" style="margin: var(--space-4) 0 0">
+            <legend>Circle color</legend>
+            <div class="chips">
+              <label><input type="radio" name="glow" value="pink" checked /><span class="chip">Light pink</span></label>
+              <label><input type="radio" name="glow" value="cream" /><span class="chip">Cream</span></label>
+            </div>
+          </fieldset>
+          <p class="why">A circle sits exactly under your pointer while it's over the button: your highlighter idea, in a control. It fades in over 120ms and tracks with no delay. The button sinks 3% while pressed. On touch screens and with the keyboard, it's the plain color shift instead.</p>
         </div>
         <div class="panel">
           <p class="label">Disabled button</p>
@@ -343,7 +375,7 @@
         <div class="panel">
           <p class="label">Work card</p>
           <a class="mini-card" href="#mi-h"><span class="media-clip"><span class="media" style="display:block"></span></span><span class="body"><b>MatchX</b>Clinical trial matching</span></a>
-          <p class="why">The border brightens (200ms), and the image eases in by 3% over 400ms: the slowest move here, because it's the biggest.</p>
+          <p class="why">The border turns pink (200ms), and the image eases in by 3% over 400ms: the slowest move here, because it's the biggest. Pink borders follow the rule that pink means you can click it.</p>
         </div>
       </div>
     </section>
@@ -366,7 +398,7 @@
     <!-- ================= HERO LIGHT ================= -->
     <section class="wrap" aria-labelledby="hero-h">
       <h2 id="hero-h">The light that follows you</h2>
-      <p class="note">The plum light from the brand study, tightened as you asked, so you notice it moving. It follows the pointer slowly, like a lamp on a delay rather than a spotlight. On touch screens and under reduced motion, it stays still.</p>
+      <p class="note">Decided: it follows the pointer, with the tight spread. It lives in the hero only (the top of Home and About), not across the whole site. Behind body text it would compete with reading, and case-study bodies are on light paper, where a plum glow would look like a stain. On touch screens and under reduced motion, it stays still.</p>
       <div class="grid two">
         <fieldset class="choice">
           <legend>Light</legend>
@@ -397,11 +429,12 @@
     <section class="wrap" aria-labelledby="picks-h">
       <h2 id="picks-h">What I need from you</h2>
       <ol class="picks">
-        <li><strong>Logo on page load:</strong> Assemble, Pop, or none. Peek on hover comes either way.</li>
-        <li><strong>Highlighter:</strong> Sweep, word by word, or no motion.</li>
-        <li><strong>Hero light:</strong> following, still, or flat, and tight or wide.</li>
-        <li><strong>The playful curve:</strong> keep it for the logo and Play only, or use it more widely?</li>
+        <li><strong>Logo circle:</strong> Drop, Pop or Swing, paired with the stretching pill. (Decided: it plays on every load, and hover gets the echo.)</li>
+        <li><strong>Highlighter:</strong> Sweep, word by word, or no motion. It plays now; it was broken before.</li>
+        <li><strong>Button circle:</strong> light pink or cream.</li>
+        <li><strong>Playful speed:</strong> 400ms or 600ms. Watch the last two lanes of the race.</li>
       </ol>
+      <p class="note" style="margin-top: var(--space-4)">Already decided: the hero light follows the pointer with the tight spread, in the hero only. Hover borders are pink.</p>
       <h3 style="margin-top: var(--space-8)">Tokens this would add</h3>
       <p class="note">When you choose, these move from this page into <code>tokens.json</code>.</p>
       <div class="table-wrap" role="region" aria-label="Proposed motion tokens" tabindex="0">
@@ -410,9 +443,11 @@
           <tbody>
             <tr><th scope="row"><code>--motion-easing-playful</code></th><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code></td><td>The logo, Play, moments of success</td></tr>
             <tr><th scope="row"><code>--motion-stagger</code></th><td>70ms</td><td>The beat between parts that move in order</td></tr>
-            <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The logo assembly, end to end</td></tr>
+            <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The logo on page load, end to end</td></tr>
+            <tr><th scope="row"><code>--motion-duration-draw</code></th><td>600ms</td><td>The highlighter sweep</td></tr>
+            <tr><th scope="row"><code>--size-pointer-glow</code></th><td>40px</td><td>The circle under the pointer on buttons</td></tr>
             <tr><th scope="row"><code>--motion-scale-press</code></th><td>0.97</td><td>Buttons and chips while pressed</td></tr>
-            <tr><th scope="row"><code>--color-glow</code></th><td>#4a1f33 (dark only)</td><td>The hero's ambient light</td></tr>
+            <tr><th scope="row"><code>--color-glow</code></th><td>#4a1f33 (dark only)</td><td>The hero's light, which follows the pointer</td></tr>
           </tbody>
         </table>
       </div>
@@ -439,6 +474,21 @@
       race.classList.add('go');
     });
 
+    // build every logo with its own masks. The holes inside the masks carry the same classes as the
+    // pink parts, so they animate together: the pink cuts into the solid ink as it arrives.
+    const R = 'x="-200" y="-220" width="600" height="480"';
+    document.querySelectorAll('svg.logo').forEach((svg, n) => {
+      const id = 'lg' + n;
+      svg.innerHTML = `<defs>
+        <mask id="${id}-sq" maskUnits="userSpaceOnUse" ${R}><rect ${R} fill="white"/>
+          <g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><use href="#lg-tri"/><use href="#lg-pill" class="p-pill"/><use href="#lg-dot" class="p-dot"/></g></mask>
+        <mask id="${id}-tri" maskUnits="userSpaceOnUse" ${R}><rect ${R} fill="white"/>
+          <use href="#lg-dot" class="p-dot" fill="black" stroke="black" stroke-width="8"/></mask>
+      </defs>
+      <use href="#lg-square" class="ink" mask="url(#${id}-sq)"/><use href="#lg-tri" class="ink" mask="url(#${id}-tri)"/>
+      <use href="#lg-pill" class="dot p-pill"/><use href="#lg-dot" class="dot p-dot"/>`;
+    });
+
     // logo demos
     const logos = Object.fromEntries([...document.querySelectorAll('[data-logo]')].map(el => [el.dataset.logo, el]));
     document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => replay(logos[b.dataset.replay], 'play-' + b.dataset.replay)));
@@ -454,24 +504,33 @@
     const plain = mark.textContent;
     let hlStyle = 'sweep';
     function buildMark() {
-      mark.classList.remove('on', 'instant');
+      mark.classList.remove('on', 'instant', 'words');
       if (hlStyle === 'words') {
-        mark.classList.remove('draw');
+        mark.classList.remove('draw'); mark.classList.add('words');
         mark.innerHTML = plain.split(' ').map((w, i) => `<span class="draw" style="--i:${i}">${w}</span>`).join(' ');
       } else {
         mark.textContent = plain; mark.classList.add('draw');
-        if (hlStyle === 'none') mark.classList.add('instant');
       }
     }
+    // Reset with transitions off, so the mark snaps back to empty instead of animating backwards
+    // (that reverse animation is what stopped it from playing before). Then draw.
     function drawMark() {
       const parts = mark.classList.contains('draw') ? [mark] : [...mark.querySelectorAll('.draw')];
-      parts.forEach(p => p.classList.remove('on')); void mark.offsetWidth;
-      requestAnimationFrame(() => parts.forEach(p => p.classList.add('on')));
+      parts.forEach(p => { p.classList.add('instant'); p.classList.remove('on'); });
+      void mark.offsetWidth;
+      if (hlStyle !== 'none') parts.forEach(p => p.classList.remove('instant'));
+      requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach(p => p.classList.add('on'))));
     }
     document.querySelectorAll('input[name="hl"]').forEach(r => r.addEventListener('change', () => { hlStyle = r.value; buildMark(); drawMark(); }));
     document.getElementById('hl-replay').addEventListener('click', () => { buildMark(); drawMark(); });
     buildMark();
-    new IntersectionObserver((entries, o) => entries.forEach(e => { if (e.isIntersecting) { drawMark(); o.disconnect(); } }), { threshold: 1 }).observe(mark);
+    new IntersectionObserver((entries, o) => entries.forEach(e => { if (e.isIntersecting) { drawMark(); o.disconnect(); } }), { threshold: 0.9 }).observe(mark);
+
+    // pointer circle on the button: placed exactly where the pointer is, no smoothing
+    const gb = document.getElementById('glow-btn');
+    const place = e => { const r = gb.getBoundingClientRect(); gb.style.setProperty('--bx', (e.clientX - r.left) + 'px'); gb.style.setProperty('--by', (e.clientY - r.top) + 'px'); };
+    gb.addEventListener('pointerenter', place); gb.addEventListener('pointermove', place);
+    document.querySelectorAll('input[name="glow"]').forEach(r => r.addEventListener('change', () => gb.classList.toggle('cream', r.value === 'cream')));
 
     // card to case study
     const card = document.getElementById('vt-open'), cs = document.getElementById('vt-case');

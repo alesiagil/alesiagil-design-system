@@ -187,3 +187,33 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 - **The plum light following the pointer,** with a delay. It has tight and wide spreads, and stays still on touch screens.
 
 **How reduced motion works.** One switch, `--m`, multiplies every duration and delay. It's 1 normally and 0 when someone's device asks for reduced motion, so every change still happens, instantly. A checkbox on the page lets me preview that view.
+
+### Round 2: my feedback on the first motion pass
+
+**What I said.**
+- The highlighter wasn't playing at all.
+- Both pink shapes should move, but differently. The pill should come in stretched out, stick to the G like glue, and bounce into shape from the right. I wanted to see each of the three circle motions with that pill, to judge which pair works best.
+- I didn't like the A and G being cut out before the pink arrived. They should start whole and solid, and the pink should cut into them as it comes in.
+- The logo plays on every load. Should hover do something too?
+- Button hover: use the circle-and-highlighter idea. A light pink or cream circle sits under the pointer, exactly where the pointer is.
+- Borders that brighten on hover should turn pink, not cream.
+- The light follows the pointer, tight. Is that for the whole site?
+- I like the playful curve, maybe slower.
+
+**What broke, and the fix.**
+- **The highlighter.** Replay took the mark away *with* its transition and then added it straight back. The mark started to un-draw and reversed before it ever drew, so nothing seemed to happen. Word by word also left the browser's default yellow `<mark>` behind every word, so it showed up fully drawn. Now the reset happens with transitions off, the default `<mark>` style is cleared, and the sweep takes 600ms so it reads as a pen stroke. I checked by measuring the mark's fill over time: 0% → 49% → 79% → 100%.
+
+**What changed.**
+- **Each logo builds its own masks.** The holes inside those masks share their classes with the pink parts, so one animation moves the pink part and its hole together. The ink starts whole, and the pink cuts into it as it arrives.
+- **The pill (in all three versions):** it comes in from the right stretched to 1.5× and thinned, its left end lands on the G and stays, and it snaps back past its shape and settles.
+- **Three circles to compare:**
+  - **Drop:** falls through the A.
+  - **Pop:** grows from its own spot.
+  - **Swing:** let go from the side, on a string tied to the A's tip.
+- **Hover is a small echo, not a full replay.** A replay would make the logo vanish on every hover. Instead, the circle bobs and the pill stretches and snaps back.
+- **The button circle:** a soft circle placed exactly under the pointer, in light pink or cream to compare. It only appears with a real pointer; touch and keyboard get the plain color change.
+- **Hover borders are pink** on cards, chips and buttons, because pink already means "you can click this".
+- **The light:** decided as following the pointer, tight, in the hero only. Behind reading text it would compete with the words, and on the light case-study pages it would look like a stain.
+- **Playful at 600ms** added to the race, next to the 400ms version.
+
+**Still open:** which circle; light pink or cream; playful at 400 or 600ms; highlighter style.
