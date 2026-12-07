@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../button/button.css" />
   <link rel="stylesheet" href="../link/link.css" />
   <link rel="stylesheet" href="../hero/hero.css" />
+  <link rel="stylesheet" href="../nav/nav.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
@@ -48,8 +49,6 @@
     pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
       .framed { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
     /* ---------- photo comparison (temporary: removed once Alesia picks) ---------- */
-    .compare { display: grid; gap: var(--space-6); }
-    @media (min-width: 1024px) { .compare { grid-template-columns: 1fr auto; align-items: start; } }
     .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; margin: 0 0 var(--space-5); padding: 0; }
     .chips legend { margin-bottom: var(--space-3); padding: 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
     .chips label { position: relative; }
@@ -59,15 +58,43 @@
     .chips input:checked + .chip { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
     .chips input:focus-visible + .chip { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
     .why { max-width: var(--layout-measure); color: var(--color-text-muted); min-height: calc(var(--line-height-normal) * 3em); } /* token-ok: room for three lines, so the page doesn't jump */
-    .phone { width: 375px; height: 700px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: real phone viewport for the preview */
+    .phone { display: block; max-width: 100%; width: 375px; height: 700px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: real phone viewport for the preview */
     .phone-cap { margin: var(--space-2) 0 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
-    @media (max-width: 1023px) { .phone-wrap { display: none; } }
     /* the three layouts */
     .hero--signature, .hero--text { grid-template-columns: 1fr; }
     .hero--signature .hero__photo { order: -1; width: 8rem; max-width: none; border-radius: 0; } /* token-ok: signature-size portrait, comparison only */
     .hero--signature .hero__photo img { border-radius: 0; }
     .hero--text .hero__photo { display: none; }
     .hero--text { min-height: 28rem; align-content: center; } /* token-ok: keeps the hero's presence without a photo, comparison only */
+    /* bleed: the photo runs off the right edge and fades into the dark, natural color */
+    .hero--bleed { grid-template-columns: 1fr; }
+    .hero--bleed .hero__photo { order: -1; aspect-ratio: auto; max-width: none; height: 60vh; margin: calc(-1 * var(--space-10)) calc(-1 * var(--layout-gutter)) 0; border-radius: 0; background: none; -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent); mask-image: linear-gradient(to bottom, black 55%, transparent); } /* token-ok: photo height on phones, comparison only */
+    .hero--bleed .hero__photo img { border-radius: 0; object-position: 50% 30%; } /* token-ok: face position */
+    @media (min-width: 768px) {
+      .hero--bleed { grid-template-columns: 1fr; min-height: 40rem; } /* token-ok: hero height with a bleeding photo, comparison only */
+      .hero--bleed .hero__copy { max-width: 55%; position: relative; z-index: 1; } /* token-ok: copy column beside the photo */
+      .hero--bleed .hero__photo { position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: auto; height: auto; margin: 0; -webkit-mask-image: linear-gradient(to right, transparent, black 40%); mask-image: linear-gradient(to right, transparent, black 40%); } /* token-ok: fade, comparison only */
+      .hero--bleed .hero__photo img { width: auto; height: 100%; object-fit: initial; } /* the whole photo, fitted to the hero's height */
+    }
+    /* big logo: the mark takes the photo's place, and it's where the Play toy could live */
+    .hero__mark { display: none; }
+    .hero--logo { grid-template-columns: 1fr; }
+    .hero--logo .hero__photo { display: none; }
+    .hero--logo .hero__mark { display: block; width: 100%; max-width: 22rem; margin: 0; } /* token-ok: logo size in the hero, comparison only */
+    .hero__mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .hero__mark .ink { fill: var(--color-text); }
+    .hero__mark .pink { fill: var(--color-accent); }
+    .hero__mark .dot-load, .hero__mark .dot-echo { transform-box: view-box; transform-origin: 57px 0; } /* token-ok: the A's tip, in logo units */
+    .hero__mark .pill-load, .hero__mark .pill-echo { transform-box: view-box; transform-origin: 122.43px 43.32px; } /* token-ok: the pill's left end, in logo units */
+    .hero--logo .hero__mark .dot-load { animation: nav-swing-in var(--motion-duration-swing) var(--motion-easing-standard) both; }
+    .hero--logo .hero__mark .pill-load { animation: nav-stretch var(--motion-duration-logo) var(--motion-easing-standard) both; animation-delay: calc(var(--motion-stagger) * 6); } /* token-ok: stagger count */
+    .hero__mark:hover .dot-echo { animation: nav-echo-dot var(--motion-duration-logo) var(--motion-easing-standard); }
+    .hero__mark:hover .pill-echo { animation: nav-echo-pill var(--motion-duration-logo) var(--motion-easing-standard) var(--motion-stagger); }
+    @media (min-width: 768px) { .hero--logo { grid-template-columns: 3fr 2fr; } .hero--logo .hero__mark { justify-self: center; } }
+    @media (prefers-reduced-motion: reduce) { .hero__mark * { animation: none !important; } } /* token-ok: reduced motion must win */
+    /* light on phones */
+    .hero--light-wide { --size-glow-spread: 70%; } /* token-ok: wide spread, comparison only */
+    .hero--light-none { background: var(--color-bg); }
   </style>
 </head>
 <body>
@@ -79,11 +106,35 @@
         <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
       </div>
       <figure class="hero__photo"><img src="../../assets/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" /></figure>
+      <figure class="hero__mark" aria-hidden="true"><svg viewBox="-4 -4 212 126" focusable="false"><defs><mask id="pm-sq" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask><mask id="pm-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask></defs><path class="ink" mask="url(#pm-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/><path class="ink" mask="url(#pm-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect class="pink" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g></svg></figure>
+    </section>
+    <section class="wrap" style="padding-block: var(--space-9)">
+      <h2>Work</h2>
+      <p class="muted">The two featured case studies would follow here. This filler gives the phone something to scroll.</p>
+      <p class="muted">MatchX · The repo behind my brand</p>
+      <div style="height: calc(var(--space-12) * 12)"></div>
     </section>
   </main>
   <script>
     const h = document.getElementById('h');
-    const apply = () => { const v = location.hash.slice(1); h.classList.remove('hero--signature', 'hero--text'); if (v === 'signature' || v === 'text') h.classList.add('hero--' + v); };
+    let drift = false;
+    const apply = () => {
+      const [layout, light] = location.hash.slice(1).split(',');
+      ['bleed', 'signature', 'text', 'logo', 'light-wide', 'light-none'].forEach(c => h.classList.remove('hero--' + c));
+      if (layout && layout !== 'card') h.classList.add('hero--' + layout);
+      if (light === 'wide') h.classList.add('hero--light-wide');
+      if (light === 'none') h.classList.add('hero--light-none');
+      drift = light === 'drift';
+      move();
+    };
+    // the scroll drift: as you scroll down, the light slides from top right toward the middle and down
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const move = () => {
+      const t = drift && !still.matches ? Math.min(scrollY / h.offsetHeight, 1) : 0;
+      h.style.setProperty('--hero-light-x', (75 - 35 * t) + '%');
+      h.style.setProperty('--hero-light-y', (40 + 45 * t) + '%');
+    };
+    addEventListener('scroll', move, { passive: true });
     addEventListener('hashchange', apply); apply();
   </script>
 </body>
