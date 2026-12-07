@@ -234,3 +234,11 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
   - Yellow is there to compare, but flagged: it breaks the rule that pink means click and yellow means emphasis, and it's the focus-ring color.
 
 **Still open:** the circle color.
+
+### Round 4: button color, and an idea for links
+
+**Decided.** The button's pointer circle is the lighter pink (`#ffa8cc`) with a crisp edge. I loved the yellow ("very retro"), but it would have broken the color rule and been confused with the focus ring.
+
+**My idea.** What if links got a pink highlighter mark on hover, instead of just turning a lighter pink? Added to the study next to the current link. The mark draws in over 200ms. The text turns dark on the pink (5.4:1), and the underline stays. It's shown on a dark page and on a light case-study page.
+
+**Still open:** link hover, current or pink highlighter.

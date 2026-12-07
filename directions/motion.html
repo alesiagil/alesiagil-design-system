@@ -187,6 +187,12 @@
     }
     .micro a { transition: text-decoration-thickness calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard), color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
     .micro a:hover { text-decoration-thickness: var(--study-underline-hover); }
+    /* Option: the link gets a pink highlighter mark on hover, drawn left to right like the yellow one.
+       Text turns dark on the pink so it stays readable; the underline stays. */
+    .micro a.ink-hl { background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard), color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
+    .micro a.ink-hl:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-thickness: 1px; }
+    .mini-light { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); }
+    .mini-light p { margin: 0; }
     .mini-card { display: block; text-decoration: none; color: var(--color-text); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); transition: border-color calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard); }
     .mini-card:hover { color: var(--color-text); border-color: var(--color-accent); }
     .mini-card .media { aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--study-glow), var(--color-bg) 75%); transition: transform calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-standard); }
@@ -371,9 +377,13 @@
           <p class="why">No motion at all. It doesn't react, because it can't act.</p>
         </div>
         <div class="panel">
-          <p class="label">Text link</p>
+          <p class="label">Text link: now</p>
           <p>Read the <a href="#mi-h">full MatchX case study</a> for the research.</p>
           <p class="why">The underline thickens from 1px to 2px on hover, alongside the color change. 120ms.</p>
+          <p class="label" style="margin-top: var(--space-5)">Text link: pink highlighter</p>
+          <p>Read the <a class="ink-hl" href="#mi-h">full MatchX case study</a> for the research.</p>
+          <div class="mini-light theme-light"><p>On a case-study page: see the <a class="ink-hl" href="#mi-h">screening results</a> below.</p></div>
+          <p class="why">On hover, a pink mark draws behind the link in 200ms, the way the yellow highlighter does, and the text turns dark so it stays readable (5.4:1). The underline stays. Pink still means you can click it.</p>
         </div>
         <div class="panel">
           <p class="label">Work card</p>
@@ -432,9 +442,9 @@
     <section class="wrap" aria-labelledby="picks-h">
       <h2 id="picks-h">What I need from you</h2>
       <ol class="picks">
-        <li><strong>Button circle:</strong> lighter pink, hover pink, or yellow, all with a crisp edge.</li>
+        <li><strong>Link hover:</strong> the current color change, or the pink highlighter.</li>
       </ol>
-      <p class="note" style="margin-top: var(--space-4)">Decided: the logo is Swing + stretch on every load, with the echo on hover. The highlighter is Sweep. The playful curve stays at 400ms. The hero light follows the pointer, tight, in the hero only. Hover borders are pink.</p>
+      <p class="note" style="margin-top: var(--space-4)">Decided: the button circle is the lighter pink, crisp edge. The logo is Swing + stretch on every load, with the echo on hover. The highlighter is Sweep. The playful curve stays at 400ms. The hero light follows the pointer, tight, in the hero only. Hover borders are pink.</p>
       <h3 style="margin-top: var(--space-8)">Tokens this would add</h3>
       <p class="note">When you choose, these move from this page into <code>tokens.json</code>.</p>
       <div class="table-wrap" role="region" aria-label="Proposed motion tokens" tabindex="0">
@@ -446,6 +456,7 @@
             <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The logo on page load, end to end</td></tr>
             <tr><th scope="row"><code>--motion-duration-draw</code></th><td>600ms</td><td>The highlighter sweep</td></tr>
             <tr><th scope="row"><code>--size-pointer-glow</code></th><td>24px</td><td>The circle under the pointer on buttons</td></tr>
+            <tr><th scope="row"><code>--color-accent-soft</code></th><td>#ffa8cc</td><td>The button's pointer circle</td></tr>
             <tr><th scope="row"><code>--motion-scale-press</code></th><td>0.97</td><td>Buttons and chips while pressed</td></tr>
             <tr><th scope="row"><code>--color-glow</code></th><td>#4a1f33 (dark only)</td><td>The hero's light, which follows the pointer</td></tr>
           </tbody>
