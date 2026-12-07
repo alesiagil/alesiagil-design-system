@@ -77,6 +77,9 @@
     figure { margin: 0; }
     strong { font-weight: var(--font-weight-medium); }
 
+    @media (min-width: 1024px) { .option-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; } }
+    .option-wide { border-color: var(--color-emphasis); }
+    .frame .feature { grid-column: 1 / -1; height: var(--space-6); border-radius: var(--radius-sm); background: var(--color-border); margin-top: var(--space-1); }
     .pros { margin: auto 0 0; display: grid; gap: var(--space-2); font-size: var(--font-size-100); border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4); }
     .pros dt { font-weight: var(--font-weight-medium); }
     .pros dd { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
@@ -99,7 +102,7 @@
   <header class="wrap">
     <p class="eyebrow">alesiagil design system · Phase 4a+ · information architecture</p>
     <h1>Where things live</h1>
-    <p class="intro">Your landing page doubles as your About page. This study maps what you have, shows three ways to organize it, and ends with my take. <mark>You choose.</mark></p>
+    <p class="intro">Your landing page doubles as your About page. This study maps what you have, shows four ways to organize it, and ends with my take. <mark>You choose.</mark></p>
     <nav aria-label="Related studies"><a href="brand.html">Brand and logo</a><a href="round-4.html">Round 4: C4</a><a href="../tokens/">Tokens</a></nav>
   </header>
 
@@ -130,7 +133,7 @@
 
     <!-- ================= OPTIONS ================= -->
     <section class="wrap" aria-labelledby="opt-h">
-      <h2 id="opt-h">Three ways to organize it</h2>
+      <h2 id="opt-h">Four ways to organize it</h2>
       <p class="note">Each shows the sitemap, the nav, and a sketch of the first screen at desktop width. Your content stays the same in all three; only where it lives changes.</p>
       <ul class="legend" aria-label="Sitemap legend">
         <li>Solid box: a page</li>
@@ -214,6 +217,34 @@
             <dt>Risk</dt><dd>A long page. You can't send someone "your About page", only a link halfway down Home, and the experience rows compete with the case studies for attention.</dd>
           </dl>
         </article>
+
+        <!-- 4 -->
+        <article class="option option-wide" aria-labelledby="o4-h">
+          <div>
+            <p class="tag">Option 4 · added after your note</p>
+            <h3 id="o4-h">Fewer, stronger: two deep case studies</h3>
+          </div>
+          <p>Built for what you actually have. Home leads with one featured case study, told in depth, and a second one: how you built this design system with Claude Code. No Work page, and no Play page until there's something in it. Your story moves to About.</p>
+          <p class="navbar">Nav: <span>Work · About · Get in touch</span> (Work jumps to the two features)</p>
+          <ul class="tree" aria-label="Option 4 sitemap">
+            <li><span class="node"><b>Home</b><span class="sub">Hero, featured MatchX, featured design-system study, About teaser</span></span>
+              <ul>
+                <li><span class="node"><b>MatchX</b><span class="sub">Regulated MedTech, end to end</span></span></li>
+                <li><span class="node new"><b>Design system, built in code</b><span class="sub">This repo: audit, tokens, brand, AI workflow</span></span></li>
+                <li><span class="node new"><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
+                <li><span class="node gone"><b>Work page</b><span class="sub">Gone: two features don't need an index</span></span></li>
+                <li><span class="node gone"><b>Play</b><span class="sub">Not yet: add it once it holds two or three things</span></span></li>
+              </ul></li>
+          </ul>
+          <figure>
+            <div class="frame frame-feature" aria-hidden="true"><span class="bar"></span><span class="line big"></span><span class="pic"></span><span class="line"></span><span class="line short"></span><span class="feature"></span><span class="feature"></span></div>
+            <figcaption class="frame-cap">First screen: name, one line, photo, then two wide features instead of a grid of cards.</figcaption>
+          </figure>
+          <dl class="pros">
+            <dt>Strength</dt><dd>It stops apologizing for having one case study. Two large features read as a choice ("selected work"), where a grid of three with two locked reads as a gap. And the second study shows how you work today, with AI, which is exactly what a lead role is hired for.</dd>
+            <dt>Risk</dt><dd>Everything rests on two pieces, so both have to be excellent. The design-system study has to be written for a portfolio reader, not as repo notes.</dd>
+          </dl>
+        </article>
       </div>
     </section>
 
@@ -222,19 +253,21 @@
       <h2 id="take-h">My take</h2>
       <div class="take">
         <div>
-          <p>Using the landing page as your About page isn't wrong, but it puts things in an unusual order. Someone screening portfolios usually decides in the first scroll whether to open a case study. Your current home spends that scroll on dates and job titles. <mark>Option 2 puts your work where that decision happens,</mark> and gives your story a page that can hold more than a timeline.</p>
-          <p>Three things I'd do with it:</p>
+          <p>Your note changes my answer. The problem isn't where the About content lives. <mark>The landing page is working hard to make up for having one case study,</mark> and visitors can feel that: a big story, a long timeline, and a Work page where two of three cards are locked.</p>
+          <p>For a lead role, depth beats count. One case study told really well, plus clear evidence of how you work, is a complete portfolio. And you're building the second piece right now: this repo is an end-to-end design system, from audit to tokens to brand, done in code with AI and documented step by step. That's current, it's process, and nobody else has it.</p>
+          <p>So I'd go with <strong>Option 4</strong>:</p>
           <ol>
-            <li><strong>Merge Work into Home.</strong> With one open case study and two protected ones, a separate Work page adds a click without adding anything.</li>
-            <li><strong>Keep one human line on Home,</strong> above the case studies, and link it to About ("More about me"). The personality stays on the first screen; the details move.</li>
-            <li><strong>Build About from the reference you liked:</strong> a short intro, your "fell in love" lines, then compact experience rows that expand. The rows are the experience-list component already on the plan.</li>
+            <li><strong>Feature two things, wide,</strong> not a grid. MatchX, and "Design system, built in code". Two features read as curation; a grid with locked cards reads as missing work.</li>
+            <li><strong>Drop the locked cards</strong> until those projects are ready. If you can talk about them, one line is enough: "More regulated MedTech work, happy to walk through it."</li>
+            <li><strong>Hold Play</strong> until it has two or three things in it. An empty section draws attention to the gap. The brand and motion studies from this repo could become its first pieces later.</li>
+            <li><strong>Give the story its own About page,</strong> with your "fell in love" lines and compact experience rows, and keep one human line on Home that links to it.</li>
           </ol>
-          <p>If you prefer to keep things as they are, Option 1 is a real choice too: tightening the timeline into rows fixes most of what never convinced you about it.</p>
+          <p>This also takes pressure off the landing page. It doesn't need to be impactful on its own any more; it needs to be confident and get people into the two studies fast.</p>
         </div>
         <aside class="callout" aria-labelledby="wed-h">
           <h3 id="wed-h">For Wednesday</h3>
           <p>Since Wednesday isn't a portfolio review, the site needs to be solid and current, not finished. Changing the structure is a decision you can make now and ship after.</p>
-          <p>What should be ready by then: the system (tokens, components, style guide), the MatchX page rebuilt with it, and this repo telling the story of how it was made.</p>
+          <p>What should be ready by then: the system (tokens, components, style guide), the MatchX page rebuilt with it, and this repo telling the story of how it was made. That last one is also the first draft of your second case study.</p>
           <p>The About page waits for your personal lines either way.</p>
         </aside>
       </div>

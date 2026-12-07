@@ -204,3 +204,23 @@ The G is now a rounded square with one pink pill. The page also adds:
 - an ink comparison: cream, muted, all pink, and the mark on the glow
 - a pink favicon tile next to the yellow one
 - a soft glow, at half the plum, as the hero's default. The plum version and Flat stay as toggles.
+
+### Round 4: inks side by side, and the real IA problem
+
+**My feedback.**
+- I asked to see the three inks: cream, muted and all pink.
+- I like the cursor-following light. Its spread may need to be tighter to notice, but that can wait for the motion study.
+- My real concern with work on the home page: I have one open case study. The password-protected ones aren't ready to show, and the "play" area I planned has nothing in it yet. The landing page was meant to make up for that, and it isn't working.
+
+**What changed.**
+- **Brand study:**
+  - an ink table showing each ink large on dark, on the glow, on a light page, at nav size and at favicon sizes
+  - an ink toggle in the hero preview
+- **IA study:** a new Option 4, "Fewer, stronger". Home features two case studies wide instead of a grid:
+  - MatchX
+  - this design system, built in code with AI
+  - no Work page
+  - no Play page until it holds two or three things
+  - the story on About
+
+  Claude's recommendation moved from Option 2 to Option 4. The issue was never where the About content lives; it was a page compensating for thin work. Depth reads as curation, and locked cards read as gaps.
