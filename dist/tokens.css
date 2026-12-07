@@ -46,11 +46,18 @@
   --motion-duration-slow: 400ms;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --motion-easing-playful: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-duration-draw: 600ms;
+  --motion-duration-logo: 900ms;
+  --motion-duration-swing: 1600ms;
+  --motion-stagger: 70ms;
+  --motion-scale-press: 0.97;
   --layout-max-width: 1200px;
   --layout-measure: 38em;
   --layout-gutter: 20px;
   --layout-gutter-lg: 40px;
   --size-target: 44px;
+  --size-pointer-glow: 24px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
 }
@@ -68,6 +75,7 @@
   --color-link-hover: #ff6fa8;
   --color-accent: #ff3d9a;
   --color-accent-hover: #ff6fa8;
+  --color-accent-soft: #ffa8cc;
   --color-on-accent: #1c1719;
   --color-emphasis: #ffff00;
   --color-highlight-bg: transparent;
@@ -75,6 +83,7 @@
   --color-focus: #ffff00;
   --color-disabled-bg: #3a3134;
   --color-disabled-text: #bfb4b8;
+  --color-glow: #4a1f33;
 }
 
 /* light mode: Reading surfaces: case study bodies. Warm paper, deep pink links, yellow highlighter. */
@@ -90,6 +99,7 @@
   --color-link-hover: #8f004f;
   --color-accent: #ff3d9a;
   --color-accent-hover: #ff6fa8;
+  --color-accent-soft: #ffa8cc;
   --color-on-accent: #1c1719;
   --color-emphasis: #1c1719;
   --color-highlight-bg: #ffff00;
@@ -97,4 +107,5 @@
   --color-focus: #1c1719;
   --color-disabled-bg: #e6e2dd;
   --color-disabled-text: #625a5d;
+  --color-glow: transparent;
 }

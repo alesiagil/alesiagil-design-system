@@ -163,7 +163,7 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 
 **Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
 
-## Phase 4b: Motion study (in progress)
+## Phase 4b: Motion study
 
 **What I asked for.** Motion that feels precise, playful and satisfying. The logo in motion. The hero light following the cursor, with a tighter spread so it's noticeable.
 
@@ -253,3 +253,16 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 - The ring already changes per mode. It's yellow on dark (16.5:1) and near-black on light (16.1:1), so it already works on both.
 - Pink on the light paper is exactly 3.00:1, right on the line.
 - More importantly, pink already means "this is a link". A pink ring would make "you are here" look like "click here".
+
+### Round 6: links, and the tokens move in
+
+**Decided.** Links in running text get the pink highlighter on hover.
+
+**What changed.** The values I chose moved from the study page into `tokens.json`:
+- **Motion:** `--motion-easing-playful`, `--motion-duration-draw`, `--motion-duration-logo`, `--motion-duration-swing`, `--motion-stagger`, `--motion-scale-press`.
+- **Color:** `--color-accent-soft`, a new pink 200, and `--color-glow`, which is dark mode only.
+- **Size:** `--size-pointer-glow`.
+
+The study page now uses the real tokens, so it shows the system as it will ship. A new contrast pair checks dark text on the soft pink: 9.9:1.
+
+**What broke.** After the rebuild, the button circle disappeared in the browser. The local server had served an old, cached `tokens.css` that didn't have the new size token yet, so the circle's style didn't work. A hard reload fixed it. It's worth knowing: a missing token fails silently in CSS.

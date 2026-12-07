@@ -15,14 +15,8 @@
        so every duration and delay below collapses to an instant change. */
     :root {
       --m: 1;
-      --study-easing-playful: cubic-bezier(0.34, 1.56, 0.64, 1);  /* overshoots a little, then settles: the "satisfying" curve */
-      --study-duration-logo: 900ms;    /* the whole logo assembly */
-      --study-duration-swing: 1600ms;  /* the circle's swing on its string */
-      --study-stagger: 70ms;           /* gap between parts that move one after another */
-      --study-press: 0.97;             /* how far a pressed button sinks */
       --study-lift: 1.03;              /* card image zoom on hover */
       --study-underline-hover: 2px;    /* link underline on hover (1px at rest) */
-      --study-glow: #4a1f33;           /* plum light from the brand study */
       --study-glow-tight: 32%;
       --study-glow-wide: 55%;
       --study-grain-opacity: 0.07;
@@ -34,9 +28,6 @@
       --study-hero-min: 360px;
       --study-photo-ratio: 4 / 5;
       --study-duration-playful-slow: 600ms;  /* the playful curve, slowed down, for comparison */
-      --study-duration-draw: 600ms;    /* the highlighter sweep: slow enough to read as a pen stroke */
-      --study-btn-glow: 24px;          /* radius of the circle that follows the pointer on a button */
-      --study-pink-200: #ffa8cc;       /* a lighter pink, only proposed for the button circle */
     }
     html.rm { --m: 0; }
     @media (prefers-reduced-motion: reduce) { :root { --m: 0; } }
@@ -78,10 +69,10 @@
     .chips label:hover .chip { border-color: var(--color-accent); }
     .chips input:checked + .chip { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
     .chips input:focus-visible + .chip { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
-    .chips input:active + .chip { transform: scale(var(--study-press)); }
+    .chips input:active + .chip { transform: scale(var(--motion-scale-press)); }
     .btn-ghost { font: inherit; font-size: var(--font-size-100); min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; }
     .btn-ghost:hover { border-color: var(--color-accent); }
-    .btn-ghost:active { transform: scale(var(--study-press)); }
+    .btn-ghost:active { transform: scale(var(--motion-scale-press)); }
     .rm-switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); cursor: pointer; }
     .rm-switch input { width: var(--space-5); height: var(--space-5); accent-color: var(--color-accent); margin: 0; }
 
@@ -123,7 +114,7 @@
 
     /* The pill, in every version: it arrives from the right stretched out like taffy, its left end
        sticks to the G, and the rest snaps back into shape with a bounce. */
-    .play-drop .p-pill, .play-pop .p-pill, .play-swing .p-pill { animation: stretch calc(var(--study-duration-logo) * 0.8 * var(--m)) var(--motion-easing-standard) both; animation-delay: calc(var(--study-stagger) * 5 * var(--m)); } /* token-ok: share of the logo duration */
+    .play-drop .p-pill, .play-pop .p-pill, .play-swing .p-pill { animation: stretch calc(var(--motion-duration-logo) * 0.8 * var(--m)) var(--motion-easing-standard) both; animation-delay: calc(var(--motion-stagger) * 5 * var(--m)); } /* token-ok: share of the logo duration */
     @keyframes stretch {
       0%   { transform: translateX(110px) scaleX(0.3); opacity: 0; }  /* token-ok: logo units */
       12%  { opacity: 1; }
@@ -134,24 +125,24 @@
     }
 
     /* Circle 1, Drop: falls into the A from above, cutting through it, with a small bounce. */
-    .play-drop .p-dot { animation: drop calc(var(--study-duration-logo) * 0.65 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the logo duration */
+    .play-drop .p-dot { animation: drop calc(var(--motion-duration-logo) * 0.65 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the logo duration */
     @keyframes drop { 0% { transform: translateY(-130px); opacity: 0; } 15% { opacity: 1; } 60% { transform: translateY(6px); } 80% { transform: translateY(-3px); } 100% { transform: none; opacity: 1; } } /* token-ok: logo units */
 
     /* Circle 2, Pop: grows from its own center with the playful overshoot. */
-    .play-pop .p-dot { transform-box: fill-box; transform-origin: center; animation: pop calc(var(--motion-duration-slow) * var(--m)) var(--study-easing-playful) both; }
+    .play-pop .p-dot { transform-box: fill-box; transform-origin: center; animation: pop calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-playful) both; }
     @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 
     /* Circle 3, Swing: released from the side on a string tied to the A's tip; swings in and settles. */
-    .play-swing .p-dot { animation: swing-in calc(var(--study-duration-swing) * 0.75 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the swing duration */
+    .play-swing .p-dot { animation: swing-in calc(var(--motion-duration-swing) * 0.75 * var(--m)) var(--motion-easing-standard) both; } /* token-ok: share of the swing duration */
     @keyframes swing-in { 0% { transform: rotate(-80deg); opacity: 0; } 8% { opacity: 1; } 34% { transform: rotate(22deg); } 54% { transform: rotate(-10deg); } 72% { transform: rotate(4deg); } 87% { transform: rotate(-1.5deg); } 100% { transform: none; opacity: 1; } } /* token-ok: swing angles */
 
     /* Hover on the nav logo: a small echo of the load. The circle bobs, the pill stretches and snaps back. */
     @media (hover: hover) {
-      .nav-logo:hover .p-dot { animation: echo-dot calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
-      .nav-logo:hover .p-pill { animation: echo-pill calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--study-stagger) * var(--m)); } /* token-ok: share of the logo duration */
+      .nav-logo:hover .p-dot { animation: echo-dot calc(var(--motion-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+      .nav-logo:hover .p-pill { animation: echo-pill calc(var(--motion-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--motion-stagger) * var(--m)); } /* token-ok: share of the logo duration */
     }
-    .nav-logo:focus-visible .p-dot { animation: echo-dot calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
-    .nav-logo:focus-visible .p-pill { animation: echo-pill calc(var(--study-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--study-stagger) * var(--m)); } /* token-ok: share of the logo duration */
+    .nav-logo:focus-visible .p-dot { animation: echo-dot calc(var(--motion-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+    .nav-logo:focus-visible .p-pill { animation: echo-pill calc(var(--motion-duration-logo) * 0.6 * var(--m)) var(--motion-easing-standard); animation-delay: calc(var(--motion-stagger) * var(--m)); } /* token-ok: share of the logo duration */
     @keyframes echo-dot { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 80% { transform: translateY(-1px); } } /* token-ok: logo units */
     @keyframes echo-pill { 0%, 100% { transform: none; } 35% { transform: scaleX(1.22) scaleY(0.9); } 62% { transform: scaleX(0.95) scaleY(1.04); } 82% { transform: scaleX(1.02); } }
 
@@ -165,7 +156,7 @@
     .hl-panel { background: var(--color-bg); color: var(--color-text); border-radius: var(--radius-md); padding: var(--space-7); }
     .hl-panel p { font-size: var(--font-size-400); font-weight: var(--font-weight-light); max-width: var(--layout-measure); margin: 0; }
     mark { background: none; color: inherit; }
-    .draw { background-color: transparent; color: var(--color-highlight-text); background-image: linear-gradient(var(--color-highlight-bg), var(--color-highlight-bg)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--study-duration-draw) * var(--m)) var(--motion-easing-standard); transition-delay: calc(var(--i, 0) * var(--study-stagger) * var(--m)); }
+    .draw { background-color: transparent; color: var(--color-highlight-text); background-image: linear-gradient(var(--color-highlight-bg), var(--color-highlight-bg)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--motion-duration-draw) * var(--m)) var(--motion-easing-standard); transition-delay: calc(var(--i, 0) * var(--motion-stagger) * var(--m)); }
     .words .draw { transition-duration: calc(var(--motion-duration-base) * var(--m)); }
     .draw.on { background-size: 100% 100%; }
     .draw.instant { transition: none; }
@@ -173,14 +164,14 @@
     /* ---------- micro-interactions ---------- */
     .btn { font: inherit; font-weight: var(--font-weight-medium); min-height: var(--size-target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); cursor: pointer; transition: background-color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard), transform calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
     .btn:hover { background: var(--color-accent-hover); }
-    .btn:active { transform: scale(var(--study-press)); }
+    .btn:active { transform: scale(var(--motion-scale-press)); }
     .btn[aria-disabled="true"] { background: var(--color-disabled-bg); color: var(--color-disabled-text); cursor: not-allowed; transform: none; }
     /* Pointer circle: a soft circle sits exactly under the pointer while it's over the button.
        Only where there's a real pointer; touch and keyboard get the plain color shift. */
-    .btn.glow { position: relative; isolation: isolate; overflow: hidden; --glow-c: var(--study-pink-200); }
+    .btn.glow { position: relative; isolation: isolate; overflow: hidden; --glow-c: var(--color-accent-soft); }
     .btn.glow.pink400 { --glow-c: var(--color-accent-hover); }
     .btn.glow.yellow { --glow-c: var(--color-emphasis); }
-    .btn.glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(circle var(--study-btn-glow) at var(--bx, 50%) var(--by, 50%), var(--glow-c) 98%, transparent 100%); transition: opacity calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
+    .btn.glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(circle var(--size-pointer-glow) at var(--bx, 50%) var(--by, 50%), var(--glow-c) 98%, transparent 100%); transition: opacity calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
     @media (hover: hover) and (pointer: fine) {
       .btn.glow:hover { background: var(--color-accent); }
       .btn.glow:hover::before { opacity: 1; }
@@ -195,7 +186,7 @@
     .mini-light p { margin: 0; }
     .mini-card { display: block; text-decoration: none; color: var(--color-text); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); transition: border-color calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard); }
     .mini-card:hover { color: var(--color-text); border-color: var(--color-accent); }
-    .mini-card .media { aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--study-glow), var(--color-bg) 75%); transition: transform calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-standard); }
+    .mini-card .media { aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--color-glow), var(--color-bg) 75%); transition: transform calc(var(--motion-duration-slow) * var(--m)) var(--motion-easing-standard); }
     .mini-card:hover .media { transform: scale(var(--study-lift)); }
     .mini-card .body { padding: var(--space-4); font-size: var(--font-size-100); }
     .mini-card .body b { display: block; font-size: var(--font-size-300); font-weight: var(--font-weight-medium); }
@@ -205,7 +196,7 @@
     .vt-stage { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); min-height: var(--study-hero-min); }
     .vt-card { display: grid; gap: var(--space-3); max-width: 22rem; width: 100%; padding: 0; text-align: left; font: inherit; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; } /* token-ok: card width in the demo */
     .vt-card:hover { border-color: var(--color-accent); }
-    .vt-media { view-transition-name: vt-media; aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--study-glow), var(--color-bg) 75%); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+    .vt-media { view-transition-name: vt-media; aspect-ratio: var(--study-media-ratio); background: radial-gradient(circle at 70% 40%, var(--color-glow), var(--color-bg) 75%); border-radius: var(--radius-md) var(--radius-md) 0 0; }
     .vt-title { view-transition-name: vt-title; font-family: var(--font-family-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-300); line-height: var(--line-height-snug); padding: 0 var(--space-4); display: block; }
     .vt-card .meta { padding: 0 var(--space-4) var(--space-4); font-size: var(--font-size-100); color: var(--color-text-muted); }
     .vt-case .vt-media { border-radius: var(--radius-md); margin-bottom: var(--space-6); }
@@ -216,7 +207,7 @@
     /* ---------- hero light ---------- */
     .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--space-7); align-items: center; min-height: var(--study-hero-min); padding: var(--space-9) var(--space-6); border-radius: var(--radius-md); border: 1px solid var(--color-border-subtle);
       --gx: 75%; --gy: 40%; --gs: var(--study-glow-tight);
-      background: radial-gradient(circle at var(--gx) var(--gy), var(--study-glow), transparent var(--gs)), var(--color-bg); }
+      background: radial-gradient(circle at var(--gx) var(--gy), var(--color-glow), transparent var(--gs)), var(--color-bg); }
     .hero.flat { background: var(--color-bg); }
     .hero.wide { --gs: var(--study-glow-wide); }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--study-grain-opacity);
@@ -282,8 +273,8 @@
         <div class="lane"><span class="name">base · 200ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-base); --e: var(--motion-easing-standard)"></span></span></div>
         <div class="lane"><span class="name">slow · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-standard)"></span></span></div>
         <div class="lane"><span class="name">emphasized · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-emphasized)"></span></span></div>
-        <div class="lane"><span class="name">playful (new) · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--study-easing-playful)"></span></span></div>
-        <div class="lane"><span class="name">playful, slower · 600ms</span><span class="track"><span class="runner" style="--d: var(--study-duration-playful-slow); --e: var(--study-easing-playful)"></span></span></div>
+        <div class="lane"><span class="name">playful (new) · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-playful)"></span></span></div>
+        <div class="lane"><span class="name">playful, slower · 600ms</span><span class="track"><span class="runner" style="--d: var(--study-duration-playful-slow); --e: var(--motion-easing-playful)"></span></span></div>
       </div>
       <button class="btn-ghost" type="button" id="race-btn">Race</button>
       <p class="why">Fast is for hover and press, base for state changes, and slow for things that travel, like the highlighter and panels. Emphasized starts hard and lands gently, for the big moves. Playful overshoots, so it's kept for the logo and Play. The last lane is the same curve at 600ms, to see if slower feels better.</p>
@@ -440,20 +431,27 @@
 
     <!-- ================= PICKS ================= -->
     <section class="wrap" aria-labelledby="picks-h">
-      <h2 id="picks-h">What I need from you</h2>
-      <ol class="picks">
-        <li><strong>Link hover:</strong> the current color change, or the pink highlighter.</li>
-      </ol>
-      <p class="note" style="margin-top: var(--space-4)">Decided: the button circle is the lighter pink, crisp edge. The logo is Swing + stretch on every load, with the echo on hover. The highlighter is Sweep. The playful curve stays at 400ms. The hero light follows the pointer, tight, in the hero only. Hover borders are pink.</p>
-      <h3 style="margin-top: var(--space-8)">Tokens this would add</h3>
-      <p class="note">When you choose, these move from this page into <code>tokens.json</code>.</p>
+      <h2 id="picks-h">Decisions</h2>
+      <ul class="picks">
+        <li><strong>Logo:</strong> Swing + stretch on every page load, with a small echo on hover.</li>
+        <li><strong>Highlighter:</strong> Sweep, 600ms.</li>
+        <li><strong>Playful curve:</strong> 400ms, for the logo, Play and moments of success only.</li>
+        <li><strong>Buttons:</strong> a crisp lighter-pink circle under the pointer.</li>
+        <li><strong>Links in text:</strong> a pink highlighter mark on hover; the underline stays.</li>
+        <li><strong>Hover borders:</strong> pink.</li>
+        <li><strong>Hero light:</strong> follows the pointer, tight, in the hero only.</li>
+        <li><strong>Focus ring:</strong> 2px, yellow on dark, near-black on light.</li>
+      </ul>
+      <h3 style="margin-top: var(--space-8)">Tokens added</h3>
+      <p class="note">These are now in <code>tokens.json</code>, and this page uses them.</p>
       <div class="table-wrap" role="region" aria-label="Proposed motion tokens" tabindex="0">
         <table class="tokens-new">
           <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used for</th></tr></thead>
           <tbody>
             <tr><th scope="row"><code>--motion-easing-playful</code></th><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code></td><td>The logo, Play, moments of success</td></tr>
             <tr><th scope="row"><code>--motion-stagger</code></th><td>70ms</td><td>The beat between parts that move in order</td></tr>
-            <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The logo on page load, end to end</td></tr>
+            <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The pill stretching into the G</td></tr>
+            <tr><th scope="row"><code>--motion-duration-swing</code></th><td>1600ms</td><td>The circle on its string (the logo uses 75% of it)</td></tr>
             <tr><th scope="row"><code>--motion-duration-draw</code></th><td>600ms</td><td>The highlighter sweep</td></tr>
             <tr><th scope="row"><code>--size-pointer-glow</code></th><td>24px</td><td>The circle under the pointer on buttons</td></tr>
             <tr><th scope="row"><code>--color-accent-soft</code></th><td>#ffa8cc</td><td>The button's pointer circle</td></tr>
