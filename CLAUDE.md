@@ -38,6 +38,7 @@ Pattern: `--{category}-{role}-{variant}`. Name by role, never by appearance (`--
 | Type | `--font-family-display`, `--font-family-body`, `--font-size-100 … 900`, `--font-weight-light / regular / medium` (light only at 20px+ on light surfaces; nothing is bold), `--line-height-tight / snug / normal`, `--letter-spacing-display / normal / label` |
 | Spacing | `--space-1 … --space-12` on a 4px grid (`--space-1` = 4px) |
 | Radius | `--radius-sm`, `--radius-md`, `--radius-full` |
+| Effect | `--effect-grain-opacity` (the hero's film grain) |
 | Shadow | `--shadow-sm`, `--shadow-md` (overlays only: C4 is flat) |
 | Focus | `--focus-ring-width`, `--focus-ring-offset` (the offset is required) |
 | Motion | `--motion-duration-fast / base / slow`, `--motion-easing-standard / emphasized` |

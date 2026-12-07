@@ -1,0 +1,87 @@
+/* Hero. Needs dist/tokens.css; hero.js moves the light. Demo: components/hero/index.html.
+
+   Decisions behind it (directions/brand.html, directions/motion.html):
+   - Always dark: put it on a .theme-dark container. It's the brand surface, like the nav.
+   - One plum light, taken from the pink neon in the portrait, so it reads as light spilling
+     from the photo. It follows the pointer with a tight spread, in the hero only: behind body text
+     it would compete with reading.
+   - Fine grain over the dark, so it doesn't look flat.
+   - The portrait in natural color, cropped to 4:5.
+   - On touch, without the script, and under reduced motion, the light stays still. */
+
+.hero {
+  --hero-light-x: 75%;
+  --hero-light-y: 40%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding: var(--space-10) var(--layout-gutter) var(--space-11);
+  background:
+    radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)),
+    var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+}
+
+/* film grain: an SVG noise tile, laid over the light and under the content */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--effect-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* token-ok: the grain texture itself */
+}
+
+/* ---------- text ---------- */
+.hero__copy { container-type: inline-size; }
+.hero__title {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-900);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-display);
+}
+.hero__lede { margin: 0 0 var(--space-4); max-width: var(--layout-measure); font-size: var(--font-size-400); line-height: var(--line-height-snug); }
+.hero__body { margin: 0; max-width: var(--layout-measure); color: var(--color-text-muted); line-height: var(--line-height-normal); }
+
+/* ---------- portrait ---------- */
+/* The panel behind the photo shows while it loads; if it fails, the alt text sits on it. */
+.hero__photo {
+  margin: 0;
+  max-width: 28rem; /* token-ok: keeps the 4:5 portrait from filling a phone screen on its own */
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 30%, var(--color-glow), var(--color-surface) 70%); /* token-ok: glow stop positions */
+  color: var(--color-text-muted);
+  font-size: var(--font-size-100);
+}
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto; /* the width/height attributes reserve space; this keeps the 4:5 crop in charge */
+  aspect-ratio: 4 / 5; /* token-ok: portrait crop decided in the brand study */
+  object-fit: cover;
+  object-position: 50% 80%; /* token-ok: keeps the face in frame when cropped */
+  border-radius: var(--radius-md);
+}
+
+/* ---------- wider screens: text and photo side by side ---------- */
+@media (min-width: 768px) {
+  /* the background runs full width; the content lines up with the nav and the page column */
+  .hero { grid-template-columns: 3fr 2fr; padding: var(--space-11) max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))) var(--space-12); }
+  .hero__photo { max-width: none; }
+}
+
+/* ---------- reduced motion ---------- */
+/* hero.js doesn't move the light under reduced motion. Nothing else here moves. */
+
+/* ---------- Windows High Contrast ---------- */
+/* The system paints the background; the light and grain are dropped, the text keeps system colors. */
+@media (forced-colors: active) {
+  .hero::after { display: none; }
+}

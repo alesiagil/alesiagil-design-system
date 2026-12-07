@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="../hero/hero.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .stack { display: grid; gap: var(--space-7); }
+    .demo-label { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+    @media (min-width: 1024px) { .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); } .pair .work-card { grid-template-columns: 1fr; } }
+    pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); font-family: var(--font-family-mono); font-size: var(--font-size-100); line-height: var(--line-height-normal); }
+    pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+      .framed { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+  </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Hero</h1>
+    <p class="muted">The top of Home and About: your name, one line about what you do, and your portrait, on the dark brand surface with one plum light that follows the pointer.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/" aria-current="page">Hero</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="try-h">
+      <h2 id="try-h">Try it</h2>
+      <ul class="notes">
+        <li><strong>Move your pointer over the hero:</strong> the plum light drifts after it, slowly, and settles back top right when you leave.</li>
+        <li><strong>Look closely at the dark:</strong> a fine film grain keeps it from looking flat.</li>
+        <li><strong>Make the window narrow:</strong> below 768px the portrait sits under the text.</li>
+        <li><strong>Turn on reduced motion</strong> in your system settings: the light stays still.</li>
+      </ul>
+    </section>
+    <section class="hero theme-dark" aria-label="Hero example">
+      <div class="hero__copy">
+        <h2 class="hero__title">Alesia Gil</h2>
+        <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
+        <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
+      </div>
+      <figure class="hero__photo"><img src="../../assets/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" fetchpriority="high" /></figure>
+    </section>
+    <section class="wrap" aria-labelledby="missing-h">
+      <h2 id="missing-h">When the photo doesn't load</h2>
+      <p class="muted">The panel behind the portrait shows while it loads. If it fails, the description stays readable on it.</p>
+      <div class="framed">
+        <section class="hero theme-dark" aria-label="Hero with a missing photo">
+      <div class="hero__copy">
+        <h3 class="hero__title">Alesia Gil</h3>
+        <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
+        <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
+      </div>
+      <figure class="hero__photo"><img src="../../assets/missing-on-purpose.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" fetchpriority="high" /></figure>
+    </section>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" role="region" aria-label="Hero states" tabindex="0">
+        <table class="states">
+          <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>Dark brand surface, plum light top right, fine grain, name, one line, a supporting line, and the 4:5 portrait</td></tr>
+            <tr><th scope="row">Pointer over it (mouse or trackpad)</th><td>The light eases toward the pointer, then back home when it leaves. Decoration only: nothing depends on it.</td></tr>
+            <tr><th scope="row">Touch, or no script</th><td>The light sits still, top right</td></tr>
+            <tr><th scope="row">Focus, active, disabled</th><td>Not interactive itself. Anything you put in it (a button, a link) brings its own states.</td></tr>
+            <tr><th scope="row">Loading, or photo failed</th><td>A soft plum panel holds the photo's space, so nothing jumps. If it fails, the alt text sits on the panel.</td></tr>
+            <tr><th scope="row">Responsive</th><td>Text, then portrait, below 768px. Side by side above, lined up with the nav and the page column.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td>The light doesn't move</td></tr>
+            <tr><th scope="row">High Contrast</th><td>Light and grain are dropped; system colors take over</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="use-h">
+      <h2 id="use-h">Use it</h2>
+      <ul class="notes">
+        <li><strong>Always dark:</strong> keep <code>theme-dark</code> on the hero, even on a light page.</li>
+        <li><strong>The name is the page's <code>h1</code></strong> on Home and About. (On this demo page it's an <code>h2</code>, because the page already has one.)</li>
+        <li><strong>Only once per page,</strong> at the top. The light belongs to the hero, not to reading areas.</li>
+        <li><strong>Files:</strong> link <code>components/hero/hero.css</code>, and add <code>components/hero/hero.js</code> once per page for the moving light.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">Hero component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
+  <script src="hero.js" defer></script>
+</body>
+</html>

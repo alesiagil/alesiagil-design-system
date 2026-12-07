@@ -500,3 +500,24 @@ It never merges, never force pushes and never discards work.
 - double-click selects
 - a single click on text opens
 - a click on the image opens
+
+## Phase 5d: Components, the hero
+
+**What I asked for.** Build the hero next, with the portrait I'd already shared.
+
+**What Claude built** ([`components/hero/`](components/hero/)): the decisions from the brand and motion studies, made into one component:
+- **Always on the dark brand surface,** like the nav.
+- **One plum light,** taken from the pink neon in my portrait. It drifts after the pointer, slowly, with the tight spread I picked, and settles back top right. It's in the hero only.
+- **Fine film grain,** so the dark isn't flat.
+- **My portrait** in natural color, cropped to 4:5.
+- **Two new tokens:** `--size-glow-spread` (32%) and `--effect-grain-opacity` (0.07), plus a new "Effect" row in CLAUDE.md's naming table.
+- **On touch, without the script, and under reduced motion,** the light stays still.
+- **If the photo fails,** a soft plum panel holds its space, and the description stays readable on it.
+
+**Checked in the browser.**
+- The light followed the pointer.
+- Text over the light still passes: 11.9:1, and 6.8:1 for the muted line.
+- No sideways scroll at 375 or 768.
+- Text first and portrait below on phones; side by side from 768px.
+
+**What broke.** The first look was grey all over. The browser had kept an old copy of the tokens file, which didn't have the new grain token yet, so the grain drew at full strength. A fresh reload fixed it. It's the same cache trap as the button circle in Phase 5b.
