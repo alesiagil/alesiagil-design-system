@@ -31,6 +31,16 @@
   html:has(.site-nav) { scroll-padding-top: calc(var(--size-target) + var(--space-9)); }
 }
 
+/* ---------- over the hero ----------
+   .site-nav--over-hero: at the top of a page that opens with the hero, the nav has no bar of its own.
+   It sits on the hero (the hero runs up behind it, see hero.css .hero--under-nav). As soon as you
+   scroll, nav.js adds .is-solid and the bar comes back, so text never scrolls under bare links.
+   Without nav.js it stays solid: the class only clears the bar once the script is running. */
+/* where the bar doesn't stick (small screens), it still needs to sit above the hero */
+@media (max-width: 767px), (max-height: 599px) { .site-nav--over-hero { position: relative; z-index: 1; } }
+.site-nav--over-hero { transition: background-color var(--motion-duration-base) var(--motion-easing-standard), border-color var(--motion-duration-base) var(--motion-easing-standard); }
+.has-nav-js .site-nav--over-hero:not(.is-solid) { background-color: transparent; border-bottom-color: transparent; }
+
 /* ---------- focus (shared) ---------- */
 .site-nav a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 

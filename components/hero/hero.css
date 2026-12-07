@@ -1,24 +1,29 @@
-/* Hero. Needs dist/tokens.css; hero.js moves the light. Demo: components/hero/index.html.
+/* Hero. Needs dist/tokens.css; hero.js moves the light. Demo: components/hero/index.html,
+   and with the nav on top: components/hero/example.html.
 
-   Decisions behind it (directions/brand.html, directions/motion.html):
+   Decisions behind it (directions/brand.html, directions/motion.html, and the hero comparison):
    - Always dark: put it on a .theme-dark container. It's the brand surface, like the nav.
-   - One plum light, taken from the pink neon in the portrait, so it reads as light spilling
-     from the photo. It follows the pointer with a tight spread, in the hero only: behind body text
-     it would compete with reading.
+   - The portrait bleeds: in natural color, fitted to the hero's height, running off the right edge
+     and fading into the dark from the left, so the neon behind Alesia becomes the hero's light.
+     On phones it sits on top, full width, and fades into the name below it.
+   - One plum light that follows the pointer, with a tight spread, in the hero only.
+     On touch, without the script, and under reduced motion, it stays still.
    - Fine grain over the dark, so it doesn't look flat.
-   - The portrait in natural color, cropped to 4:5.
-   - On touch, without the script, and under reduced motion, the light stays still. */
+   - Short: it gets people to the work fast.
+   - .hero--under-nav: the nav sits on the hero with no bar of its own (see nav.css,
+     .site-nav--over-hero). The hero runs up behind it by the nav's height, which nav.js measures. */
 
 .hero {
   --hero-light-x: 75%;
   --hero-light-y: 40%;
+  --hero-top: var(--space-9);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  gap: var(--space-8);
-  align-items: center;
-  padding: var(--space-10) var(--layout-gutter) var(--space-11);
+  gap: var(--space-6);
+  align-content: center;
+  padding: var(--hero-top) var(--layout-gutter) var(--space-10);
   background:
     radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)),
     var(--color-bg);
@@ -38,48 +43,86 @@
 }
 
 /* ---------- text ---------- */
-.hero__copy { container-type: inline-size; }
+.hero__copy { container-type: inline-size; position: relative; }
 .hero__title {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   font-family: var(--font-family-display);
   font-size: var(--font-size-900);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-display);
 }
-.hero__lede { margin: 0 0 var(--space-4); max-width: var(--layout-measure); font-size: var(--font-size-400); line-height: var(--line-height-snug); }
+.hero__lede { margin: 0 0 var(--space-3); max-width: var(--layout-measure); font-size: var(--font-size-400); line-height: var(--line-height-snug); }
 .hero__body { margin: 0; max-width: var(--layout-measure); color: var(--color-text-muted); line-height: var(--line-height-normal); }
+/* shortcuts under the text, e.g. "See the work" and "About me" */
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
 
 /* ---------- portrait ---------- */
-/* The panel behind the photo shows while it loads; if it fails, the alt text sits on it. */
+/* Phones: on top, full width, fading into the name. */
 .hero__photo {
-  margin: 0;
-  aspect-ratio: 4 / 5; /* token-ok: the frame holds the 4:5 shape even if the photo fails */
-  overflow: hidden;
-  max-width: 28rem; /* token-ok: keeps the 4:5 portrait from filling a phone screen on its own */
-  border-radius: var(--radius-md);
-  background: radial-gradient(circle at 50% 30%, var(--color-glow), var(--color-surface) 70%); /* token-ok: glow stop positions */
+  order: -1;
+  height: 55vh; /* token-ok: the portrait's share of a phone screen */
+  max-height: 28rem; /* token-ok: so it never fills a tall phone on its own */
+  margin: calc(-1 * var(--hero-top)) calc(-1 * var(--layout-gutter)) 0;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent); /* token-ok: fade stops */
+  mask-image: linear-gradient(to bottom, black 55%, transparent); /* token-ok: fade stops */
   color: var(--color-text-muted);
   font-size: var(--font-size-100);
 }
 .hero__photo img {
   display: block;
   width: 100%;
-  height: 100%; /* fills the 4:5 frame; the width/height attributes no longer decide the shape */
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 80%; /* token-ok: keeps the face in frame when cropped */
-  border-radius: var(--radius-md);
+  object-position: 50% 25%; /* token-ok: head and shoulders in the phone crop */
 }
 
-/* ---------- wider screens: text and photo side by side ---------- */
+/* Wider screens: the whole photo, fitted to the hero's height, off the right edge. */
 @media (min-width: 768px) {
-  /* the background runs full width; the content lines up with the nav and the page column */
-  .hero { grid-template-columns: 3fr 2fr; padding: var(--space-11) max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))) var(--space-12); }
-  .hero__photo { max-width: none; }
+  .hero {
+    --hero-top: var(--space-10);
+    min-height: 34rem; /* token-ok: short hero, tall enough for the portrait to read */
+    padding: var(--hero-top) max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))) var(--space-10);
+  }
+  .hero__copy { max-width: 50%; } /* token-ok: the copy column beside the photo, kept off its faded edge */
+  .hero__photo {
+    position: absolute;
+    z-index: -2;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 55%); /* token-ok: fade stops */
+    mask-image: linear-gradient(to right, transparent, black 55%); /* token-ok: fade stops */
+  }
+  .hero__photo img { width: auto; height: 100%; object-fit: initial; }
 }
 
-/* ---------- reduced motion ---------- */
-/* hero.js doesn't move the light under reduced motion. Nothing else here moves. */
+@media (min-width: 1024px) { .hero__copy { max-width: 55%; } } /* token-ok: more room for the copy on wide screens */
+
+/* ---------- under a see-through nav ---------- */
+/* The hero runs up behind the nav. The photo starts below the nav, so its bright lights never sit
+   behind the nav links. --nav-h comes from nav.js; without it, 0, and nothing overlaps. */
+.hero--under-nav { margin-top: calc(-1 * var(--nav-h, 0px)); --hero-top: calc(var(--space-9) + var(--nav-h, 0px)); } /* token-ok: 0px fallback for a missing measurement */
+.hero--under-nav .hero__photo {
+  margin-top: calc(-1 * var(--space-9));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 55%, transparent); /* token-ok: fade stops, top and bottom */
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 55%, transparent); /* token-ok: fade stops, top and bottom */
+}
+@media (min-width: 768px) {
+  .hero--under-nav { --hero-top: calc(var(--space-10) + var(--nav-h, 0px)); } /* token-ok: 0px fallback */
+  .hero--under-nav .hero__photo {
+    top: var(--nav-h, 0px); /* token-ok: 0px fallback */
+    margin: 0;
+    /* fade in from the left and from the top, so the photo has no hard edge under the nav */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 55%), linear-gradient(to bottom, transparent, black 18%); /* token-ok: fade stops */
+    mask-image: linear-gradient(to right, transparent, black 55%), linear-gradient(to bottom, transparent, black 18%); /* token-ok: fade stops */
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
 
 /* ---------- Windows High Contrast ---------- */
 /* The system paints the background; the light and grain are dropped, the text keeps system colors. */

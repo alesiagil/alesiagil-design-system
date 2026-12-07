@@ -532,3 +532,31 @@ It never merges, never force pushes and never discards work.
 - **A labeling note** for Home and About: point the hero's label at the `h1`, or leave it unlabeled.
 - **The demo's second hero** reads "Alesia Gil (photo missing)", so the two headings can be told apart.
 - **The light moves at the same calm pace** on 60Hz and 120Hz screens. Before, it settled twice as fast on fast screens.
+
+### The portrait: dated or current?
+
+**My question.** Before merging, I asked whether the photo in the hero felt dated or current.
+
+**Claude's read.** The photo was fine. The treatment was dated: a rounded-corner card in its own column, the "personal site template" look. Claude suggested letting the photo bleed off the edge, a small "signature" photo, or no photo at all.
+
+**What I pushed back on.**
+- The bleed was exactly what my current site does. When I asked to see it anyway, in natural color, the first two crops cut off my face, until the photo was fitted to the hero's height.
+- The tight light didn't work on phones: either go bigger or skip it.
+- I leaned toward no photo, and asked myself whether that was a lack of confidence after a hard week.
+- A big logo in place of the photo would have taken over the Play idea, which I want to keep as its own thing. A big, playable logo above my name would also pull focus from the work, which is the point of a lead designer's portfolio.
+
+**What I decided.**
+- **The bleed, in natural color,** and a shorter hero.
+- **The nav blends into the hero:** no bar at the top, logo above my name, and "See the work" / "More about me" right under the text. The bar comes back as soon as you scroll.
+- **The logo stays small,** like the nav's, so the photo and the animated logo don't compete.
+
+**How Claude built it.**
+- The bleed became the hero's real layout. The comparison was removed.
+- **New:** `site-nav--over-hero` and `nav.js`. The script measures the nav, so the hero runs up behind it, and brings the bar back on scroll.
+- **The photo starts below the nav** and fades in from the top and the left, so its bright lights never sit behind the nav links.
+- **A Home preview** ([`components/hero/example.html`](components/hero/example.html)) puts the nav, hero and work cards together.
+
+**What broke.**
+1. **The see-through nav's first rule would have stopped it sticking** on desktop. It set a position that overrode the sticky rule. It's now scoped to small screens, where the bar doesn't stick anyway.
+2. **The photo had hard edges** under the nav and on the left. Fades were added on both.
+3. **At tablet width, the text ran into the photo's faded edge,** so the text column is narrower there.
