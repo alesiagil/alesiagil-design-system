@@ -224,3 +224,5 @@ The G is now a rounded square with one pink pill. The page also adds:
   - the story on About
 
   Claude's recommendation moved from Option 2 to Option 4. The issue was never where the About content lives; it was a page compensating for thin work. Depth reads as curation, and locked cards read as gaps.
+
+**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
