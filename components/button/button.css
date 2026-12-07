@@ -67,8 +67,11 @@
 .btn:active { transform: scale(var(--motion-scale-press)); }
 .btn:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 
-/* disabled: looks disabled, doesn't react. Use the disabled attribute on <button>;
-   use aria-disabled="true" (and no href) on a link. */
+/* disabled: looks disabled, doesn't react.
+   - Unavailable: <button disabled>. A link that can't go anywhere isn't a link: show text instead.
+   - Busy ("Sending…"): <button aria-disabled="true">, so keyboard focus stays on it, and announce
+     progress in text nearby. aria-disabled doesn't block clicks, so the code behind the button
+     must check it before acting. */
 .btn:disabled, .btn[aria-disabled="true"] {
   --btn-bg: var(--color-disabled-bg);
   --btn-fg: var(--color-disabled-text);
@@ -90,4 +93,5 @@
 @media (forced-colors: active) {
   .btn { border-color: ButtonText; } /* token-ok: system color for forced-colors mode */
   .btn::before { display: none; }
+  .btn:disabled, .btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; } /* token-ok: system color for forced-colors mode */
 }
