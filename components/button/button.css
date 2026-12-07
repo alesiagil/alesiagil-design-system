@@ -1,0 +1,97 @@
+/* Button. Needs dist/tokens.css; button.js adds the pointer circle.
+   Demo: components/button/index.html.
+
+   Use <button class="btn"> for actions and <a class="btn" href> for navigation that should look
+   like a button (like "Get in touch"). The look is the same; the element says what it does.
+
+   Variants
+   - .btn             primary: pink fill, dark text. One per view, for the main action.
+   - .btn--secondary  outline: for everything else (Replay, Back, Cancel).
+   - .btn--compact    less side padding, for tight spots like the nav. Still 44px tall.
+
+   Hover (decided in the motion study): a crisp lighter-pink circle sits exactly under the pointer.
+   It needs button.js, which only switches it on for a real mouse or trackpad. Without the script,
+   on touch, or with the keyboard, hover is a plain color shift. */
+
+.btn {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-on-accent);
+  --btn-border: var(--color-accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-target);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard),
+              border-color var(--motion-duration-fast) var(--motion-easing-standard),
+              transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.btn--compact { padding: 0 var(--space-4); }
+.btn--secondary { --btn-bg: transparent; --btn-fg: var(--color-text); --btn-border: var(--color-border); }
+
+/* the pointer circle: drawn behind the label, inside the button's rounded corners */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle var(--size-pointer-glow) at var(--bx, 50%) var(--by, 50%), var(--color-accent-soft) 98%, transparent 100%);
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+/* hover without the circle: no script, touch, or a secondary button */
+.btn:hover { --btn-bg: var(--color-accent-hover); --btn-border: var(--color-accent-hover); color: var(--btn-fg); }
+.btn--secondary:hover { --btn-bg: transparent; --btn-border: var(--color-accent); }
+
+/* hover with the circle: button.js puts .has-pointer-glow on <html> for a real mouse or trackpad */
+.has-pointer-glow .btn:not(.btn--secondary, :disabled, [aria-disabled="true"]):hover { --btn-bg: var(--color-accent); --btn-border: var(--color-accent); }
+.has-pointer-glow .btn:not(.btn--secondary, :disabled, [aria-disabled="true"]):hover::before { opacity: 1; }
+
+.btn:active { transform: scale(var(--motion-scale-press)); }
+.btn:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* disabled: looks disabled, doesn't react.
+   - Unavailable: <button disabled>. A link that can't go anywhere isn't a link: show text instead.
+   - Busy ("Sending…"): <button aria-disabled="true">, so keyboard focus stays on it, and announce
+     progress in text nearby. aria-disabled doesn't block clicks, so the code behind the button
+     must check it before acting. */
+.btn:disabled, .btn[aria-disabled="true"] {
+  --btn-bg: var(--color-disabled-bg);
+  --btn-fg: var(--color-disabled-text);
+  --btn-border: var(--color-disabled-bg);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn:disabled::before, .btn[aria-disabled="true"]::before { display: none; }
+.btn--secondary:disabled, .btn--secondary[aria-disabled="true"] { --btn-bg: transparent; --btn-border: var(--color-disabled-bg); }
+
+/* reduced motion: changes are instant and the button doesn't sink. The circle still sits under the
+   pointer: it follows your own hand, so it's feedback, not motion on its own. */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before { transition: none; }
+  .btn:active { transform: none; }
+}
+
+/* Windows High Contrast: the system draws the button; the circle is dropped */
+@media (forced-colors: active) {
+  .btn { border-color: ButtonText; } /* token-ok: system color for forced-colors mode */
+  .btn::before { display: none; }
+  .btn:disabled, .btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; } /* token-ok: system color for forced-colors mode */
+}

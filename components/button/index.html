@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Button: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+  </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Button</h1>
+    <p class="muted">Pink means you can click it. The primary button is pink with dark text. On hover, a crisp lighter-pink circle follows your pointer: the highlighter idea, in a control.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/" aria-current="page">Button</a></li><li><a class="link" href="../link/">Link</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap">
+      <h2 id="try-h">Try it</h2>
+      <ul class="notes">
+        <li><strong>Hover a pink button:</strong> a crisp lighter-pink circle sits exactly under your pointer.</li>
+        <li><strong>Press it:</strong> it sinks 3%.</li>
+        <li><strong>Tab to it:</strong> a 2px ring with a gap, yellow on dark and near-black on light.</li>
+        <li><strong>Disabled buttons</strong> are greyed out and don't react.</li>
+      </ul>
+    </section>
+    <section class="surface">
+      <div class="wrap">
+        <h2 id="dark-h">On a dark page</h2>
+        <div class="row">
+          <button class="btn" type="button">Get in touch</button>
+          <button class="btn btn--secondary" type="button">Read the case study</button>
+          <a class="btn btn--compact" href="#states-h">Compact link</a>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" aria-disabled="true">Sending…</button>
+          <button class="btn btn--secondary" type="button" disabled>Not yet</button>
+        </div>
+        <div class="prose">
+          <p>A button-styled link inside running text keeps its button look: <a class="btn btn--compact" href="#states-h">See the states</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="surface theme-light">
+      <div class="wrap">
+        <h2 id="light-h">On a light page</h2>
+        <div class="row">
+          <button class="btn" type="button">Get in touch</button>
+          <button class="btn btn--secondary" type="button">Read the case study</button>
+          <a class="btn btn--compact" href="#states-h">Compact link</a>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" aria-disabled="true">Sending…</button>
+          <button class="btn btn--secondary" type="button" disabled>Not yet</button>
+        </div>
+        <div class="prose">
+          <p>A button-styled link inside running text keeps its button look: <a class="btn btn--compact" href="#states-h">See the states</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" role="region" aria-label="Button states" tabindex="0">
+        <table class="states">
+          <thead><tr><th scope="col">State</th><th scope="col">Primary</th><th scope="col">Secondary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>Pink fill, dark text (5.4:1)</td><td>Outline, cream text</td></tr>
+            <tr><th scope="row">Hover, mouse</th><td>Crisp lighter-pink circle under the pointer, dark text on it (9.9:1)</td><td>Border turns pink</td></tr>
+            <tr><th scope="row">Hover, touch or no script</th><td>Lighter pink fill</td><td>Border turns pink</td></tr>
+            <tr><th scope="row">Focus-visible</th><td colspan="2">2px ring with a 2px gap, in the page's focus color</td></tr>
+            <tr><th scope="row">Active (pressed)</th><td colspan="2">Sinks 3% (<code>--motion-scale-press</code>)</td></tr>
+            <tr><th scope="row">Disabled</th><td colspan="2">Grey, no circle, no sink. Unavailable: <code>disabled</code>. Busy ("Sending…"): <code>aria-disabled="true"</code>, so keyboard focus stays on it. A link that can't go anywhere is shown as text, not a disabled button.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td colspan="2">Instant changes, no sink. The circle still follows the pointer: it moves only with your own hand, with no animation of its own. Reviewed and judged acceptable; worth checking with someone sensitive to motion.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2 id="use-h">Use it</h2>
+      <ul class="notes">
+        <li><strong>An action</strong> (send, replay, open): <code>&lt;button class="btn" type="button"&gt;</code></li>
+        <li><strong>Going to a page or section</strong> that should look like a button: <code>&lt;a class="btn" href="…"&gt;</code></li>
+        <li><strong>One primary button per view.</strong> Everything else is <code>btn--secondary</code>.</li>
+        <li><strong><code>btn--compact</code></strong> trims the side padding for tight spots like the nav. It stays 44px tall.</li>
+        <li><strong>Files:</strong> link <code>components/button/button.css</code>, and add <code>components/button/button.js</code> once per page for the pointer circle.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">Button component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
+  <script src="button.js" defer></script>
+</body>
+</html>

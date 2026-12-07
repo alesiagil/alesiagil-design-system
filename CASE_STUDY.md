@@ -347,3 +347,35 @@ The study page now uses the real tokens, so it shows the system as it will ship.
   2. **The timing race hid its visible labels from screen readers.**
 
   Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.
+
+## Phase 5b: Components, button and link
+
+**What I asked for.** On the nav, "Get in touch" was a pill with no pointer circle, and "Back to the top" had no pink highlighter. I asked why, and asked Claude to build it the way it's supposed to be built, and to explain.
+
+**Why it happened.** The pointer circle and the link highlighter were only decided in the motion study, which is a sketchpad. No shared component had them yet. When Claude built the nav, it gave "Get in touch" its own one-off pill instead of waiting for a button component. That was the mistake: a design system works because each thing is defined once and reused. A copy drifts, and this one had already drifted, in shape and in hover.
+
+**The fix, in order:**
+1. **Button** ([`components/button/`](components/button/)):
+   - **Primary:** pink fill, dark text, 4px corners. A crisp lighter-pink circle sits exactly under the pointer.
+   - **Secondary:** an outline with a pink border on hover.
+   - **Compact:** for the nav, still 44px tall.
+   - **Disabled:** grey, with no reaction.
+   - **The circle is switched on by a small script,** only for a real mouse or trackpad. Without it, on touch or by keyboard, hover is a plain color shift. That way the effect is an extra, not something the button depends on.
+2. **Link** ([`components/link/`](components/link/)): every link in running text is underlined, and gets the pink highlighter mark on hover, in both modes. A wrapped link gets the mark on every line.
+3. **Then the nav** uses them instead of its own copy, in a separate update.
+
+**Reviews.**
+- **design-review:** ready to merge.
+- **a11y-reviewer:** passes AA, with 1 Major issue. A button-styled link placed inside running text would have taken the link style, because the link rule was more specific: pink text on a pink button, about 1:1. Nothing used that combination yet, but the nav was about to.
+
+**Fixes:**
+- **The Major issue:** the link style now skips anything with `.btn`. The button demo has a "button inside text" example, so the case stays tested.
+- **The link's text color** changes a beat after the mark starts, so it's never dark text on the dark page.
+- **Disabled buttons** show as greyed out in High Contrast mode.
+- **One rule for "can't use this":**
+  - `disabled` when it's unavailable.
+  - `aria-disabled` when it's busy, so keyboard focus isn't lost.
+  - A link that goes nowhere becomes plain text.
+- **Demo page structure:** cleaner headings and landmarks, and a small component nav that marks the current page.
+
+The circle still follows the pointer under reduced motion. The reviewer judged that acceptable, because it moves only with your own hand.
