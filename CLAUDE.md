@@ -76,3 +76,4 @@ Every interactive component ships with, and its demo page shows:
 - **Hook** `.claude/hooks/token-check.mjs`: runs automatically after every file edit. It flags hard-coded values and failing contrast pairs and reports them back to Claude to fix. You can also run it by hand: `node .claude/hooks/token-check.mjs <files…>`.
 - **Skill** `design-review`: a full review of a page, component or PR against the tokens, states and accessibility checklists, with findings by severity.
 - **Subagent** `a11y-reviewer`: a focused accessibility review of a pull request.
+- **Skill** `after-merge`: the routine after Alesia merges a PR. Syncs main, updates any open PR built on the merged one, removes the merged local branch, and checks CASE_STUDY.md.

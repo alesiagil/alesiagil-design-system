@@ -442,3 +442,23 @@ The circle still follows the pointer under reduced motion. The reviewer judged t
 - **Voice control.** The card shows "Read the case study", but the link was named only "MatchX", so saying "click Read the case study" did nothing. The link now carries those words as hidden text: "MatchX, read the case study".
 - **Keyboard users get the pink mark too.** Before, the "this opens" cue on "Read the case study" showed only on mouse hover.
 - **Left as a trade-off:** the stretched link covers the card's text, so it can't be selected and copied. Lifting the text above the link would fix that, but clicks on the text would no longer open the case study. That's my call to make, not a rule.
+
+## Process: the after-merge skill
+
+**What happened.** Twice, I merged a pull request and GitHub refused with "merge conflicts", even though nothing really clashed. Both times a PR had been built on top of another one, and the first had just been squash-merged. Squashing turns a branch's commits into one new commit, so git no longer recognized the old ones. The fix was the same one-step update every time. Once, my terminal and Claude's ran the same "sync main" at the same moment and tripped over each other.
+
+**What I asked.** Was this an opportunity for a skill?
+
+**What Claude built** ([`.claude/skills/after-merge/`](.claude/skills/after-merge/SKILL.md)): the routine after every merge, written down once:
+1. Confirm the PR is merged.
+2. Stop if there's unsaved work.
+3. Sync main.
+4. Update every open PR against the new main, so a false conflict never reaches me.
+5. Remove the merged local branch, only when nothing unpushed would be lost.
+6. Check that CASE_STUDY.md has the phase's entry.
+
+It never merges, never force pushes and never discards work.
+
+**First run.** On the work card merge (#11): main matched GitHub, there were no open PRs to update, the local branch was removed, and the case study entry was in place.
+
+**Why it matters.** The first three guardrails check the *work*. This one checks the *process*. It's the kind of rule a team writes down after the second time something trips them up.
