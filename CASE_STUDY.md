@@ -370,3 +370,16 @@ The study page now uses the real tokens, so it shows the system as it will ship.
 - No horizontal scroll at 320, 375, 768 and 1440.
 - Not sticky at 320 × 256 (400% zoom), sticky at 768 and up.
 - No animations under reduced motion.
+
+**Reviews.**
+- **design-review:** ready to merge, with 4 Minor notes.
+- **a11y-reviewer:** passes AA, with 0 Major and 5 Minor issues.
+
+**What I fixed:**
+- The skip link now carries the nav's dark mode, so its ring can't vanish on a future light page.
+- The demo page's checkbox and table now get the designed focus ring.
+- Both demo pages have a footer.
+- Hovering a nav link only changes its color, so it can't be mistaken for the current-page underline.
+- In Windows High Contrast mode, the logo follows the user's theme colors.
+
+The frames' extra Tab stops are explained in their caption. Real screen-reader announcements are still to be tested by hand.

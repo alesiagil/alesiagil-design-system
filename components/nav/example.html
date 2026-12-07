@@ -19,13 +19,14 @@
     h2 { font-size: var(--font-size-500); }
     p { max-width: var(--layout-measure); }
     a { color: var(--color-link); text-underline-offset: var(--space-1); }
-    a:focus-visible, button:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    a:focus-visible, button:focus-visible, main:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .demo-footer { padding: var(--space-7) var(--layout-gutter); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
     main { padding: var(--space-9) 0; }
     .reading { background: var(--color-bg); color: var(--color-text); padding: var(--space-9) 0; }
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link theme-dark" href="#main">Skip to content</a>
   <header class="site-nav theme-dark">
     <nav class="site-nav__inner" aria-label="Main">
       <a class="site-nav__logo" href="/" aria-label="Alesia Gil, home">
@@ -70,5 +71,6 @@
       </div>
     </div>
   </main>
+  <footer class="wrap demo-footer">Nav component · alesiagil design system. Built with <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>.</footer>
 </body>
 </html>

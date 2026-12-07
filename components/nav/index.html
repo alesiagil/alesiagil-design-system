@@ -19,7 +19,8 @@
     h2 { font-size: var(--font-size-500); }
     p { max-width: var(--layout-measure); }
     a { color: var(--color-link); text-underline-offset: var(--space-1); }
-    a:focus-visible, button:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    a:focus-visible, button:focus-visible, main:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .demo-footer { padding: var(--space-7) var(--layout-gutter); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
     main { padding: var(--space-9) 0 var(--space-12); }
     section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
     .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
@@ -45,7 +46,7 @@
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link theme-dark" href="#main">Skip to content</a>
   <header class="site-nav theme-dark" id="live-nav">
     <nav class="site-nav__inner" aria-label="Main">
       <a class="site-nav__logo" href="/" aria-label="Alesia Gil, home">
@@ -101,7 +102,7 @@
             <thead><tr><th scope="col">State</th><th scope="col">Logo</th><th scope="col">Work, About</th><th scope="col">Get in touch</th></tr></thead>
             <tbody>
               <tr><th scope="row">Default</th><td>Cream and pink, after the load motion</td><td>Cream text, no underline</td><td>Pink outline pill, cream text</td></tr>
-              <tr><th scope="row">Hover</th><td>Echo: the circle bobs, the pill stretches</td><td>Text and underline turn pink</td><td>Fills pink, text turns dark (5.4:1)</td></tr>
+              <tr><th scope="row">Hover</th><td>Echo: the circle bobs, the pill stretches</td><td>Text turns pink (the underline is kept for the current page)</td><td>Fills pink, text turns dark (5.4:1)</td></tr>
               <tr><th scope="row">Focus-visible</th><td>2px yellow ring with a gap, plus the echo</td><td>2px yellow ring with a gap</td><td>2px yellow ring with a gap</td></tr>
               <tr><th scope="row">Active (pressed)</th><td>Follows the link</td><td>Lighter pink</td><td>Lighter pink, sinks 3%</td></tr>
               <tr><th scope="row">Current page</th><td>n/a (Home has no separate link)</td><td>Cream underline, 2px, always visible, plus <code>aria-current="page"</code></td><td>n/a</td></tr>
@@ -114,7 +115,7 @@
 
       <section aria-labelledby="sizes-h">
         <h2 id="sizes-h">At phone and tablet size</h2>
-        <p class="muted">The same component on an example About page. Below 768px the A alone stands in for the full logo, so all three items fit without a menu button. The frames scroll; from 768px wide (and 600px tall) the nav sticks to the top.</p>
+        <p class="muted">The same component on an example About page. Each frame holds a full page, with its own nav and links. Below 768px the A alone stands in for the full logo, so all three items fit without a menu button. The frames scroll; from 768px wide (and 600px tall) the nav sticks to the top.</p>
         <div class="frames">
           <figure class="frame" style="margin: 0"><figcaption>375 × 640</figcaption><iframe src="example.html" width="375" height="640" title="Nav example at 375 pixels wide" loading="lazy"></iframe></figure>
           <figure class="frame" style="margin: 0"><figcaption>768 × 640</figcaption><iframe src="example.html" width="768" height="640" title="Nav example at 768 pixels wide" loading="lazy"></iframe></figure>
@@ -131,15 +132,18 @@
           <li>It only sticks where it fits in one short row. At 400% zoom it scrolls away, so it can't cover focused content.</li>
           <li>The nav sets its own dark mode, so its yellow focus ring always sits on charcoal.</li>
           <li>Under reduced motion, every animation and transition is off.</li>
+          <li>In Windows High Contrast mode, the logo takes the user's theme colors.</li>
+          <li>The skip link carries the dark mode too, so its focus ring always matches the nav.</li>
         </ul>
       </section>
 
       <section aria-labelledby="use-h">
         <h2 id="use-h">Use it</h2>
-        <p class="muted">Link <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
+        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
       </section>
     </div>
   </main>
+  <footer class="wrap demo-footer">Nav component · alesiagil design system. Built with <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>.</footer>
 
   <script>
     // demo only: replay the load motion, preview reduced motion
