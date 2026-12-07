@@ -266,3 +266,12 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 The study page now uses the real tokens, so it shows the system as it will ship. A new contrast pair checks dark text on the soft pink: 9.9:1.
 
 **What broke.** After the rebuild, the button circle disappeared in the browser. The local server had served an old, cached `tokens.css` that didn't have the new size token yet, so the circle's style didn't work. A hard reload fixed it. It's worth knowing: a missing token fails silently in CSS.
+
+### Reviews
+
+- **design-review:** ready to merge, with 4 Minor notes for the component phase.
+- **a11y-reviewer:** passes AA, with 2 Major issues:
+  1. **The work card never actually hid** when the case study opened. Its own `display: grid` overrode the `hidden` attribute, so keyboard users could still reach a leftover button, and the "card grows into the page" transition was probably being cancelled. It's a classic CSS trap. My earlier browser check had only confirmed where focus went, not that the card disappeared.
+  2. **The timing race hid its visible labels from screen readers.**
+
+  Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.

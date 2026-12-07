@@ -44,6 +44,7 @@
     strong { font-weight: var(--font-weight-medium); }
     .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
     @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    [hidden] { display: none !important; } /* token-ok: keeps the hidden attribute stronger than any display rule */
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0; }
@@ -149,7 +150,6 @@
     .nav-demo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg); border: 1px solid var(--color-border-subtle); }
     .nav-logo { display: inline-flex; align-items: center; min-height: var(--size-target); border-radius: var(--radius-sm); }
     .nav-logo .logo { width: auto; height: var(--study-mark-nav); margin: 0; }
-    .nav-logo:hover .p-pill, .nav-logo:focus-visible .p-pill { transform: translateX(var(--study-pill-peek)); }
     .nav-demo .links { display: flex; gap: var(--space-5); font-size: var(--font-size-100); color: var(--color-text-muted); }
 
     /* ---------- highlighter ---------- */
@@ -180,7 +180,7 @@
     .micro a:hover { text-decoration-thickness: var(--study-underline-hover); }
     /* Option: the link gets a pink highlighter mark on hover, drawn left to right like the yellow one.
        Text turns dark on the pink so it stays readable; the underline stays. */
-    .micro a.ink-hl { background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard), color calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
+    .micro a.ink-hl { background-image: linear-gradient(var(--color-accent), var(--color-accent)); background-repeat: no-repeat; background-size: 0% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard), color calc(var(--motion-duration-base) * var(--m)) var(--motion-easing-standard); }
     .micro a.ink-hl:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-thickness: 1px; }
     .mini-light { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); }
     .mini-light p { margin: 0; }
@@ -248,6 +248,7 @@
     <p class="intro">Precise, playful, satisfying. Every demo replays on demand, and each section ends with the choice it needs from you.</p>
     <p class="note">Turn on the switch to see the page the way someone with "reduce motion" set on their device sees it. Every animation becomes an instant change, and nothing is lost.</p>
     <label class="rm-switch"><input type="checkbox" id="rm-toggle" /> <span>Preview reduced motion</span></label>
+    <p class="why" id="rm-note" hidden>On: your device already asks for less motion.</p>
     <nav aria-label="Related pages"><a href="brand.html">Brand and logo</a> <a href="../tokens/">Tokens</a></nav>
   </header>
 
@@ -268,13 +269,13 @@
     <section class="wrap" aria-labelledby="tok-h">
       <h2 id="tok-h">Timing and curves</h2>
       <p class="note">The three durations and two curves from Phase 4a, plus one new curve this study proposes: <code>playful</code>, which overshoots a little and settles. Press Race to compare them side by side.</p>
-      <div class="race" id="race" aria-hidden="true">
-        <div class="lane"><span class="name">fast · 120ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-fast); --e: var(--motion-easing-standard)"></span></span></div>
-        <div class="lane"><span class="name">base · 200ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-base); --e: var(--motion-easing-standard)"></span></span></div>
-        <div class="lane"><span class="name">slow · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-standard)"></span></span></div>
-        <div class="lane"><span class="name">emphasized · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-emphasized)"></span></span></div>
-        <div class="lane"><span class="name">playful (new) · 400ms</span><span class="track"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-playful)"></span></span></div>
-        <div class="lane"><span class="name">playful, slower · 600ms</span><span class="track"><span class="runner" style="--d: var(--study-duration-playful-slow); --e: var(--motion-easing-playful)"></span></span></div>
+      <div class="race" id="race">
+        <div class="lane"><span class="name">fast · 120ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--motion-duration-fast); --e: var(--motion-easing-standard)"></span></span></div>
+        <div class="lane"><span class="name">base · 200ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--motion-duration-base); --e: var(--motion-easing-standard)"></span></span></div>
+        <div class="lane"><span class="name">slow · 400ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-standard)"></span></span></div>
+        <div class="lane"><span class="name">emphasized · 400ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-emphasized)"></span></span></div>
+        <div class="lane"><span class="name">playful (new) · 400ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--motion-duration-slow); --e: var(--motion-easing-playful)"></span></span></div>
+        <div class="lane"><span class="name">playful, slower · 600ms</span><span class="track" aria-hidden="true"><span class="runner" style="--d: var(--study-duration-playful-slow); --e: var(--motion-easing-playful)"></span></span></div>
       </div>
       <button class="btn-ghost" type="button" id="race-btn">Race</button>
       <p class="why">Fast is for hover and press, base for state changes, and slow for things that travel, like the highlighter and panels. Emphasized starts hard and lands gently, for the big moves. Playful overshoots, so it's kept for the logo and Play. The last lane is the same curve at 600ms, to see if slower feels better.</p>
@@ -469,7 +470,11 @@
     const root = document.documentElement;
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const reduced = () => mq.matches || root.classList.contains('rm');
-    document.getElementById('rm-toggle').addEventListener('change', e => root.classList.toggle('rm', e.target.checked));
+    const rmBox = document.getElementById('rm-toggle');
+    rmBox.addEventListener('change', e => root.classList.toggle('rm', e.target.checked));
+    // if the device already asks for less motion, show the switch as on, and say why
+    function syncDevice() { if (mq.matches) { rmBox.checked = true; rmBox.disabled = true; document.getElementById('rm-note').hidden = false; } }
+    syncDevice(); mq.addEventListener('change', syncDevice);
 
     // restart a CSS animation by removing and re-adding its class
     function replay(el, cls) { el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
