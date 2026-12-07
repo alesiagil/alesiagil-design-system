@@ -217,3 +217,20 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 - **Playful at 600ms** added to the race, next to the 400ms version.
 
 **Still open:** which circle; light pink or cream; playful at 400 or 600ms; highlighter style.
+
+### Round 3: decisions
+
+**Decided.**
+- **Logo:** Swing + stretch, on every page load, with the small echo on hover. The swinging circle carries on into Play as the punching toy.
+- **Highlighter:** Sweep.
+- **Playful curve:** 400ms. I had asked for slower, but after racing the two I kept 400ms.
+
+**Changed.**
+- **The button circle has a crisp edge.** I preferred a solid edge to a soft glow, so the radius is now 24px.
+- **Circle color: three to compare.**
+  - The first light pink was too faint: only 1.27:1 against the button.
+  - Cream would read as a hole on light pages.
+  - So I added a lighter pink at 1.84:1 against the button. Text on it is 9.9:1.
+  - Yellow is there to compare, but flagged: it breaks the rule that pink means click and yellow means emphasis, and it's the focus-ring color.
+
+**Still open:** the circle color.

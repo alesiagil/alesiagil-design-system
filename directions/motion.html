@@ -35,7 +35,8 @@
       --study-photo-ratio: 4 / 5;
       --study-duration-playful-slow: 600ms;  /* the playful curve, slowed down, for comparison */
       --study-duration-draw: 600ms;    /* the highlighter sweep: slow enough to read as a pen stroke */
-      --study-btn-glow: 40px;          /* radius of the circle that follows the pointer on a button */
+      --study-btn-glow: 24px;          /* radius of the circle that follows the pointer on a button */
+      --study-pink-200: #ffa8cc;       /* a lighter pink, only proposed for the button circle */
     }
     html.rm { --m: 0; }
     @media (prefers-reduced-motion: reduce) { :root { --m: 0; } }
@@ -176,9 +177,10 @@
     .btn[aria-disabled="true"] { background: var(--color-disabled-bg); color: var(--color-disabled-text); cursor: not-allowed; transform: none; }
     /* Pointer circle: a soft circle sits exactly under the pointer while it's over the button.
        Only where there's a real pointer; touch and keyboard get the plain color shift. */
-    .btn.glow { position: relative; isolation: isolate; overflow: hidden; --glow-c: var(--color-accent-hover); }
-    .btn.glow.cream { --glow-c: var(--color-text); }
-    .btn.glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(circle var(--study-btn-glow) at var(--bx, 50%) var(--by, 50%), var(--glow-c) 65%, transparent); transition: opacity calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
+    .btn.glow { position: relative; isolation: isolate; overflow: hidden; --glow-c: var(--study-pink-200); }
+    .btn.glow.pink400 { --glow-c: var(--color-accent-hover); }
+    .btn.glow.yellow { --glow-c: var(--color-emphasis); }
+    .btn.glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(circle var(--study-btn-glow) at var(--bx, 50%) var(--by, 50%), var(--glow-c) 98%, transparent 100%); transition: opacity calc(var(--motion-duration-fast) * var(--m)) var(--motion-easing-standard); }
     @media (hover: hover) and (pointer: fine) {
       .btn.glow:hover { background: var(--color-accent); }
       .btn.glow:hover::before { opacity: 1; }
@@ -319,11 +321,11 @@
         <legend>Which circle pairs best with the pill?</legend>
         <div class="chips">
           <label><input type="radio" name="load" value="drop" /><span class="chip">Drop</span></label>
-          <label><input type="radio" name="load" value="pop" checked /><span class="chip">Pop</span></label>
-          <label><input type="radio" name="load" value="swing" /><span class="chip">Swing</span></label>
+          <label><input type="radio" name="load" value="pop" /><span class="chip">Pop</span></label>
+          <label><input type="radio" name="load" value="swing" checked /><span class="chip">Swing</span></label>
         </div>
       </fieldset>
-      <p class="why">Choosing one replays it above. You picked <strong>every page load</strong>, so the winner should be short. My take: Pop, because it lets the pill be the star; Swing stays in Play, where there's time for it.</p>
+      <p class="why">Choosing one replays it above. <strong>Decided: Swing + stretch, on every page load.</strong> Swing then lives on in Play as the punching toy, so the logo and the toy are the same idea.</p>
     </section>
 
     <!-- ================= HIGHLIGHTER ================= -->
@@ -356,11 +358,12 @@
           <fieldset class="choice" style="margin: var(--space-4) 0 0">
             <legend>Circle color</legend>
             <div class="chips">
-              <label><input type="radio" name="glow" value="pink" checked /><span class="chip">Light pink</span></label>
-              <label><input type="radio" name="glow" value="cream" /><span class="chip">Cream</span></label>
+              <label><input type="radio" name="glow" value="light" checked /><span class="chip">Lighter pink</span></label>
+              <label><input type="radio" name="glow" value="pink400" /><span class="chip">Hover pink</span></label>
+              <label><input type="radio" name="glow" value="yellow" /><span class="chip">Yellow</span></label>
             </div>
           </fieldset>
-          <p class="why">A circle sits exactly under your pointer while it's over the button: your highlighter idea, in a control. It fades in over 120ms and tracks with no delay. The button sinks 3% while pressed. On touch screens and with the keyboard, it's the plain color shift instead.</p>
+          <p class="why">A crisp circle sits exactly under your pointer while it's over the button: your highlighter idea, in a control. It fades in over 120ms and tracks with no delay. Yellow is here to compare, but it breaks the color rule (pink means click, yellow means emphasis and focus) and it's the same yellow as the focus ring. The button sinks 3% while pressed. On touch screens and with the keyboard, it's the plain color shift instead.</p>
         </div>
         <div class="panel">
           <p class="label">Disabled button</p>
@@ -429,12 +432,9 @@
     <section class="wrap" aria-labelledby="picks-h">
       <h2 id="picks-h">What I need from you</h2>
       <ol class="picks">
-        <li><strong>Logo circle:</strong> Drop, Pop or Swing, paired with the stretching pill. (Decided: it plays on every load, and hover gets the echo.)</li>
-        <li><strong>Highlighter:</strong> Sweep, word by word, or no motion. It plays now; it was broken before.</li>
-        <li><strong>Button circle:</strong> light pink or cream.</li>
-        <li><strong>Playful speed:</strong> 400ms or 600ms. Watch the last two lanes of the race.</li>
+        <li><strong>Button circle:</strong> lighter pink, hover pink, or yellow, all with a crisp edge.</li>
       </ol>
-      <p class="note" style="margin-top: var(--space-4)">Already decided: the hero light follows the pointer with the tight spread, in the hero only. Hover borders are pink.</p>
+      <p class="note" style="margin-top: var(--space-4)">Decided: the logo is Swing + stretch on every load, with the echo on hover. The highlighter is Sweep. The playful curve stays at 400ms. The hero light follows the pointer, tight, in the hero only. Hover borders are pink.</p>
       <h3 style="margin-top: var(--space-8)">Tokens this would add</h3>
       <p class="note">When you choose, these move from this page into <code>tokens.json</code>.</p>
       <div class="table-wrap" role="region" aria-label="Proposed motion tokens" tabindex="0">
@@ -445,7 +445,7 @@
             <tr><th scope="row"><code>--motion-stagger</code></th><td>70ms</td><td>The beat between parts that move in order</td></tr>
             <tr><th scope="row"><code>--motion-duration-logo</code></th><td>900ms</td><td>The logo on page load, end to end</td></tr>
             <tr><th scope="row"><code>--motion-duration-draw</code></th><td>600ms</td><td>The highlighter sweep</td></tr>
-            <tr><th scope="row"><code>--size-pointer-glow</code></th><td>40px</td><td>The circle under the pointer on buttons</td></tr>
+            <tr><th scope="row"><code>--size-pointer-glow</code></th><td>24px</td><td>The circle under the pointer on buttons</td></tr>
             <tr><th scope="row"><code>--motion-scale-press</code></th><td>0.97</td><td>Buttons and chips while pressed</td></tr>
             <tr><th scope="row"><code>--color-glow</code></th><td>#4a1f33 (dark only)</td><td>The hero's light, which follows the pointer</td></tr>
           </tbody>
@@ -530,7 +530,7 @@
     const gb = document.getElementById('glow-btn');
     const place = e => { const r = gb.getBoundingClientRect(); gb.style.setProperty('--bx', (e.clientX - r.left) + 'px'); gb.style.setProperty('--by', (e.clientY - r.top) + 'px'); };
     gb.addEventListener('pointerenter', place); gb.addEventListener('pointermove', place);
-    document.querySelectorAll('input[name="glow"]').forEach(r => r.addEventListener('change', () => gb.classList.toggle('cream', r.value === 'cream')));
+    document.querySelectorAll('input[name="glow"]').forEach(r => r.addEventListener('change', () => { gb.classList.remove('pink400', 'yellow'); if (r.value !== 'light') gb.classList.add(r.value); }));
 
     // card to case study
     const card = document.getElementById('vt-open'), cs = document.getElementById('vt-case');
