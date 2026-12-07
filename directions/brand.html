@@ -153,6 +153,10 @@
     /* ---------- hero preview ---------- */
     .switch { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
     .chip { font: inherit; font-size: var(--font-size-100); min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; }
+    .chip:hover { border-color: var(--color-text); }
+    .chip:active { background: var(--color-border-subtle); }
+    .chip[aria-disabled="true"] { color: var(--color-disabled-text); background: var(--color-disabled-bg); border-color: var(--color-disabled-bg); cursor: not-allowed; }
+    .switch-label { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-2); }
     .chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
     .preview { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
     .p-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); background: var(--color-bg); }
@@ -160,11 +164,8 @@
     .p-logo .mark { width: auto; height: var(--study-mark-nav); }
     .p-logo .wordmark { font-size: var(--font-size-300); }
     .p-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
-    .p-links a { color: var(--color-text); text-decoration: none; }
-    .p-links a:hover { color: var(--color-link-hover); }
-    .p-cta { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-5); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent) !important; font-weight: var(--font-weight-medium); }
-    .p-cta:hover { background: var(--color-accent-hover); }
-    .hero {
+        .p-cta { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-5); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--font-weight-medium); }
+        .hero {
       position: relative; isolation: isolate;
       display: grid; gap: var(--space-8); align-items: center;
       min-height: var(--study-hero-min); padding: var(--space-11) var(--space-6);
@@ -242,7 +243,7 @@
     <p class="eyebrow">alesiagil design system · Phase 4a+ · brand study</p>
     <h1>Logo and brand</h1>
     <p class="intro">Three logo directions, then the brand system they sit in: color proportions, type, the highlighter, ambient light, photo treatment and voice. <mark>You choose the logo.</mark> The motion study animates whichever you pick.</p>
-    <nav aria-label="Earlier rounds"><a href="round-4.html">Round 4: C4 chosen</a><a href="../tokens/">Tokens</a></nav>
+    <nav aria-label="Related pages"><a href="round-4.html">Round 4: C4 chosen</a><a href="../tokens/">Tokens</a></nav>
   </header>
 
   <main id="main">
@@ -259,7 +260,7 @@
             <h3 id="opt-a-h">Evolve: your mark, redrawn for C4</h3>
             <p class="option-idea">Same A and G geometry. Six tones become two: cream ink and pink. The G's slot and half-circle become one pink pill, and every outline becomes an equal, see-through gap.</p>
           </div>
-          <div class="stage dark"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on dark"><use href="#ag-mark"/></svg></div>
+          <div class="stage dark"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on dark: a cream triangle A with a pink circle at its base, beside a cream rounded-square G with a pink pill set into it"><use href="#ag-mark"/></svg></div>
           <div class="stage light theme-light"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on light"><use href="#ag-mark"/></svg></div>
           <div class="sizes">
             <figure><svg viewBox="-4 -4 212 126" class="mark fav-32" role="img" aria-label="Option A at 32 pixels"><use href="#ag-mark"/></svg><figcaption>32px</figcaption></figure>
@@ -341,11 +342,11 @@
         <table class="ink-table">
           <thead><tr><th scope="col"><span class="visually-hidden">Context</span></th><th scope="col">Cream and pink</th><th scope="col">Muted and pink</th><th scope="col">All pink</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Large, on dark</th><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
-            <tr><th scope="row">On the ambient light</th><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
-            <tr><th scope="row">On a light page</th><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
-            <tr><th scope="row">Nav size (40px tall)</th><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div></td></tr>
-            <tr><th scope="row">Small: full mark at 24px, the A at 32 and 16px</th><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td></tr>
+            <tr><th scope="row">Large, on dark</th><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, large, on dark"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On the ambient light</th><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, on the ambient light"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">On a light page</th><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, on a light page"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, on a light page"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage theme-light"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, on a light page"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Nav size (40px tall)</th><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td><td><div class="ink-stage ink-nav"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, nav size (40px tall)"><use href="#ag-mark"/></svg></div></td></tr>
+            <tr><th scope="row">Small: full mark at 24px, the A at 32 and 16px</th><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-cream" role="img" aria-label="Cream and pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-cream" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-muted" role="img" aria-label="Muted and pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-muted" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td><td><div class="ink-stage ink-small"><span class="ink-24"><svg viewBox="-4 -4 212 126" class="mark ink-pink" role="img" aria-label="All pink mark, small: full mark at 24px, the A at 32 and 16px"><use href="#ag-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark ink-pink" aria-hidden="true"><use href="#a-mark"/></svg></span></div></td></tr>
             <tr><th scope="row">Notes</th><td>The text color plus the accent. The most contrast; the pink reads as the "dots".</td><td>The secondary text color. Calmer and the pink pops more, but the shape softens at small sizes.</td><td>The boldest and most ownable. The gaps do the drawing. Pink also means "click me" across the site.</td></tr>
           </tbody>
         </table>
@@ -388,17 +389,21 @@
       <h2 id="hero-h">Your landing hero, rebuilt</h2>
       <p class="note">This applies the four changes you agreed to: ambient light instead of the two-color gradient, fine grain, your natural-color photo, and lighter type. The light now comes from your portrait: the pink neon behind you spills onto the page as one soft plum glow. The first version was a charcoal only one step lighter than the background, too close to see on most screens. The cursor-following glow comes in the motion study. Switch the logo and the light to compare.</p>
       <div role="group" aria-label="Preview settings">
-        <ul class="switch" aria-label="Logo">
+        <p class="switch-label" id="sw-logo">Logo</p>
+        <ul class="switch" role="group" aria-labelledby="sw-logo">
           <li><button class="chip" type="button" data-logo="a" aria-pressed="true">Logo A</button></li>
           <li><button class="chip" type="button" data-logo="b" aria-pressed="false">Logo B</button></li>
           <li><button class="chip" type="button" data-logo="c" aria-pressed="false">Logo C</button></li>
         </ul>
-        <ul class="switch" aria-label="Ink">
+        <p class="switch-label" id="sw-ink">Ink</p>
+        <ul class="switch" role="group" aria-labelledby="sw-ink" aria-describedby="ink-note">
           <li><button class="chip" type="button" data-ink="ink-cream" aria-pressed="true">Cream ink</button></li>
           <li><button class="chip" type="button" data-ink="ink-muted" aria-pressed="false">Muted ink</button></li>
           <li><button class="chip" type="button" data-ink="ink-pink" aria-pressed="false">All pink</button></li>
         </ul>
-        <ul class="switch" aria-label="Background">
+        <p class="switch-label" id="ink-note" hidden>Ink applies to logos A and C.</p>
+        <p class="switch-label" id="sw-background">Background</p>
+        <ul class="switch" role="group" aria-labelledby="sw-background">
           <li><button class="chip" type="button" data-bg="gentle" aria-pressed="true">Soft light + grain</button></li>
           <li><button class="chip" type="button" data-bg="glow" aria-pressed="false">Plum light + grain</button></li>
           <li><button class="chip" type="button" data-bg="flat" aria-pressed="false">Flat</button></li>
@@ -406,8 +411,9 @@
       </div>
       <div class="preview">
         <div class="p-nav">
-          <a class="p-logo" href="#hero-h" data-logo-slot aria-label="Alesia Gil, home"></a>
-          <div class="p-links"><a href="#hero-h">Work</a><a href="#hero-h">About</a><a class="p-cta" href="#hero-h">Get in touch</a></div>
+          <p class="visually-hidden">Preview of the site navigation: logo, Work, About and a Get in touch button. It's a picture, not working links.</p>
+          <span class="p-logo" data-logo-slot aria-hidden="true"></span>
+          <div class="p-links" aria-hidden="true"><span>Work</span><span>About</span><span class="p-cta">Get in touch</span></div>
         </div>
         <div class="hero gentle" id="hero">
           <div class="hero-copy">
@@ -453,6 +459,8 @@
     const hero = document.getElementById('hero');
     function setLogo(k) {
       logo = k;
+      document.querySelectorAll('[data-ink]').forEach(b => b.setAttribute('aria-disabled', String(k === 'b')));
+      document.getElementById('ink-note').hidden = k !== 'b';
       slot.innerHTML = logos[k];
       og.querySelector('.og-logo')?.remove();
       og.insertAdjacentHTML('afterbegin', `<div class="og-logo" aria-hidden="true">${logos[k]}</div>`);
@@ -463,7 +471,7 @@
     logoBtns.forEach(b => b.addEventListener('click', () => { press(logoBtns, b); setLogo(b.dataset.logo); }));
     bgBtns.forEach(b => b.addEventListener('click', () => { press(bgBtns, b); hero.classList.toggle('flat', b.dataset.bg === 'flat'); hero.classList.toggle('gentle', b.dataset.bg === 'gentle'); }));
     const inkBtns = document.querySelectorAll('[data-ink]');
-    inkBtns.forEach(b => b.addEventListener('click', () => { press(inkBtns, b); ink = b.dataset.ink; setLogo(logo); }));
+    inkBtns.forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') === 'true') return; press(inkBtns, b); ink = b.dataset.ink; setLogo(logo); }));
     setLogo('a');
   </script>
 </body>

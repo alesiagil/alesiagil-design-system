@@ -160,3 +160,5 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 1. *The hook caught a contrast failure before it shipped.* The "ag" favicon tile used the emphasis token. In light mode that token is charcoal, so the tile would have been charcoal on charcoal (1:1). The tile now uses the highlighter yellow in both modes.
 2. *The logos rendered at the wrong size.* Each copy of the logo lacked its own size information, so the browser fell back to a default 2:1 box. Option C's lockup stretched apart, and option A's favicons were wrong. Each copy now carries the logo's proportions.
 3. *The preview nav didn't fit at 320px.* "Get in touch" was cut off. The nav now wraps.
+
+**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
