@@ -47,6 +47,24 @@
     pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); font-family: var(--font-family-mono); font-size: var(--font-size-100); line-height: var(--line-height-normal); }
     pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
       .framed { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    /* ---------- photo comparison (temporary: removed once Alesia picks) ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; margin: 0 0 var(--space-5); padding: 0; }
+    .chips legend { margin-bottom: var(--space-3); padding: 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .chips label { position: relative; }
+    .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .chip { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: var(--font-size-100); }
+    .chips label:hover .chip { border-color: var(--color-accent); }
+    .chips input:checked + .chip { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+    .chips input:focus-visible + .chip { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .why { max-width: var(--layout-measure); color: var(--color-text-muted); min-height: calc(var(--line-height-normal) * 3em); } /* token-ok: room for three lines, so the page doesn't jump */
+    .phone { display: block; max-width: 100%; width: 375px; height: 700px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: real phone viewport for the preview */
+    .phone-cap { margin: var(--space-2) 0 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
+    /* the three layouts */
+    .hero--signature, .hero--text { grid-template-columns: 1fr; }
+    .hero--signature .hero__photo { order: -1; width: 8rem; max-width: none; border-radius: 0; } /* token-ok: signature-size portrait, comparison only */
+    .hero--signature .hero__photo img { border-radius: 0; }
+    .hero--text .hero__photo { display: none; }
+    .hero--text { min-height: 28rem; align-content: center; } /* token-ok: keeps the hero's presence without a photo, comparison only */
   </style>
 </head>
 <body>
@@ -67,13 +85,28 @@
         <li><strong>Turn on reduced motion</strong> in your system settings: the light stays still.</li>
       </ul>
     </section>
-    <section class="hero theme-dark" aria-label="Hero example">
+    <section class="wrap" aria-labelledby="compare-h">
+      <h2 id="compare-h">Compare: how the portrait sits</h2>
+      <fieldset class="chips">
+        <legend>Portrait</legend>
+        <label><input type="radio" name="layout" value="card" checked /><span class="chip">Card (as built)</span></label>
+        <label><input type="radio" name="layout" value="signature" /><span class="chip">Small signature</span></label>
+        <label><input type="radio" name="layout" value="text" /><span class="chip">No photo</span></label>
+      </fieldset>
+      <p class="why" id="why" aria-live="polite"></p>
+    </section>
+    <section class="hero theme-dark" id="compare-hero" aria-label="Hero example">
       <div class="hero__copy">
         <h2 class="hero__title">Alesia Gil</h2>
         <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
         <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
       </div>
       <figure class="hero__photo"><img src="../../assets/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" fetchpriority="high" /></figure>
+    </section>
+    <section class="wrap" aria-labelledby="phone-h">
+      <h2 id="phone-h">The same choice on a phone</h2>
+      <iframe class="phone" id="phone" src="phone.html#card" title="The hero at phone width, 375px"></iframe>
+      <p class="phone-cap">375px wide. On touch there's no pointer, so the light stays still.</p>
     </section>
     <section class="wrap" aria-labelledby="missing-h">
       <h2 id="missing-h">When the photo doesn't load</h2>
@@ -120,5 +153,17 @@
   </main>
   <footer class="wrap">Hero component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
   <script src="hero.js" defer></script>
+  <script>
+    // comparison switch (temporary)
+    const why = {
+      card: 'As built: a 4:5 portrait with rounded corners in its own column. Warm and familiar, but it sits beside the page like a pasted-in card, the most template-like part of the hero.',
+      signature: 'A small, square-cornered portrait above your name. The type leads; the photo is a signature, not half the screen. Common on current design-leader sites. On phones it stays small, so your name and line are on the first screen.',
+      text: 'No photo: your name and line, with the plum light doing the mood. The quietest and most current. Your portrait moves to About, where your story is. Home gets people into the two case studies faster.'
+    };
+    const hero = document.getElementById('compare-hero'), phone = document.getElementById('phone'), out = document.getElementById('why');
+    const set = v => { hero.classList.remove('hero--signature', 'hero--text'); if (v !== 'card') hero.classList.add('hero--' + v); out.textContent = why[v]; phone.src = 'phone.html#' + v; };
+    document.querySelectorAll('input[name="layout"]').forEach(r => r.addEventListener('change', () => set(r.value)));
+    set('card');
+  </script>
 </body>
 </html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero at phone width</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="../hero/hero.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .stack { display: grid; gap: var(--space-7); }
+    .demo-label { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+    @media (min-width: 1024px) { .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); } .pair .work-card { grid-template-columns: 1fr; } }
+    pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); font-family: var(--font-family-mono); font-size: var(--font-size-100); line-height: var(--line-height-normal); }
+    pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+      .framed { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    /* ---------- photo comparison (temporary: removed once Alesia picks) ---------- */
+    .compare { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .compare { grid-template-columns: 1fr auto; align-items: start; } }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; margin: 0 0 var(--space-5); padding: 0; }
+    .chips legend { margin-bottom: var(--space-3); padding: 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
+    .chips label { position: relative; }
+    .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .chip { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: var(--font-size-100); }
+    .chips label:hover .chip { border-color: var(--color-accent); }
+    .chips input:checked + .chip { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+    .chips input:focus-visible + .chip { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .why { max-width: var(--layout-measure); color: var(--color-text-muted); min-height: calc(var(--line-height-normal) * 3em); } /* token-ok: room for three lines, so the page doesn't jump */
+    .phone { width: 375px; height: 700px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: real phone viewport for the preview */
+    .phone-cap { margin: var(--space-2) 0 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
+    @media (max-width: 1023px) { .phone-wrap { display: none; } }
+    /* the three layouts */
+    .hero--signature, .hero--text { grid-template-columns: 1fr; }
+    .hero--signature .hero__photo { order: -1; width: 8rem; max-width: none; border-radius: 0; } /* token-ok: signature-size portrait, comparison only */
+    .hero--signature .hero__photo img { border-radius: 0; }
+    .hero--text .hero__photo { display: none; }
+    .hero--text { min-height: 28rem; align-content: center; } /* token-ok: keeps the hero's presence without a photo, comparison only */
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero theme-dark" id="h">
+      <div class="hero__copy">
+        <h1 class="hero__title">Alesia Gil</h1>
+        <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
+        <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
+      </div>
+      <figure class="hero__photo"><img src="../../assets/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" /></figure>
+    </section>
+  </main>
+  <script>
+    const h = document.getElementById('h');
+    const apply = () => { const v = location.hash.slice(1); h.classList.remove('hero--signature', 'hero--text'); if (v === 'signature' || v === 'text') h.classList.add('hero--' + v); };
+    addEventListener('hashchange', apply); apply();
+  </script>
+</body>
+</html>
