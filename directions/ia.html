@@ -12,7 +12,7 @@
     /* Every value comes from dist/tokens.css except the two study-only sizes below. */
     :root {
       --study-frame-ratio: 16 / 10;   /* the "first screen" sketches */
-      --study-block-sm: 6px;          /* sketch line height, smaller than any spacing step */
+      --study-block-sm: 6px;          /* token-ok: sketch line height, smaller than any spacing step */
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
@@ -30,7 +30,7 @@
     h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-3); }
     h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); margin-bottom: var(--space-2); }
     .eyebrow, .tag { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
-    .tag { text-transform: none; letter-spacing: var(--letter-spacing-normal); margin-bottom: var(--space-1); }
+    .tag { display: block; font-weight: var(--font-weight-regular); text-transform: none; letter-spacing: var(--letter-spacing-normal); margin-bottom: var(--space-1); }
     .intro { font-size: var(--font-size-400); color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-4); }
     .note { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-7); }
     mark { background: var(--color-highlight-bg); color: var(--color-highlight-text); }
@@ -46,6 +46,7 @@
     .node b { font-weight: var(--font-weight-medium); }
     .node .sub { display: block; color: var(--color-text-muted); }
     .node.new { border-color: var(--color-emphasis); }
+    .flag { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-emphasis); margin-right: var(--space-2); }
     .node.gone { border-style: dashed; color: var(--color-text-muted); background: transparent; }
     .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
 
@@ -103,10 +104,10 @@
     <p class="eyebrow">alesiagil design system · Phase 4a+ · information architecture</p>
     <h1>Where things live</h1>
     <p class="intro">Your landing page doubles as your About page. This study maps what you have, shows four ways to organize it, and ends with my take. <mark>You choose.</mark></p>
-    <nav aria-label="Related studies"><a href="brand.html">Brand and logo</a><a href="round-4.html">Round 4: C4</a><a href="../tokens/">Tokens</a></nav>
+    <nav aria-label="Related studies"><a href="brand.html">Brand and logo</a> <a href="round-4.html">Round 4: C4</a> <a href="../tokens/">Tokens</a></nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ================= NOW ================= -->
     <section class="wrap" aria-labelledby="now-h">
       <h2 id="now-h">What you have now</h2>
@@ -134,10 +135,10 @@
     <!-- ================= OPTIONS ================= -->
     <section class="wrap" aria-labelledby="opt-h">
       <h2 id="opt-h">Four ways to organize it</h2>
-      <p class="note">Each shows the sitemap, the nav, and a sketch of the first screen at desktop width. Your content stays the same in all three; only where it lives changes.</p>
+      <p class="note">Each shows the sitemap, the nav, and a sketch of the first screen at desktop width. Your content stays the same in all four; only where it lives changes.</p>
       <ul class="legend" aria-label="Sitemap legend">
         <li>Solid box: a page</li>
-        <li>Yellow border: new</li>
+        <li>Yellow border and “New”: a new page</li>
         <li>Dashed: removed or merged</li>
       </ul>
 
@@ -145,8 +146,7 @@
         <!-- 1 -->
         <article class="option" aria-labelledby="o1-h">
           <div>
-            <p class="tag">Option 1</p>
-            <h3 id="o1-h">Keep it: home is the About page</h3>
+            <h3 id="o1-h"><span class="tag">Option 1</span> Keep it: home is the About page</h3>
           </div>
           <p>Same structure, tightened. The timeline becomes compact experience rows that open for detail, and the hero gets a short story intro.</p>
           <p class="navbar">Nav: <span>Work · Get in touch</span></p>
@@ -170,8 +170,7 @@
         <!-- 2 -->
         <article class="option" aria-labelledby="o2-h">
           <div>
-            <p class="tag">Option 2</p>
-            <h3 id="o2-h">Work first, with an About page</h3>
+            <h3 id="o2-h"><span class="tag">Option 2</span> Work first, with an About page</h3>
           </div>
           <p>The convention. Home leads with one line about you and your case studies. The story, the "fell in love" lines and your experience move to their own About page.</p>
           <p class="navbar">Nav: <span>Work · About · Get in touch</span></p>
@@ -179,7 +178,7 @@
             <li><span class="node"><b>Home</b><span class="sub">Hero, 3 case studies, a short About teaser</span></span>
               <ul>
                 <li><span class="node"><b>MatchX</b></span></li>
-                <li><span class="node new"><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
                 <li><span class="node gone"><b>Work page</b><span class="sub">Merged into Home: 3 cards don't need a page</span></span></li>
               </ul></li>
           </ul>
@@ -196,8 +195,7 @@
         <!-- 3 -->
         <article class="option" aria-labelledby="o3-h">
           <div>
-            <p class="tag">Option 3</p>
-            <h3 id="o3-h">One page, in order</h3>
+            <h3 id="o3-h"><span class="tag">Option 3</span> One page, in order</h3>
           </div>
           <p>Everything on Home, in a fixed order: hero, work, about, experience, contact. The nav jumps to each section. Case studies stay separate pages.</p>
           <p class="navbar">Nav: <span>Work · About · Get in touch</span> (jump links)</p>
@@ -221,8 +219,7 @@
         <!-- 4 -->
         <article class="option option-wide" aria-labelledby="o4-h">
           <div>
-            <p class="tag">Option 4 · added after your note</p>
-            <h3 id="o4-h">Fewer, stronger: two deep case studies</h3>
+            <h3 id="o4-h"><span class="tag">Option 4 · Recommended · added after your note</span> Fewer, stronger: two deep case studies</h3>
           </div>
           <p>Built for what you actually have. Home leads with one featured case study, told in depth, and a second one: how you built this design system with Claude Code. No Work page, and no Play page until there's something in it. Your story moves to About.</p>
           <p class="navbar">Nav: <span>Work · About · Get in touch</span> (Work jumps to the two features)</p>
@@ -230,8 +227,8 @@
             <li><span class="node"><b>Home</b><span class="sub">Hero, featured MatchX, featured design-system study, About teaser</span></span>
               <ul>
                 <li><span class="node"><b>MatchX</b><span class="sub">Regulated MedTech, end to end</span></span></li>
-                <li><span class="node new"><b>Design system, built in code</b><span class="sub">This repo: audit, tokens, brand, AI workflow</span></span></li>
-                <li><span class="node new"><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>Design system, built in code</b><span class="sub">This repo: audit, tokens, brand, AI workflow</span></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
                 <li><span class="node gone"><b>Work page</b><span class="sub">Gone: two features don't need an index</span></span></li>
                 <li><span class="node gone"><b>Play</b><span class="sub">Not yet: add it once it holds two or three things</span></span></li>
               </ul></li>
