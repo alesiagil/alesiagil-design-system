@@ -347,3 +347,26 @@ The study page now uses the real tokens, so it shows the system as it will ship.
   2. **The timing race hid its visible labels from screen readers.**
 
   Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.
+
+## Phase 5a: Components, the nav
+
+**What I asked for.** Start the components with the nav and logo.
+
+**What changed.** [`components/nav/`](components/nav/):
+- **Contents:** the logo as the link home, plus Work, About and a "Get in touch" pill. That's the nav from the IA decision.
+- **The logo:** it plays the decided motion on every page load (the circle swings in, the pill stretches and snaps into the G). Hover or keyboard focus plays the small echo.
+- **On phones:** the A alone stands in for the full mark, so all three items fit at 375px without a menu button. At 320px they wrap onto two rows.
+- **Always dark:** the nav sets its own dark mode, even above a light page, so its yellow focus ring always lands on charcoal.
+- **Sticking to the top:** only from 768px wide and 600px tall. At 400% zoom it scrolls away, so it can never cover what you've tabbed to.
+- **The current page** keeps a cream underline and `aria-current="page"`, so it's never marked by color alone.
+- **The demo page** lists every state, has a replay button and a reduced-motion preview, and shows the nav at 375 and 768 inside an example page.
+
+**A problem solved on the way.** The logo needed two animations on the same parts: the load, and the hover echo. Putting both on one element meant every hover would restart the load. So each pink part sits inside two wrappers, one for each animation, and so do the holes in the masks.
+
+**Checked in the browser:**
+- Tab order: skip link → logo → Work → About → Get in touch.
+- The 2px yellow ring with its offset.
+- The echo plays on focus without restarting the load.
+- No horizontal scroll at 320, 375, 768 and 1440.
+- Not sticky at 320 × 256 (400% zoom), sticky at 768 and up.
+- No animations under reduced motion.
