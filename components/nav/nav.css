@@ -1,0 +1,99 @@
+/* Site nav: logo (home), Work, About, Get in touch.
+   Markup: components/nav/index.html. Needs dist/tokens.css.
+
+   Decisions behind it (directions/motion.html, directions/ia.html):
+   - The logo plays on every page load: the circle swings into the A on a string, then the pill
+     stretches in and snaps into the G. The A and G start solid; the pink cuts them as it arrives.
+   - Hover or keyboard focus on the logo plays a small echo: the circle bobs, the pill stretches.
+   - Below 768px the A alone stands in for the full mark, so all three items fit without a menu.
+   - The nav is always dark (brand surface), even on light reading pages.
+   - It only sticks to the top where it fits in one short row (768px wide and 600px tall),
+     so it never covers focused content at 400% zoom. */
+
+/* ---------- skip link ---------- */
+.skip-link { position: absolute; left: var(--space-4); top: var(--space-4); z-index: 2; padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-on-accent); font-family: var(--font-family-body); font-weight: var(--font-weight-medium); text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.skip-link:hover { background: var(--color-accent-hover); }
+.skip-link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* ---------- bar ---------- */
+.site-nav { background: var(--color-bg); color: var(--color-text); border-bottom: 1px solid var(--color-border-subtle); font-family: var(--font-family-body); }
+.site-nav__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); max-width: var(--layout-max-width); margin: 0 auto; padding: var(--space-3) var(--layout-gutter); }
+.site-nav__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 768px) {
+  .site-nav__inner { padding: var(--space-4) var(--layout-gutter-lg); }
+  .site-nav__links { gap: var(--space-6); }
+}
+@media (min-width: 768px) and (min-height: 600px) {
+  .site-nav { position: sticky; top: 0; z-index: 1; }
+  /* keeps anything reached by Tab or a #link from sliding under the bar */
+  html:has(.site-nav) { scroll-padding-top: calc(var(--size-target) + var(--space-9)); }
+}
+
+/* ---------- focus (shared) ---------- */
+.site-nav a:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* ---------- logo ---------- */
+.site-nav__logo { display: inline-flex; align-items: center; min-height: var(--size-target); border-radius: var(--radius-sm); color: var(--color-text); }
+.site-nav__logo svg { display: block; height: var(--space-8); width: auto; overflow: visible; }
+.site-nav__logo .logo-full { display: none; }
+@media (min-width: 768px) {
+  .site-nav__logo .logo-full { display: block; }
+  .site-nav__logo .logo-a { display: none; }
+}
+.site-nav__logo .ink { fill: var(--color-text); }
+.site-nav__logo .pink { fill: var(--color-accent); }
+
+/* Each pink part sits in two groups: the outer one plays the load, the inner one the hover echo,
+   so hovering never restarts the load. The holes in the masks use the same groups. */
+.site-nav .dot-load, .site-nav .dot-echo { transform-box: view-box; transform-origin: 57px 0; }              /* token-ok: the A's tip, in logo units */
+.site-nav .pill-load, .site-nav .pill-echo { transform-box: view-box; transform-origin: 122.43px 43.32px; } /* token-ok: the pill's left end, in logo units */
+
+.site-nav .dot-load { animation: nav-swing-in calc(var(--motion-duration-swing) * 0.75) var(--motion-easing-standard) both; } /* token-ok: the logo uses 75% of the swing */
+.site-nav .pill-load { animation: nav-stretch calc(var(--motion-duration-logo) * 0.8) var(--motion-easing-standard) both; animation-delay: calc(var(--motion-stagger) * 5); } /* token-ok: share of the logo duration */
+
+@media (hover: hover) {
+  .site-nav__logo:hover .dot-echo { animation: nav-echo-dot calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+  .site-nav__logo:hover .pill-echo { animation: nav-echo-pill calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard) var(--motion-stagger); } /* token-ok: share of the logo duration */
+}
+.site-nav__logo:focus-visible .dot-echo { animation: nav-echo-dot calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
+.site-nav__logo:focus-visible .pill-echo { animation: nav-echo-pill calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard) var(--motion-stagger); } /* token-ok: share of the logo duration */
+
+@keyframes nav-swing-in { 0% { transform: rotate(-80deg); opacity: 0; } 8% { opacity: 1; } 34% { transform: rotate(22deg); } 54% { transform: rotate(-10deg); } 72% { transform: rotate(4deg); } 87% { transform: rotate(-1.5deg); } 100% { transform: none; opacity: 1; } } /* token-ok: swing angles */
+@keyframes nav-stretch {
+  0%   { transform: translateX(110px) scaleX(0.3); opacity: 0; } /* token-ok: logo units */
+  12%  { opacity: 1; }
+  45%  { transform: translateX(0) scaleX(1.5) scaleY(0.82); }
+  64%  { transform: scaleX(0.9) scaleY(1.08); }
+  82%  { transform: scaleX(1.04) scaleY(0.97); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes nav-echo-dot { 0%, 100% { transform: none; } 30% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 80% { transform: translateY(-1px); } } /* token-ok: logo units */
+@keyframes nav-echo-pill { 0%, 100% { transform: none; } 35% { transform: scaleX(1.22) scaleY(0.9); } 62% { transform: scaleX(0.95) scaleY(1.04); } 82% { transform: scaleX(1.02); } }
+
+/* ---------- links ---------- */
+.site-nav__link { display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-1); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-200); text-decoration: none; text-underline-offset: var(--space-2); text-decoration-thickness: 1px; transition: color var(--motion-duration-fast) var(--motion-easing-standard); }
+.site-nav__link:hover { color: var(--color-link); }  /* color only: the underline is kept for the current page */
+.site-nav__link:active { color: var(--color-link-hover); }
+/* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
+.site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thicker than the 1px hover one */
+
+/* ---------- call to action ----------
+   "Get in touch" is the shared primary button (components/button), compact so it fits the bar:
+   <a class="btn btn--compact" href="…">. The nav doesn't restyle it, so it can't drift. */
+
+/* ---------- high contrast (Windows) ----------
+   The logo uses fixed colors; in forced-colors mode it follows the user's theme instead. */
+@media (forced-colors: active) {
+  .site-nav__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
+  .site-nav__logo .pink { fill: LinkText; }  /* token-ok: system color for forced-colors mode */
+}
+
+/* ---------- reduced motion ----------
+   Everything lands in its final state at once. `.motion-off` does the same on demand
+   (the demo page uses it to preview). */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav *, .site-nav *::before, .site-nav *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+}
+.site-nav.motion-off *, .site-nav.motion-off *::before, .site-nav.motion-off *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */

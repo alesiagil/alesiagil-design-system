@@ -348,6 +348,42 @@ The study page now uses the real tokens, so it shows the system as it will ship.
 
   Both are fixed, along with three of the Minors: the link's text and its pink now change in step, an unused rule is gone, and the reduced-motion switch shows "on" when the device already asks for less motion. The other two Minors are notes for the real nav and card components.
 
+## Phase 5a: Components, the nav
+
+**What I asked for.** Start the components with the nav and logo.
+
+**What changed.** [`components/nav/`](components/nav/):
+- **Contents:** the logo as the link home, plus Work, About and a "Get in touch" pill. That's the nav from the IA decision.
+- **The logo:** it plays the decided motion on every page load (the circle swings in, the pill stretches and snaps into the G). Hover or keyboard focus plays the small echo.
+- **On phones:** the A alone stands in for the full mark, so all three items fit at 375px without a menu button. At 320px they wrap onto two rows.
+- **Always dark:** the nav sets its own dark mode, even above a light page, so its yellow focus ring always lands on charcoal.
+- **Sticking to the top:** only from 768px wide and 600px tall. At 400% zoom it scrolls away, so it can never cover what you've tabbed to.
+- **The current page** keeps a cream underline and `aria-current="page"`, so it's never marked by color alone.
+- **The demo page** lists every state, has a replay button and a reduced-motion preview, and shows the nav at 375 and 768 inside an example page.
+
+**A problem solved on the way.** The logo needed two animations on the same parts: the load, and the hover echo. Putting both on one element meant every hover would restart the load. So each pink part sits inside two wrappers, one for each animation, and so do the holes in the masks.
+
+**Checked in the browser:**
+- Tab order: skip link → logo → Work → About → Get in touch.
+- The 2px yellow ring with its offset.
+- The echo plays on focus without restarting the load.
+- No horizontal scroll at 320, 375, 768 and 1440.
+- Not sticky at 320 × 256 (400% zoom), sticky at 768 and up.
+- No animations under reduced motion.
+
+**Reviews.**
+- **design-review:** ready to merge, with 4 Minor notes.
+- **a11y-reviewer:** passes AA, with 0 Major and 5 Minor issues.
+
+**What I fixed:**
+- The skip link now carries the nav's dark mode, so its ring can't vanish on a future light page.
+- The demo page's checkbox and table now get the designed focus ring.
+- Both demo pages have a footer.
+- Hovering a nav link only changes its color, so it can't be mistaken for the current-page underline.
+- In Windows High Contrast mode, the logo follows the user's theme colors.
+
+The frames' extra Tab stops are explained in their caption. Real screen-reader announcements are still to be tested by hand.
+
 ## Phase 5b: Components, button and link
 
 **What I asked for.** On the nav, "Get in touch" was a pill with no pointer circle, and "Back to the top" had no pink highlighter. I asked why, and asked Claude to build it the way it's supposed to be built, and to explain.
@@ -379,3 +415,5 @@ The study page now uses the real tokens, so it shows the system as it will ship.
 - **Demo page structure:** cleaner headings and landmarks, and a small component nav that marks the current page.
 
 The circle still follows the pointer under reduced motion. The reviewer judged that acceptable, because it moves only with your own hand.
+
+**The nav, updated.** "Get in touch" is now `<a class="btn btn--compact">`, the shared primary button, and the nav's own pill styles are deleted. Text on example pages sits in `.prose`, so links like "Back to the top" get the pink highlighter. It still fits in one row at 375px and wraps at 320px. Merge order: button and link (#10) first, then the nav (#9).
