@@ -131,3 +131,32 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 1. *The hook only checked one mode.* It read `dist/tokens.css` into a single list, so the light values overwrote the dark ones and every contrast check ran in light mode only. A planted test proved it: dark text on a dark divider measured 1.41:1 in dark mode, and the old hook couldn't see it. It now checks each mode separately, and hands the token file itself over to the build script, so the contrast rules live in one place.
 2. *Replaying the Phase 3 mistake.* As a test, putting `#ff1493` back made the hook fail with the same 4.39:1 that ruled it out in Phase 3. Now the system remembers that decision, not just the people who made it.
 
+
+## Phase 4a+: Brand and logo study (in progress)
+
+**What I asked for.**
+1. Is a gradient in the hero overkill? My landing page isn't bad, but I'm not sure it's current or top-notch.
+2. Add a logo and branding study, and include the logo in the motion study.
+3. I also shared an About page I admire. It's tighter and more compact than the timeline on my landing page, which never convinced me, and it has personal touches like "here's where I fell in love with this".
+
+**Claude's take on the gradient.** The gradient on its own isn't the problem; the combination is. The plum-to-navy wash, the tinted photo and the heavy type all compete with each other, and the multi-hue wash reads as about 2019–2022. Claude recommended four changes, and I said yes to all of them:
+- one soft "ambient light" in warm charcoal instead of two colors
+- fine grain
+- my photo in natural color
+- the glow slowly following the cursor, in the motion study
+
+**What changed.** [`directions/brand.html`](directions/brand.html), a study page with:
+- **Three logo directions:**
+  - **A, Evolve.** My current A+G mark redrawn with two colors instead of six tones.
+  - **B, Wordmark.** My name with the yellow highlighter behind "Gil", so the logo and the case studies share one gesture.
+  - **C, Lockup.** The mark in one color beside my name.
+
+  Each is shown on dark and light, and at 32px and 16px favicon sizes.
+- **The brand around the logo:** color proportions, type, the highlighter, and voice (shorter sentences plus one human line per section).
+- **My landing hero, rebuilt** with the four changes. Toggles compare the logos, and ambient light against flat.
+- **Where the logo has to work:** a browser tab and a link-preview card.
+
+**What broke, and how we fixed it.**
+1. *The hook caught a contrast failure before it shipped.* The "ag" favicon tile used the emphasis token. In light mode that token is charcoal, so the tile would have been charcoal on charcoal (1:1). The tile now uses the highlighter yellow in both modes.
+2. *The logos rendered at the wrong size.* Each copy of the logo lacked its own size information, so the browser fell back to a default 2:1 box. Option C's lockup stretched apart, and option A's favicons were wrong. Each copy now carries the logo's proportions.
+3. *The preview nav didn't fit at 320px.* "Get in touch" was cut off. The nav now wraps.
