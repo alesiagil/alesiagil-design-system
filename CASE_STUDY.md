@@ -162,3 +162,28 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 3. *The preview nav didn't fit at 320px.* "Get in touch" was cut off. The nav now wraps.
 
 **Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
+
+## Phase 4b: Motion study (in progress)
+
+**What I asked for.** Motion that feels precise, playful and satisfying. The logo in motion. The hero light following the cursor, with a tighter spread so it's noticeable.
+
+**What changed.** [`directions/motion.html`](directions/motion.html):
+- **Four motion rules:**
+  - fast in, soft landing
+  - one thing at a time
+  - play is earned
+  - focus never animates
+- **Timing and curves:** the existing tokens raced side by side, plus a proposed "playful" overshoot curve.
+- **The logo in motion:**
+  - Assemble, on the first visit.
+  - Pop, on every load.
+  - Swing: the circle on a string, a teaser for the Play toy.
+  - Peek: the pill slides out of the G on hover or focus.
+
+  Because the gaps are real cut-outs, the empty holes show while the pink parts move into place.
+- **The highlighter drawn in:** sweep, word by word, or no motion.
+- **Small interactions:** button, disabled button, link and work card.
+- **A work card growing into its case study,** using the browser's view transitions, with focus moved to the new heading.
+- **The plum light following the pointer,** with a delay. It has tight and wide spreads, and stays still on touch screens.
+
+**How reduced motion works.** One switch, `--m`, multiplies every duration and delay. It's 1 normally and 0 when someone's device asks for reduced motion, so every change still happens, instantly. A checkbox on the page lets me preview that view.
