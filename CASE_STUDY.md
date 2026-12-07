@@ -242,3 +242,14 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 **My idea.** What if links got a pink highlighter mark on hover, instead of just turning a lighter pink? Added to the study next to the current link. The mark draws in over 200ms. The text turns dark on the pink (5.4:1), and the underline stays. It's shown on a dark page and on a light case-study page.
 
 **Still open:** link hover, current or pink highlighter.
+
+### Round 5: the focus ring
+
+**What I said.** I saw the yellow focus ring for the first time. It felt thick. Should it be thinner? Should it be pink, so one color works on dark and light? I love the yellow, though.
+
+**What changed.** `--focus-ring-width` went from 3px to 2px in `tokens.json`. That's the minimum our accessibility checklist allows, so it can't go thinner. Every page that uses the token picked it up automatically: that's what tokens are for.
+
+**Why it stays yellow, not pink.**
+- The ring already changes per mode. It's yellow on dark (16.5:1) and near-black on light (16.1:1), so it already works on both.
+- Pink on the light paper is exactly 3.00:1, right on the line.
+- More importantly, pink already means "this is a link". A pink ring would make "you are here" look like "click here".

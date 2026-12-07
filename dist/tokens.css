@@ -39,7 +39,7 @@
   --radius-full: 999px;
   --shadow-sm: 0 1px 2px rgb(28 23 25 / 0.12);
   --shadow-md: 0 8px 24px rgb(28 23 25 / 0.16);
-  --focus-ring-width: 3px;
+  --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --motion-duration-fast: 120ms;
   --motion-duration-base: 200ms;
