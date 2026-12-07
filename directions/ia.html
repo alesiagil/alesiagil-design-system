@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Information architecture study: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/tokens.css" />
+  <style>
+    /* Every value comes from dist/tokens.css except the two study-only sizes below. */
+    :root {
+      --study-frame-ratio: 16 / 10;   /* the "first screen" sketches */
+      --study-block-sm: 6px;          /* token-ok: sketch line height, smaller than any spacing step */
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    :focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .skip-link { position: absolute; left: var(--space-4); top: var(--space-4); padding: var(--space-2) var(--space-4); background: var(--color-accent); color: var(--color-on-accent); border-radius: var(--radius-sm); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; }
+    .skip-link:hover { color: var(--color-on-accent); background: var(--color-accent-hover); }
+    a { color: var(--color-link); text-underline-offset: var(--space-1); }
+    a:hover { color: var(--color-link-hover); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0; }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-6); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin-bottom: var(--space-3); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); margin-bottom: var(--space-2); }
+    .eyebrow, .tag { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .tag { display: block; font-weight: var(--font-weight-regular); text-transform: none; letter-spacing: var(--letter-spacing-normal); margin-bottom: var(--space-1); }
+    .intro { font-size: var(--font-size-400); color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-4); }
+    .note { color: var(--color-text-muted); max-width: var(--layout-measure); margin: 0 0 var(--space-7); }
+    mark { background: var(--color-highlight-bg); color: var(--color-highlight-text); }
+    header.wrap { padding-top: var(--space-12); padding-bottom: var(--space-9); }
+    header nav a { display: inline-block; padding-block: var(--space-2); margin-right: var(--space-6); }
+    section { padding: var(--space-11) 0; border-top: 1px solid var(--color-border-subtle); }
+
+    /* ---------- sitemap trees (nested lists, so screen readers get the structure) ---------- */
+    .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+    .tree ul { margin-left: var(--space-4); padding-left: var(--space-4); border-left: 1px solid var(--color-border); }
+    .tree li { padding-top: var(--space-2); }
+    .node { display: inline-block; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--font-size-100); line-height: var(--line-height-snug); }
+    .node b { font-weight: var(--font-weight-medium); }
+    .node .sub { display: block; color: var(--color-text-muted); }
+    .node.new { border-color: var(--color-emphasis); }
+    .flag { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-emphasis); margin-right: var(--space-2); }
+    .node.gone { border-style: dashed; color: var(--color-text-muted); background: transparent; }
+    .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+
+    /* ---------- current state ---------- */
+    .now { display: grid; gap: var(--space-8); }
+    @media (min-width: 1024px) { .now { grid-template-columns: 2fr 3fr; } }
+    .findings { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-3); max-width: var(--layout-measure); }
+
+    /* ---------- options ---------- */
+    .options { display: grid; gap: var(--space-6); }
+    @media (min-width: 1024px) { .options { grid-template-columns: repeat(3, 1fr); } }
+    .option { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+    .option > p { margin: 0; color: var(--color-text-muted); }
+    .navbar { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); margin: 0; }
+    .navbar span { color: var(--color-text); }
+
+    /* first-screen sketch: what a visitor sees before scrolling */
+    .frame { aspect-ratio: var(--study-frame-ratio); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-3); display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-2) var(--space-3); align-content: start; background: var(--color-bg); }
+    .frame .bar { grid-column: 1 / -1; height: var(--study-block-sm); border-radius: var(--radius-sm); background: var(--color-border-subtle); margin-bottom: var(--space-2); }
+    .frame .line { height: var(--study-block-sm); border-radius: var(--radius-sm); background: var(--color-text-muted); }
+    .frame .line.big { height: var(--space-3); background: var(--color-text); width: 70%; } /* token-ok: sketch proportion */
+    .frame .line.short { width: 60%; } /* token-ok: sketch proportion */
+    .frame .pic { grid-row: 2 / span 4; grid-column: 2; border-radius: var(--radius-sm); background: var(--color-surface); border: 1px solid var(--color-border-subtle); }
+    .frame .cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-2); }
+    .frame .cards span { aspect-ratio: 4 / 3; /* token-ok: sketch card shape */ border-radius: var(--radius-sm); background: var(--color-border); }
+    .frame .rows { grid-column: 1 / -1; display: grid; gap: var(--space-1); margin-top: var(--space-2); }
+    .frame .rows span { height: var(--study-block-sm); background: var(--color-border-subtle); border-radius: var(--radius-sm); }
+    .frame-cap { font-size: var(--font-size-100); color: var(--color-text-muted); margin: var(--space-2) 0 0; }
+    figure { margin: 0; }
+    strong { font-weight: var(--font-weight-medium); }
+
+    @media (min-width: 1024px) { .option-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: start; } }
+    .option-wide { border-color: var(--color-emphasis); }
+    .frame .feature { grid-column: 1 / -1; height: var(--space-6); border-radius: var(--radius-sm); background: var(--color-border); margin-top: var(--space-1); }
+    .pros { margin: auto 0 0; display: grid; gap: var(--space-2); font-size: var(--font-size-100); border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-4); }
+    .pros dt { font-weight: var(--font-weight-medium); }
+    .pros dd { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
+
+    /* ---------- take ---------- */
+    .take { display: grid; gap: var(--space-8); }
+    @media (min-width: 1024px) { .take { grid-template-columns: 3fr 2fr; } }
+    .take p, .take li { max-width: var(--layout-measure); }
+    .take ol { padding-left: var(--space-5); display: grid; gap: var(--space-3); margin: 0 0 var(--space-6); }
+    .callout { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); align-self: start; }
+    .callout p { margin: 0 0 var(--space-3); color: var(--color-text-muted); }
+    .callout p:last-child { margin: 0; }
+
+    footer { padding: var(--space-9) 0 var(--space-12); color: var(--color-text-muted); font-size: var(--font-size-100); border-top: 1px solid var(--color-border-subtle); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · Phase 4a+ · information architecture</p>
+    <h1>Where things live</h1>
+    <p class="intro">Your landing page doubles as your About page. This study maps what you have, shows four ways to organize it, and ends with my take. <mark>You choose.</mark></p>
+    <nav aria-label="Related studies"><a href="brand.html">Brand and logo</a> <a href="round-4.html">Round 4: C4</a> <a href="../tokens/">Tokens</a></nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ================= NOW ================= -->
+    <section class="wrap" aria-labelledby="now-h">
+      <h2 id="now-h">What you have now</h2>
+      <p class="note">From the live pages, read only. Three pages and a contact form.</p>
+      <div class="now">
+        <ul class="tree" aria-label="Current sitemap">
+          <li><span class="node"><b>Home</b><span class="sub">Hero, then the career timeline</span></span>
+            <ul>
+              <li><span class="node"><b>Work</b><span class="sub">3 cards: MatchX, 2 password-protected</span></span>
+                <ul><li><span class="node"><b>MatchX</b><span class="sub">The one public case study</span></span></li></ul>
+              </li>
+              <li><span class="node"><b>Get in touch</b><span class="sub">A form in a dialog, on every page</span></span></li>
+            </ul>
+          </li>
+        </ul>
+        <ol class="findings">
+          <li><strong>The first thing people see is your history, not your work.</strong> Below the hero, the home page is the timeline. To see a project, a visitor has to find Work in the nav.</li>
+          <li><strong>The Work page is a stop on the way.</strong> It holds three cards, and two of them ask for a password. That's a whole page and an extra click for one open case study.</li>
+          <li><strong>There's no About in the nav,</strong> so a visitor who wants your story doesn't know it's on Home. "Home" and "About" are the same page with no label saying so.</li>
+          <li><strong>The timeline carries the story,</strong> but a timeline lists dates. It can't hold the "here's where I fell in love with this" lines you liked on the reference site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= OPTIONS ================= -->
+    <section class="wrap" aria-labelledby="opt-h">
+      <h2 id="opt-h">Four ways to organize it</h2>
+      <p class="note">Each shows the sitemap, the nav, and a sketch of the first screen at desktop width. Your content stays the same in all four; only where it lives changes.</p>
+      <ul class="legend" aria-label="Sitemap legend">
+        <li>Solid box: a page</li>
+        <li>Yellow border and “New”: a new page</li>
+        <li>Dashed: removed or merged</li>
+      </ul>
+
+      <div class="options">
+        <!-- 1 -->
+        <article class="option" aria-labelledby="o1-h">
+          <div>
+            <h3 id="o1-h"><span class="tag">Option 1</span> Keep it: home is the About page</h3>
+          </div>
+          <p>Same structure, tightened. The timeline becomes compact experience rows that open for detail, and the hero gets a short story intro.</p>
+          <p class="navbar">Nav: <span>Work · Get in touch</span></p>
+          <ul class="tree" aria-label="Option 1 sitemap">
+            <li><span class="node"><b>Home</b><span class="sub">Hero, story, experience rows</span></span>
+              <ul>
+                <li><span class="node"><b>Work</b><span class="sub">3 cards</span></span>
+                  <ul><li><span class="node"><b>MatchX</b></span></li></ul></li>
+              </ul></li>
+          </ul>
+          <figure>
+            <div class="frame" aria-hidden="true"><span class="bar"></span><span class="line big"></span><span class="pic"></span><span class="line"></span><span class="line short"></span><span class="rows"><span></span><span></span><span></span><span></span></span></div>
+            <figcaption class="frame-cap">First screen: name, intro, photo, then experience rows. No work yet.</figcaption>
+          </figure>
+          <dl class="pros">
+            <dt>Strength</dt><dd>Least work, and it feels personal from the first second.</dd>
+            <dt>Risk</dt><dd>Work is still a click away, and the home page is answering "who is she" before "what has she made".</dd>
+          </dl>
+        </article>
+
+        <!-- 2 -->
+        <article class="option" aria-labelledby="o2-h">
+          <div>
+            <h3 id="o2-h"><span class="tag">Option 2</span> Work first, with an About page</h3>
+          </div>
+          <p>The convention. Home leads with one line about you and your case studies. The story, the "fell in love" lines and your experience move to their own About page.</p>
+          <p class="navbar">Nav: <span>Work · About · Get in touch</span></p>
+          <ul class="tree" aria-label="Option 2 sitemap">
+            <li><span class="node"><b>Home</b><span class="sub">Hero, 3 case studies, a short About teaser</span></span>
+              <ul>
+                <li><span class="node"><b>MatchX</b></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
+                <li><span class="node gone"><b>Work page</b><span class="sub">Merged into Home: 3 cards don't need a page</span></span></li>
+              </ul></li>
+          </ul>
+          <figure>
+            <div class="frame" aria-hidden="true"><span class="bar"></span><span class="line big"></span><span class="pic"></span><span class="line"></span><span class="line short"></span><span class="cards"><span></span><span></span><span></span></span></div>
+            <figcaption class="frame-cap">First screen: name, one line, photo, and the case studies starting at the fold.</figcaption>
+          </figure>
+          <dl class="pros">
+            <dt>Strength</dt><dd>Matches what hiring managers expect: work in the first scroll, story one click away for people who want it. "About" is also where recruiters look for your background.</dd>
+            <dt>Risk</dt><dd>A new page to write, and it needs your personal lines to be worth having. The old /work link needs a redirect page so it doesn't break.</dd>
+          </dl>
+        </article>
+
+        <!-- 3 -->
+        <article class="option" aria-labelledby="o3-h">
+          <div>
+            <h3 id="o3-h"><span class="tag">Option 3</span> One page, in order</h3>
+          </div>
+          <p>Everything on Home, in a fixed order: hero, work, about, experience, contact. The nav jumps to each section. Case studies stay separate pages.</p>
+          <p class="navbar">Nav: <span>Work · About · Get in touch</span> (jump links)</p>
+          <ul class="tree" aria-label="Option 3 sitemap">
+            <li><span class="node"><b>Home</b><span class="sub">Hero, work, about, experience, contact</span></span>
+              <ul>
+                <li><span class="node"><b>MatchX</b></span></li>
+                <li><span class="node gone"><b>Work page</b><span class="sub">Merged into Home</span></span></li>
+              </ul></li>
+          </ul>
+          <figure>
+            <div class="frame" aria-hidden="true"><span class="bar"></span><span class="line big"></span><span class="pic"></span><span class="line"></span><span class="line short"></span><span class="cards"><span></span><span></span><span></span></span></div>
+            <figcaption class="frame-cap">First screen: the same as Option 2. The difference is further down.</figcaption>
+          </figure>
+          <dl class="pros">
+            <dt>Strength</dt><dd>One page to maintain, and the order tells the story: work, then the person behind it.</dd>
+            <dt>Risk</dt><dd>A long page. You can't send someone "your About page", only a link halfway down Home, and the experience rows compete with the case studies for attention.</dd>
+          </dl>
+        </article>
+
+        <!-- 4 -->
+        <article class="option option-wide" aria-labelledby="o4-h">
+          <div>
+            <h3 id="o4-h"><span class="tag">Option 4 · Recommended · added after your note</span> Fewer, stronger: two deep case studies</h3>
+          </div>
+          <p>Built for what you actually have. Home leads with one featured case study, told in depth, and a second one: how you built this design system with Claude Code. No Work page, and no Play page until there's something in it. Your story moves to About.</p>
+          <p class="navbar">Nav: <span>Work · About · Get in touch</span> (Work jumps to the two features)</p>
+          <ul class="tree" aria-label="Option 4 sitemap">
+            <li><span class="node"><b>Home</b><span class="sub">Hero, featured MatchX, featured design-system study, About teaser</span></span>
+              <ul>
+                <li><span class="node"><b>MatchX</b><span class="sub">Regulated MedTech, end to end</span></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>Design system, built in code</b><span class="sub">This repo: audit, tokens, brand, AI workflow</span></span></li>
+                <li><span class="node new"><span class="flag">New</span><b>About</b><span class="sub">Story, fell-in-love lines, experience rows, résumé</span></span></li>
+                <li><span class="node gone"><b>Work page</b><span class="sub">Gone: two features don't need an index</span></span></li>
+                <li><span class="node gone"><b>Play</b><span class="sub">Not yet: add it once it holds two or three things</span></span></li>
+              </ul></li>
+          </ul>
+          <figure>
+            <div class="frame frame-feature" aria-hidden="true"><span class="bar"></span><span class="line big"></span><span class="pic"></span><span class="line"></span><span class="line short"></span><span class="feature"></span><span class="feature"></span></div>
+            <figcaption class="frame-cap">First screen: name, one line, photo, then two wide features instead of a grid of cards.</figcaption>
+          </figure>
+          <dl class="pros">
+            <dt>Strength</dt><dd>It stops apologizing for having one case study. Two large features read as a choice ("selected work"), where a grid of three with two locked reads as a gap. And the second study shows how you work today, with AI, which is exactly what a lead role is hired for.</dd>
+            <dt>Risk</dt><dd>Everything rests on two pieces, so both have to be excellent. The design-system study has to be written for a portfolio reader, not as repo notes.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TAKE ================= -->
+    <section class="wrap" aria-labelledby="take-h">
+      <h2 id="take-h">My take</h2>
+      <div class="take">
+        <div>
+          <p>Your note changes my answer. The problem isn't where the About content lives. <mark>The landing page is working hard to make up for having one case study,</mark> and visitors can feel that: a big story, a long timeline, and a Work page where two of three cards are locked.</p>
+          <p>For a lead role, depth beats count. One case study told really well, plus clear evidence of how you work, is a complete portfolio. And you're building the second piece right now: this repo is an end-to-end design system, from audit to tokens to brand, done in code with AI and documented step by step. That's current, it's process, and nobody else has it.</p>
+          <p>So I'd go with <strong>Option 4</strong>:</p>
+          <ol>
+            <li><strong>Feature two things, wide,</strong> not a grid. MatchX, and "Design system, built in code". Two features read as curation; a grid with locked cards reads as missing work.</li>
+            <li><strong>Drop the locked cards</strong> until those projects are ready. If you can talk about them, one line is enough: "More regulated MedTech work, happy to walk through it."</li>
+            <li><strong>Hold Play</strong> until it has two or three things in it. An empty section draws attention to the gap. The brand and motion studies from this repo could become its first pieces later.</li>
+            <li><strong>Give the story its own About page,</strong> with your "fell in love" lines and compact experience rows, and keep one human line on Home that links to it.</li>
+          </ol>
+          <p>This also takes pressure off the landing page. It doesn't need to be impactful on its own any more; it needs to be confident and get people into the two studies fast.</p>
+        </div>
+        <aside class="callout" aria-labelledby="wed-h">
+          <h3 id="wed-h">For Wednesday</h3>
+          <p>Since Wednesday isn't a portfolio review, the site needs to be solid and current, not finished. Changing the structure is a decision you can make now and ship after.</p>
+          <p>What should be ready by then: the system (tokens, components, style guide), the MatchX page rebuilt with it, and this repo telling the story of how it was made. That last one is also the first draft of your second case study.</p>
+          <p>The About page waits for your personal lines either way.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Information architecture study for the alesiagil design system. Built with the tokens in <code>dist/tokens.css</code>.</footer>
+</body>
+</html>

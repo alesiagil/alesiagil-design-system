@@ -161,6 +161,78 @@ It keeps the pink-and-yellow DNA the interviewers have already seen, on a ground
 2. *The logos rendered at the wrong size.* Each copy of the logo lacked its own size information, so the browser fell back to a default 2:1 box. Option C's lockup stretched apart, and option A's favicons were wrong. Each copy now carries the logo's proportions.
 3. *The preview nav didn't fit at 320px.* "Get in touch" was cut off. The nav now wraps.
 
+### Round 2 of the brand study, plus an information architecture study
+
+**My feedback.**
+- I still like my own logo and see room for motion in it.
+- Option B works in the header, but it isn't special.
+- The "ag" yellow box works best as the favicon. Could the A alone (triangle and circle) do that job for my own mark?
+- I could see the grain but not the ambient light.
+- I shared a color portrait to use.
+- I asked for an information architecture study. My landing page doubles as my About page, which is unusual, and I'm not sure it's right.
+
+**What Claude owned.** Claude's notes on Option B said it read as "not tech startup", which implied my mark did. That was a weak argument against a mark with history, so the notes were rewritten. The case for B was practical: one version works at every size, and it shares the highlighter gesture. My A-only idea removes B's main advantage, A's 16px problem.
+
+**What changed.**
+- **The A alone,** a short form for favicons and small sizes, in three treatments: on a yellow tile, on a dark tile, and with no tile.
+- **The ambient light** is now plum, taken from the pink neon behind me in the portrait, so it reads as light from the photo. The first glow was a charcoal one step lighter than the background, too close to see on most screens.
+- **My portrait** is in the hero, cropped to 4:5.
+- **A new page,** [`directions/ia.html`](directions/ia.html), maps the current site and compares three structures:
+  1. keep it
+  2. work first, with an About page
+  3. one long page
+
+  It ends with Claude's recommendation, and a note that the structure doesn't need to change before Wednesday.
+
+**What broke, and how we fixed it.**
+1. *The A tiles rendered empty.* A centered grid gave the logo no width to fill. The tiles are now simple blocks.
+2. *The portrait ignored its crop.* The image's height attribute overrode the 4:5 ratio, so the full tall photo showed and pushed the text below the fold. The CSS now sets the height to auto.
+
+### Round 3: the mark itself
+
+**My feedback.**
+- The redrawn mark wasn't right. The outline around the G's half-circle was thicker than the one around the A's circle, and it sat outside the shape, cutting the half-circle off from the G's slot.
+- What is the half-circle for anyway? Join it to the slot as one pink pill.
+- Replace the black outlines with plain gaps.
+- Is white the right ink?
+- Should the favicon be yellow if the logo is pink?
+- Is the stronger light back to the dated look?
+
+**What changed, and why the outline happened.** The "gaps" were strokes painted in the background color. They only look like gaps on that exact color, so on the glow they showed as dark rings, and their widths varied. They're now real cut-outs (SVG masks), all 4 units wide, so the background shows through.
+
+The G is now a rounded square with one pink pill. The page also adds:
+- an ink comparison: cream, muted, all pink, and the mark on the glow
+- a pink favicon tile next to the yellow one
+- a soft glow, at half the plum, as the hero's default. The plum version and Flat stay as toggles.
+
+### Round 4: inks side by side, and the real IA problem
+
+**My feedback.**
+- I asked to see the three inks: cream, muted and all pink.
+- I like the cursor-following light. Its spread may need to be tighter to notice, but that can wait for the motion study.
+- My real concern with work on the home page: I have one open case study. The password-protected ones aren't ready to show, and the "play" area I planned has nothing in it yet. The landing page was meant to make up for that, and it isn't working.
+
+**What changed.**
+- **Brand study:**
+  - an ink table showing each ink large on dark, on the glow, on a light page, at nav size and at favicon sizes
+  - an ink toggle in the hero preview
+- **IA study:** a new Option 4, "Fewer, stronger". Home features two case studies wide instead of a grid:
+  - MatchX
+  - this design system, built in code with AI
+  - no Work page
+  - no Play page until it holds two or three things
+  - the story on About
+
+  Claude's recommendation moved from Option 2 to Option 4. The issue was never where the About content lives; it was a page compensating for thin work. Depth reads as curation, and locked cards read as gaps.
+
+**Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon is the pink tile: it matches the logo, and the yellow tile nearly disappears on light tab bars (1.02:1).
+
+**Decided: what Play and the second case study are.**
+- **Play** starts as a small toy made from the logo, with a score but no rules: "precise, but playful, and satisfying". My idea:
+  - **The circle** becomes a ball on a string that you punch as many times in a row as you can.
+  - **The pill** might slide out of the G and stretch into a snake.
+- **The second case study** is this repo: how I went from a vibe-coded site to a structured one, with rules, skills and checkpoints. It's also where I put into words, for the first time, how I work with Claude Code as a designer.
+
 **Decided (2026-12-07): Option A, my own mark, in cream and pink.** The A alone is the short form for favicons and small sizes. The favicon color, pink or yellow tile, is still open.
 
 ## Phase 4b: Motion study
