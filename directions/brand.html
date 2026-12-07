@@ -14,6 +14,7 @@
        is a token source. If chosen, they move into tokens.json. */
     :root {
       --study-glow: #4a1f33;          /* plum: the pink neon in your portrait, spilling onto the page. Was #33272b, too close to the bg to see */
+      --study-glow-gentle: #331b26;   /* half the plum: light you notice only next to Flat */
       --study-glow-soft: #2c2024;     /* a second, wider warm light so the edge of the glow never shows as a ring */
       --study-glow-size: 55%;
       --study-grain-opacity: 0.07;
@@ -56,9 +57,8 @@
     .mark { display: block; width: 100%; height: auto; overflow: visible; }
     /* Two-tone: ink + pink dots. Single ink: dots take the ink color. The counter
        is whatever sits behind the logo, so the gaps read as cuts. */
-    .mark { --logo-ink: var(--color-text); --logo-dot: var(--color-accent); --logo-counter: var(--color-bg); }
+    .mark { --logo-ink: var(--color-text); --logo-dot: var(--color-accent); }
     .mark.ink { --logo-dot: var(--logo-ink); }
-    .on-surface .mark { --logo-counter: var(--color-surface); }
 
     .wordmark { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); letter-spacing: var(--letter-spacing-display); line-height: var(--line-height-tight); white-space: nowrap; color: var(--color-text); }
     .wordmark .hl { position: relative; padding: 0 var(--space-1); }
@@ -97,7 +97,16 @@
     /* ---------- the A alone ---------- */
     .small-a { margin-top: var(--space-11); }
     .a-variants { display: grid; gap: var(--space-6); }
-    @media (min-width: 1024px) { .a-variants { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 768px) { .a-variants { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .a-variants.four { grid-template-columns: repeat(4, 1fr); } }
+    /* ink color study */
+    .ink-cream { --logo-ink: var(--color-text); }
+    .ink-muted { --logo-ink: var(--color-text-muted); }
+    .ink-pink { --logo-ink: var(--color-accent); --logo-dot: var(--color-accent); }
+    .ink-invert { --logo-ink: var(--color-accent); --logo-dot: var(--color-text); }
+    .ink-stage { display: grid; place-items: center; padding: var(--space-7) var(--space-5); border-radius: var(--radius-sm); background: var(--color-bg); }
+    .ink-stage .mark { max-width: var(--study-mark-xl); }
+    .ink-stage.glow { background: radial-gradient(circle at 60% 40%, var(--study-glow), var(--color-bg) 80%); }
     .a-variants figure { margin: 0; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
     .a-variants figcaption { font-size: var(--font-size-100); color: var(--color-text-muted); }
     .a-variants strong { font-weight: var(--font-weight-medium); color: var(--color-text); }
@@ -107,9 +116,9 @@
     .a-tile.fav-16 { width: var(--study-fav-sm); padding: 1px; border-radius: 0; }
     .a-tile .mark { width: 100%; }
     .a-yellow { background: var(--study-mark-yellow); }
-    .a-yellow .mark { --logo-ink: var(--color-on-accent); --logo-counter: var(--study-mark-yellow); }
+    .a-yellow .mark, .a-pink .mark { --logo-ink: var(--color-on-accent); }
+    .a-pink { background: var(--color-accent); }
     .a-dark { background: var(--color-bg); outline: 1px solid var(--color-border-subtle); }
-    .a-dark .mark { --logo-counter: var(--color-bg); }
     .a-bare { padding: 0; }
 
     /* ---------- brand board ---------- */
@@ -152,6 +161,7 @@
         radial-gradient(circle at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow), transparent var(--study-glow-size)),
         radial-gradient(ellipse at var(--glow-x, 75%) var(--glow-y, 40%), var(--study-glow-soft), var(--color-bg) 90%);
     }
+    .hero.gentle { --study-glow: var(--study-glow-gentle); }
     .hero.flat { background: var(--color-bg); }
     .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--study-grain-opacity);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -184,17 +194,34 @@
        and a G (rounded square, slot, half-disc). Colors come from the custom
        properties on each use, so one drawing serves every option. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Gaps are real cut-outs (masks), not strokes painted in the background
+         color, so the logo sits cleanly on the glow, a photo or any surface.
+         Every gap is the same width: the cut shapes are grown by 4 units. -->
+    <defs>
+      <path id="lg-square" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+      <path id="lg-tri" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+      <rect id="lg-pill" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+      <circle id="lg-dot" cx="57.05" cy="88.54" r="27.55"/>
+      <mask id="cut-square" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
+        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
+        <g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><use href="#lg-tri"/><use href="#lg-pill"/><use href="#lg-dot"/></g>
+      </mask>
+      <mask id="cut-tri" maskUnits="userSpaceOnUse" x="-10" y="-10" width="230" height="140">
+        <rect x="-10" y="-10" width="230" height="140" fill="white"/>
+        <use href="#lg-dot" fill="black" stroke="black" stroke-width="8"/>
+      </mask>
+    </defs>
+    <!-- Full mark: the A (triangle + circle) and the G (rounded square + one pink pill). -->
     <symbol id="ag-mark" viewBox="-4 -4 212 126">
-      <path d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z" fill="var(--logo-ink)"/>
-      <path d="M147.677 68.5638C133.732 68.5638 122.427 57.2597 122.427 43.3155C122.427 29.3712 133.732 18.0671 147.677 18.0671H190V68.5638H147.677Z" fill="var(--logo-counter)"/>
-      <path d="M186.698 66.5303V20.1003C195.699 23.9604 202.004 32.9016 202.004 43.3153C202.004 53.729 195.699 62.6702 186.698 66.5303Z" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
-      <path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z" fill="var(--logo-ink)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
-      <circle cx="57.05" cy="88.54" r="27.55" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="5" paint-order="stroke"/>
+      <use href="#lg-square" fill="var(--logo-ink)" mask="url(#cut-square)"/>
+      <use href="#lg-tri" fill="var(--logo-ink)" mask="url(#cut-tri)"/>
+      <use href="#lg-pill" fill="var(--logo-dot)"/>
+      <use href="#lg-dot" fill="var(--logo-dot)"/>
     </symbol>
     <!-- The A alone: triangle + circle, for favicons and small sizes. -->
     <symbol id="a-mark" viewBox="-4 -4 120 125">
-      <path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z" fill="var(--logo-ink)"/>
-      <circle cx="57.05" cy="88.54" r="27.55" fill="var(--logo-dot)" stroke="var(--logo-counter)" stroke-width="7" paint-order="stroke"/>
+      <use href="#lg-tri" fill="var(--logo-ink)" mask="url(#cut-tri)"/>
+      <use href="#lg-dot" fill="var(--logo-dot)"/>
     </symbol>
   </svg>
 
@@ -219,7 +246,7 @@
           <div class="option-head">
             <p class="option-tag">Option A</p>
             <h3 id="opt-a-h">Evolve: your mark, redrawn for C4</h3>
-            <p class="option-idea">Same A and G geometry. Six tones become two: cream ink and one pink for the two "dots". Hairline gaps replace the dark outline, so the shapes stay readable on any background.</p>
+            <p class="option-idea">Same A and G geometry. Six tones become two: cream ink and pink. The G's slot and half-circle become one pink pill, and every outline becomes an equal, see-through gap.</p>
           </div>
           <div class="stage dark"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on dark"><use href="#ag-mark"/></svg></div>
           <div class="stage light theme-light"><svg viewBox="-4 -4 212 126" class="mark" role="img" aria-label="Option A logo on light"><use href="#ag-mark"/></svg></div>
@@ -275,11 +302,15 @@
 
       <div class="small-a">
         <h3 id="small-a-h">Option A at small sizes: the A alone</h3>
-        <p class="note">Your idea. Full logos often have a short form for tight spaces: the full mark in the nav and on the link card, and the A (triangle and circle) for the favicon, the app icon and the mobile nav. The A is nearly square, so it fills the tab icon instead of shrinking to a sliver. Three treatments:</p>
-        <div class="a-variants">
+        <p class="note">Your idea. Full logos often have a short form for tight spaces: the full mark in the nav and on the link card, and the A (triangle and circle) for the favicon, the app icon and the mobile nav. The A is nearly square, so it fills the tab icon instead of shrinking to a sliver. Four treatments:</p>
+        <div class="a-variants four">
           <figure>
             <div class="a-row"><span class="a-tile a-yellow"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-32"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-yellow fav-16"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
-            <figcaption><strong>A1, yellow tile.</strong> Charcoal A on the highlighter yellow, the circle cut out with a yellow gap. The box you liked from Option B, with your own mark in it.</figcaption>
+            <figcaption><strong>A1, yellow tile.</strong> Charcoal A on the highlighter yellow. The box you liked from Option B, with your own mark in it. Ties to the highlighter, not to the logo's pink.</figcaption>
+          </figure>
+          <figure>
+            <div class="a-row"><span class="a-tile a-pink"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-pink fav-32"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-pink fav-16"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
+            <figcaption><strong>A4, pink tile.</strong> Charcoal A on the logo's pink. The favicon and the logo share one color, and the tile is as loud in a tab bar as the yellow one.</figcaption>
           </figure>
           <figure>
             <div class="a-row"><span class="a-tile a-dark"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-dark fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
@@ -289,6 +320,17 @@
             <div class="a-row"><span class="a-tile a-bare"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-32"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span><span class="a-tile a-bare fav-16"><svg viewBox="-4 -4 120 125" class="mark" aria-hidden="true"><use href="#a-mark"/></svg></span></div>
             <figcaption><strong>A3, no tile.</strong> The shape alone. Lightest, but browsers show it on light or dark tab bars, so the cream triangle disappears on light ones.</figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="small-a">
+        <h3 id="ink-h">Option A: which ink?</h3>
+        <p class="note">The redrawn mark: one pink pill in the G, and every gap the same width and truly cut out, so there's no black outline anywhere. The ink is cream, not white: it's the same off-white as your text. Four inks to compare, the last one on the ambient light to show the gaps are see-through.</p>
+        <div class="a-variants four">
+          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>Cream and pink.</strong> The text color plus the accent. Highest contrast; the pink reads as the "dots".</figcaption></figure>
+          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-muted" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>Muted and pink.</strong> The secondary text color. Calmer, and the pink pops more, but the shape softens at small sizes.</figcaption></figure>
+          <figure><div class="ink-stage"><svg viewBox="-4 -4 212 126" class="mark ink-pink" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>All pink.</strong> The boldest and most ownable, and it matches the pink favicon. The gaps carry the shapes.</figcaption></figure>
+          <figure><div class="ink-stage glow"><svg viewBox="-4 -4 212 126" class="mark ink-cream" aria-hidden="true"><use href="#ag-mark"/></svg></div><figcaption><strong>On the ambient light.</strong> The glow shows through every gap. With the old painted outlines, a dark ring showed here.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -334,7 +376,8 @@
           <li><button class="chip" type="button" data-logo="c" aria-pressed="false">Logo C</button></li>
         </ul>
         <ul class="switch" aria-label="Background">
-          <li><button class="chip" type="button" data-bg="glow" aria-pressed="true">Ambient light + grain</button></li>
+          <li><button class="chip" type="button" data-bg="gentle" aria-pressed="true">Soft light + grain</button></li>
+          <li><button class="chip" type="button" data-bg="glow" aria-pressed="false">Plum light + grain</button></li>
           <li><button class="chip" type="button" data-bg="flat" aria-pressed="false">Flat</button></li>
         </ul>
       </div>
@@ -343,7 +386,7 @@
           <a class="p-logo" href="#hero-h" data-logo-slot aria-label="Alesia Gil, home"></a>
           <div class="p-links"><a href="#hero-h">Work</a><a href="#hero-h">About</a><a class="p-cta" href="#hero-h">Get in touch</a></div>
         </div>
-        <div class="hero" id="hero">
+        <div class="hero gentle" id="hero">
           <div class="hero-copy">
             <h3>Alesia Gil</h3>
             <p class="lede">I design complex enterprise systems with clarity and intention.</p>
@@ -362,6 +405,7 @@
         <div class="tab-row" aria-label="Browser tabs" role="group">
           <div class="tab"><svg viewBox="-4 -4 212 126" class="mark fav-16 on-surface" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option A · Alesia Gil</span></div>
           <div class="tab"><span class="a-tile a-yellow fav-16" aria-hidden="true"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span>A1, the A alone · Alesia Gil</span></div>
+          <div class="tab"><span class="a-tile a-pink fav-16" aria-hidden="true"><svg viewBox="-4 -4 120 125" class="mark ink" aria-hidden="true"><use href="#a-mark"/></svg></span><span>A4, pink tile · Alesia Gil</span></div>
           <div class="tab"><span class="ag-tile fav-16" aria-hidden="true">ag</span><span>Option B · Alesia Gil</span></div>
           <div class="tab on-surface"><svg viewBox="-4 -4 212 126" class="mark ink fav-16" aria-hidden="true"><use href="#ag-mark"/></svg><span>Option C · Alesia Gil</span></div>
         </div>
@@ -392,7 +436,7 @@
     const logoBtns = document.querySelectorAll('[data-logo]');
     const bgBtns = document.querySelectorAll('[data-bg]');
     logoBtns.forEach(b => b.addEventListener('click', () => { press(logoBtns, b); setLogo(b.dataset.logo); }));
-    bgBtns.forEach(b => b.addEventListener('click', () => { press(bgBtns, b); hero.classList.toggle('flat', b.dataset.bg === 'flat'); }));
+    bgBtns.forEach(b => b.addEventListener('click', () => { press(bgBtns, b); hero.classList.toggle('flat', b.dataset.bg === 'flat'); hero.classList.toggle('gentle', b.dataset.bg === 'gentle'); }));
     setLogo('a');
   </script>
 </body>
