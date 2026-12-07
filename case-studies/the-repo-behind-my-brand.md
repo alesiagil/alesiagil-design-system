@@ -39,13 +39,14 @@ In practice, that meant writing the rules before touching anything visual.
 
 **CLAUDE.md is my design brief, and it never forgets.** It holds the token naming, the states every component must ship with, a WCAG 2.2 AA checklist, and how we work: every change on its own branch, every branch a pull request, and I approve and merge. Claude reads it at the start of every session.
 
-On top of that, three guardrails run without me having to ask:
+On top of that, four guardrails run without me having to ask:
 
 | Guardrail | What it does | When |
 |---|---|---|
 | **Token hook** | Flags any hard-coded color or size, and any text that fails contrast, and sends it back to Claude to fix | After every single edit |
 | **`design-review` skill** | Reviews the work against the tokens, the states checklist and accessibility, and reports findings by severity | On every pull request, posted as a comment |
 | **`a11y-reviewer` subagent** | A second, independent accessibility reviewer that only reads the code | On every component and page pull request |
+| **`after-merge` skill** | Syncs everything after I merge, and updates any pull request that was built on the merged one, so a false "merge conflicts" error never reaches me | After every merge |
 
 A fourth rule protects my clients: the names of confidential projects live in a list that never leaves my machine, and every edit and every review is checked against it.
 
