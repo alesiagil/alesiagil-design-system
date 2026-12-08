@@ -86,7 +86,7 @@
     let x = REST.x, y = REST.y, vx = 0, vy = 0;
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
-    let staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
+    let aWidth = 0, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
 
     // ---------- the court, in logo units ----------
@@ -261,7 +261,7 @@
       if (!staged || phase === 'drop' || phase === 'home') return;
       const lim = range(), a = clamp(angle, -lim, lim), dx = Math.sin(a), dy = Math.cos(a);
       if (isStill()) {
-        if (phase === 'out') { show(streak, 'too early', 'early'); return; }   // still far away: a whiff
+        if (phase === 'out') { show(streak, 'too early', 'early'); announce('Too early.'); return; }   // still far away: a whiff
         stepDir = { x: dx, y: dy }; phase = 'out'; t0 = now;
       } else {
         phase = 'live';
@@ -301,7 +301,12 @@
       play.style.setProperty('--play-x', tx.toFixed(1) + 'px');
       play.style.setProperty('--play-y', ty.toFixed(1) + 'px');
       // the scoreboard sits inside the A, a little below its middle
-      const at = { x: ANCHOR.x, y: 64 };
+      // On a short screen (a phone on its side, 400% zoom) the A gets too small to hold it: then it
+      // sits beside the A instead, in cream on the dark hero, so it's never cut off.
+      aWidth = (A_SHAPE[1][0] - A_SHAPE[2][0]) * scale * k;
+      const beside = aWidth < 110;
+      const at = beside ? { x: A_SHAPE[1][0] + 8, y: 60 } : { x: ANCHOR.x, y: 64 };
+      hero.classList.toggle('is-board-beside', beside);
       hero.style.setProperty('--board-x', (s.left + tx + scale * (at.x - VIEW.x) * k - h.left).toFixed(1) + 'px');
       hero.style.setProperty('--board-y', (s.top + ty + scale * (at.y - VIEW.y) * k - h.top).toFixed(1) + 'px');
     };
@@ -314,8 +319,10 @@
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
       scrollAt = scrollY;
       hero.classList.add('is-court');
-      show(null, e && e.detail === 0 ? 'space' : touchOnly.matches ? 'tap it' : 'click it');   // short: it sits inside the A
       center();
+      // short: it sits inside the A. The keys' hint gets Esc too where there's room for it.
+      const keys = aWidth < 110 || aWidth > 200 ? 'space · esc' : 'space';
+      show(null, e && e.detail === 0 ? keys : touchOnly.matches ? 'tap it' : 'click it');
       document.documentElement.classList.add('is-playing');
       court.focus({ preventScroll: true });
       resetRope();
@@ -351,7 +358,8 @@
       lastDown = performance.now();
       if (!staged) return;
       const p = toLogo(e);
-      if (Math.hypot(x - p.x, y - p.y) > R + REACH) return;
+      // the ball is always at least 44px to hit, however small the court gets
+      if (Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k)) return;
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
       const side = clamp((x - p.x) / R, -1, 1);

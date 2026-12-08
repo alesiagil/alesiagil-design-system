@@ -783,3 +783,9 @@ It never merges, never force pushes and never discards work.
 - **A new best isn't a color.** No to yellow: in this system yellow means keyboard focus, so a yellow A would look focused, and yellow on cream is almost invisible. The pink is gone too. The words say "new best" and the number jumps higher.
 - **Scrolling away:** no animation. The game is leaving the screen anyway, so everything snaps back at once. Done and Esc still glide.
 - **The nav links** are next, as their own change on the hero PR, where they were set.
+- **The a11y review of this version found one blocker:** on short screens the A shrinks to fit, but the score doesn't, so at 400% zoom and on a phone on its side the dark text spilled onto the dark hero, where it was unreadable. Now, when the A is narrower than 110px, the score moves beside it, in cream on the hero. Checked at 740×360 and 320×256; a phone held upright keeps it inside the A.
+- **Also fixed:**
+  - The new-best jump is smaller, so a two-digit number stays inside the A.
+  - The keyboard hint says "space · esc" wherever it fits.
+  - "Too early" (reduced motion) is announced to screen readers.
+  - The ball can always be hit across at least 44px, however small the court gets.

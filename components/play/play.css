@@ -156,7 +156,9 @@
 .play__count.is-up { animation: play-count var(--motion-duration-base) var(--motion-easing-playful); }
 .play__board[data-state="best"] .play__count.is-up { animation-name: play-count-best; animation-duration: var(--motion-duration-slow); }
 @keyframes play-count { from { scale: 1.35; } to { scale: 1; } } /* token-ok: how big the number pops */
-@keyframes play-count-best { 0% { scale: 1; } 40% { scale: 1.6; translate: 0 calc(-1 * var(--space-2)); } 100% { scale: 1; } } /* token-ok: a bigger jump for a new best */
+@keyframes play-count-best { 0% { scale: 1; } 40% { scale: 1.3; translate: 0 calc(-1 * var(--space-1)); } 100% { scale: 1; } } /* token-ok: a bigger jump for a new best, still inside the A */
+/* a short screen: the A is too small to hold the score, so it sits beside the A, cream on the dark hero */
+.hero.is-board-beside .play__board { translate: 0 -50%; justify-items: start; text-align: start; color: var(--color-text); }
 .play__label {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-100);
