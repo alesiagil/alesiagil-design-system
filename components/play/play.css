@@ -122,46 +122,48 @@
 .hero--under-nav.is-court .play__court { top: var(--nav-h, 0px); } /* token-ok: 0px fallback */
 .play__court:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring inside the court */
 
-/* ---------- the scoreboard, at the top of the court ---------- */
+/* ---------- the scoreboard, inside the A ----------
+   play.js places it (--board-x, --board-y) once the A has moved to the middle. Dark type on the
+   cream A: the A is the head, and the score is on it, which leaves the room below to the ball.
+   A new best isn't a color (pink means "you can click this", yellow means focus): the words say
+   "new best" and the number jumps higher. */
 .hero.is-court .play__board {
   display: grid;
   justify-items: center;
   position: absolute;
-  top: var(--space-6);
-  left: 50%;
-  translate: -50% 0;
+  left: var(--board-x, 50%);
+  top: var(--board-y, 50%);
+  translate: -50% -50%;
   z-index: 1;
-  width: max-content;
-  max-width: calc(100% - 2 * var(--layout-gutter));
   margin: 0;
   pointer-events: none;
   text-align: center;
+  color: var(--color-bg); /* dark type on the cream A: the same pair as cream on dark, 15:1 */
+  animation: play-board-in var(--motion-duration-base) var(--motion-easing-standard) var(--motion-duration-slow) both;
 }
-.hero--under-nav.is-court .play__board { top: calc(var(--nav-h, 0px) + var(--space-4)); } /* token-ok: 0px fallback */
+@keyframes play-board-in { from { opacity: 0; } }
 .play__count {
   min-height: calc(1em * var(--line-height-tight)); /* token-ok: one line of the number, so the board doesn't jump before the first punch */
   font-family: var(--font-family-display);
-  font-size: var(--font-size-800);
+  font-size: var(--font-size-600);
   font-weight: var(--font-weight-medium);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-tight);
-  color: var(--color-text);
-  transition: color var(--motion-duration-base) var(--motion-easing-standard);
 }
+@media (min-width: 768px) { .play__count { font-size: var(--font-size-700); } }
+@media (min-width: 1024px) { .play__count { font-size: var(--font-size-800); } }
 .play__count.is-up { animation: play-count var(--motion-duration-base) var(--motion-easing-playful); }
+.play__board[data-state="best"] .play__count.is-up { animation-name: play-count-best; animation-duration: var(--motion-duration-slow); }
 @keyframes play-count { from { scale: 1.35; } to { scale: 1; } } /* token-ok: how big the number pops */
-/* a new best: the number turns pink. Large text: 3:1 is the bar, and pink on the hero clears it. */
-.play__board[data-state="best"] .play__count { color: var(--color-accent); }
+@keyframes play-count-best { 0% { scale: 1; } 40% { scale: 1.6; translate: 0 calc(-1 * var(--space-2)); } 100% { scale: 1; } } /* token-ok: a bigger jump for a new best */
 .play__label {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-100);
   letter-spacing: var(--letter-spacing-label);
   line-height: var(--line-height-normal);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  white-space: nowrap;
 }
-.play__board[data-state="best"] .play__label { color: var(--color-text); }
 
 /* ---------- Done, at the bottom center ---------- */
 .hero.is-court .play__done {
@@ -173,26 +175,24 @@
   z-index: 1;
 }
 
-/* short screens (a phone on its side, 400% zoom): a smaller scoreboard and Done, so the ball keeps its room */
-@media (max-height: 480px) {
-  .hero.is-court .play__board { top: var(--space-2); }
-  .hero--under-nav.is-court .play__board { top: calc(var(--nav-h, 0px) + var(--space-1)); } /* token-ok: 0px fallback */
-  .play__count { font-size: var(--font-size-500); }
-  .hero.is-court .play__done { bottom: var(--space-2); }
-}
+/* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
 
 /* ---------- the rest of the page steps back while you play ---------- */
 [data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }
 html.is-playing [data-play-dim]:not(:hover, :focus-within),
 html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: var(--color-text-muted); }
 
+/* scrolled away mid-game: everything snaps back at once, no glide while the page moves */
+.play.is-snap svg, .play.is-snap * { transition: none !important; } /* token-ok: must win over every transition */
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .play *, .play svg, .hero.has-play .play svg, .play__board *, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
   .play__ring { display: none; }
 }
 /* the demo's reduced-motion preview */
-.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {

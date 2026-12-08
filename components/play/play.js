@@ -15,15 +15,17 @@
   const REST = { x: 57.05, y: 88.54 };     // the ball's place in the A
   const ANCHOR = { x: 57.05, y: 100.7 };   // the cord is tied to the middle of the A's base
   const CORD = 60;                         // the cord's length before it starts to stretch
-  const STRETCH = 2;                       // it stretches to at most this many times its length
-  const RANGE = 75 * Math.PI / 180;        // the ball swings at most this far either side of straight down
-  const HANG = { x: ANCHOR.x, y: ANCHOR.y + CORD };
+  const SAG = 30;                          // the ball is heavy: hanging, it already stretches the cord this much
+  const STRETCH = 2.8;                     // it stretches to at most this many times its length
+  const HANG = { x: ANCHOR.x, y: ANCHOR.y + CORD + SAG };
   const R = 27.55;                         // the ball
   const A_SHAPE = [[57.1, 2], [112.5, 100.7], [1.6, 100.7]];   // the head, for the miss
   const SPRING = 12;                       // how hard a stretched cord pulls back
-  const AIR = 0.8;                         // per second: how fast the ball slows down
+  const WEIGHT = SPRING * SAG;             // the ball's weight: what makes it hang at HANG
+  const AIR = 0.3;                         // per second: how fast the ball slows down
   const BOUNCE = 0.7;                      // how much speed it keeps at the edge of its range
-  const PUNCH = 250;                       // a punch sends the ball off this fast (logo units a second)
+  const PUNCH = 250;                       // a punch dead center sends the ball off this fast (logo units a second)
+  const GLANCE = 0.35;                     // a punch on the ball's edge loses this share of its power
   const STOPPED = 18;                      // a ball slower than this for half a second has stopped
   const REACH = 6;                         // a click this close outside the ball still lands
   const LINKS = 14;                        // the cord is simulated as this many linked pieces
@@ -32,6 +34,10 @@
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const touchOnly = matchMedia('(hover: none)');
+  // how far the ball swings either side of straight down. Phones are narrow: a tighter swing lets the
+  // whole court, and the ball, grow to fill the screen.
+  const range = () => (touchOnly.matches ? 45 : 50) * Math.PI / 180;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const readBest = () => { try { return +localStorage.getItem(BEST_KEY) || 0; } catch { return 0; } };
   const saveBest = n => { try { localStorage.setItem(BEST_KEY, n); } catch { /* private mode: keep it for this visit */ } };
   const ms = name => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 || 0; };
@@ -80,7 +86,7 @@
     let x = REST.x, y = REST.y, vx = 0, vy = 0;
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
-    let staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.35;
+    let staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
 
     // ---------- the court, in logo units ----------
@@ -158,7 +164,7 @@
       const n = streak, record = n > bestBefore && bestBefore > 0;
       streak = 0;
       bestBefore = best;
-      show(n, record ? 'new best' : `${why.toLowerCase()} · best ${best}`, record ? 'best' : 'over');
+      show(n, record ? 'new best' : why.toLowerCase(), record ? 'best' : 'over');
       announce(`${why}. ${n} ${n === 1 ? 'punch' : 'punches'}.${record ? ' New best.' : ''} Best ${best}.`);
     };
     const flash = () => {
@@ -179,6 +185,7 @@
       let dx = x - ANCHOR.x, dy = y - ANCHOR.y, d = Math.hypot(dx, dy);
       // the cord only pulls when it's stretched past its length
       if (d > CORD) { const f = SPRING * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
+      vy += WEIGHT * dt;   // the ball's weight pulls it down, away from the A
       const air = Math.exp(-AIR * dt);
       vx *= air; vy *= air;
       x += vx * dt; y += vy * dt;
@@ -189,7 +196,7 @@
         // the cord can only stretch so far
         if (d > CORD * STRETCH) { d = CORD * STRETCH; x = ANCHOR.x + rx * d; y = ANCHOR.y + ry * d; if (vr > 0) vr *= -0.4; }
         // and the ball only swings so far either side, like a pendulum
-        const angle = Math.atan2(dx, dy);
+        const angle = Math.atan2(dx, dy), RANGE = range();
         if (Math.abs(angle) > RANGE) {
           const a = Math.sign(angle) * RANGE;
           x = ANCHOR.x + Math.sin(a) * d; y = ANCHOR.y + Math.cos(a) * d;
@@ -230,7 +237,7 @@
           }
         } else slowSince = 0;
       } else if (phase === 'out' || phase === 'back') {           // reduced motion: steps, no flight
-        const far = phase === 'out' ? CORD * 1.8 : CORD * 0.5;
+        const far = phase === 'out' ? CORD * 2.2 : CORD * 0.5;
         x = ANCHOR.x + stepDir.x * far; y = ANCHOR.y + stepDir.y * far;
         if (phase === 'out' && t > STEP_OUT) { phase = 'back'; t0 = now; }
         else if (phase === 'back' && t > STEP_BACK) { bop(); phase = 'ready'; x = HANG.x; y = HANG.y; }
@@ -249,35 +256,32 @@
     const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
 
     // ---------- a punch ----------
-    // (dx, dy): the way the punch sends the ball
-    const punch = (dx, dy, now) => {
+    // angle: where the punch sends the ball, from straight down (away from the A). power: 1 is full.
+    const punch = (angle, power, now) => {
       if (!staged || phase === 'drop' || phase === 'home') return;
-      // keep a punch within the ball's range, so it never goes straight into the A
-      let a = Math.atan2(dx, dy);
-      if (Math.abs(a) > Math.PI / 2) a = Math.sign(a) * (Math.PI - Math.abs(a));
-      a = Math.max(-RANGE, Math.min(RANGE, a));
-      dx = Math.sin(a); dy = Math.cos(a);
+      const lim = range(), a = clamp(angle, -lim, lim), dx = Math.sin(a), dy = Math.cos(a);
       if (isStill()) {
         if (phase === 'out') { show(streak, 'too early', 'early'); return; }   // still far away: a whiff
         stepDir = { x: dx, y: dy }; phase = 'out'; t0 = now;
       } else {
         phase = 'live';
-        vx = dx * PUNCH; vy = dy * PUNCH;
+        vx = dx * PUNCH * power; vy = dy * PUNCH * power;
         flash();
       }
       slowSince = 0;
       streak++;
       const record = streak > bestBefore && bestBefore > 0;
       if (streak > best) { best = streak; saveBest(best); }
-      show(streak, record ? 'new best' : best > streak ? `in a row · best ${best}` : 'in a row', record ? 'best' : '');
+      show(streak, record ? 'new best' : best > streak ? `best ${best}` : 'in a row', record ? 'best' : '');
       run();
     };
-    // the keyboard punches the ball away from the A, to alternating sides; the arrows aim
-    const keyPunch = dir => {
-      if (dir) { punch(dir[0], dir[1], performance.now()); return; }
-      const a = Math.atan2(x - ANCHOR.x, y - ANCHOR.y) + nextAngle;
+    // the keyboard punches down, to alternating sides; the left and right arrows aim
+    const keyPunch = key => {
+      const lim = range();
+      if (key === 'ArrowLeft') return punch(-0.8 * lim, 1, performance.now());
+      if (key === 'ArrowRight') return punch(0.8 * lim, 1, performance.now());
       nextAngle = -nextAngle;
-      punch(Math.sin(a), Math.cos(a), performance.now());
+      punch(nextAngle * lim, 1, performance.now());
     };
 
     // ---------- starting and stopping ----------
@@ -285,25 +289,33 @@
     const center = () => {
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
       const { s, k } = units(), h = hero.getBoundingClientRect();
-      const gap = 8, top = board.getBoundingClientRect().bottom + gap, bottom = done.getBoundingClientRect().top - gap;   // between the scoreboard and Done
-      const span = { w: 2 * (Math.sin(RANGE) * CORD * STRETCH + R), top: 2, bottom: ANCHOR.y + CORD * STRETCH + R };
+      const nav = hero.classList.contains('hero--under-nav') ? parseFloat(getComputedStyle(hero).getPropertyValue('--nav-h')) || 0 : 0;
+      const gap = 16, top = h.top + nav + gap, bottom = done.getBoundingClientRect().top - gap / 2;   // between the nav and Done
+      const reach = CORD * STRETCH;
+      const span = { w: 2 * (Math.sin(range()) * reach + R), top: 2, bottom: ANCHOR.y + reach + R };
       const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
       const scale = Math.max(0.3, Math.min(1.8, fit));
       const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
+      const tx = cx - s.left - scale * (ANCHOR.x - VIEW.x) * k, ty = cy - s.top - scale * (my - VIEW.y) * k;
       play.style.setProperty('--play-s', scale.toFixed(3));
-      play.style.setProperty('--play-x', (cx - s.left - scale * (ANCHOR.x - VIEW.x) * k).toFixed(1) + 'px');
-      play.style.setProperty('--play-y', (cy - s.top - scale * (my - VIEW.y) * k).toFixed(1) + 'px');
+      play.style.setProperty('--play-x', tx.toFixed(1) + 'px');
+      play.style.setProperty('--play-y', ty.toFixed(1) + 'px');
+      // the scoreboard sits inside the A, a little below its middle
+      const at = { x: ANCHOR.x, y: 64 };
+      hero.style.setProperty('--board-x', (s.left + tx + scale * (at.x - VIEW.x) * k - h.left).toFixed(1) + 'px');
+      hero.style.setProperty('--board-y', (s.top + ty + scale * (at.y - VIEW.y) * k - h.top).toFixed(1) + 'px');
     };
     const begin = e => {
       if (staged) return;
       staged = true;
+      play.classList.remove('is-awake');   // the hover look belongs to the logo at rest, not to the game
       // bring the whole court into view first, so nothing sits under a sticky nav
       const heroTop = hero.getBoundingClientRect().top;
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
       scrollAt = scrollY;
       hero.classList.add('is-court');
-      show(null, e && e.detail === 0 ? 'Space to punch · Esc to stop' : touchOnly.matches ? 'Tap the ball' : 'Click the ball');   // keyboard: show the keys
-      center();   // after the scoreboard has its words, so the A fits below it
+      show(null, e && e.detail === 0 ? 'space' : touchOnly.matches ? 'tap it' : 'click it');   // short: it sits inside the A
+      center();
       document.documentElement.classList.add('is-playing');
       court.focus({ preventScroll: true });
       resetRope();
@@ -315,11 +327,15 @@
       if (!staged) return;
       const hadFocus = hero.contains(document.activeElement) && document.activeElement !== start;
       staged = false;
-      phase = 'home'; t0 = performance.now(); from = { x, y }; vx = vy = 0;
+      // scrolled away: no animation, it's already leaving the screen. Done or Esc: it glides home.
+      phase = 'home'; t0 = performance.now() - (scrolled ? 1e4 : 0); from = { x, y }; vx = vy = 0;
+      if (scrolled) { svg.style.transition = 'none'; play.classList.add('is-snap'); }
       hero.classList.remove('is-court');
       document.documentElement.classList.remove('is-playing');
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
       if (hadFocus) start.focus({ preventScroll: !scrolled });
+      wake(play.matches(':hover') || keyFocus());   // awake again only if the pointer or the keyboard is really on it
+      if (scrolled) { void svg.offsetWidth; svg.style.transition = ''; requestAnimationFrame(() => play.classList.remove('is-snap')); }
       endStreak('Done');   // read after focus has moved
       run();
     };
@@ -334,21 +350,22 @@
     hero.addEventListener('pointerdown', e => {
       lastDown = performance.now();
       if (!staged) return;
-      const p = toLogo(e), d = Math.hypot(x - p.x, y - p.y);
-      if (d > R + REACH) return;
-      const centered = d < R * 0.2;   // dead center: straight away from the A
-      punch(centered ? x - ANCHOR.x : x - p.x, centered ? y - ANCHOR.y : y - p.y, performance.now());
+      const p = toLogo(e);
+      if (Math.hypot(x - p.x, y - p.y) > R + REACH) return;
+      // like a glove on the real ball: dead center sends it straight down and hardest;
+      // hit its left side and it goes right, its right side and it goes left, a little softer
+      const side = clamp((x - p.x) / R, -1, 1);
+      punch(side * range(), 1 - GLANCE * Math.abs(side), performance.now());
     });
 
     // ---------- keyboard, voice control and screen readers ----------
     // On the court: Space or Enter punches on key down (as quick as a click), the arrows aim.
     let keyed = false;
     court.addEventListener('keydown', e => {
-      const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-      if (e.key === ' ' || e.key === 'Enter' || arrows[e.key]) {
+      if ([' ', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
         e.preventDefault();
         if (e.key === ' ') keyed = true;   // Space still sends a click on release: it's the same punch
-        if (!e.repeat) keyPunch(arrows[e.key]);
+        if (!e.repeat) keyPunch(e.key);
       }
     });
     court.addEventListener('keyup', e => { if (e.key === ' ') { e.preventDefault(); setTimeout(() => { keyed = false; }, 50); } });
@@ -362,9 +379,12 @@
     // hovering or focusing the logo wakes it: it fades back, and "Tap to play" shows in the middle
     const wake = on => { if (!staged) play.classList.toggle('is-awake', on); };
     play.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') wake(true); });
-    play.addEventListener('pointerleave', () => { if (document.activeElement !== start) wake(false); });   // keyboard focus keeps the words up
-    start.addEventListener('focus', () => wake(true));
+    // only hover or keyboard focus keeps it awake: a click's focus doesn't, so it never sticks
+    const keyFocus = () => start.matches(':focus-visible');
+    play.addEventListener('pointerleave', () => { if (!keyFocus()) wake(false); });
+    start.addEventListener('focus', () => { if (keyFocus()) wake(true); });
     start.addEventListener('blur', () => { if (!play.matches(':hover')) wake(false); });
+    addEventListener('scroll', () => { if (!staged && !keyFocus() && !play.matches(':hover')) wake(false); }, { passive: true });
 
     // the page's size changed (browser zoom, rotating a phone): re-center the court instead of ending
     addEventListener('resize', () => {

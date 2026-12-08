@@ -66,9 +66,9 @@
       <ul class="notes">
         <li><strong>Bring your pointer to the logo:</strong> the logo fades back and the words "Tap to play" appear in its middle. No button box: the whole logo is the button. On a phone the words are always there.</li>
         <li><strong>Tap to play:</strong> the text steps aside, the G and the pill fade out, the A alone moves to the middle and grows, and the ball drops out of it on its cord with a soft bounce. The hero fills the screen and becomes the court.</li>
-        <li><strong>Punch the ball:</strong> click or tap it. Where you hit it decides where it goes, like a glove on the real ball; hit it dead center and it goes straight away from the A. The cord curves when it's slack, pulls straight and thins as it stretches, and snaps the ball back. The ball swings at most 75° either side of straight down, like a pendulum, so it always comes back within reach.</li>
+        <li><strong>Punch the ball:</strong> click or tap it. Where you hit it decides where it goes, like a glove on the real ball: dead center sends it straight down and hardest, its left side sends it right, its right side sends it left, a little softer. The ball is heavy: hanging, it already stretches the cord, and a punch stretches it further before it snaps back. The cord curves when it's slack, pulls straight and thins as it stretches. The ball swings at most 50° either side of straight down with a mouse, 45° on a phone, so it always comes back within reach.</li>
         <li><strong>Punch it again before it springs back into the A.</strong> If it hits the A, the logo jolts and the streak is over; if it comes to a stop, the streak is over too, and it settles back where it hangs.</li>
-        <li><strong>Keyboard:</strong> Tab to "Tap to play" and press <kbd>Enter</kbd>. Then <kbd>Space</kbd> or <kbd>Enter</kbd> punches it away from the A, the arrow keys punch it that way, and <kbd>Esc</kbd> or Done stops.</li>
+        <li><strong>Keyboard:</strong> Tab to "Tap to play" and press <kbd>Enter</kbd>. Then <kbd>Space</kbd> or <kbd>Enter</kbd> punches it down, away from the A, the left and right arrows aim it, and <kbd>Esc</kbd> or Done stops.</li>
       </ul>
     </section>
     <section class="hero theme-dark" aria-label="Play example">
@@ -87,7 +87,7 @@
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
           </svg>
           <button class="play__start" type="button" aria-describedby="pg-play-help"><span class="play__start-label">Tap to play</span></button>
-          <p class="play__sr" id="pg-play-help" hidden>A visual timing game. Space or Enter punches the ball away from the A, and the arrow keys punch it that way. Punch it again before it springs back into the A. Escape stops.</p>
+          <p class="play__sr" id="pg-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
           <button class="play__court" type="button" aria-describedby="pg-play-help"><span class="play__sr">Punch the ball</span></button>
           <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
           <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
@@ -117,7 +117,7 @@
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
           </svg>
           <button class="play__start" type="button" aria-describedby="rm-play-help"><span class="play__start-label">Tap to play</span></button>
-          <p class="play__sr" id="rm-play-help" hidden>A visual timing game. Space or Enter punches the ball away from the A, and the arrow keys punch it that way. Punch it again before it springs back into the A. Escape stops.</p>
+          <p class="play__sr" id="rm-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
           <button class="play__court" type="button" aria-describedby="rm-play-help"><span class="play__sr">Punch the ball</span></button>
           <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
           <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
@@ -135,12 +135,12 @@
             <tr><th scope="row">Default</th><td>The logo, flat and still, already in place when the page opens. The light sits behind the ball.</td></tr>
             <tr><th scope="row">Hover</th><td>The logo fades back and "Tap to play" appears in its middle. Nothing depends on hover: the button is in the Tab order, and on touch screens the words always show. Hovering the ball in the game does nothing; only a click or tap punches.</td></tr>
             <tr><th scope="row">Focus-visible</th><td>"Tap to play" shows, with the yellow ring around the logo. In the game, the court gets an inset yellow ring around the whole hero.</td></tr>
-            <tr><th scope="row">The court</th><td>The hero's text, the G and the pill step aside; the A alone moves to the middle, and the ball drops out of it on a cream cord tied to the A's base. The scoreboard sits at the top, Done at the bottom center. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
-            <tr><th scope="row">Punch (active)</th><td>A pink ring spreads from where the ball was punched, and the number on the scoreboard pops up by one. The ball stays a perfect circle; only the cord stretches.</td></tr>
-            <tr><th scope="row">Missed, stopped</th><td>Into the A: the A jolts. The board keeps the number and says "Missed · best 9" (or "Stopped"). Beat your best and the number turns pink and says "New best". A screen reader hears one line, and the ball settles back where it hangs. The next punch starts a new streak.</td></tr>
-            <tr><th scope="row">Done</th><td>Done, <kbd>Esc</kbd> or scrolling away: the ball goes back into the A, the logo back to its place and size, the text comes back, and focus returns to "Tap to play".</td></tr>
+            <tr><th scope="row">The court</th><td>The hero's text, the G and the pill step aside; the A alone moves to the middle, and the ball drops out of it on a cream cord tied to the A's base. The score sits inside the A, dark on cream, which leaves the room below to the ball. Done sits at the bottom center. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
+            <tr><th scope="row">Punch (active)</th><td>A pink ring spreads from where the ball was punched, and the number in the A pops up by one. The ball stays a perfect circle; only the cord stretches.</td></tr>
+            <tr><th scope="row">Missed, stopped</th><td>Into the A: the A jolts. The A keeps the number and says "missed" (or "stopped"). Beat your best and it says "new best" and the number jumps higher. Not a color: pink means you can click it, and yellow means focus. A screen reader hears one line, and the ball settles back where it hangs. The next punch starts a new streak.</td></tr>
+            <tr><th scope="row">Done</th><td>Done or <kbd>Esc</kbd>: the ball glides back into the A, the logo back to its place and size, the text comes back, and focus returns to "Tap to play". Scrolling away: the same, but at once, with no glide while the page moves.</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button: it's just the logo, and nothing is promised.</td></tr>
-            <tr><th scope="row">Responsive</th><td>The court is the hero at any width; the game runs in the logo's own units, so it plays the same at 10 and 20rem wide.</td></tr>
+            <tr><th scope="row">Responsive</th><td>The court is exactly one screen at any size; the game runs in the logo's own units, so it plays the same everywhere, and the A grows to fill the screen. On short screens (a phone on its side, 400% zoom) Done hugs the bottom.</td></tr>
             <tr><th scope="row">Reduced motion</th><td>No flight, no bounce, no jolt, no ring, no light moving: the ball steps out and steps back.</td></tr>
             <tr><th scope="row">High Contrast</th><td>System colors: the mark in the text color, the ball in the highlight color so it stands apart.</td></tr>
           </tbody>

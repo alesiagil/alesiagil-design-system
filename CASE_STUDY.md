@@ -758,3 +758,22 @@ It never merges, never force pushes and never discards work.
   - The logo never fades in Windows High Contrast.
   - The demo's reduced-motion copy no longer fades the name.
 - **Known limit:** at 400% zoom the nav takes almost half the screen, so the ball is small there. Space still punches without aiming.
+
+### A heavier ball, the score on the head
+
+**What Alesia asked:**
+- The "Tap to play" hover look stayed on after scrolling or moving away. It should only show on hover.
+- A tighter range on desktop.
+- A heavier ball: at rest it should hang lower, with the cord fully stretched, so it has more room to travel down and gives players more time. "Right now it's too close to the triangle."
+- Where you hit the ball should matter: center sends it down and strong, the left side sends it right, and the right side sends it left.
+- Questions: Should the score go inside the triangle? Should a new best turn yellow instead of the clickable pink? Should the ball be bigger? Should the logo animate when the game ends by scrolling away?
+
+**What I proposed and changed:**
+- **The sticky hover had two causes.** My last fix kept the words up while "Tap to play" had focus, but after Done the focus comes from a mouse click too. Also, the hover look from the click that started the game was never cleared. Now only real keyboard focus (`:focus-visible`) or the pointer keeps it, it's cleared when the game starts and when the page scrolls, and after the game it's re-checked.
+- **Weight.** The ball now has weight. At rest it hangs 50% further from the A, with the cord already stretched straight. A punch dead center drops it further (measured: 168px on a 1440 screen) and it springs back in about 1.3 seconds, up from 1.1. With weight added, the air drag had to come down so a strong punch still makes it back up to the A; otherwise nothing could ever be missed.
+- **Aim by where you hit.** Dead center goes straight down at full power. Toward an edge, it goes to the opposite side, up to 35% softer. A hard edge hit swings wide and safely away from the A, so the choice is risk against reward.
+- **Range.** 50° either side with a mouse, 45° on a phone. Narrower on the phone because phones are narrow: a tighter swing lets the whole court grow, so **the ball got bigger without changing the logo's proportions** (65px on a 375 phone; about 135px on a 1440 screen). That answers the question about the ball's size.
+- **The score inside the A.** Yes: the A is the head, the score goes on it, and the room below goes to the ball. It's page text placed over the A, not text drawn into the logo, so it keeps the type tokens' sizes on every screen (text drawn into the logo would have been 8px on a phone). It's dark type on the cream A, with short words ("tap it", "best 6", "missed", "new best") so they fit.
+- **A new best isn't a color.** No to yellow: in this system yellow means keyboard focus, so a yellow A would look focused, and yellow on cream is almost invisible. The pink is gone too. The words say "new best" and the number jumps higher.
+- **Scrolling away:** no animation. The game is leaving the screen anyway, so everything snaps back at once. Done and Esc still glide.
+- **The nav links** are next, as their own change on the hero PR, where they were set.
