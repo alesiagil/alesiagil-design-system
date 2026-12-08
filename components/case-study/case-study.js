@@ -45,13 +45,13 @@
 
   // ---------- videos: muted loops with a visible Play / Pause ----------
   // Markup: .cs-video > video[muted loop playsinline preload="none" poster] + button.cs-video__toggle.
-  // They play while on screen and pause off screen. Under reduced motion nothing plays until you
+  // The clip most in view plays; the rest wait. Under reduced motion nothing plays until you
   // press Play. Once you press Pause, that clip stays paused.
   const videos = [...document.querySelectorAll('.cs-video')].map(box => {
     const video = box.querySelector('video');
     const button = box.querySelector('.cs-video__toggle');
     const name = button.dataset.name || 'the clip';
-    const state = { box, video, button, held: false, seen: false };
+    const state = { box, video, button, held: false };
     const label = () => {
       const playing = !video.paused;
       box.classList.toggle('is-playing', playing);
@@ -69,13 +69,22 @@
     return state;
   });
   if (!videos.length) return;
-  const watch = new IntersectionObserver(entries => entries.forEach(e => {
-    const v = videos.find(x => x.box === e.target);
-    v.seen = e.isIntersecting;
-    if (!v.seen) v.video.pause();
-    else if (!v.held && !still.matches) v.video.play().catch(() => {});
-  }), { threshold: 0.5 });
-  videos.forEach(v => watch.observe(v.box));
+  // Only one clip moves at a time: the one most in view. Four loops side by side are hard to read past.
+  const pick = () => {
+    if (still.matches) return;
+    const best = videos.filter(v => v.ratio >= 0.5 && !v.held).sort((a, b) => b.ratio - a.ratio)[0];
+    videos.forEach(v => { if (v !== best && !v.video.paused) v.video.pause(); });
+    if (best && best.video.paused) best.video.play().catch(() => {});
+  };
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(e => { videos.find(x => x.box === e.target).ratio = e.isIntersecting ? e.intersectionRatio : 0; });
+    pick();
+  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  videos.forEach(v => { v.ratio = 0; watch.observe(v.box); });
+  // pressing Play on a clip makes it the one that moves
+  videos.forEach(v => v.button.addEventListener('click', () => {
+    if (!v.held) videos.forEach(o => { if (o !== v && !o.video.paused) o.video.pause(); });
+  }));
   // turning reduced motion on stops everything; nothing starts again until you press Play
   still.addEventListener('change', () => { if (still.matches) videos.forEach(v => v.video.pause()); });
 })();

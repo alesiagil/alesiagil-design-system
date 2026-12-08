@@ -896,3 +896,17 @@ It never merges, never force pushes and never discards work.
 - **The training tool is a link to the Figma prototype**, not an embedded frame. An embedded third-party prototype is heavy and hard to use with a keyboard or a screen reader.
 
 **What broke:** the clips didn't pick up the figure styles, so they rendered at full size and made the page 2018px wide at 1440. Fixed. Headless Chrome also won't make a window narrower than about 500px, so the phone check moved to the browser pane: no sideways scroll at 320, 375 or 768.
+
+**Reviews:**
+- **design-review** found no blockers and no major issues. It left 4 minor notes: two links that point at the Home preview until Home moves to the site root, the placeholder footer, captions for Alesia to check, and the Figma link in place of an embedded frame.
+- **a11y-reviewer** found 1 blocker on the component's demo page: it never loaded `case-study.css`, so every screenshot was cut off and the tabs were too small to tap. The page now loads its styles.
+- **Two majors, both fixed:**
+  - Four clips looping at once, each with its own Pause, met the rule but made the text hard to read. Now only the clip most in view plays.
+  - Each clip's name said only "a short silent clip". Each clip is now linked to the paragraph that describes its feature.
+- **Minors fixed:**
+  - The screenshot alt text no longer repeats the caption word for word.
+  - Fixed a typo ("dNA").
+  - The Work link no longer claims to be the current page.
+  - "Days → hours" now reads "Days to hours", so screen readers don't announce the arrow.
+  - Unselected tabs get a border you can see (3:1).
+- **One minor kept:** the Play/Pause pill stays on the clip's corner, where it's easy to find.
