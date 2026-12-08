@@ -626,3 +626,34 @@ It never merges, never force pushes and never discards work.
 | Logo (nav, and the big one on Home) | Echo | The brand; Play builds on it |
 
 **Still open:** whether the big logo stays, and if it does, the Play toy in its place. See the next entry once decided.
+
+## Phase 5e: Play, the logo becomes a game
+
+**What Alesia asked:**
+- Yes to a restrained Play with a still light, with one change: it has to be a real game with the mouse and on touch, where you actually hit the ball, not a click that triggers an animation.
+- It needs signifiers. When you hover, it should show you can play, ideally without a "Play" button: you just start.
+- When play starts, everything else should dull or move out of the way.
+- The pill should turn white, so nobody thinks it's playable too and gets disappointed.
+- Is the logo too flat? Does it need lifting?
+- The interview is on the 16th, not the 9th, so build the whole thing. A still, huge logo doesn't work for her: it stays only if it's interactive.
+
+**What I proposed and built** (`components/play/`):
+- **A real pendulum, not an animation.** The ball hangs from the A's tip. Gravity, a little air drag and your hit decide where it goes. Its natural rhythm is the existing `--motion-duration-swing` token, so the game and the old load animation share one beat. A hit is worked out from how fast, and in which direction, your pointer moves through the ball. Brushing past doesn't count, and the harder you hit, the higher it swings. It never goes over the top, so it stays inside the hero.
+- **The rules:** every hit before the ball settles counts. One quiet mono line under the logo shows "3 in a row · best 8", and your best is kept in your browser.
+- **The signifiers, with no button:**
+  - when the pointer comes near, the pill fades to cream
+  - the ball gets shading and its string, so it reads as something hanging
+  - it sways a little, and "Hit the ball" appears under it
+  - phones have no hover, so there it's always in that ready state, with "Tap the ball"
+- **While you play, the page steps back:** the nav links and hero text drop to 30% (`--effect-play-dim-opacity`). Whatever you point at or Tab to comes back at once. Esc, scrolling away, or the end of a streak brings the whole page back.
+- **"Too flat?":** I answered with light, not shadows, since the system is flat. At rest the mark stays a flat logo. Once it's in play, the ball is shaded (new `--color-accent-shade`) and the hero's plum light travels with it, so the ball seems to carry the light. That also settled the earlier conflict between the spotlight and the logo: on Home the pointer only drives the game, and the light follows the ball, not the pointer.
+- **The logo no longer plays in on load.** It's already in place, and nothing moves until you reach for it.
+- **Keyboard and screen readers:** one real button covers the logo ("Play: hit the ball").
+  - Space or Enter hits the ball the way it's swinging, the arrows hit it left or right, and Esc stops.
+  - Focus shows the yellow ring and a key hint.
+  - A screen reader hears one line when a streak ends, not a sound on every hit.
+- **Reduced motion:** no swinging. Each hit steps the ball out to one side, and it steps back home.
+
+**What broke:**
+- The first tuning was too lively: an ordinary swipe sent the ball looping over the A, up under the nav. I gave the ball some weight, so it takes about half the speed of the hit, and capped its speed just short of a loop.
+- On Home, the light used to follow the pointer. It would have fought the game, so `hero.js` now leaves the light to Play on any hero that has the game.
