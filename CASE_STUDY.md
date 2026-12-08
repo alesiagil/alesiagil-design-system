@@ -636,3 +636,213 @@ It never merges, never force pushes and never discards work.
 **The a11y review of this change found no blockers.** Two Minor fixes:
 - The circle isn't clipped, so on a narrow nav it could cover part of the next link's focus ring. The link you point at now sits below its neighbours, so their words and rings always stay on top.
 - Hovering the current page's link no longer hides its "you are here" underline.
+
+## Phase 5e: Play, the logo becomes a game
+
+**What Alesia asked:**
+- Yes to a restrained Play with a still light, with one change: it has to be a real game with the mouse and on touch, where you actually hit the ball, not a click that triggers an animation.
+- It needs signifiers. When you hover, it should show you can play, ideally without a "Play" button: you just start.
+- When play starts, everything else should dull or move out of the way.
+- The pill should turn white, so nobody thinks it's playable too and gets disappointed.
+- Is the logo too flat? Does it need lifting?
+- The interview is on the 16th, not the 9th, so build the whole thing. A still, huge logo doesn't work for her: it stays only if it's interactive.
+
+**What I proposed and built** (`components/play/`):
+- **A real pendulum, not an animation.** The ball hangs from the A's tip. Gravity, a little air drag and your hit decide where it goes. Its natural rhythm is the existing `--motion-duration-swing` token, so the game and the old load animation share one beat. A hit is worked out from how fast, and in which direction, your pointer moves through the ball. Brushing past doesn't count, and the harder you hit, the higher it swings. It never goes over the top, so it stays inside the hero.
+- **The rules:** every hit before the ball settles counts. One quiet mono line under the logo shows "3 in a row · best 8", and your best is kept in your browser.
+- **The signifiers, with no button:**
+  - when the pointer comes near, the pill fades to cream
+  - the ball gets shading and its string, so it reads as something hanging
+  - it sways a little, and "Hit the ball" appears under it
+  - phones have no hover, so there it's always in that ready state, with "Tap the ball"
+- **While you play, the page steps back:** the nav links and hero text turn the solid muted color. Whatever you point at or Tab to comes back at once. Esc, scrolling away, or the end of a streak brings the whole page back.
+- **"Too flat?":** I answered with light, not shadows, since the system is flat. At rest the mark stays a flat logo. Once it's in play, the ball is shaded (new `--color-accent-shade`) and the hero's plum light travels with it, so the ball seems to carry the light. That also settled the earlier conflict between the spotlight and the logo: on Home the pointer only drives the game, and the light follows the ball, not the pointer.
+- **The logo no longer plays in on load.** It's already in place, and nothing moves until you reach for it.
+- **Keyboard and screen readers:** one real button covers the logo ("Play: hit the ball").
+  - Space or Enter hits the ball the way it's swinging, the arrows hit it left or right, and Esc stops.
+  - Focus shows the yellow ring and a key hint.
+  - A screen reader hears one line when a streak ends, not a sound on every hit.
+- **Reduced motion:** no swinging. Each hit steps the ball out to one side, and it steps back home.
+
+**What broke:**
+- The first tuning was too lively: an ordinary swipe sent the ball looping over the A, up under the nav. I gave the ball some weight, so it takes about half the speed of the hit, and capped its speed just short of a loop.
+- On Home, the light used to follow the pointer. It would have fought the game, so `hero.js` now leaves the light to Play on any hero that has the game.
+- **The a11y review found two blockers:**
+  - My first version of "steps back" faded the text to 30% opacity. That dropped it to 1.8–2.5:1 and broke our own "no transparency for text" rule. It now turns the solid muted color instead. That's still a visible step back, and it keeps 4.5:1 or better. The opacity token is gone.
+  - The keyboard hint was too long for a phone and got cut off, so it's now "Space: hit · Esc: stop".
+- **Smaller fixes from the same review:**
+  - Any click on the logo now hits the ball, which helps voice control and switch access.
+  - Pinch-zoom works on the logo.
+  - Esc stops play from anywhere on the page.
+  - The hidden key help is only read as the button's description.
+  - The screen reader hears "New best."
+
+### Not a pendulum: a boxing reflex ball
+
+**What Alesia said:** "It's cute, but not quite what I'm looking for. Please research the boxbollen game. It's a boxing game, not a pendulum."
+
+**What the research showed:** Boxbollen is a ball tied to a headband by an elastic cord. You punch it away, the cord snaps it straight back at your face, and you punch it again. Its app counts the punches you land in a row. The game is timing and rhythm, not aiming a swing. I had built the wrong game.
+
+**What changed:**
+- **The A is the head, and the ball is tied to its tip.** A punch sends the ball into the screen: it shrinks and rises toward the tip on a short cord. Then the elastic brings it back, growing as it comes at you. That answered "too flat?" better than shading did: the depth is the game itself.
+- **The cord is a spring,** so the trip out and back follows a sine. The first trip takes half of `--motion-duration-swing`, and each punch in a row makes the next one 3.5% quicker, down to 480ms, like the real rhythm.
+- **Timing:**
+  - Punch as it comes back (from 72% of the trip until it reaches your face) and it counts.
+  - Right as it gets home is the sweet spot, and you get a bigger ring.
+  - Too early is a whiff: nothing happens, and your fist needs 320ms to come back, so mashing doesn't work.
+  - Too late, it bops you: it's big in your face, the logo jolts, the streak ends, and the ball settles back into the A.
+- **Input:** a swipe through the ball, a click or a tap, or Space and Enter. The arrows are gone, since there's no direction to aim.
+- **Reduced motion:** the same timing game, in steps. A punch steps the ball far, and it steps back near you when it's time.
+- **Kept from the first version:** the signifiers (on arrival, the ball now bobs once on the cord instead of swaying), the cream pill, the page stepping back to the muted color, the light that travels with the ball, the score line, and every accessibility fix.
+- **Reviews of the punch game:** the a11y re-review passed AA. I fixed what it raised:
+  - Space and Enter now punch on key down. Space used to land only on release, a real handicap in a reflex game.
+  - Holding a key doesn't repeat punches.
+  - A whiff says "Too early".
+  - A pointer only punches once you've come to the logo, so a pointer passing on its way to the nav can't start a game.
+  - Reduced motion has no squash.
+  - The help text says it's a visual timing game.
+  - The docs cite 2.2.1's essential exception.
+
+### Seen from above: flat, a stretchy cord, and the hero becomes the court
+
+**What Alesia said:**
+- The game should be front and center. On the left, the logo felt like an afterthought, with no room to play.
+- If the logo is flat, everything should be flat. The ball's gradient felt dated, and the 3D flight felt off.
+- She pictured the ball bouncing off in the direction of the punch, with a stronger, more visible cord that stretches and ricochets. "Imagine watching this game from the top, not the front."
+- The cord should be tied to the bottom of the triangle. Hovering the logo should show a "Tap to play" button. Pressing it should drop the ball on its cord with a soft bounce, and the first punch starts the game.
+
+**What changed:**
+- **The hero becomes the court.** "Tap to play" (the shared primary button over the mark, shown on hover or focus, and always on touch) hides the hero's text and slides the logo to the middle. The ball then drops out of the A on its cord. The score and a Done button sit at the top. Done, Esc or scrolling away puts everything back and returns focus to the button. This answers "front and center" without moving the page around at rest.
+- **Flat, top-down physics.** There's no gravity, because it's seen from above. The cord is a cream line, 3 logo units thick, tied to the middle of the A's base.
+  - It only pulls once it's stretched past its length, and it thins as it stretches.
+  - The ball ricochets off the edges of the court and off the G.
+  - Hitting the A, the head, is a miss: the logo jolts and the streak ends. If the ball comes to a stop, the streak ends too, and the ball settles back where it hangs.
+- **Punches:** a swipe through the ball (as hard as the swipe), a click or tap (away from where you touched it), or the keys.
+  - Space and Enter punch the ball away from the A.
+  - The arrows punch it in that direction.
+- **Removed:** the gradient, the `--color-accent-shade` token, the 3D flight, and the hint line under the logo. The button is the signifier now.
+- **Reduced motion:** the same game in steps. The ball steps out, then steps back near the A, and you punch it then.
+- **The a11y review of this version found one blocker:** the yellow focus ring on "Tap to play" sat on the cream mark at 1.07:1. It now has a dark band behind it, built from the focus tokens.
+- **Also fixed:**
+  - Starting while scrolled brings the court to the top first, so nothing sits under the sticky nav.
+  - Pinch-zoomed in, panning wins on the court, so Done stays reachable.
+  - Browser zoom or a resize re-centers the game instead of ending it.
+  - Starting from the keyboard shows "Space: punch · Esc: stop" in the bar.
+  - The `h1` stays readable by screen readers while it's out of sight.
+  - The final score is announced after focus moves.
+  - A click after Space is no longer swallowed.
+  - Esc hides "Tap to play" again.
+- **Left for Alesia:** whether "Tap to play" shows only on hover with a mouse (her design) or always, as both reviews suggest.
+
+### Getting there: a real cord, a range you can play in, the triangle alone
+
+**What Alesia asked:** "It's getting there, I think. What's your take?" Her list:
+- The cord should feel completely natural, like a real elastic string.
+- "Tap to play" should be the logo fading a bit with the words in the center, with no button box.
+- Right now the ball goes anywhere. It needs a range of movement so the game is doable; the pendulum's range worked for her.
+- The ball should always stay a circle, with no squash on bounces.
+- In the game, the triangle alone should take the stage.
+- Should the counter be more exciting, or is understated better?
+- Hovering the ball shouldn't move it; only a click or tap should hit it. Unless swiping on desktop is worth keeping because it's more like boxing.
+- Done should probably sit at the bottom center.
+
+**What I proposed:** agreed with every point. On the two questions: the counter should be more exciting, but in the brand's voice (a scoreboard, not confetti), and the swipe should go, because on a screen it moved the ball whenever the pointer passed by, which read as a bug rather than as boxing.
+
+**What changed:**
+- **A real cord.** It's now simulated as a chain of 14 short links. When it's slack it curves and wobbles, when the ball flies it trails behind, and when it's stretched it pulls straight and thins (from 3 to about 2 logo units).
+- **A range you can play in.** The ball swings at most 75° either side of straight down, and the cord stretches to at most twice its length. Past the edge of the range the ball bounces back in, so it always returns within reach.
+- **Tuned to be doable.** Measured in the browser: a punch used to come back into the A in about 0.6 seconds. With a softer cord and a lighter punch it now takes about 1.1 seconds.
+- **"Tap to play":** a see-through button the size of the logo. On hover or focus, the logo fades to 30% (a new token, `--effect-play-fade-opacity`) and the words appear in the middle in the display font. The logo is a picture, so it can fade; the words stay solid cream. On touch screens the words always show. The dark band behind the focus ring is gone, because the ring now sits around the logo on the dark hero.
+- **The triangle alone.** In the game the G and the pill fade out, and the A moves to the middle and grows to fit the ball's whole range. The hero fills the screen while you play.
+- **A scoreboard.** A big number in the display font that pops up on every punch, with a small mono label under it ("in a row · best 6"). Beat your best and the number turns pink and says "new best". After a miss it keeps the number and says "missed · best 9".
+- **Click or tap only.** Where you hit the ball decides where it goes. Hovering does nothing.
+- **Done** sits at the bottom center.
+- **No squash.** The ball is always a perfect circle; the pink ring and the A's jolt carry the impact.
+- **Found while testing:**
+  - The A first landed on top of the scoreboard's label, because the board was measured before it had any words. It's now measured after.
+  - The reduced-motion demo hero had never marked its name to step aside, so the name stayed on the court. Fixed.
+- **The a11y review of this version found no blockers.** It found one Major: on short screens (a phone on its side, or 400% zoom) the court grew taller than the screen. Done ended up below the fold, tabbing to it scrolled and ended the game, and focus landed out of sight. Now the court is exactly one screen tall, the scoreboard and Done shrink on short screens, and if scrolling ends the game, "Tap to play" scrolls back into view with focus. Measured at 740×360 and 320×256: Done is on screen, and focus stays visible.
+- **Also fixed from both reviews:**
+  - Pressing "Tap to play" no longer turns the words pink over the faded logo (about 2:1). They shrink slightly instead.
+  - Moving the mouse off the logo no longer hides the words while the keyboard focus is on it.
+  - The logo never fades in Windows High Contrast.
+  - The demo's reduced-motion copy no longer fades the name.
+- **Known limit:** at 400% zoom the nav takes almost half the screen, so the ball is small there. Space still punches without aiming.
+
+### A heavier ball, the score on the head
+
+**What Alesia asked:**
+- The "Tap to play" hover look stayed on after scrolling or moving away. It should only show on hover.
+- A tighter range on desktop.
+- A heavier ball: at rest it should hang lower, with the cord fully stretched, so it has more room to travel down and gives players more time. "Right now it's too close to the triangle."
+- Where you hit the ball should matter: center sends it down and strong, the left side sends it right, and the right side sends it left.
+- Questions: Should the score go inside the triangle? Should a new best turn yellow instead of the clickable pink? Should the ball be bigger? Should the logo animate when the game ends by scrolling away?
+
+**What I proposed and changed:**
+- **The sticky hover had two causes.** My last fix kept the words up while "Tap to play" had focus, but after Done the focus comes from a mouse click too. Also, the hover look from the click that started the game was never cleared. Now only real keyboard focus (`:focus-visible`) or the pointer keeps it, it's cleared when the game starts and when the page scrolls, and after the game it's re-checked.
+- **Weight.** The ball now has weight. At rest it hangs 50% further from the A, with the cord already stretched straight. A punch dead center drops it further (measured: 168px on a 1440 screen) and it springs back in about 1.3 seconds, up from 1.1. With weight added, the air drag had to come down so a strong punch still makes it back up to the A; otherwise nothing could ever be missed.
+- **Aim by where you hit.** Dead center goes straight down at full power. Toward an edge, it goes to the opposite side, up to 35% softer. A hard edge hit swings wide and safely away from the A, so the choice is risk against reward.
+- **Range.** 50° either side with a mouse, 45° on a phone. Narrower on the phone because phones are narrow: a tighter swing lets the whole court grow, so **the ball got bigger without changing the logo's proportions** (65px on a 375 phone; about 135px on a 1440 screen). That answers the question about the ball's size.
+- **The score inside the A.** Yes: the A is the head, the score goes on it, and the room below goes to the ball. It's page text placed over the A, not text drawn into the logo, so it keeps the type tokens' sizes on every screen (text drawn into the logo would have been 8px on a phone). It's dark type on the cream A, with short words ("tap it", "best 6", "missed", "new best") so they fit.
+- **A new best isn't a color.** No to yellow: in this system yellow means keyboard focus, so a yellow A would look focused, and yellow on cream is almost invisible. The pink is gone too. The words say "new best" and the number jumps higher.
+- **Scrolling away:** no animation. The game is leaving the screen anyway, so everything snaps back at once. Done and Esc still glide.
+- **The nav links** are next, as their own change on the hero PR, where they were set.
+- **The a11y review of this version found one blocker:** on short screens the A shrinks to fit, but the score doesn't, so at 400% zoom and on a phone on its side the dark text spilled onto the dark hero, where it was unreadable. Now, when the A is narrower than 110px, the score moves beside it, in cream on the hero. Checked at 740×360 and 320×256; a phone held upright keeps it inside the A.
+- **Also fixed:**
+  - The new-best jump is smaller, so a two-digit number stays inside the A.
+  - The keyboard hint says "space · esc" wherever it fits.
+  - "Too early" (reduced motion) is announced to screen readers.
+  - The ball can always be hit across at least 44px, however small the court gets.
+
+### Harder, livelier, quieter
+
+**What Alesia asked:** with the heavier ball and longer cord, the narrower range made the game too easy (her best was 41), so go back to the wider range. She also asked for:
+- some punches to be stronger, so the ball bounces back faster
+- a missed punch to end the game, not only hitting the A
+- the ball and cord to keep moving after a punch, not freeze in place
+- a resting ball that hangs fully, on a straight cord
+- a smaller, quieter "Tap to play"
+
+**What changed:**
+- **Range:** 75° either side again. The court's sides are now walls the ball bounces off, so a phone doesn't need to shrink everything to fit the widest swing (the ball stays 67px on a 375 phone).
+- **Counter-punches.** These follow the real Boxbollen: punch the ball while it's coming back at you, and its speed adds to your punch, up to 80% harder, with a bigger ring. Measured: a first punch drops it 168px and it's back in 0.9s; a counter sends it 198px and it's back in 0.55s. Timing raises your power and the difficulty together.
+- **A whiff ends the streak.** A click or tap that misses the ball during a streak says "missed".
+- **A living hang.** Between punches the physics keeps running. The ball swings and bobs to a stop on its cord, with a faint sway at rest, timed off the swing's own beat so it never builds up.
+- **The bent cord was a bug.** The cord's simulation stopped a moment after the ball dropped in, which froze the cord mid-wiggle. It now runs the whole game. Measured at rest: the cord is within 1 logo unit of a straight line.
+- **"Tap to play":** a small mono label, "▸ Tap to play", in the work card's meta style, with a play triangle that echoes the A. It's cream on the faded logo; see the review notes below for the measured contrast.
+- **The a11y review of this version found no blockers, and two Major issues,** both about the new "a whiff loses" rule:
+  - A slow press that missed ended the streak, and then its release was treated as a voice-control click and punched the ball. Now a click that follows any pointer press is never a second punch; only a click with no press before it (voice control, switch access) punches.
+  - Zooming and panning counted as misses. Now a miss is judged when the finger lifts, and only for a real swing. A press that turns into a pan, a second finger (a pinch), a right-click or a pen's side button, or any press while zoomed in, never ends a streak.
+- **Also fixed:**
+  - The reviewer measured "Tap to play" pixel by pixel: 6:1 on average, but 4.65:1 at the worst pixel, over the light and the grain. That passes, with little room. The logo now fades to 25% instead of 30% for more headroom (not re-measured pixel by pixel), and the token's description says to measure before raising it.
+  - Under reduced motion, the animation loop stops while the ball waits.
+  - The demo's notes now say how misses are judged, and that the swing and sway are motion-on only.
+
+### "Tap the logo to play," and the score stays on the head
+
+**What Alesia asked:** put "Tap to play" under the logo, very minimal, and make it say "Tap the logo to play". Keep the counter number inside the triangle on phones and smaller sizes. If the words don't fit, they can sit above the triangle, centered.
+
+**What changed:**
+- **The line moved under the logo** and is always there (later, on touch screens only; see below). It's a small mono line, in muted cream, lined up with the logo's left edge like the text below it. Hover or focus turns it full cream. The whole logo is still the button, and the visible line is its name, so voice control users can say what they see.
+- **Contrast under the logo is simple to prove:** the line sits on the plain dark hero, a pair the token build already checks (8.8:1 muted, 15.5:1 cream). No pixel-by-pixel measuring needed, unlike words on a faded picture.
+- **The score on a small A:** the number always stays inside the A. When the number and its words don't both fit, the words move above the A's tip, centered, in cream. The decision is made once per layout, using a two-digit score and the longest words, so the board never jumps mid-game. On a very small A (a phone on its side) the number also shrinks, only as far as it must, down to half size.
+- **"Beside the A" is gone.** The old fallback put the board to the A's right on short screens. Alesia's rule replaces it everywhere.
+- **Measured:**
+  - 375×812: the words sit over the tip and "88" fits inside at full size.
+  - 812×375: the words fit inside the court, and "88" is at 50%.
+  - 768×1024 and up: unchanged, with both lines inside the A.
+  - No sideways scroll at any size.
+
+**Then Alesia corrected it:** the line under the logo was meant for phones only. On desktop, the hover state stays: less busy, and more of a hidden find. So there are now two looks:
+- **With a mouse, from 768px:** hidden at rest. Hover or focus fades the logo to 25%, and "Tap the logo to play" shows in its middle. The fade token (`--effect-play-fade-opacity`) now notes that it applies to desktop only.
+- **On touch screens, and on narrow windows:** the always-there line under the logo. Under 768 the logo is too narrow to hold the longer words inside it (the words are 201px; the logo can be 160px).
+
+**What broke:** the first version made the A room for the words with a second sizing pass. It measured the words line while it was still empty (0px tall), so the words ran into the nav area on a phone on its side. Now the line's height is measured while it holds the sample words, and both layouts are worked out before the A moves.
+
+**Reviews (design-review and a11y-reviewer):** no blockers. The a11y reviewer measured the desktop hover at 5.4:1 at the worst pixel, even with the longer words. It found 2 Major and 4 Minor issues:
+- **Major, fixed: at 400% zoom the number spilled off the A.** The A was so small that even a half-size "88" ran off its edges onto the dark, where dark text on dark disappears. Now, when half size isn't enough, the whole score moves above the tip, in cream. The sizing repeats until the room it makes settles, and the A's tip never goes above the court's top. This also applies to a phone on its side.
+- **Major, Alesia's call: the words are hidden at rest on desktop.** The project rule says hover must never be the only way to see something. This passes WCAG AA: keyboard focus shows the words, and they're still the button's name. But a mouse user who never goes near the logo won't know it's a game. Alesia chose hidden-at-rest on purpose, so it stays, and the demo page now says it's deliberate instead of claiming "nothing depends on hover".
+- **Minor, fixed: High Contrast.** There the logo doesn't fade, so the centered words could vanish into it in Firefox. High Contrast now always uses the line under the logo.
+- **Minor, fixed: larger text.** The line under the logo was positioned outside the logo's box, with only 1.6px to spare before the name. Now the logo makes room for it, sized in the line's own font. Larger text gets more room, and the focus ring and tap area include the line.
+- **Minor, fixed: the demo pages scrolled sideways by 13px at 320px.** The component nav now wraps.
+

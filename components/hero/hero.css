@@ -1,18 +1,17 @@
-/* Hero. Needs dist/tokens.css; hero.js moves the light. The big logo reuses the logo motion in
-   nav.css, which every page with a hero already links. Demo: components/hero/index.html,
+/* Hero. Needs dist/tokens.css; hero.js moves the light. Demo: components/hero/index.html,
    and Home with the nav on top: components/hero/example.html.
 
    Two versions, from the hero comparison:
-   - Home: the big logo above your name, with room around it to play. The logo is the brand's
-     moment here; the Play prototype will build on it. Your name is the h1; the logo is decoration.
+   - Home: the big logo above your name, and it's a game (components/play). Your name is the h1.
+     The light sits behind the Play ball and travels with it, so the pointer has one thing to play with.
    - About (.hero--portrait): your portrait in natural color, bleeding off the right edge and
      fading into the dark, so the neon behind you becomes the hero's light. On phones it sits on
-     top, full width, and fades into the name below it.
+     top, full width, and fades into the name below it. Here the light follows the pointer.
 
    Shared:
    - Always dark: put it on a .theme-dark container. It's the brand surface, like the nav.
-   - One plum light that follows the pointer, with a tight spread, in the hero only.
-     On touch, without the script, and under reduced motion, it stays still.
+   - One plum light with a tight spread, in the hero only. On touch, without the script, and
+     under reduced motion, it stays still.
    - Fine grain over the dark, so it doesn't look flat.
    - No shortcut links: Work, About and Get in touch live in the nav, which sits on the hero
      with no bar of its own (.hero--under-nav with nav.css .site-nav--over-hero).
@@ -63,23 +62,8 @@
    right behind it, and pink on full plum is 4.2:1; cream stays 11.9:1. */
 
 /* ---------- big logo (Home) ---------- */
-/* Same mark and motion as the nav logo: the circle swings into the A, the pill snaps into the G.
-   Pointer over it: the small echo. It's decoration (aria-hidden): the h1 below says the name. */
+/* Its size and place. What it looks like and how it plays: components/play/play.css. */
 .hero__logo { width: var(--size-logo-hero); margin-bottom: var(--space-7); }
-.hero__logo svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hero__logo .ink { fill: var(--color-text); }
-.hero__logo .pink { fill: var(--color-accent); }
-.hero__logo .dot-load, .hero__logo .dot-echo { transform-box: view-box; transform-origin: 57px 0; }              /* token-ok: the A's tip, in logo units */
-.hero__logo .pill-load, .hero__logo .pill-echo { transform-box: view-box; transform-origin: 122.43px 43.32px; } /* token-ok: the pill's left end, in logo units */
-.hero__logo .dot-load { animation: nav-swing-in var(--motion-duration-swing) var(--motion-easing-standard) both; } /* the full swing: it has room here */
-.hero__logo .pill-load { animation: nav-stretch var(--motion-duration-logo) var(--motion-easing-standard) both; animation-delay: calc(var(--motion-stagger) * 7); } /* token-ok: lands after the swing settles */
-@media (hover: hover) {
-  .hero__logo:hover .dot-echo { animation: nav-echo-dot calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard); } /* token-ok: share of the logo duration */
-  .hero__logo:hover .pill-echo { animation: nav-echo-pill calc(var(--motion-duration-logo) * 0.6) var(--motion-easing-standard) var(--motion-stagger); } /* token-ok: share of the logo duration */
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__logo * { animation: none !important; } /* token-ok: reduced motion must win over every rule */
-}
 
 /* if the photo fails, hero.js adds .is-missing: no fade, so the browser's description stays readable */
 .hero .hero__photo.is-missing { -webkit-mask-image: none; mask-image: none; }
@@ -159,6 +143,4 @@
 /* The system paints the background; the light and grain are dropped, the text keeps system colors. */
 @media (forced-colors: active) {
   .hero::after { display: none; }
-  .hero__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
-  .hero__logo .pink { fill: CanvasText; } /* token-ok: system color; not LinkText, since this logo isn't a link */
 }

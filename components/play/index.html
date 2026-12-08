@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Play: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="../hero/hero.css" />
+  <link rel="stylesheet" href="play.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .stack { display: grid; gap: var(--space-7); }
+    .demo-label { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+    @media (min-width: 1024px) { .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); } .pair .work-card { grid-template-columns: 1fr; } }
+    pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); font-family: var(--font-family-mono); font-size: var(--font-size-100); line-height: var(--line-height-normal); }
+    pre:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+      .framed { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    .demo-copy { position: relative; }
+    kbd { font-family: var(--font-family-mono); font-size: var(--font-size-100); padding: 0 var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+  </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Play</h1>
+    <p class="muted" data-play-dim>The big logo at the top of Home is a game, after Boxbollen, the boxing reflex ball on an elastic cord, seen from above. The A is the head; the pink ball is tied to its base. Tap the logo to play, punch the ball, and keep punching it before the cord snaps it back into the A. See it in place in the <a class="link" href="../hero/example.html">Home preview</a>.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li><li><a class="link" href="../play/" aria-current="page">Play</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="try-h">
+      <h2 id="try-h">Try it</h2>
+      <ul class="notes">
+        <li><strong>"▸ Tap the logo to play":</strong> no button box, the whole logo is the button. With a mouse it's hidden until you bring your pointer to the logo (or Tab to it): the logo fades back and the words show in its middle. On touch screens, and on narrow windows, it's a small mono line under the logo, always there.</li>
+        <li><strong>Tap the logo:</strong> the text steps aside, the G and the pill fade out, the A alone moves to the middle and grows, and the ball drops out of it on its cord with a soft bounce. The hero fills the screen and becomes the court.</li>
+        <li><strong>Punch the ball:</strong> click or tap it. Where you hit it decides where it goes, like a glove on the real ball: dead center sends it straight down and hardest, its left side sends it right, its right side sends it left, a little softer. The ball is heavy: hanging, it already stretches the cord, and a punch stretches it further before it snaps back. The cord curves when it's slack, pulls straight and thins as it stretches. The ball swings at most 75° either side of straight down, like a pendulum, and bounces off the court's sides. <strong>Counter-punch:</strong> hit it while it's coming back at you and its own speed adds to your punch, up to 80% harder; it flies further and comes back sooner, with a bigger ring. <strong>Swing and miss</strong> during a streak and the streak is over. Between punches it keeps hanging on its cord, swinging and bobbing to a stop, with a faint sway (with motion on; with reduced motion it hangs still).</li>
+        <li><strong>Punch it again before it springs back into the A.</strong> If it hits the A, the logo jolts and the streak is over; if it comes to a stop, the streak is over too, and it settles back where it hangs.</li>
+        <li><strong>Keyboard:</strong> Tab to "Tap the logo to play" and press <kbd>Enter</kbd>. Then <kbd>Space</kbd> or <kbd>Enter</kbd> punches it down, away from the A, the left and right arrows aim it, and <kbd>Esc</kbd> or Done stops.</li>
+      </ul>
+    </section>
+    <section class="hero theme-dark" aria-label="Play example">
+      <div class="hero__copy">
+        <div class="hero__logo play" data-play>
+          <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="pg-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+              <mask id="pg-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+            </defs>
+            <path class="ink play__g" mask="url(#pg-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink" mask="url(#pg-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
+            <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
+            <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
+          </svg>
+          <button class="play__start" type="button" aria-describedby="pg-play-help"><span class="play__start-label">Tap the logo to play</span></button>
+          <p class="play__sr" id="pg-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
+          <button class="play__court" type="button" aria-describedby="pg-play-help"><span class="play__sr">Punch the ball</span></button>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
+          <p class="play__sr play__live" role="status"></p>
+        </div>
+        <h2 class="hero__title" data-play-hide>Alesia Gil</h2>
+        <p class="hero__lede" data-play-hide>I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="still-h">
+      <h2 id="still-h">Reduced motion</h2>
+      <p class="muted">With reduced motion on in your system settings, nothing flies, bounces or jolts. A punch steps the ball out; after a moment it steps back close to the A, and you punch it then, or it hits the A. The same game, in steps. This one is set that way, so you can try it here.</p>
+    </section>
+    <section class="hero theme-dark" aria-label="Play example, reduced motion">
+      <div class="hero__copy">
+        <div class="hero__logo play" data-play data-play-motion="off">
+          <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="rm-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+              <mask id="rm-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+            </defs>
+            <path class="ink play__g" mask="url(#rm-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink" mask="url(#rm-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
+            <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
+            <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
+          </svg>
+          <button class="play__start" type="button" aria-describedby="rm-play-help"><span class="play__start-label">Tap the logo to play</span></button>
+          <p class="play__sr" id="rm-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
+          <button class="play__court" type="button" aria-describedby="rm-play-help"><span class="play__sr">Punch the ball</span></button>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
+          <p class="play__sr play__live" role="status"></p>
+        </div>
+        <h2 class="hero__title" data-play-hide>Alesia Gil</h2>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" role="region" aria-label="Play states" tabindex="0">
+        <table class="states">
+          <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>The logo, flat and still, already in place when the page opens. The light sits behind the ball.</td></tr>
+            <tr><th scope="row">Hover</th><td>With a mouse, from 768px: the words are hidden at rest, a deliberate choice to keep the logo clean and the game a small find. Hover or keyboard focus fades the logo back and shows them in its middle. The words are still the button's name for screen readers, and on touch screens, narrow windows and High Contrast the line under the logo is always there. Hovering the ball in the game does nothing; only a click or tap punches.</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>The words show (in the logo's middle with a mouse, full cream under it on touch), with the yellow ring around the logo. In the game, the court gets an inset yellow ring around the whole hero.</td></tr>
+            <tr><th scope="row">The court</th><td>The hero's text, the G and the pill step aside; the A alone moves to the middle, and the ball drops out of it on a cream cord tied to the A's base. The score sits inside the A, dark on cream, which leaves the room below to the ball. Done sits at the bottom center. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
+            <tr><th scope="row">Punch (active)</th><td>A pink ring spreads from where the ball was punched, and the number in the A pops up by one. The ball stays a perfect circle; only the cord stretches.</td></tr>
+            <tr><th scope="row">Missed, stopped</th><td>Into the A, or a click or tap that misses the ball (with reduced motion too): the streak is over, and the A says "missed" (if it hit the A, the A jolts). If the ball comes to rest, "stopped". Beat your best and it says "new best" and the number jumps higher. Not a color: pink means you can click it, and yellow means focus. A screen reader hears one line, and the ball keeps hanging and swinging (with motion on). The next punch starts a new streak.</td></tr>
+            <tr><th scope="row">Done</th><td>Done or <kbd>Esc</kbd>: the ball glides back into the A, the logo back to its place and size, the text comes back, and focus returns to "Tap the logo to play". Scrolling away: the same, but at once, with no glide while the page moves.</td></tr>
+            <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button: it's just the logo, and nothing is promised.</td></tr>
+            <tr><th scope="row">Responsive</th><td>The court is exactly one screen at any size; the game runs in the logo's own units, so it plays the same everywhere, and the A grows to fill the screen. On a small A (phones) the number stays inside the A, shrunk only if it must be, and its words move above the A's tip, centered, in cream. On a tiny A (a phone on its side, 400% zoom), where even a half-size number would spill off the A, the whole score sits above the tip in cream. On short screens Done hugs the bottom.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td>No flight, no bounce, no jolt, no ring, no light moving: the ball steps out and steps back.</td></tr>
+            <tr><th scope="row">High Contrast</th><td>System colors: the mark in the text color, the ball in the highlight color so it stands apart.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="wrap" aria-labelledby="a11y-h">
+      <h2 id="a11y-h">Accessibility</h2>
+      <ul class="notes">
+        <li><strong>Real buttons:</strong> "Tap the logo to play" (a see-through button the size of the logo, named by its visible line), and in the game one button over the court named "Punch the ball", with the keys as its description, plus Done. The drawing is hidden from screen readers; the page's <code>h1</code> says the name.</li>
+        <li><strong>It's a visual timing game,</strong> and the help text says so. That's WCAG 2.2.1's essential exception. Nothing else on the page depends on it, and Done or <kbd>Esc</kbd> stops it any time.</li>
+        <li><strong>The score is shown, not read on every punch.</strong> A screen reader hears one line when a streak ends: "Missed. 7 punches. Best 9."</li>
+        <li><strong>Nothing loses contrast:</strong> the hero text is hidden while you play and comes back when you stop; the nav steps back to the solid muted color, never a faded one.</li>
+        <li><strong>Any click on the court that isn't a pointer press</strong> (voice control, switch access, a screen reader) punches the ball.</li>
+        <li><strong>A punch lands when you press, not when you let go</strong> (2.5.2's essential exception): a real punch lands on contact. <strong>A miss is judged when you let go</strong>, and only for a real swing: a press that turns into a pan, a pinch (a second finger), a right-click, or any press while zoomed in is never a miss. Missing the ball can end a streak because it does in the real game, and the keyboard can't miss.</li>
+        <li><strong>Touch:</strong> during the game, taps on the court punch instead of scrolling, but pinch-zoom still works and never costs a streak. Done gives the page back.</li>
+      </ul>
+    </section>
+    <section class="wrap" aria-labelledby="use-h">
+      <h2 id="use-h">Use it</h2>
+      <ul class="notes">
+        <li><strong>Home only, once,</strong> as the hero's big logo (<code>hero__logo play</code>, with <code>data-play</code>). Copy the markup from this page's source and give its ids a new prefix.</li>
+        <li><strong>Mark the hero's text</strong> with <code>data-play-hide</code> (it steps aside during the game), and the nav's inner <code>nav</code> with <code>data-play-dim</code> (it steps back to muted).</li>
+        <li><strong>Files:</strong> <code>components/button</code> (CSS and JS), then <code>components/play/play.css</code> after <code>hero.css</code>, and <code>components/play/play.js</code> once per page with <code>defer</code>. The hero's <code>hero.js</code> leaves the light to Play.</li>
+        <li><strong>The feel</strong> (cord length and pull, air, bounce, punch speed) is named at the top of <code>play.js</code>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap">Play component · alesiagil design system. Built with <code>dist/tokens.css</code>.</footer>
+  <script src="../button/button.js" defer></script>
+  <script src="../hero/hero.js" defer></script>
+  <script src="play.js" defer></script>
+</body>
+</html>

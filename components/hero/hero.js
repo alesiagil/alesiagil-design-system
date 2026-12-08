@@ -1,4 +1,5 @@
 // Hero light: the plum glow eases toward the pointer while it's over the hero.
+// Not on Home: there the light belongs to the Play ball (components/play/play.js moves it).
 // Include once per page, with `defer`. Without it, the light sits still, top right.
 // It only moves for a real mouse or trackpad, and never under reduced motion: then it stays put.
 (() => {
@@ -14,6 +15,7 @@
   });
 
   document.querySelectorAll('.hero').forEach(hero => {
+    if (hero.querySelector('[data-play]')) return;
     let target = { ...HOME }, pos = { ...HOME }, raf = 0, last = 0;
     const paint = () => {
       hero.style.setProperty('--hero-light-x', pos.x.toFixed(2) + '%');
