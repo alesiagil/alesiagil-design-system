@@ -723,3 +723,31 @@ It never merges, never force pushes and never discards work.
   - A click after Space is no longer swallowed.
   - Esc hides "Tap to play" again.
 - **Left for Alesia:** whether "Tap to play" shows only on hover with a mouse (her design) or always, as both reviews suggest.
+
+### Getting there: a real cord, a range you can play in, the triangle alone
+
+**What Alesia asked:** "It's getting there, I think. What's your take?" Her list:
+- The cord should feel completely natural, like a real elastic string.
+- "Tap to play" should be the logo fading a bit with the words in the center, with no button box.
+- Right now the ball goes anywhere. It needs a range of movement so the game is doable; the pendulum's range worked for her.
+- The ball should always stay a circle, with no squash on bounces.
+- In the game, the triangle alone should take the stage.
+- Should the counter be more exciting, or is understated better?
+- Hovering the ball shouldn't move it; only a click or tap should hit it. Unless swiping on desktop is worth keeping because it's more like boxing.
+- Done should probably sit at the bottom center.
+
+**What I proposed:** agreed with every point. On the two questions: the counter should be more exciting, but in the brand's voice (a scoreboard, not confetti), and the swipe should go, because on a screen it moved the ball whenever the pointer passed by, which read as a bug rather than as boxing.
+
+**What changed:**
+- **A real cord.** It's now simulated as a chain of 14 short links. When it's slack it curves and wobbles, when the ball flies it trails behind, and when it's stretched it pulls straight and thins (from 3 to about 2 logo units).
+- **A range you can play in.** The ball swings at most 75° either side of straight down, and the cord stretches to at most twice its length. Past the edge of the range the ball bounces back in, so it always returns within reach.
+- **Tuned to be doable.** Measured in the browser: a punch used to come back into the A in about 0.6 seconds. With a softer cord and a lighter punch it now takes about 1.1 seconds.
+- **"Tap to play":** a see-through button the size of the logo. On hover or focus, the logo fades to 30% (a new token, `--effect-play-fade-opacity`) and the words appear in the middle in the display font. The logo is a picture, so it can fade; the words stay solid cream. On touch screens the words always show. The dark band behind the focus ring is gone, because the ring now sits around the logo on the dark hero.
+- **The triangle alone.** In the game the G and the pill fade out, and the A moves to the middle and grows to fit the ball's whole range. The hero fills the screen while you play.
+- **A scoreboard.** A big number in the display font that pops up on every punch, with a small mono label under it ("in a row · best 6"). Beat your best and the number turns pink and says "new best". After a miss it keeps the number and says "missed · best 9".
+- **Click or tap only.** Where you hit the ball decides where it goes. Hovering does nothing.
+- **Done** sits at the bottom center.
+- **No squash.** The ball is always a perfect circle; the pink ring and the A's jolt carry the impact.
+- **Found while testing:**
+  - The A first landed on top of the scoreboard's label, because the board was measured before it had any words. It's now measured after.
+  - The reduced-motion demo hero had never marked its name to step aside, so the name stayed on the court. Fixed.

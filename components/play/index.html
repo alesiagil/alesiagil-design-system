@@ -64,9 +64,9 @@
     <section class="wrap" aria-labelledby="try-h">
       <h2 id="try-h">Try it</h2>
       <ul class="notes">
-        <li><strong>Bring your pointer to the logo:</strong> the pill turns cream, so only the ball looks playable, and "Tap to play" appears over the mark. On a phone the button is always there.</li>
-        <li><strong>Tap to play:</strong> the text steps aside, the logo moves to the middle of the hero, and the ball drops out of the A on its cord with a soft bounce. The whole hero is now the court.</li>
-        <li><strong>Punch the ball:</strong> swipe through it, or click or tap it. It flies off the way you hit it, the cord stretches and snaps it back, and it ricochets off the edges of the court and off the G.</li>
+        <li><strong>Bring your pointer to the logo:</strong> the logo fades back and the words "Tap to play" appear in its middle. No button box: the whole logo is the button. On a phone the words are always there.</li>
+        <li><strong>Tap to play:</strong> the text steps aside, the G and the pill fade out, the A alone moves to the middle and grows, and the ball drops out of it on its cord with a soft bounce. The hero fills the screen and becomes the court.</li>
+        <li><strong>Punch the ball:</strong> click or tap it. Where you hit it decides where it goes, like a glove on the real ball; hit it dead center and it goes straight away from the A. The cord curves when it's slack, pulls straight and thins as it stretches, and snaps the ball back. The ball swings at most 75° either side of straight down, like a pendulum, so it always comes back within reach.</li>
         <li><strong>Punch it again before it springs back into the A.</strong> If it hits the A, the logo jolts and the streak is over; if it comes to a stop, the streak is over too, and it settles back where it hangs.</li>
         <li><strong>Keyboard:</strong> Tab to "Tap to play" and press <kbd>Enter</kbd>. Then <kbd>Space</kbd> or <kbd>Enter</kbd> punches it away from the A, the arrow keys punch it that way, and <kbd>Esc</kbd> or Done stops.</li>
       </ul>
@@ -79,20 +79,18 @@
               <mask id="pg-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
               <mask id="pg-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
             </defs>
-            <path class="ink" mask="url(#pg-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink play__g" mask="url(#pg-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
             <path class="ink" mask="url(#pg-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
-            <rect class="play__pill" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
-            <line class="play__cord" x1="57.05" y1="100.7" x2="57.05" y2="88.54"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
             <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
           </svg>
-          <button class="btn btn--compact play__start" type="button" aria-describedby="pg-play-help">Tap to play</button>
-          <p class="play__sr" id="pg-play-help" hidden>A visual timing game. Punch the ball with Space, Enter or the arrow keys before it springs back into the A. Escape stops.</p>
+          <button class="play__start" type="button" aria-describedby="pg-play-help"><span class="play__start-label">Tap to play</span></button>
+          <p class="play__sr" id="pg-play-help" hidden>A visual timing game. Space or Enter punches the ball away from the A, and the arrow keys punch it that way. Punch it again before it springs back into the A. Escape stops.</p>
           <button class="play__court" type="button" aria-describedby="pg-play-help"><span class="play__sr">Punch the ball</span></button>
-          <div class="play__bar">
-            <p class="play__score" aria-hidden="true"></p>
-            <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
-          </div>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title" data-play-hide>Alesia Gil</h2>
@@ -111,23 +109,21 @@
               <mask id="rm-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
               <mask id="rm-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
             </defs>
-            <path class="ink" mask="url(#rm-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink play__g" mask="url(#rm-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
             <path class="ink" mask="url(#rm-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
-            <rect class="play__pill" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
-            <line class="play__cord" x1="57.05" y1="100.7" x2="57.05" y2="88.54"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
             <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
           </svg>
-          <button class="btn btn--compact play__start" type="button" aria-describedby="rm-play-help">Tap to play</button>
-          <p class="play__sr" id="rm-play-help" hidden>A visual timing game. Punch the ball with Space, Enter or the arrow keys before it springs back into the A. Escape stops.</p>
+          <button class="play__start" type="button" aria-describedby="rm-play-help"><span class="play__start-label">Tap to play</span></button>
+          <p class="play__sr" id="rm-play-help" hidden>A visual timing game. Space or Enter punches the ball away from the A, and the arrow keys punch it that way. Punch it again before it springs back into the A. Escape stops.</p>
           <button class="play__court" type="button" aria-describedby="rm-play-help"><span class="play__sr">Punch the ball</span></button>
-          <div class="play__bar">
-            <p class="play__score" aria-hidden="true"></p>
-            <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
-          </div>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
           <p class="play__sr play__live" role="status"></p>
         </div>
-        <h2 class="hero__title">Alesia Gil</h2>
+        <h2 class="hero__title" data-play-hide>Alesia Gil</h2>
       </div>
     </section>
     <section class="wrap" aria-labelledby="states-h">
@@ -137,12 +133,12 @@
           <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
           <tbody>
             <tr><th scope="row">Default</th><td>The logo, flat and still, already in place when the page opens. The light sits behind the ball.</td></tr>
-            <tr><th scope="row">Hover</th><td>The pill turns cream and "Tap to play" appears over the mark. Nothing depends on hover: the button is in the Tab order, and on touch screens it's always showing.</td></tr>
-            <tr><th scope="row">Focus-visible</th><td>"Tap to play" shows with the yellow ring. In the game, the court gets an inset yellow ring around the whole hero.</td></tr>
-            <tr><th scope="row">The court</th><td>The hero's text steps aside, the logo moves to the middle, and the ball drops out of the A on a cream cord tied to the A's base. The score and Done sit at the top. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
-            <tr><th scope="row">Punch (active)</th><td>The ball flattens for a moment where it was punched, and a pink ring spreads from it. The cord thins as it stretches. Bounces off the edges and the G flatten it too.</td></tr>
-            <tr><th scope="row">Missed, stopped</th><td>Into the A: the logo jolts. The score shows "Missed · 7 in a row" (or "Stopped", or "New best: 9"), a screen reader hears it, and the ball settles back where it hangs. The next punch starts a new streak.</td></tr>
-            <tr><th scope="row">Done</th><td>Done, <kbd>Esc</kbd> or scrolling away: the ball goes back into the A, the logo back to its place, the text comes back, and focus returns to "Tap to play".</td></tr>
+            <tr><th scope="row">Hover</th><td>The logo fades back and "Tap to play" appears in its middle. Nothing depends on hover: the button is in the Tab order, and on touch screens the words always show. Hovering the ball in the game does nothing; only a click or tap punches.</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>"Tap to play" shows, with the yellow ring around the logo. In the game, the court gets an inset yellow ring around the whole hero.</td></tr>
+            <tr><th scope="row">The court</th><td>The hero's text, the G and the pill step aside; the A alone moves to the middle, and the ball drops out of it on a cream cord tied to the A's base. The scoreboard sits at the top, Done at the bottom center. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
+            <tr><th scope="row">Punch (active)</th><td>A pink ring spreads from where the ball was punched, and the number on the scoreboard pops up by one. The ball stays a perfect circle; only the cord stretches.</td></tr>
+            <tr><th scope="row">Missed, stopped</th><td>Into the A: the A jolts. The board keeps the number and says "Missed · best 9" (or "Stopped"). Beat your best and the number turns pink and says "New best". A screen reader hears one line, and the ball settles back where it hangs. The next punch starts a new streak.</td></tr>
+            <tr><th scope="row">Done</th><td>Done, <kbd>Esc</kbd> or scrolling away: the ball goes back into the A, the logo back to its place and size, the text comes back, and focus returns to "Tap to play".</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button: it's just the logo, and nothing is promised.</td></tr>
             <tr><th scope="row">Responsive</th><td>The court is the hero at any width; the game runs in the logo's own units, so it plays the same at 10 and 20rem wide.</td></tr>
             <tr><th scope="row">Reduced motion</th><td>No flight, no bounce, no jolt, no ring, no light moving: the ball steps out and steps back.</td></tr>
@@ -154,13 +150,13 @@
     <section class="wrap" aria-labelledby="a11y-h">
       <h2 id="a11y-h">Accessibility</h2>
       <ul class="notes">
-        <li><strong>Real buttons:</strong> "Tap to play" (the shared primary button), and in the game one button over the court named "Punch the ball", with the keys as its description, plus Done. The drawing is hidden from screen readers; the page's <code>h1</code> says the name.</li>
+        <li><strong>Real buttons:</strong> "Tap to play" (a see-through button the size of the logo), and in the game one button over the court named "Punch the ball", with the keys as its description, plus Done. The drawing is hidden from screen readers; the page's <code>h1</code> says the name.</li>
         <li><strong>It's a visual timing game,</strong> and the help text says so. That's WCAG 2.2.1's essential exception. Nothing else on the page depends on it, and Done or <kbd>Esc</kbd> stops it any time.</li>
         <li><strong>The score is shown, not read on every punch.</strong> A screen reader hears one line when a streak ends: "Missed. 7 punches. Best 9."</li>
         <li><strong>Nothing loses contrast:</strong> the hero text is hidden while you play and comes back when you stop; the nav steps back to the solid muted color, never a faded one.</li>
         <li><strong>Any click on the court that isn't a pointer press</strong> (voice control, switch access, a screen reader) punches the ball.</li>
         <li><strong>A punch lands when you press, not when you let go</strong> (2.5.2's essential exception): a punch is harmless, and a real punch lands on contact.</li>
-        <li><strong>Touch:</strong> during the game, swipes on the court punch instead of scrolling, but pinch-zoom still works. Done gives the page back.</li>
+        <li><strong>Touch:</strong> during the game, taps on the court punch instead of scrolling, but pinch-zoom still works. Done gives the page back.</li>
       </ul>
     </section>
     <section class="wrap" aria-labelledby="use-h">
