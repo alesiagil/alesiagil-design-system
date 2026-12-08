@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case study: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="case-study.css" />
+    <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .sample { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    .sample .wrap { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+    .demo-frame { display: block; width: 100%; height: 30rem; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: room for the form and the unlocked sample */
+    </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Case study</h1>
+    <p class="muted">The shared layout for every case-study page. A dark head for the title, the facts and the product; a light body for the story. See it in use: <a class="link" href="../../matchx/">MatchX</a>.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li><li><a class="link" href="../play/">Play</a></li><li><a class="link" href="../protected/">Protected</a></li><li><a class="link" href="../case-study/" aria-current="page">Case study</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="parts-h">
+      <h2 id="parts-h">The parts</h2>
+      <p class="muted">Each sample below is a live piece of the component, in its own mode.</p>
+
+      <h3>Head (dark): eyebrow, title, lede, facts</h3>
+      <div class="sample theme-dark"><div class="cs-head"><div class="wrap">
+        <p class="cs-eyebrow">Transplant analytics · Regulated MedTech</p>
+        <p class="cs-title">MatchX</p>
+        <p class="cs-lede">One platform for organ transplant testing.</p>
+        <dl class="cs-facts"><div><dt>My role</dt><dd>Lead UX/UI</dd></div><div><dt>Timeline</dt><dd>2021–2025</dd></div><div><dt>Client</dt><dd>Immucor</dd></div><div><dt>With</dt><dd>Research, engineering</dd></div></dl>
+      </div></div></div>
+
+      <h3>Walkthrough: tabs over one screenshot</h3>
+      <div class="sample theme-dark"><div class="wrap"><div class="cs-walk cs-walk--flush">
+        <div class="cs-walk__tabs" aria-label="Sample screens"><button class="cs-walk__tab" type="button">Worklist</button><button class="cs-walk__tab" type="button">Lot list</button></div>
+        <figure class="cs-walk__panel cs-figure"><img src="../../assets/matchx/worklist.jpg" alt="MatchX: the worklist" width="2400" height="1350" loading="lazy" /><figcaption>The worklist.</figcaption></figure>
+        <figure class="cs-walk__panel cs-figure"><img src="../../assets/matchx/lot-list.jpg" alt="MatchX: the lot list" width="2400" height="1350" loading="lazy" /><figcaption>The lot list.</figcaption></figure>
+      </div></div></div>
+
+      <h3>Body (light): section heading, stats, cards</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap">
+        <span class="cs-num" aria-hidden="true">01</span>
+        <p class="cs-h2">A numbered section</p>
+        <ul class="cs-stats"><li><strong>100+</strong> <span>user interviews</span></li><li><strong>3</strong> <span>lab visits</span></li><li><strong>5</strong> <span>usability tests</span></li><li><strong>99%</strong> <span>acceptance</span></li></ul>
+        <ul class="cs-cards"><li class="cs-card"><p class="cs-h3">A card</p><p>An insight or a principle, in two lines.</p></li><li class="cs-card"><p class="cs-h3">Another</p><p>Cards sit two across from 768px, four with <code>.cs-cards--4</code> from 1024px.</p></li></ul>
+      </div></div></div>
+
+      <h3>Feature clip with Play / Pause</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap"><div class="cs-feature">
+        <div class="cs-video"><video src="../../assets/matchx/summaries.mp4" poster="../../assets/matchx/summaries.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Summaries: a short silent clip"></video><button class="cs-video__toggle" type="button" data-name="summaries" hidden>Play</button></div>
+        <p class="cs-h3">Summaries</p><p>Plays while on screen, pauses off screen. Under reduced motion it waits for Play.</p>
+      </div></div></div></div>
+
+      <h3>Quote</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap">
+        <blockquote class="cs-quote"><p>“When is this coming out? We need this ASAP.”</p><footer>Formative-study participant</footer></blockquote>
+      </div></div></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="states-h">
+        <table class="states">
+          <thead><tr><th scope="col">Part</th><th scope="col">States</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Walkthrough tab</th><td>Default: outlined, muted text. Hover: the text and border come up. Selected: filled cream (dark mode), with <code>aria-selected</code>. Focus-visible: the yellow ring. Keys: Left and Right arrows, Home, End; Tab goes on to the screenshot. In High Contrast the selected tab gets a 2px border. Without the script: no tabs, every screen shows in a column.</td></tr>
+            <tr><th scope="row">Video Play / Pause</th><td>Always visible on the clip, never only on hover. Its name says what it does to which clip ("Pause summaries"), and its icon matches. Playing: on screen, motion allowed, not paused by you. Pausing one keeps it paused. Reduced motion: nothing plays until you press Play. Before loading, the poster frame shows.</td></tr>
+            <tr><th scope="row">Images</th><td>A surface-colored panel with a hairline border shows while an image loads or if it fails, and the alt text describes the screen.</td></tr>
+            <tr><th scope="row">Responsive</th><td>375: one column, facts two across, the tabs scroll sideways inside their own row. 768: facts four across, cards and features two across. 1024: steps sit beside their image, before and after side by side, insight cards four across.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><p>alesiagil design system</p></footer>
+  <script src="../button/button.js" defer></script>
+  <script src="case-study.js" defer></script>
+</body>
+</html>
