@@ -953,3 +953,19 @@ Minors fixed:
 - Pausing a feature clip keeps the whole player still, even when you pick another feature.
 - The current section is announced as `aria-current="location"`.
 - The demo page now shows the rail and the sheet in their states.
+
+### Second read: bigger screens, one marker, the quotes
+
+**What she said, and what changed:**
+- **Before and after were too small to show the impact, and their titles didn't line up.** Side by side, each screen was 448px wide. They now stack, each at the full column width (920px), with its label above it.
+- **The patient and batch list image was small, and its pink labels didn't match the next image's.** The labels in the source images are the same size. The difference came from the layout: every second step flipped its image into the narrow column. The image now keeps the wide column on either side, so every step image is the same width and the labels match.
+- **The rail's marker looked like a bracket,** a shape the system doesn't use anywhere else. The rounded inset bar curved at its corners. The rail now marks where you are with the highlighter, the same yellow mark as the pull quote. On the dark sheet it shows as yellow text, as the highlighter does on dark. The feature list keeps its straight pink line. The two do different jobs: the rail says "you are here", and the list marks the control you picked.
+- **The big annotated layout image sat too close to the one above, and its line underneath got lost.** It now has its own room, with the line centered above it in display type.
+- **Star Award:** given to her, not to the project. Corrected.
+- **The quotes felt like an afterthought.** They now have their own white band after the outcomes, in the pull quote's voice: large light display type, each opened by a pink quote mark. A label ties them to the 99%: "99% acceptance. In participants' words."
+
+**What broke:** the page's own footer style also hit each quote's attribution, adding a rule and padding. Both the page and the demo now aim that style at the site footer only.
+
+**Kept as is, on purpose:**
+- **The feature clips don't advance on their own.** A list that moves by itself pulls the eye away from the text, takes the choice away from the reader, and behaves like a carousel.
+- **The training tool stays a link** for now. See the note on the embedded prototype in the phase notes above.

@@ -21,8 +21,8 @@
     main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring on the full-width main */
     .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
     @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
-    footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
-    footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
+    body > footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+    body > footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
     .muted { color: var(--color-text-muted); }
   </style>
 </head>
@@ -220,9 +220,9 @@
               <figure class="cs-figure"><img src="../assets/matchx/layout.jpg" alt="The MatchX results layout, with fixed areas for the details that always stay visible." width="2127" height="1393" loading="lazy" /></figure>
             </li>
           </ol>
-          <figure class="cs-figure">
-            <img src="../assets/matchx/layout-full.jpg" alt="The MatchX results view at full width." width="2495" height="1284" loading="lazy" />
-            <figcaption>Enough structure for clarity and consistency, with tools that allow a highly flexible workflow.</figcaption>
+          <figure class="cs-showcase">
+            <figcaption>Enough structure for clarity and consistency, with the tools for a highly flexible workflow.</figcaption>
+            <img src="../assets/matchx/layout-full.jpg" alt="The MatchX results view at full width, with its areas called out." width="2495" height="1284" loading="lazy" />
           </figure>
         </div>
       </section>
@@ -333,11 +333,17 @@
           </ul>
           <div class="cs-prose cs-after">
             <p>We worked closely with the client to meet medical-device guidance on human factors and usability. A summative usability study supported the submission and its clearance: <a class="link" href="https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk241067-matchx">FDA 510(k) BK241067</a>.</p>
-            <p>I presented MatchX at a major industry conference and at several symposiums, taking live questions from transplant professionals. The project won a Star Award, a company-wide honor for excellence in execution.</p>
+            <p>I presented MatchX at a major industry conference and at several symposiums, taking live questions from transplant professionals. I received a Star Award, a company-wide honor for excellence in execution, for this work.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="cs-voices" aria-labelledby="voices-h">
+        <div class="wrap">
+          <h2 class="cs-label" id="voices-h">99% acceptance. In participants' words:</h2>
           <div class="cs-quotes">
-            <blockquote class="cs-quote"><p>“If this becomes available the way you're showing it, my lab would adopt it fully.”</p><footer>Formative-study participant</footer></blockquote>
-            <blockquote class="cs-quote"><p>“When is this coming out? We need this ASAP.”</p><footer>Formative-study participant</footer></blockquote>
+            <blockquote class="cs-quote"><p>If this becomes available the way you're showing it, my lab would adopt it fully.</p><footer>Formative-study participant</footer></blockquote>
+            <blockquote class="cs-quote"><p>When is this coming out? We need this ASAP.</p><footer>Formative-study participant</footer></blockquote>
           </div>
         </div>
       </section>

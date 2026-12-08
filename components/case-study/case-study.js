@@ -113,7 +113,10 @@
       const a = document.createElement('a');
       a.className = 'cs-toc__link';
       a.href = `#${x.h.id}`;
-      a.textContent = x.name;
+      const t = document.createElement('span');
+      t.className = 'cs-toc__text';
+      t.textContent = x.name;
+      a.append(t);
       li.append(a);
       ul.append(li);
     });
