@@ -116,7 +116,11 @@
   transition: opacity var(--motion-duration-fast) var(--motion-easing-standard), scale var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .site-nav__link:hover { text-decoration-line: underline; }
-.has-pointer-glow .site-nav__link:hover { text-decoration-line: none; }
+.has-pointer-glow .site-nav__link:not([aria-current="page"]):hover { text-decoration-line: none; } /* the current page keeps its underline */
+/* the circle isn't clipped, so the link you point at sits below its neighbours: its circle never
+   covers the next link's words or focus ring */
+.site-nav__link { z-index: 1; }
+.site-nav__link:hover { z-index: 0; }
 .has-pointer-glow .site-nav__link:hover::before { opacity: 1; scale: 1; }
 .has-pointer-glow .site-nav__link:active::before { scale: var(--motion-scale-press); }
 /* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
