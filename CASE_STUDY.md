@@ -692,3 +692,23 @@ It never merges, never force pushes and never discards work.
   - Reduced motion has no squash.
   - The help text says it's a visual timing game.
   - The docs cite 2.2.1's essential exception.
+
+### Seen from above: flat, a stretchy cord, and the hero becomes the court
+
+**What Alesia said:**
+- The game should be front and center. On the left, the logo felt like an afterthought, with no room to play.
+- If the logo is flat, everything should be flat. The ball's gradient felt dated, and the 3D flight felt off.
+- She pictured the ball bouncing off in the direction of the punch, with a stronger, more visible cord that stretches and ricochets. "Imagine watching this game from the top, not the front."
+- The cord should be tied to the bottom of the triangle. Hovering the logo should show a "Tap to play" button. Pressing it should drop the ball on its cord with a soft bounce, and the first punch starts the game.
+
+**What changed:**
+- **The hero becomes the court.** "Tap to play" (the shared primary button over the mark, shown on hover or focus, and always on touch) hides the hero's text and slides the logo to the middle. The ball then drops out of the A on its cord. The score and a Done button sit at the top. Done, Esc or scrolling away puts everything back and returns focus to the button. This answers "front and center" without moving the page around at rest.
+- **Flat, top-down physics.** There's no gravity, because it's seen from above. The cord is a cream line, 3 logo units thick, tied to the middle of the A's base.
+  - It only pulls once it's stretched past its length, and it thins as it stretches.
+  - The ball ricochets off the edges of the court and off the G.
+  - Hitting the A, the head, is a miss: the logo jolts and the streak ends. If the ball comes to a stop, the streak ends too, and the ball settles back where it hangs.
+- **Punches:** a swipe through the ball (as hard as the swipe), a click or tap (away from where you touched it), or the keys.
+  - Space and Enter punch the ball away from the A.
+  - The arrows punch it in that direction.
+- **Removed:** the gradient, the `--color-accent-shade` token, the 3D flight, and the hint line under the logo. The button is the signifier now.
+- **Reduced motion:** the same game in steps. The ball steps out, then steps back near the A, and you punch it then.
