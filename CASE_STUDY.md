@@ -684,3 +684,11 @@ It never merges, never force pushes and never discards work.
 - **Input:** a swipe through the ball, a click or a tap, or Space and Enter. The arrows are gone, since there's no direction to aim.
 - **Reduced motion:** the same timing game, in steps. A punch steps the ball far, and it steps back near you when it's time.
 - **Kept from the first version:** the signifiers (on arrival, the ball now bobs once on the cord instead of swaying), the cream pill, the page stepping back to the muted color, the light that travels with the ball, the score line, and every accessibility fix.
+- **Reviews of the punch game:** the a11y re-review passed AA. I fixed what it raised:
+  - Space and Enter now punch on key down. Space used to land only on release, a real handicap in a reflex game.
+  - Holding a key doesn't repeat punches.
+  - A whiff says "Too early".
+  - A pointer only punches once you've come to the logo, so a pointer passing on its way to the nav can't start a game.
+  - Reduced motion has no squash.
+  - The help text says it's a visual timing game.
+  - The docs cite 2.2.1's essential exception.

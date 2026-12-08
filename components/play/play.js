@@ -26,7 +26,7 @@
   const HOME = 420;                        // ms: settling back into the A after a miss
   const WHIFF = 320;                       // ms: punch too early and your fist needs this long to come back
   const FIST = 3;                          // the pointer counts as a small fist this wide
-  const MIN_PUNCH = 60;                    // slower than this into the ball is a brush, not a punch
+  const MIN_PUNCH = 150;                   // slower than this into the ball is a pointer passing by, not a punch
   const BEST_KEY = 'alesiagil-play-best';  // your best streak, kept in this browser only
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -171,12 +171,12 @@
     const punch = (dir, at, now) => {
       if (now < lockUntil || phase === 'bop' || phase === 'home') return false;
       const p = (now - t0) / trip;
-      if (phase === 'fly' && p < OPEN) { lockUntil = now + WHIFF; return false; }   // too early: a whiff
+      if (phase === 'fly' && p < OPEN) { lockUntil = now + WHIFF; say('Too early'); return false; }   // a whiff
       clearTimeout(endTimer);
       const sweet = phase === 'fly' && Math.abs(p - 1) < 0.08;                     // right as it gets home
       trip = phase === 'fly' ? Math.max(FASTEST, trip * SPEEDUP) : FIRST;
       phase = 'fly'; t0 = now; side = dir || nextSide; nextSide = -side;
-      squash = 0.22; squashAt = at;
+      squash = isStill() ? 0 : 0.22; squashAt = at;
       flash(sweet);
       streak++;
       if (streak > best) { best = streak; saveBest(best); }
@@ -201,7 +201,8 @@
         const b = ballAt(), sx = p.x - ptr.x, sy = p.y - ptr.y, l2 = sx * sx + sy * sy;
         const u = l2 ? Math.max(0, Math.min(1, ((b.x - ptr.x) * sx + (b.y - ptr.y) * sy) / l2)) : 1;
         const nx = b.x - (ptr.x + sx * u), ny = b.y - (ptr.y + sy * u), d = Math.hypot(nx, ny);
-        if (d > 0 && d <= R * b.s + FIST && (vx * nx + vy * ny) / d > MIN_PUNCH) {
+        // only once the ball is awake (you came to the logo, or you're playing), so a pointer on its way elsewhere never starts a game
+        if ((near || playing) && d > 0 && d <= R * b.s + FIST && (vx * nx + vy * ny) / d > MIN_PUNCH) {
           if (punch(Math.sign(vx) || nextSide, Math.atan2(ny, nx), t)) lastPress = t;
         }
       }
@@ -231,7 +232,18 @@
 
     // ---------- keyboard, voice control and screen readers ----------
     // Space or Enter, or any click that didn't just land on the ball, is a punch.
+    // Space and Enter punch on key down, not on release, so they're as quick as a click.
+    // Holding a key down doesn't repeat punches.
+    let keyed = false;
+    button.addEventListener('keydown', e => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.key === ' ') keyed = true;   // Space still sends a click on release: it's the same punch
+      if (!e.repeat) punch(nextSide, nextSide > 0 ? Math.PI : 0, performance.now());
+    });
+    button.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
     button.addEventListener('click', e => {
+      if (keyed) { keyed = false; return; }
       if (e.detail !== 0 && e.timeStamp - lastPress < 400) return;   // the pointer already punched
       punch(nextSide, nextSide > 0 ? Math.PI : 0, performance.now());
     });

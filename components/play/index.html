@@ -90,7 +90,7 @@
           </svg>
           <button class="play__button" type="button" aria-describedby="pg-play-help"><span class="play__sr">Play: punch the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="pg-play-help" hidden>Space or Enter punches it. Punch again as it comes back at you. Escape stops.</p>
+          <p class="play__sr" id="pg-play-help" hidden>It's a visual timing game. Space or Enter punches the ball. Punch again as it comes back at you. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title" data-play-dim>Alesia Gil</h2>
@@ -119,7 +119,7 @@
           </svg>
           <button class="play__button" type="button" aria-describedby="rm-play-help"><span class="play__sr">Play: punch the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="rm-play-help" hidden>Space or Enter punches it. Punch again as it comes back at you. Escape stops.</p>
+          <p class="play__sr" id="rm-play-help" hidden>It's a visual timing game. Space or Enter punches the ball. Punch again as it comes back at you. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title">Alesia Gil</h2>
@@ -155,7 +155,7 @@
         <li><strong>Stepping back never costs contrast:</strong> the text turns the solid muted color, not a faded one, so it stays readable. Anything you point at or Tab to is back at full strength, and <kbd>Esc</kbd> (from anywhere on the page) or scrolling ends it.</li>
         <li><strong>Any click on the logo punches the ball,</strong> so voice control and switch access can play by pressing the button.</li>
         <li><strong>A punch lands when you press, not when you let go.</strong> That's on purpose (WCAG 2.5.2's "essential" exception): it's a timing game, a punch is harmless, and a real punch lands on contact.</li>
-        <li><strong>It's timed, and that's the game.</strong> Nothing else on the page depends on it (WCAG 2.2.1's exception for real-time events).</li>
+        <li><strong>It's timed, and that's the game.</strong> That's WCAG 2.2.1's essential exception. Nothing else on the page depends on it, and <kbd>Esc</kbd> stops it any time. It's a visual game: the help text says so.</li>
         <li><strong>Touch:</strong> the logo takes your swipes so they punch the ball instead of scrolling, but pinch-zoom still works there. It's the only area that does; the rest of the hero scrolls as usual.</li>
       </ul>
     </section>
