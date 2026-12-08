@@ -55,6 +55,7 @@
       <h2 id="try-h">Try it</h2>
       <p class="muted">A locked sample page. The password is <code>demo</code>. Try a wrong one first.</p>
       <iframe class="demo-frame" src="demo.html" title="Locked sample case study"></iframe>
+      <p><a class="link" href="demo.html">Open the sample on its own page</a></p>
     </section>
 
     <section class="wrap" aria-labelledby="how-h">
@@ -80,9 +81,10 @@
             <tr><th scope="row">Hover</th><td>The field's border goes up from the border color to muted cream. The button has its usual pointer circle.</td></tr>
             <tr><th scope="row">Focus-visible</th><td>The yellow ring, on the field and on Unlock.</td></tr>
             <tr><th scope="row">Active</th><td>Unlock presses like every button.</td></tr>
-            <tr><th scope="row">Loading</th><td>Unlock reads "Unlocking…" and is marked disabled. The status line says it too, for screen readers. It takes about a second, on purpose: that's the 600,000 rounds.</td></tr>
+            <tr><th scope="row">Loading</th><td>Unlock is marked disabled, and the status line says "Unlocking…" (read out once). It takes about a second, on purpose: that's the 600,000 rounds.</td></tr>
             <tr><th scope="row">Error</th><td>Empty: "Enter the password first." Wrong: "That password didn't work. Check it and try again." The field is marked invalid, its border gets thicker, and the text is selected, so typing replaces it. No red: the words and the border carry it. Typing clears the error.</td></tr>
-            <tr><th scope="row">Unlocked</th><td>The form is replaced by the case study, the real title comes back, and focus moves to its heading.</td></tr>
+            <tr><th scope="row">Show password</th><td>A small text button on the label's line. Pressed, it shows the password as text; <code>aria-pressed</code> says which. Hidden without the script.</td></tr>
+            <tr><th scope="row">Unlocked</th><td>The form is replaced by the case study, the real title comes back, and focus moves to its heading. When a saved password unlocks the page on load, focus is left alone, so keyboard users start at the top as usual. This demo never saves the password, so the locked form is always there to try.</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used: there's nothing to turn off.</td></tr>
             <tr><th scope="row">No script</th><td>"Unlocking needs JavaScript turned on." The content can't be read without it.</td></tr>
             <tr><th scope="row">Reduced motion, High Contrast</th><td>Nothing moves. In High Contrast the invalid field gets a real 2px border.</td></tr>

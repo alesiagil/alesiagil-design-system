@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-protected-remember="off">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +25,10 @@
   <h1 class="protected__title" id="protected-title">This case study is password protected</h1>
   <p class="protected__lede">It covers client work under NDA. If you were given a password, enter it here.</p>
   <form class="protected__form" novalidate>
-    <label class="protected__label" for="protected-password">Password</label>
+    <div class="protected__head">
+      <label class="protected__label" for="protected-password">Password</label>
+      <button class="protected__reveal" type="button" aria-pressed="false" aria-controls="protected-password" hidden>Show password</button>
+    </div>
     <div class="protected__row">
       <input class="protected__input" id="protected-password" name="password" type="password" autocomplete="current-password" spellcheck="false" required aria-describedby="protected-msg" />
       <button class="btn protected__submit" type="submit">Unlock</button>
@@ -33,7 +36,7 @@
     <p class="protected__msg" id="protected-msg" role="status"></p>
   </form>
   <noscript><p class="protected__msg">Unlocking needs JavaScript turned on.</p></noscript>
-  <script type="application/json" class="protected__vault">{"v":1,"iterations":600000,"salt":"UwSmC7mJG4G1KCGCYWB52A==","iv":"vLIHEeW4dJG6abiB","data":"LNv8sOE3dPkQlDssIKd2aSlzi4XBmLBpQl2hlBvWrwpOg3JJXZ/mu1olLM3+iUTA2NHLJSB/alRTPEAjwEbeg9WYoKRMP2OoGZTuoqRtTM5Xrp8xT7DmSWt3LQ1AyvsUte3N8GzpfXgurrWzZXn05mcqWzIOHHpBQns5h4o4Pi+7+wlM3rIJn3eYUP8Ge4aIEyBLjR+VQvWSZYnclm1SG89R+f4KPwXTYBDWjgXJ4yC3g2vKHhxd5LcSC61WPukLFx1nVra0SeJqXupU8/Okj7VM16FhYcMm/ZHwldEhmnDj+//mU3arEUU72YV10Os7ZKKhPczqEql6Ake43U64clA+OcAOH/Wt0o76Hxi4+yGqCQ2PchMhyE+6xKFwc84i5h/+FURzOlm+KHRy9YaE/1U7CkiCG/YfQckcD4g//DODjxvMuwrGZUgkmeES"}</script>
+  <script type="application/json" class="protected__vault">{"v":1,"iterations":600000,"salt":"QzvxJoVC/wkwkLecZuhVSg==","iv":"QZVMkAgPIDX5Y3N1","data":"gdY+IWVfL8LupCNl90NJDNRuTpzEA5ZuxQ+CiDOhXrcuItJbDw3nlk+TPfgNymtJ/vIr+uogPyRZfHraYHA81nzdjNZ0rIcqU/3vcctlT1q5h6JiL/h8xAyHZJSJOu8HxO5OslU+s38sPz2EGtuOfU/tu+s1gpOs1dAx9CjnYgic0TenracHVKyt6pt7hMeX33UXCxuIq3hmp3KFEXUXoO+AG024HklNc8wzq+aTxOM3/I+caxExOYmHVH7lv5EULdV0VNUOgnJY677rmxRIdOngRmIO+WQK7rOpXItKC+SyvG9EyKjsmurFVfsQEoY7ikvdMxlpKYZ6Gubb7JigudnnrP+0g40my//1zaWNt42kuTx/GBvlpZ6kiMSggtlvZ+KevHWpDB4Al6AD+bPPyRdxNZYbpPoZ0/GOxiseVGf/u1zRZTu4Zjzdv34v"}</script>
 </section>
   </main>
   <script src="protected.js"></script>

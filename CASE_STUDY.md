@@ -867,3 +867,13 @@ It never merges, never force pushes and never discards work.
 - **A rule in CLAUDE.md:** protected work lives only in `private/` and reaches the repo encrypted. Public parts, commit messages and PR text never name the project or client.
 
 **Honest limits:** anyone can download the locked file and try passwords offline. The 600,000 rounds slow each guess down, but only a long passphrase makes guessing hopeless, so the script asks for at least 12 characters.
+
+**Reviews (design-review and a11y-reviewer):** no blockers. The a11y reviewer found 2 Major and 5 Minor issues, and all are fixed:
+- **Major: a saved password pulled focus.** After unlocking once, every later visit unlocked quietly and pulled keyboard focus to the heading, skipping the skip link and the nav. Now only a real submit moves focus. A quiet unlock just shows the content, and the demo never saves the password, so the form is always there to try.
+- **Major: errors might not be read aloud.** The message line was hidden while empty, which some screen readers (VoiceOver in Safari) treat as nothing to announce. It's now always there, just empty.
+- **Minor, all fixed:**
+  - focus returns to the field after a wrong password in every browser
+  - the "!" before an error is visual only
+  - "Unlocking…" is said once, not twice
+  - the demo can open on its own page
+  - a Show password button, because a long passphrase typed blind is easy to get wrong

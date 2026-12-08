@@ -48,7 +48,10 @@ const lockMarkup = vault => `<section class="protected" aria-labelledby="protect
   <h1 class="protected__title" id="protected-title">This case study is password protected</h1>
   <p class="protected__lede">It covers client work under NDA. If you were given a password, enter it here.</p>
   <form class="protected__form" novalidate>
-    <label class="protected__label" for="protected-password">Password</label>
+    <div class="protected__head">
+      <label class="protected__label" for="protected-password">Password</label>
+      <button class="protected__reveal" type="button" aria-pressed="false" aria-controls="protected-password" hidden>Show password</button>
+    </div>
     <div class="protected__row">
       <input class="protected__input" id="protected-password" name="password" type="password" autocomplete="current-password" spellcheck="false" required aria-describedby="protected-msg" />
       <button class="btn protected__submit" type="submit">Unlock</button>

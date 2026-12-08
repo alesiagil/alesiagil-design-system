@@ -31,6 +31,27 @@
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
 }
+/* the label, with Show password at the other end of its line */
+.protected__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-2); }
+.protected__head .protected__label { margin-bottom: 0; }
+/* a small text button: Show password / its pressed state reads the same, aria-pressed says which */
+.protected__reveal {
+  min-height: var(--space-6); /* the 24px minimum target (WCAG 2.5.8) */
+  margin: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-100);
+  text-decoration: underline;
+  text-underline-offset: 0.2em; /* token-ok: underline sits clear of the letters */
+  cursor: pointer;
+}
+.protected__reveal:hover { color: var(--color-text); }
+.protected__reveal:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.protected__reveal[aria-pressed="true"] { color: var(--color-text); }
 /* phones: the field, then Unlock under it; wider: side by side */
 .protected__row { display: grid; gap: var(--space-3); }
 @media (min-width: 768px) { .protected__row { grid-template-columns: 1fr auto; } }
@@ -54,8 +75,7 @@
 .protected__input:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
 
 .protected__msg { min-height: calc(1em * var(--line-height-normal)); margin: var(--space-3) 0 0; font-size: var(--font-size-100); line-height: var(--line-height-normal); } /* token-ok: one line held open, so the form doesn't jump */
-.protected__msg:empty { visibility: hidden; }
-.protected__msg[data-tone="error"]::before { content: "! "; font-weight: var(--font-weight-medium); }
+.protected__msg[data-tone="error"]::before { content: "! " / ""; font-weight: var(--font-weight-medium); } /* visual only: the words carry the message */
 
 /* while unlocking (a second or so: the key takes 600,000 rounds to make on purpose) */
 .protected.is-busy .protected__submit { cursor: progress; }
