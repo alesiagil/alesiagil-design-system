@@ -92,27 +92,33 @@
 @keyframes nav-echo-pill { 0%, 100% { transform: none; } 35% { transform: scaleX(1.22) scaleY(0.9); } 62% { transform: scaleX(0.95) scaleY(1.04); } 82% { transform: scaleX(1.02); } }
 
 /* ---------- links ---------- */
-/* Hover: the same pink highlighter mark as every text link (link.css), drawn left to right behind
-   the words, with the text turning dark on it. The link stays 44px tall for touch; the mark is
-   only as tall as the words, so it's drawn on ::before. */
-.site-nav__link { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-1); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-200); text-decoration: none; text-underline-offset: var(--space-2); text-decoration-thickness: 1px; transition: color var(--motion-duration-fast) var(--motion-easing-standard) var(--motion-duration-fast); }
+/* Hover: the same pointer circle as the buttons (button.css), with no box around it. The nav is
+   for getting around, like the buttons, not reading, like text links, so it doesn't get the
+   highlighter mark. The circle is the deep pink of the outline buttons' circle; the words stay
+   cream on it (checked pair, 4.5:1 or better). button.js places it (--bx, --by) and turns it on
+   only for a real mouse or trackpad (.has-pointer-glow). Without it (touch, no script) hover
+   underlines the word instead. The link stays 44px tall for touch. */
+.site-nav__link { position: relative; isolation: isolate; display: inline-flex; align-items: center; min-height: var(--size-target); padding: 0 var(--space-1); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-200); text-decoration: none; text-underline-offset: var(--space-2); text-decoration-thickness: 1px; }
 .site-nav__link::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset-inline: 0;
-  top: 50%;
-  height: calc(1em * var(--line-height-normal)); /* token-ok: one line of the link text */
-  translate: 0 -50%;
-  border-radius: var(--radius-sm);
-  background: var(--color-accent);
-  scale: 0 1;
-  transform-origin: left;
-  transition: scale var(--motion-duration-base) var(--motion-easing-standard);
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  width: calc(2 * var(--size-pointer-glow)); /* token-ok: the circle's diameter, from its radius token */
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-subtle);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.5;
+  transition: opacity var(--motion-duration-fast) var(--motion-easing-standard), scale var(--motion-duration-fast) var(--motion-easing-standard);
 }
-.site-nav__link:hover { color: var(--color-on-accent); }
-.site-nav__link:hover::before { scale: 1 1; }
-.site-nav__link:active::before { background: var(--color-accent-hover); }
+.site-nav__link:hover { text-decoration-line: underline; }
+.has-pointer-glow .site-nav__link:hover { text-decoration-line: none; }
+.has-pointer-glow .site-nav__link:hover::before { opacity: 1; scale: 1; }
+.has-pointer-glow .site-nav__link:active::before { scale: var(--motion-scale-press); }
 /* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
 .site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thick enough to read as a mark, not a link underline */
 
@@ -126,7 +132,7 @@
   .site-nav__logo .ink { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
   .site-nav__logo .pink { fill: LinkText; }  /* token-ok: system color for forced-colors mode */
   .site-nav__link::before { display: none; }
-  .site-nav__link:hover { color: LinkText; } /* token-ok: system color for forced-colors mode */
+  .site-nav__link:hover { color: LinkText; text-decoration-line: underline; } /* token-ok: system color for forced-colors mode */
 }
 
 /* ---------- reduced motion ----------
