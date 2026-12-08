@@ -809,4 +809,11 @@ It never merges, never force pushes and never discards work.
 - **A whiff ends the streak.** A click or tap that misses the ball during a streak says "missed".
 - **A living hang.** Between punches the physics keeps running. The ball swings and bobs to a stop on its cord, with a faint sway at rest, timed off the swing's own beat so it never builds up.
 - **The bent cord was a bug.** The cord's simulation stopped a moment after the ball dropped in, which froze the cord mid-wiggle. It now runs the whole game. Measured at rest: the cord is within 1 logo unit of a straight line.
-- **"Tap to play":** a small mono label, "▸ Tap to play", in the work card's meta style, with a play triangle that echoes the A. It's cream on the faded logo: 6:1, or 5:1 over the light.
+- **"Tap to play":** a small mono label, "▸ Tap to play", in the work card's meta style, with a play triangle that echoes the A. It's cream on the faded logo; see the review notes below for the measured contrast.
+- **The a11y review of this version found no blockers, and two Major issues,** both about the new "a whiff loses" rule:
+  - A slow press that missed ended the streak, and then its release was treated as a voice-control click and punched the ball. Now a click that follows any pointer press is never a second punch; only a click with no press before it (voice control, switch access) punches.
+  - Zooming and panning counted as misses. Now a miss is judged when the finger lifts, and only for a real swing. A press that turns into a pan, a second finger (a pinch), a right-click or a pen's side button, or any press while zoomed in, never ends a streak.
+- **Also fixed:**
+  - The reviewer measured "Tap to play" pixel by pixel: 6:1 on average, but 4.65:1 at the worst pixel, over the light and the grain. That passes, with little room. The logo now fades to 25% instead of 30% for more headroom (not re-measured pixel by pixel), and the token's description says to measure before raising it.
+  - Under reduced motion, the animation loop stops while the ball waits.
+  - The demo's notes now say how misses are judged, and that the swing and sway are motion-on only.

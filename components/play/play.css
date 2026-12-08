@@ -63,7 +63,8 @@
   cursor: pointer;
 }
 /* small and quiet: a mono label, like the work card's meta line, with a play triangle that echoes the A.
-   Cream on the faded logo: 6:1, 5:1 where the light sits behind it. */
+   Cream on the faded logo, measured pixel by pixel in the browser: it must keep 4.5:1 at its worst
+   pixel, over the light and the grain (--effect-play-fade-opacity). */
 .play__start-label {
   display: inline-flex;
   align-items: center;

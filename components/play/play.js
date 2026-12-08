@@ -260,7 +260,7 @@
       if (isStill()) resetRope(); else stepRope();
       render();
       // in the game it never stops (the ball hangs and sways); at rest, a moment more for the cord
-      const moving = staged || ['drop', 'home'].includes(phase);
+      const moving = (staged && !(isStill() && phase === 'ready')) || ['drop', 'home'].includes(phase);   // reduced motion, waiting: no loop
       raf = moving || now - t0 < 600 ? requestAnimationFrame(tick) : 0;
       if (!raf) last = 0;
     };
@@ -373,16 +373,21 @@
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
 
     // ---------- pointer: a click or tap on the ball punches it away from where you hit it ----------
-    let lastDown = -1e9;
+    // pressed: a pointer press is under way, so the click it sends when it lifts is not a second punch
+    let pressed = false, miss = null;
+    const inPlay = () => phase === 'live' || phase === 'out' || phase === 'back';
     hero.addEventListener('pointerdown', e => {
-      lastDown = performance.now();
-      if (!staged) return;
-      if (e.target.closest('.play__done')) return;
+      if (!staged || e.target.closest('.play__done')) return;
+      pressed = true;
+      // a second finger means a pinch, not a swing: forget any miss the first finger started
+      if (!e.isPrimary) { miss = null; return; }
+      if (e.button !== 0) return;   // a right-click or a pen's side button is not a punch
       const p = toLogo(e);
       // the ball is always at least 44px to hit, however small the court gets
       if (Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k)) {
-        // swung and missed: in a streak, that's the end of it, as in the real game
-        if (streak && phase === 'live') endStreak('Missed');
+        // swung and missed: in a streak, that ends it, as in the real game. But only a real swing:
+        // it's judged when the finger lifts, and a pan, a pinch or zooming in doesn't count.
+        if (streak && inPlay() && !hero.classList.contains('is-zoomed')) miss = { id: e.pointerId, x: e.clientX, y: e.clientY };
         return;
       }
       // like a glove on the real ball: dead center sends it straight down and hardest;
@@ -390,6 +395,16 @@
       const side = clamp((x - p.x) / R, -1, 1);
       punch(side * range(), 1 - GLANCE * Math.abs(side), performance.now());
     });
+    hero.addEventListener('pointermove', e => {
+      if (miss && e.pointerId === miss.id && Math.hypot(e.clientX - miss.x, e.clientY - miss.y) > 10) miss = null;   // a pan
+    });
+    hero.addEventListener('pointercancel', () => { miss = null; });   // the browser took over: scrolling or zooming
+    hero.addEventListener('pointerup', e => {
+      if (miss && e.pointerId === miss.id && streak && inPlay()) endStreak('Missed');
+      miss = null;
+      setTimeout(() => { pressed = false; });   // after the click this release sends, if it sends one
+    });
+    hero.addEventListener('pointercancel', () => { pressed = false; });
 
     // ---------- keyboard, voice control and screen readers ----------
     // On the court: Space or Enter punches on key down (as quick as a click), the arrows aim.
@@ -405,7 +420,9 @@
     // a click no pointer press just made (voice control, switch access, a screen reader) punches too
     court.addEventListener('click', () => {
       if (keyed) { keyed = false; return; }
-      if (performance.now() - lastDown < 400) return;
+      // a click that a pointer press already handled (a punch, or a miss) is not a second punch.
+      // Only a click with no press before it (voice control, switch access, a screen reader) punches.
+      if (pressed) { pressed = false; return; }
       keyPunch();
     });
 
