@@ -632,3 +632,7 @@ It never merges, never force pushes and never discards work.
 **What Alesia asked** (while reviewing the game): Work and About shouldn't get the highlighter. They should show the spotlight circle, even though they have no border or box.
 
 **What changed:** the nav links now get the buttons' pointer circle (the deep pink of the outline buttons' circle, 48px), following the pointer, with no box around it. The word stays cream on it, a pair the token build already checks (4.5:1 or better). It shows only with a real mouse or trackpad, the same as the buttons. On touch, without the script, or in High Contrast, hover underlines the word instead. The reasoning: the nav is for getting around, like the buttons, not for reading, like the links in running text, so it takes the buttons' hover. Text links keep the highlighter mark.
+
+**The a11y review of this change found no blockers.** Two Minor fixes:
+- The circle isn't clipped, so on a narrow nav it could cover part of the next link's focus ring. The link you point at now sits below its neighbours, so their words and rings always stay on top.
+- Hovering the current page's link no longer hides its "you are here" underline.
