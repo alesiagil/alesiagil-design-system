@@ -1,0 +1,72 @@
+/* Protected: the unlock form for password-protected case studies. Needs dist/tokens.css and
+   components/button. scripts/protect.mjs writes the markup; protected.js unlocks it.
+   Demo: components/protected/index.html.
+
+   Decisions behind it:
+   - Quiet and plain: a heading, one line on why, a password field and Unlock. No lock illustration,
+     no brand moment: it's a door, not a destination.
+   - No new colors. The error isn't red: the message says what happened, the field's border gets
+     thicker, and the field is marked invalid for screen readers. Color is never the only signal.
+   - The field is a real <label> + <input type="password">, so password managers and autofill work. */
+
+.protected {
+  max-width: var(--layout-measure);
+  padding: var(--space-11) 0 var(--space-12);
+}
+.protected__title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-display);
+}
+.protected__lede { margin: 0 0 var(--space-7); color: var(--color-text-muted); line-height: var(--line-height-normal); }
+
+.protected__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+/* phones: the field, then Unlock under it; wider: side by side */
+.protected__row { display: grid; gap: var(--space-3); }
+@media (min-width: 768px) { .protected__row { grid-template-columns: 1fr auto; } }
+
+.protected__input {
+  min-height: var(--size-target);
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border); /* 4.5:1 on the dark page: a field you can find */
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-200);
+}
+.protected__input:hover { border-color: var(--color-text-muted); }
+.protected__input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+/* wrong password: a thicker border (drawn inside, so nothing moves) and the message below */
+.protected__input[aria-invalid="true"] { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); } /* token-ok: a second hairline makes the border 2px without shifting the text */
+.protected__input:disabled { background: var(--color-disabled-bg); color: var(--color-disabled-text); }
+
+.protected__msg { min-height: calc(1em * var(--line-height-normal)); margin: var(--space-3) 0 0; font-size: var(--font-size-100); line-height: var(--line-height-normal); } /* token-ok: one line held open, so the form doesn't jump */
+.protected__msg:empty { visibility: hidden; }
+.protected__msg[data-tone="error"]::before { content: "! "; font-weight: var(--font-weight-medium); }
+
+/* while unlocking (a second or so: the key takes 600,000 rounds to make on purpose) */
+.protected.is-busy .protected__submit { cursor: progress; }
+
+/* after unlocking: focus moves to the case study's h1 so screen readers start at the top */
+[data-protected-focus]:focus { outline: none; }
+[data-protected-focus]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+@media (prefers-reduced-motion: reduce) {
+  .protected *, .protected { transition: none !important; animation: none !important; } /* token-ok: reduced motion must win */
+}
+@media (forced-colors: active) {
+  .protected__input[aria-invalid="true"] { border-width: 2px; box-shadow: none; } /* token-ok: High Contrast drops box-shadow */
+}

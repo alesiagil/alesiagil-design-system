@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protected: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+    <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .demo-frame { display: block; width: 100%; height: 30rem; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: room for the form and the unlocked sample */
+  </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Protected</h1>
+    <p class="muted">The lock on case studies under NDA. The page is really encrypted, not just hidden: this repo is public, so a password screen alone would protect nothing.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li><li><a class="link" href="../play/">Play</a></li><li><a class="link" href="../protected/" aria-current="page">Protected</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="try-h">
+      <h2 id="try-h">Try it</h2>
+      <p class="muted">A locked sample page. The password is <code>demo</code>. Try a wrong one first.</p>
+      <iframe class="demo-frame" src="demo.html" title="Locked sample case study"></iframe>
+    </section>
+
+    <section class="wrap" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <ul class="notes">
+        <li><strong>The readable page never leaves your Mac.</strong> It lives in <code>private/</code>, which git ignores. Mark the protected part with <code>&lt;!-- protected:start --&gt;</code> and <code>&lt;!-- protected:end --&gt;</code>.</li>
+        <li><strong>Lock it:</strong> run <code>node scripts/protect.mjs</code> in a terminal and type the password twice. It's hidden as you type and never stored. The script writes the locked copy (<code>private/work/project/</code> becomes <code>work/project/</code>). Images inside the protected part are embedded, so they're locked too.</li>
+        <li><strong>What's locked:</strong> everything between the markers, and the page's real title. What stays public: the nav and footer around it, and a generic title.</li>
+        <li><strong>How:</strong> PBKDF2-SHA256 with 600,000 rounds turns the password into a key, and AES-256-GCM encrypts the page. That's the browser's own Web Crypto, with no packages. Nothing is sent anywhere: a wrong password simply doesn't decrypt.</li>
+        <li><strong>Use a long passphrase.</strong> Anyone can download the locked file and try guesses offline. The 600,000 rounds make each guess slow, but they can't save a short password. The script asks for at least 12 characters.</li>
+        <li><strong>The script checks its own work.</strong> If any word from the protected part is still readable in the output, it stops and writes nothing. It also won't run if <code>private/</code> isn't ignored by git.</li>
+        <li><strong>One password per tab:</strong> after unlocking, the password stays in this tab only (session storage) until the tab closes, so a second protected case study opens without asking. It's never written to disk or to a cookie.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="states-h">
+        <table class="states">
+          <thead><tr><th scope="col">State</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>A heading, one line on why, a labeled password field and Unlock. On phones Unlock sits under the field; from 768px, beside it.</td></tr>
+            <tr><th scope="row">Hover</th><td>The field's border goes up from the border color to muted cream. The button has its usual pointer circle.</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>The yellow ring, on the field and on Unlock.</td></tr>
+            <tr><th scope="row">Active</th><td>Unlock presses like every button.</td></tr>
+            <tr><th scope="row">Loading</th><td>Unlock reads "Unlocking…" and is marked disabled. The status line says it too, for screen readers. It takes about a second, on purpose: that's the 600,000 rounds.</td></tr>
+            <tr><th scope="row">Error</th><td>Empty: "Enter the password first." Wrong: "That password didn't work. Check it and try again." The field is marked invalid, its border gets thicker, and the text is selected, so typing replaces it. No red: the words and the border carry it. Typing clears the error.</td></tr>
+            <tr><th scope="row">Unlocked</th><td>The form is replaced by the case study, the real title comes back, and focus moves to its heading.</td></tr>
+            <tr><th scope="row">Disabled</th><td>Not used: there's nothing to turn off.</td></tr>
+            <tr><th scope="row">No script</th><td>"Unlocking needs JavaScript turned on." The content can't be read without it.</td></tr>
+            <tr><th scope="row">Reduced motion, High Contrast</th><td>Nothing moves. In High Contrast the invalid field gets a real 2px border.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="a11y-h">
+      <h2 id="a11y-h">Accessibility</h2>
+      <ul class="notes">
+        <li>A real <code>&lt;label&gt;</code> and <code>&lt;input type="password" autocomplete="current-password"&gt;</code>, so password managers and autofill work.</li>
+        <li>The message line is a status region: "Unlocking…" and the errors are read out. The field points to it with <code>aria-describedby</code>.</li>
+        <li>The field and Unlock are 44px tall. The field's border is 4.5:1 on the page.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><p>alesiagil design system</p></footer>
+  <script src="../button/button.js"></script>
+</body>
+</html>

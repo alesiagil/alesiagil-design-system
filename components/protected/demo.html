@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protected case study: Alesia Gil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="protected.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    .sample { padding: var(--space-11) 0; max-width: var(--layout-measure); }
+    .sample h1 { font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin: 0 0 var(--space-4); }
+    .sample p { color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <main id="main">
+    <section class="protected" aria-labelledby="protected-title">
+  <h1 class="protected__title" id="protected-title">This case study is password protected</h1>
+  <p class="protected__lede">It covers client work under NDA. If you were given a password, enter it here.</p>
+  <form class="protected__form" novalidate>
+    <label class="protected__label" for="protected-password">Password</label>
+    <div class="protected__row">
+      <input class="protected__input" id="protected-password" name="password" type="password" autocomplete="current-password" spellcheck="false" required aria-describedby="protected-msg" />
+      <button class="btn protected__submit" type="submit">Unlock</button>
+    </div>
+    <p class="protected__msg" id="protected-msg" role="status"></p>
+  </form>
+  <noscript><p class="protected__msg">Unlocking needs JavaScript turned on.</p></noscript>
+  <script type="application/json" class="protected__vault">{"v":1,"iterations":600000,"salt":"UwSmC7mJG4G1KCGCYWB52A==","iv":"vLIHEeW4dJG6abiB","data":"LNv8sOE3dPkQlDssIKd2aSlzi4XBmLBpQl2hlBvWrwpOg3JJXZ/mu1olLM3+iUTA2NHLJSB/alRTPEAjwEbeg9WYoKRMP2OoGZTuoqRtTM5Xrp8xT7DmSWt3LQ1AyvsUte3N8GzpfXgurrWzZXn05mcqWzIOHHpBQns5h4o4Pi+7+wlM3rIJn3eYUP8Ge4aIEyBLjR+VQvWSZYnclm1SG89R+f4KPwXTYBDWjgXJ4yC3g2vKHhxd5LcSC61WPukLFx1nVra0SeJqXupU8/Okj7VM16FhYcMm/ZHwldEhmnDj+//mU3arEUU72YV10Os7ZKKhPczqEql6Ake43U64clA+OcAOH/Wt0o76Hxi4+yGqCQ2PchMhyE+6xKFwc84i5h/+FURzOlm+KHRy9YaE/1U7CkiCG/YfQckcD4g//DODjxvMuwrGZUgkmeES"}</script>
+</section>
+  </main>
+  <script src="protected.js"></script>
+</body>
+</html>
