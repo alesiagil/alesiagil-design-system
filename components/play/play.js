@@ -105,7 +105,7 @@
     const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
 
     // ---------- status line ----------
-    const hint = () => (focused && !near ? 'Space to hit · arrows to aim · Esc to stop' : hover.matches ? 'Hit the ball' : 'Tap the ball');
+    const hint = () => (focused && !near ? 'Space: hit · Esc: stop' : hover.matches ? 'Hit the ball' : 'Tap the ball');
     const say = text => { status.textContent = text; play.classList.add('has-status'); };
     const awake = () => near || focused || playing || !hover.matches;
     const refresh = () => {
@@ -141,7 +141,9 @@
       streak = 0;
       const record = n > bestBefore && bestBefore > 0;
       bestBefore = best;
-      live.textContent = `Streak over: ${n} ${n === 1 ? 'hit' : 'hits'}. Best ${best}.`;
+      // cleared first, so the same result twice in a row is still read out
+      live.textContent = '';
+      setTimeout(() => { live.textContent = `Streak over: ${n} ${n === 1 ? 'hit' : 'hits'}.${record ? ' New best.' : ''} Best ${best}.`; }, 50);
       if (quiet) return;
       say(record ? `New best: ${n}` : `${n} in a row · best ${best}`);
       endTimer = setTimeout(endPlay, 2600);
@@ -246,16 +248,18 @@
 
     // ---------- keyboard and screen readers ----------
     // Space or Enter (and a screen reader's click) keeps it going the way it swings.
+    // A click that didn't just land on the ball (voice control, switch access, a tap on the A) hits it too.
     button.addEventListener('click', e => {
-      if (e.detail !== 0) return;   // a real mouse click: the pointer already did the hitting
+      if (e.detail !== 0 && e.timeStamp - lastHit < 400) return;   // the pointer already did the hitting
       const dir = Math.sign(om) || nextDir;
       nextDir = -dir;
       keyHit(dir);
     });
     button.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); keyHit(e.key === 'ArrowLeft' ? -1 : 1); }
-      else if (e.key === 'Escape' && playing) { e.preventDefault(); endPlay(); }
     });
+    // Esc stops play from anywhere on the page, not only on the logo
+    addEventListener('keydown', e => { if (e.key === 'Escape' && playing) endPlay(); });
     button.addEventListener('focus', () => { focused = button.matches(':focus-visible'); refresh(); });
     button.addEventListener('blur', () => { focused = false; refresh(); });
 

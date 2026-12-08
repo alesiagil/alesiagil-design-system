@@ -89,7 +89,7 @@
           </svg>
           <button class="play__button" type="button" aria-describedby="pg-play-help"><span class="play__sr">Play: hit the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="pg-play-help">Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
+          <p class="play__sr" id="pg-play-help" hidden>Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title" data-play-dim>Alesia Gil</h2>
@@ -118,7 +118,7 @@
           </svg>
           <button class="play__button" type="button" aria-describedby="rm-play-help"><span class="play__sr">Play: hit the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="rm-play-help">Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
+          <p class="play__sr" id="rm-play-help" hidden>Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title">Alesia Gil</h2>
@@ -133,9 +133,9 @@
             <tr><th scope="row">Default</th><td>The logo, still and flat, already in place when the page opens. The light sits behind the ball.</td></tr>
             <tr><th scope="row">Pointer near (hover)</th><td>The pill turns cream so it doesn't look playable, the ball gets shading and its string, and it sways a little. "Hit the ball" appears under the logo. Nothing depends on hover: you can hit the ball without it.</td></tr>
             <tr><th scope="row">Touch screens</th><td>There's no hover, so the logo is always ready: cream pill, string showing, and "Tap the ball" under it.</td></tr>
-            <tr><th scope="row">Focus-visible</th><td>The yellow ring around the whole logo, and the keys under it: "Space to hit · arrows to aim · Esc to stop".</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>The yellow ring around the whole logo, and the keys under it: "Space: hit · Esc: stop".</td></tr>
             <tr><th scope="row">Hit (active)</th><td>The ball flattens for a moment where it was hit, and a pink ring spreads from it.</td></tr>
-            <tr><th scope="row">Playing</th><td>The score under the logo ("3 in a row · best 8"). The nav and the hero text step back to 30%; whatever you point at or focus comes back at once.</td></tr>
+            <tr><th scope="row">Playing</th><td>The score under the logo ("3 in a row · best 8"). The nav links and the hero text step back to the solid muted color (still 4.5:1 or better); whatever you point at or focus comes back at once.</td></tr>
             <tr><th scope="row">Streak over</th><td>When the ball settles, the line shows your result ("New best: 9"), a screen reader hears it, and after a moment the page comes back.</td></tr>
             <tr><th scope="row">Stopped</th><td><kbd>Esc</kbd>, or scrolling away, ends play at once and brings the page back.</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button and no hint: it's just the logo, and nothing is promised.</td></tr>
@@ -151,8 +151,10 @@
       <ul class="notes">
         <li><strong>One real button</strong> covers the logo, named "Play: hit the ball", with the keys as its description. The drawing itself is hidden from screen readers; the page's <code>h1</code> says the name.</li>
         <li><strong>The score is shown, not read on every hit.</strong> A screen reader hears one line when a streak ends: "Streak over: 7 hits. Best 9."</li>
-        <li><strong>The dimmed page is temporary</strong> and never in the way: anything you point at or Tab to is back at full strength, and <kbd>Esc</kbd> or scrolling ends it.</li>
-        <li><strong>Touch:</strong> the logo takes your swipes so they hit the ball instead of scrolling. It's the only area that does; the rest of the hero scrolls as usual.</li>
+        <li><strong>Stepping back never costs contrast:</strong> the text turns the solid muted color, not a faded one, so it stays readable. Anything you point at or Tab to is back at full strength, and <kbd>Esc</kbd> (from anywhere on the page) or scrolling ends it.</li>
+        <li><strong>Any click on the logo hits the ball,</strong> so voice control and switch access can play by pressing the button.</li>
+        <li><strong>A hit lands when you press, not when you let go.</strong> That's on purpose (WCAG 2.5.2's "essential" exception): a hit is harmless, and a real punch lands on contact.</li>
+        <li><strong>Touch:</strong> the logo takes your swipes so they hit the ball instead of scrolling, but pinch-zoom still works there. It's the only area that does; the rest of the hero scrolls as usual.</li>
       </ul>
     </section>
     <section class="wrap" aria-labelledby="use-h">

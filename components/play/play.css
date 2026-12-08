@@ -9,15 +9,17 @@
      string appears, and it sways a little.
    - You play by hitting it: move the pointer through it, click or tap it, or swipe across it.
      Keyboard: Space or Enter keeps it going, the arrow keys hit it left or right, Esc stops.
-   - While you play, the rest of the page steps back (anything marked data-play-dim). Hover or
-     focus brings any part back at once; scrolling away, Esc or a finished streak ends play.
+   - While you play, the rest of the page steps back (anything marked data-play-dim): its text turns
+     the solid muted color, which still passes 4.5:1. Never faded with opacity. Hover or focus brings
+     any part back at once; scrolling away, Esc or a finished streak ends play.
    - Depth comes from light, not shadows (the system stays flat): the ball is shaded, and the
      hero's plum light travels with it.
    - Reduced motion: no swinging. Each hit steps the ball out to one side; it steps back home.
    - Without the script it's simply the logo: no button, no hint, nothing promised. */
 
 .play { position: relative; -webkit-user-select: none; user-select: none; }
-.play.is-ready { touch-action: none; -webkit-tap-highlight-color: transparent; } /* token-ok: no grey flash on tap */
+/* swipes on the logo hit the ball instead of scrolling; pinch-zoom still works */
+.play.is-ready { touch-action: pinch-zoom; -webkit-tap-highlight-color: transparent; } /* token-ok: no grey flash on tap */
 .play svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* ---------- the mark ---------- */
@@ -79,8 +81,9 @@
 .play.has-status .play__status { opacity: 1; }
 
 /* ---------- everything else steps back while you play ---------- */
-[data-play-dim] { transition: opacity var(--motion-duration-slow) var(--motion-easing-standard); }
-html.is-playing [data-play-dim]:not(:hover, :focus-within) { opacity: var(--effect-play-dim-opacity); }
+[data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }
+html.is-playing [data-play-dim]:not(:hover, :focus-within),
+html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: var(--color-text-muted); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

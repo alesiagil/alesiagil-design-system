@@ -645,7 +645,7 @@ It never merges, never force pushes and never discards work.
   - the ball gets shading and its string, so it reads as something hanging
   - it sways a little, and "Hit the ball" appears under it
   - phones have no hover, so there it's always in that ready state, with "Tap the ball"
-- **While you play, the page steps back:** the nav links and hero text drop to 30% (`--effect-play-dim-opacity`). Whatever you point at or Tab to comes back at once. Esc, scrolling away, or the end of a streak brings the whole page back.
+- **While you play, the page steps back:** the nav links and hero text turn the solid muted color. Whatever you point at or Tab to comes back at once. Esc, scrolling away, or the end of a streak brings the whole page back.
 - **"Too flat?":** I answered with light, not shadows, since the system is flat. At rest the mark stays a flat logo. Once it's in play, the ball is shaded (new `--color-accent-shade`) and the hero's plum light travels with it, so the ball seems to carry the light. That also settled the earlier conflict between the spotlight and the logo: on Home the pointer only drives the game, and the light follows the ball, not the pointer.
 - **The logo no longer plays in on load.** It's already in place, and nothing moves until you reach for it.
 - **Keyboard and screen readers:** one real button covers the logo ("Play: hit the ball").
@@ -657,3 +657,12 @@ It never merges, never force pushes and never discards work.
 **What broke:**
 - The first tuning was too lively: an ordinary swipe sent the ball looping over the A, up under the nav. I gave the ball some weight, so it takes about half the speed of the hit, and capped its speed just short of a loop.
 - On Home, the light used to follow the pointer. It would have fought the game, so `hero.js` now leaves the light to Play on any hero that has the game.
+- **The a11y review found two blockers:**
+  - My first version of "steps back" faded the text to 30% opacity. That dropped it to 1.8–2.5:1 and broke our own "no transparency for text" rule. It now turns the solid muted color instead. That's still a visible step back, and it keeps 4.5:1 or better. The opacity token is gone.
+  - The keyboard hint was too long for a phone and got cut off, so it's now "Space: hit · Esc: stop".
+- **Smaller fixes from the same review:**
+  - Any click on the logo now hits the ball, which helps voice control and switch access.
+  - Pinch-zoom works on the logo.
+  - Esc stops play from anywhere on the page.
+  - The hidden key help is only read as the button's description.
+  - The screen reader hears "New best."
