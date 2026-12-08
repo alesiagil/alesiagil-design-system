@@ -288,7 +288,7 @@
       const gap = 8, top = board.getBoundingClientRect().bottom + gap, bottom = done.getBoundingClientRect().top - gap;   // between the scoreboard and Done
       const span = { w: 2 * (Math.sin(RANGE) * CORD * STRETCH + R), top: 2, bottom: ANCHOR.y + CORD * STRETCH + R };
       const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
-      const scale = Math.max(0.6, Math.min(1.8, fit));
+      const scale = Math.max(0.3, Math.min(1.8, fit));
       const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
       play.style.setProperty('--play-s', scale.toFixed(3));
       play.style.setProperty('--play-x', (cx - s.left - scale * (ANCHOR.x - VIEW.x) * k).toFixed(1) + 'px');
@@ -310,7 +310,8 @@
       // the ball drops out of the A once the A has arrived
       setTimeout(() => { if (staged) { phase = 'drop'; t0 = performance.now(); run(); } }, isStill() ? 0 : ms('--motion-duration-slow'));
     };
-    const end = () => {
+    // scrolled: true when scrolling away ended it, so "Tap to play" scrolls back into view with focus
+    const end = (scrolled = false) => {
       if (!staged) return;
       const hadFocus = hero.contains(document.activeElement) && document.activeElement !== start;
       staged = false;
@@ -318,15 +319,15 @@
       hero.classList.remove('is-court');
       document.documentElement.classList.remove('is-playing');
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
-      if (hadFocus) start.focus({ preventScroll: true });
+      if (hadFocus) start.focus({ preventScroll: !scrolled });
       endStreak('Done');   // read after focus has moved
       run();
     };
     start.addEventListener('click', begin);
-    done.addEventListener('click', end);
+    done.addEventListener('click', () => end());
     // Esc ends the game; over the logo at rest, it hides "Tap to play" again
     addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
-    addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(); }, { passive: true });
+    addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
 
     // ---------- pointer: a click or tap on the ball punches it away from where you hit it ----------
     let lastDown = -1e9;
@@ -361,9 +362,9 @@
     // hovering or focusing the logo wakes it: it fades back, and "Tap to play" shows in the middle
     const wake = on => { if (!staged) play.classList.toggle('is-awake', on); };
     play.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') wake(true); });
-    play.addEventListener('pointerleave', () => wake(false));
+    play.addEventListener('pointerleave', () => { if (document.activeElement !== start) wake(false); });   // keyboard focus keeps the words up
     start.addEventListener('focus', () => wake(true));
-    start.addEventListener('blur', () => wake(false));
+    start.addEventListener('blur', () => { if (!play.matches(':hover')) wake(false); });
 
     // the page's size changed (browser zoom, rotating a phone): re-center the court instead of ending
     addEventListener('resize', () => {

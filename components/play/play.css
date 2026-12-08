@@ -74,7 +74,7 @@
 .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
 .play.is-awake .play__start-label { opacity: 1; translate: 0 0; }
 .play__start:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
-.play__start:active .play__start-label { color: var(--color-accent); }
+.play__start:active .play__start-label { scale: 0.96; } /* token-ok: a small press; the words stay cream, since pink on the faded logo would be about 2:1 */
 @media (hover: none) {
   .play.is-ready:not(.is-court) svg { opacity: var(--effect-play-fade-opacity); }
   .play.is-ready .play__start-label { opacity: 1; translate: 0 0; }
@@ -86,7 +86,7 @@
    play.js moves .play__court, .play__board and .play__done into the hero. */
 .play__court, .play__board, .play__done { display: none; }
 
-.hero.is-court { min-height: 100svh; touch-action: pinch-zoom; } /* token-ok: the court fills the screen; taps punch the ball, pinch-zoom still works */
+.hero.is-court { height: 100svh; min-height: 0; touch-action: pinch-zoom; } /* token-ok: the court is exactly one screen, so Done is always on it, even on a phone on its side or at 400% zoom. Taps punch the ball; pinch-zoom still works. */
 .hero.is-court.is-zoomed { touch-action: auto; } /* zoomed in: panning wins, so you can always reach Done. Taps still punch. */
 /* the A moves to the middle and grows: play.js measures --play-x, --play-y and --play-s */
 .hero.has-play .play svg {
@@ -173,6 +173,14 @@
   z-index: 1;
 }
 
+/* short screens (a phone on its side, 400% zoom): a smaller scoreboard and Done, so the ball keeps its room */
+@media (max-height: 480px) {
+  .hero.is-court .play__board { top: var(--space-2); }
+  .hero--under-nav.is-court .play__board { top: calc(var(--nav-h, 0px) + var(--space-1)); } /* token-ok: 0px fallback */
+  .play__count { font-size: var(--font-size-500); }
+  .hero.is-court .play__done { bottom: var(--space-2); }
+}
+
 /* ---------- the rest of the page steps back while you play ---------- */
 [data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }
 html.is-playing [data-play-dim]:not(:hover, :focus-within),
@@ -184,7 +192,7 @@ html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: 
   .play__ring { display: none; }
 }
 /* the demo's reduced-motion preview */
-.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board * { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {
@@ -192,5 +200,5 @@ html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: 
   .play__ball-face { fill: Highlight; } /* token-ok: system color, so the ball stands apart from the mark */
   .play__cord { stroke: CanvasText; } /* token-ok: system color for forced-colors mode */
   .play__ring { display: none; }
-  .play.is-awake svg { opacity: 1; }
+  .play.is-awake svg, .play.is-ready:not(.is-court) svg { opacity: 1; } /* High Contrast: the logo never fades */
 }

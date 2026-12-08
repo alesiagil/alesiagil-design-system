@@ -751,3 +751,10 @@ It never merges, never force pushes and never discards work.
 - **Found while testing:**
   - The A first landed on top of the scoreboard's label, because the board was measured before it had any words. It's now measured after.
   - The reduced-motion demo hero had never marked its name to step aside, so the name stayed on the court. Fixed.
+- **The a11y review of this version found no blockers.** It found one Major: on short screens (a phone on its side, or 400% zoom) the court grew taller than the screen. Done ended up below the fold, tabbing to it scrolled and ended the game, and focus landed out of sight. Now the court is exactly one screen tall, the scoreboard and Done shrink on short screens, and if scrolling ends the game, "Tap to play" scrolls back into view with focus. Measured at 740×360 and 320×256: Done is on screen, and focus stays visible.
+- **Also fixed from both reviews:**
+  - Pressing "Tap to play" no longer turns the words pink over the faded logo (about 2:1). They shrink slightly instead.
+  - Moving the mouse off the logo no longer hides the words while the keyboard focus is on it.
+  - The logo never fades in Windows High Contrast.
+  - The demo's reduced-motion copy no longer fades the name.
+- **Known limit:** at 400% zoom the nav takes almost half the screen, so the ball is small there. Space still punches without aiming.
