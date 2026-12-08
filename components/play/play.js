@@ -391,7 +391,7 @@
     };
     start.addEventListener('click', begin);
     done.addEventListener('click', () => end());
-    // Esc ends the game; over the logo at rest, it dims the line under it again
+    // Esc ends the game; over the logo at rest, it puts the logo back to sleep
     addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
 
@@ -449,7 +449,7 @@
       keyPunch();
     });
 
-    // hovering or focusing the logo wakes it: the line under it turns full cream
+    // hovering or focusing the logo wakes it: with a mouse, the logo fades back and the words show in its middle
     const wake = on => { if (!staged) play.classList.toggle('is-awake', on); };
     play.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') wake(true); });
     // only hover or keyboard focus keeps it awake: a click's focus doesn't, so it never sticks

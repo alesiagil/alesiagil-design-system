@@ -5,8 +5,9 @@
    Decisions behind it:
    - All flat, like the mark: a flat pink ball, a cream cord, no shading, no 3D. The ball is always
      a circle; it never squashes.
-   - At rest it's the logo with a small line under it, "Tap the logo to play". No button box: the
-     whole logo is the button. Hover or focus brings the line up to full cream.
+   - "Tap the logo to play". No button box: the whole logo is the button. On touch screens it's a
+     small line under the logo, always there. With a mouse it's hidden until hover or focus, which
+     fades the logo back and shows the words in its middle.
    - Tapping the logo turns the hero into the court: the text steps aside, the G and the pill fade out,
      the A alone moves to the middle, and the ball drops out of it on its cord with a soft bounce.
    - Click or tap the ball to punch it the way you hit it. The cord is a real elastic: it curves when
@@ -45,9 +46,10 @@
 }
 
 /* ---------- Tap the logo to play ----------
-   A see-through button the size of the logo, so the whole logo is the button. Its label sits just
-   under the logo, small and always there: a mono line like the work card's meta, in muted cream.
-   Hover or focus (awake) brings it up to full cream. The logo itself doesn't change. */
+   A see-through button the size of the logo, so the whole logo is the button. Two looks:
+   - Touch screens (no hover): a small mono line just under the logo, always there, in muted cream.
+   - With a mouse: hidden at rest, so the logo stays clean. Hover or focus (awake) fades the logo back,
+     and the words show in its middle, in cream. */
 .play__start { display: none; }
 .play.is-ready .play__start {
   display: block;
@@ -61,8 +63,8 @@
   color: var(--color-text-muted);
   cursor: pointer;
 }
-/* under the logo, lined up with its left edge like the text below, in the gap hero.css leaves
-   under it (.hero__logo margin) */
+/* touch: under the logo, lined up with its left edge like the text below, in the gap hero.css
+   leaves under it (.hero__logo margin) */
 .play__start-label {
   position: absolute;
   top: calc(100% + var(--space-2));
@@ -76,7 +78,7 @@
   line-height: var(--line-height-normal);
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color var(--motion-duration-base) var(--motion-easing-standard);
+  transition: color var(--motion-duration-base) var(--motion-easing-standard), opacity var(--motion-duration-base) var(--motion-easing-standard), translate var(--motion-duration-base) var(--motion-easing-standard);
 }
 /* a small play triangle that echoes the A */
 .play__start-label::before {
@@ -89,6 +91,14 @@
 .play.is-awake .play__start { color: var(--color-text); }
 .play__start:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .play__start:active .play__start-label { scale: 0.96; } /* token-ok: a small press */
+
+/* a mouse, on a screen wide enough for the words to fit inside the logo (from 768, the logo is 307px+): hidden at rest; awake, the logo fades back and the words show in its middle. Cream on the
+   faded logo, measured pixel by pixel: it must keep 4.5:1 at its worst pixel (--effect-play-fade-opacity). */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .play__start-label { top: 50%; left: 50%; translate: -50% calc(-50% + var(--space-2)); opacity: 0; color: var(--color-text); }
+  .play.is-awake .play__start-label { opacity: 1; translate: -50% -50%; }
+  .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
+}
 
 .play__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } /* token-ok: visually hidden, still read aloud */
 

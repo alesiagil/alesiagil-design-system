@@ -823,9 +823,8 @@ It never merges, never force pushes and never discards work.
 **What Alesia asked:** put "Tap to play" under the logo, very minimal, and make it say "Tap the logo to play". Keep the counter number inside the triangle on phones and smaller sizes. If the words don't fit, they can sit above the triangle, centered.
 
 **What changed:**
-- **The line moved under the logo** and is always there. It's a small mono line, in muted cream, lined up with the logo's left edge like the text below it. Hover or focus turns it full cream. The whole logo is still the button, and the visible line is its name, so voice control users can say what they see.
-- **The logo no longer fades.** The fade existed only so words on top of the logo could be read. With the words below it, the fade token (`--effect-play-fade-opacity`) had no job left, so it was removed from the tokens.
-- **Contrast is now simple to prove.** Before, the words sat on a faded picture and had to be measured pixel by pixel (4.65:1 at the worst pixel). Now they sit on the plain dark hero, a pair the token build already checks: 8.8:1 muted, 15.5:1 cream.
+- **The line moved under the logo** and is always there (later, on touch screens only; see below). It's a small mono line, in muted cream, lined up with the logo's left edge like the text below it. Hover or focus turns it full cream. The whole logo is still the button, and the visible line is its name, so voice control users can say what they see.
+- **Contrast under the logo is simple to prove:** the line sits on the plain dark hero, a pair the token build already checks (8.8:1 muted, 15.5:1 cream). No pixel-by-pixel measuring needed, unlike words on a faded picture.
 - **The score on a small A:** the number always stays inside the A. When the number and its words don't both fit, the words move above the A's tip, centered, in cream. The decision is made once per layout, using a two-digit score and the longest words, so the board never jumps mid-game. On a very small A (a phone on its side) the number also shrinks, only as far as it must, down to half size.
 - **"Beside the A" is gone.** The old fallback put the board to the A's right on short screens. Alesia's rule replaces it everywhere.
 - **Measured:**
@@ -833,5 +832,9 @@ It never merges, never force pushes and never discards work.
   - 812×375: the words fit inside the court, and "88" is at 50%.
   - 768×1024 and up: unchanged, with both lines inside the A.
   - No sideways scroll at any size.
+
+**Then Alesia corrected it:** the line under the logo was meant for phones only. On desktop, the hover state stays: less busy, and more of a hidden find. So there are now two looks:
+- **With a mouse, from 768px:** hidden at rest. Hover or focus fades the logo to 25%, and "Tap the logo to play" shows in its middle. The fade token (`--effect-play-fade-opacity`) now notes that it applies to desktop only.
+- **On touch screens, and on narrow windows:** the always-there line under the logo. Under 768 the logo is too narrow to hold the longer words inside it (the words are 201px; the logo can be 160px).
 
 **What broke:** the first version made the A room for the words with a second sizing pass. It measured the words line while it was still empty (0px tall), so the words ran into the nav area on a phone on its side. Now the line's height is measured while it holds the sample words, and both layouts are worked out before the A moves.
