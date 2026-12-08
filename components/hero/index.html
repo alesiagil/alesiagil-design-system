@@ -39,7 +39,7 @@
     .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
     ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
     ul.notes li { margin-bottom: var(--space-2); }
-    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
     .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
     footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
       .stack { display: grid; gap: var(--space-7); }

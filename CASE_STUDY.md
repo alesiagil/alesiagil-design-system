@@ -838,3 +838,11 @@ It never merges, never force pushes and never discards work.
 - **On touch screens, and on narrow windows:** the always-there line under the logo. Under 768 the logo is too narrow to hold the longer words inside it (the words are 201px; the logo can be 160px).
 
 **What broke:** the first version made the A room for the words with a second sizing pass. It measured the words line while it was still empty (0px tall), so the words ran into the nav area on a phone on its side. Now the line's height is measured while it holds the sample words, and both layouts are worked out before the A moves.
+
+**Reviews (design-review and a11y-reviewer):** no blockers. The a11y reviewer measured the desktop hover at 5.4:1 at the worst pixel, even with the longer words. It found 2 Major and 4 Minor issues:
+- **Major, fixed: at 400% zoom the number spilled off the A.** The A was so small that even a half-size "88" ran off its edges onto the dark, where dark text on dark disappears. Now, when half size isn't enough, the whole score moves above the tip, in cream. The sizing repeats until the room it makes settles, and the A's tip never goes above the court's top. This also applies to a phone on its side.
+- **Major, Alesia's call: the words are hidden at rest on desktop.** The project rule says hover must never be the only way to see something. This passes WCAG AA: keyboard focus shows the words, and they're still the button's name. But a mouse user who never goes near the logo won't know it's a game. Alesia chose hidden-at-rest on purpose, so it stays, and the demo page now says it's deliberate instead of claiming "nothing depends on hover".
+- **Minor, fixed: High Contrast.** There the logo doesn't fade, so the centered words could vanish into it in Firefox. High Contrast now always uses the line under the logo.
+- **Minor, fixed: larger text.** The line under the logo was positioned outside the logo's box, with only 1.6px to spare before the name. Now the logo makes room for it, sized in the line's own font. Larger text gets more room, and the focus ring and tap area include the line.
+- **Minor, fixed: the demo pages scrolled sideways by 13px at 320px.** The component nav now wraps.
+

@@ -39,7 +39,7 @@
     .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
     ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
     ul.notes li { margin-bottom: var(--space-2); }
-    .comp-nav { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
     .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
     footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
       .stack { display: grid; gap: var(--space-7); }
@@ -133,14 +133,14 @@
           <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
           <tbody>
             <tr><th scope="row">Default</th><td>The logo, flat and still, already in place when the page opens. The light sits behind the ball.</td></tr>
-            <tr><th scope="row">Hover</th><td>With a mouse, from 768px: the logo fades back and the words show in its middle. Nothing depends on hover: focus shows them too, the button is in the Tab order, and on touch screens the line under the logo is always there. Hovering the ball in the game does nothing; only a click or tap punches.</td></tr>
+            <tr><th scope="row">Hover</th><td>With a mouse, from 768px: the words are hidden at rest, a deliberate choice to keep the logo clean and the game a small find. Hover or keyboard focus fades the logo back and shows them in its middle. The words are still the button's name for screen readers, and on touch screens, narrow windows and High Contrast the line under the logo is always there. Hovering the ball in the game does nothing; only a click or tap punches.</td></tr>
             <tr><th scope="row">Focus-visible</th><td>The words show (in the logo's middle with a mouse, full cream under it on touch), with the yellow ring around the logo. In the game, the court gets an inset yellow ring around the whole hero.</td></tr>
             <tr><th scope="row">The court</th><td>The hero's text, the G and the pill step aside; the A alone moves to the middle, and the ball drops out of it on a cream cord tied to the A's base. The score sits inside the A, dark on cream, which leaves the room below to the ball. Done sits at the bottom center. The nav links step back to the muted color; anything you point at or focus comes back at once.</td></tr>
             <tr><th scope="row">Punch (active)</th><td>A pink ring spreads from where the ball was punched, and the number in the A pops up by one. The ball stays a perfect circle; only the cord stretches.</td></tr>
             <tr><th scope="row">Missed, stopped</th><td>Into the A, or a click or tap that misses the ball (with reduced motion too): the streak is over, and the A says "missed" (if it hit the A, the A jolts). If the ball comes to rest, "stopped". Beat your best and it says "new best" and the number jumps higher. Not a color: pink means you can click it, and yellow means focus. A screen reader hears one line, and the ball keeps hanging and swinging (with motion on). The next punch starts a new streak.</td></tr>
             <tr><th scope="row">Done</th><td>Done or <kbd>Esc</kbd>: the ball glides back into the A, the logo back to its place and size, the text comes back, and focus returns to "Tap the logo to play". Scrolling away: the same, but at once, with no glide while the page moves.</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button: it's just the logo, and nothing is promised.</td></tr>
-            <tr><th scope="row">Responsive</th><td>The court is exactly one screen at any size; the game runs in the logo's own units, so it plays the same everywhere, and the A grows to fill the screen. On a small A (phones, a phone on its side, 400% zoom) the number stays inside the A, shrunk only if it must be, and its words move above the A's tip, centered, in cream. On short screens Done hugs the bottom.</td></tr>
+            <tr><th scope="row">Responsive</th><td>The court is exactly one screen at any size; the game runs in the logo's own units, so it plays the same everywhere, and the A grows to fill the screen. On a small A (phones) the number stays inside the A, shrunk only if it must be, and its words move above the A's tip, centered, in cream. On a tiny A (a phone on its side, 400% zoom), where even a half-size number would spill off the A, the whole score sits above the tip in cream. On short screens Done hugs the bottom.</td></tr>
             <tr><th scope="row">Reduced motion</th><td>No flight, no bounce, no jolt, no ring, no light moving: the ball steps out and steps back.</td></tr>
             <tr><th scope="row">High Contrast</th><td>System colors: the mark in the text color, the ball in the highlight color so it stands apart.</td></tr>
           </tbody>

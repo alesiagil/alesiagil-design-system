@@ -315,11 +315,14 @@
         const top = h.top + nav + gap + room;
         const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
         const scale = Math.max(0.3, Math.min(1.8, fit));
-        const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
+        const my = (span.top + span.bottom) / 2, cx = h.left + h.width / 2;
+        // centered between the nav and Done, but never with the A's tip above the top (at the smallest size it can overflow)
+        const cy = Math.max((top + bottom) / 2, top + (my - span.top) * scale * k);
         return { scale, tx: cx - s.left - scale * (ANCHOR.x - VIEW.x) * k, ty: cy - s.top - scale * (my - VIEW.y) * k };
       };
       let L = place(0);
-      if (fitBoard(L.scale * k)) { L = place(labelH + 8); fitBoard(L.scale * k); }
+      // making room shrinks the A, which can move the words (or the whole board) above its tip: repeat until it settles
+      for (let room = 0, i = 0; i < 3 && fitBoard(L.scale * k) && labelH + 8 > room; i++) { room = labelH + 8; L = place(room); }
       const { scale, tx, ty } = L, px = scale * k;   // px: logo units to screen pixels
       play.style.setProperty('--play-s', scale.toFixed(3));
       // the court's sides, in logo units, once the A has moved
@@ -336,7 +339,7 @@
     // number stays inside, shrunk only as far as it must be, and the words move above the A's tip.
     const widthAt = y => (y - A_SHAPE[0][1]) / (A_SHAPE[1][1] - A_SHAPE[0][1]) * (A_SHAPE[1][0] - A_SHAPE[2][0]);
     const fitBoard = px => {
-      hero.classList.remove('is-board-split');
+      hero.classList.remove('is-board-split', 'is-board-above');
       hero.style.removeProperty('--board-fit');
       // measured with a two-digit score and the longest words, so the layout doesn't flip mid-game
       const was = [count.textContent, label.textContent];
@@ -348,7 +351,10 @@
         hero.classList.add('is-board-split');
         hero.style.setProperty('--board-tip', ((64 - A_SHAPE[0][1]) * px).toFixed(1) + 'px');
         const nRoom = widthAt(64 - count.offsetHeight / 2 / px) * px * 0.8;
-        if (count.offsetWidth > nRoom) hero.style.setProperty('--board-fit', Math.max(0.5, nRoom / count.offsetWidth).toFixed(3));
+        const f = nRoom / count.offsetWidth;
+        // under half size it would spill off the A: then the whole board goes above the tip
+        if (f < 0.5) { hero.classList.add('is-board-above'); labelH = 0; labelH = board.offsetHeight; }
+        else if (f < 1) hero.style.setProperty('--board-fit', f.toFixed(3));
       }
       [count.textContent, label.textContent] = was;
       return hero.classList.contains('is-board-split');

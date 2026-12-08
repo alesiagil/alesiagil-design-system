@@ -63,11 +63,13 @@
   color: var(--color-text-muted);
   cursor: pointer;
 }
-/* touch: under the logo, lined up with its left edge like the text below, in the gap hero.css
-   leaves under it (.hero__logo margin) */
+/* touch: under the logo, lined up with its left edge like the text below. The logo makes room for
+   the line (padding, sized in the label's own font so larger text gets more room), so the button,
+   its focus ring and its tap area all include it, and it can never run into the name below. */
+.play.is-ready { padding-bottom: calc(var(--space-2) + var(--font-size-100) * var(--line-height-normal)); } /* token-ok: one line of the label, from tokens */
 .play__start-label {
   position: absolute;
-  top: calc(100% + var(--space-2));
+  bottom: 0;
   left: 0;
   display: inline-flex;
   align-items: center;
@@ -92,10 +94,12 @@
 .play__start:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .play__start:active .play__start-label { scale: 0.96; } /* token-ok: a small press */
 
-/* a mouse, on a screen wide enough for the words to fit inside the logo (from 768, the logo is 307px+): hidden at rest; awake, the logo fades back and the words show in its middle. Cream on the
+/* (High Contrast keeps the line under the logo, since the logo doesn't fade there.)
+   A mouse, on a screen wide enough for the words to fit inside the logo (from 768, the logo is 307px+): hidden at rest; awake, the logo fades back and the words show in its middle. Cream on the
    faded logo, measured pixel by pixel: it must keep 4.5:1 at its worst pixel (--effect-play-fade-opacity). */
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-  .play__start-label { top: 50%; left: 50%; translate: -50% calc(-50% + var(--space-2)); opacity: 0; color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (forced-colors: none) {
+  .play.is-ready { padding-bottom: 0; }
+  .play__start-label { top: 50%; bottom: auto; left: 50%; translate: -50% calc(-50% + var(--space-2)); opacity: 0; color: var(--color-text); }
   .play.is-awake .play__start-label { opacity: 1; translate: -50% -50%; }
   .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
 }
@@ -181,7 +185,10 @@
    (--board-fit, from play.js), and the words move above the A's tip, centered, in cream on the dark
    hero. --board-tip is how far the tip sits above the number's middle. */
 .hero.is-board-split .play__count { font-size: calc(var(--font-size-600) * var(--board-fit, 1)); } /* token-ok: the number shrinks with a tiny A so it stays inside */
-.hero.is-board-split .play__label {
+/* a tiny A (400% zoom): even half size won't fit, so the whole board sits above the tip, in cream */
+.hero.is-board-above .play__board { translate: -50% calc(-100% - var(--board-tip, 0px) - var(--space-2)); color: var(--color-text); } /* token-ok: 0px fallback */
+.hero.is-board-above .play__count { font-size: var(--font-size-400); }
+.hero.is-board-split:not(.is-board-above) .play__label {
   position: absolute;
   bottom: calc(50% + var(--board-tip, 0px) + var(--space-2)); /* token-ok: 0px fallback */
   left: 50%;
