@@ -11,7 +11,12 @@
      a sequence, and the numbers let a reviewer say "section 4".
    - Product clips are videos, not GIFs: a tenth of the weight, a visible Pause on every one, and
      nothing plays under reduced motion until you press Play (WCAG 2.2.2).
-   - Nothing is bold: hierarchy comes from size, the display face and the mono labels. */
+   - Nothing is bold: hierarchy comes from size, the display face and the mono labels.
+   - Chapters, not one long scroll (revised after Alesia's read): sections alternate cream and white
+     bands, the numbers sit on dark panels, and a pull quote breaks the story in two. Screenshots sit
+     straight on the page with no frame; the ones drawn on a white canvas go on a white band.
+   - A section menu for a long page: a labeled rail on the left on wide screens, and on phones and
+     tablets a bar at the bottom that opens a sheet from below, where thumbs are. */
 
 /* ---------- head (dark) ---------- */
 .cs-head { padding: var(--space-9) 0 var(--space-10); background: var(--color-bg); color: var(--color-text); }
@@ -76,16 +81,19 @@
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-border-subtle); /* only seen while it loads, or if it fails: no frame */
 }
 .cs-figure figcaption { margin-top: var(--space-3); max-width: var(--layout-measure); font-size: var(--font-size-100); line-height: var(--line-height-normal); color: var(--color-text-muted); }
 
 /* ---------- the story (light) ---------- */
-.cs-body { background: var(--color-bg); color: var(--color-text); }
-.cs-section { padding: var(--space-10) 0; border-top: 1px solid var(--color-border-subtle); }
-.cs-section:first-child { border-top: 0; }
+.cs-body { position: relative; background: var(--color-bg); color: var(--color-text); }
+/* each section is a full-width band; --surface is the white one, for screenshots drawn on white */
+.cs-section { padding: var(--space-11) 0; background: var(--color-bg); }
+.cs-section--surface { background: var(--color-surface); }
+.cs-section + .cs-section:not(.cs-section--surface):not(.cs-pull), .cs-section--surface + .cs-section--surface { border-top: 1px solid var(--color-border-subtle); }
+@media (min-width: 1024px) { .cs-section { padding: var(--space-12) 0; } }
+.cs-lead { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-size: var(--font-size-300); line-height: var(--line-height-normal); }
 .cs-num { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
 .cs-h2 { margin: 0 0 var(--space-6); max-width: var(--layout-measure); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
 .cs-h3 { margin: 0 0 var(--space-2); font-family: var(--font-family-display); font-size: var(--font-size-300); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
@@ -105,10 +113,39 @@
 .cs-stats strong { display: block; font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
 .cs-stats span { color: var(--color-text-muted); }
 
+/* a dark panel inside a light band: the numbers, a callout. Put .theme-dark on it. */
+.cs-panel { margin: var(--space-8) 0 0; padding: var(--space-8) var(--space-6); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); }
+@media (min-width: 768px) { .cs-panel { padding: var(--space-9) var(--space-8); } }
+.cs-panel.cs-stats li { padding-top: 0; border-top: 0; }
+.cs-panel.cs-stats strong { margin-bottom: var(--space-2); color: var(--color-emphasis); }
+@media (min-width: 768px) { .cs-panel.cs-stats strong { font-size: var(--font-size-800); } }
+.cs-panel > :first-child { margin-top: 0; }
+.cs-panel > :last-child { margin-bottom: 0; }
+
+/* short points: a title and a line each, two across from tablet up */
+.cs-points { display: grid; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cs-points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-8); } }
+.cs-points li { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.cs-points p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+
+/* the pull quote: a band of its own, the turning point of the story */
+.cs-pull { padding: var(--space-11) 0; background: var(--color-bg); }
+.cs-pull p { max-width: 24em; margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); } /* token-ok: a short measure for display type */
+@media (min-width: 768px) { .cs-pull p { font-size: var(--font-size-700); } }
+.cs-mark { padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
 /* before and after */
 .cs-compare { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
 @media (min-width: 1024px) { .cs-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; } }
-.cs-compare .cs-figure figcaption { margin-top: var(--space-3); }
+.cs-compare .cs-figure { display: flex; flex-direction: column; }
+.cs-compare .cs-figure figcaption { order: -1; margin: 0 0 var(--space-4); }
+/* side by side: the two labels share a row, so the two screens start on one line */
+@media (min-width: 1024px) {
+  .cs-compare { grid-template-rows: auto auto; row-gap: 0; }
+  .cs-compare .cs-figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+}
+.cs-compare img { aspect-ratio: 2 / 1; object-fit: cover; object-position: left top; } /* token-ok: both screens cropped to one shape, so they line up */
+.cs-tag { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text); }
 
 /* cards: insights, principles */
 .cs-cards { display: grid; gap: var(--space-5); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
@@ -126,11 +163,47 @@
 }
 .cs-step__text p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
 
-/* features: a clip and two lines each */
-.cs-features { display: grid; gap: var(--space-9) var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
-@media (min-width: 768px) { .cs-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.cs-feature p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
-.cs-feature .cs-video { margin-bottom: var(--space-4); }
+/* ---------- the feature player: a list of features beside one clip ---------- */
+/* Not the walkthrough's pills: a numbered list, so the two don't read as the same control twice.
+   Without the script every clip shows with its text; case-study.js makes the list into tabs. */
+.cs-player { margin-top: var(--space-8); }
+.cs-player__list { display: none; }
+.cs-player__list[role="tablist"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4); margin-bottom: var(--space-6); }
+.cs-player__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-target);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-100);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.cs-player__num { font-family: var(--font-family-mono); letter-spacing: var(--letter-spacing-label); }
+.cs-player__tab:hover { color: var(--color-text); }
+.cs-player__tab[aria-selected="true"] { color: var(--color-text); box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the selected tab, not a shadow */
+.cs-player__tab:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-player__panel { margin: 0 0 var(--space-8); }
+.cs-player__panel[hidden] { display: none; }
+.cs-player__panel p { max-width: var(--layout-measure); margin: var(--space-4) 0 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+.cs-player__panel h3 { margin-top: var(--space-5); }
+.cs-player__panel h3 + p { margin-top: 0; }
+.cs-player.is-tabs .cs-player__panel { margin: 0; }
+.cs-player.is-tabs .cs-player__panel h3 { display: none; } /* the selected tab already names it */
+@media (min-width: 1024px) {
+  .cs-player.is-tabs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-8); align-items: start; }
+  .cs-player.is-tabs .cs-player__list { grid-template-columns: none; margin: 0; }
+  .cs-player.is-tabs .cs-player__tab { font-size: var(--font-size-200); padding: var(--space-3) var(--space-4); }
+  .cs-player.is-tabs .cs-player__panel { grid-column: 2; grid-row: 1; }
+}
 
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }
@@ -169,13 +242,120 @@
 /* ---------- more case studies ---------- */
 .cs-more { padding: var(--space-10) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
 
+/* ---------- the section menu ---------- */
+/* case-study.js builds it from every .cs-section[data-toc]. Wide screens: a labeled rail on the left,
+   shown while the story is on screen. Narrower or short screens: a bar at the bottom that opens a
+   sheet from below. Without the script there is no menu, and the page reads top to bottom. */
+.cs-toc__title { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); font-weight: var(--font-weight-regular); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+.cs-toc__list { margin: 0; padding: 0; list-style: none; }
+.cs-toc__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-7);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-100);
+  text-decoration: none;
+  box-shadow: inset 1px 0 0 var(--color-border-subtle); /* token-ok: a hairline track for the rail, not a shadow */
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.cs-toc__link:hover { color: var(--color-text); }
+.cs-toc__link[aria-current="true"] { color: var(--color-text); box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the current section, not a shadow */
+.cs-toc__link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+.cs-rail { display: none; }
+.cs-bar { display: none; }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .cs-body.has-rail .wrap { padding-left: calc(var(--layout-gutter-lg) + var(--space-12) * 2 + var(--space-8)); }
+  .cs-rail {
+    display: block;
+    position: fixed;
+    z-index: 1;
+    top: calc(var(--nav-h, var(--space-12)) + var(--space-8));
+    left: max(var(--layout-gutter-lg), calc(50% - var(--layout-max-width) / 2 + var(--layout-gutter-lg)));
+    width: calc(var(--space-12) * 2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+  }
+  /* shown while the story is on screen, and whenever a link in it has focus */
+  .cs-rail.is-shown, .cs-rail:focus-within { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 1023px), (max-height: 599px) {
+  .cs-bar:not([hidden]) {
+    display: flex;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--size-target);
+    margin: 0;
+    padding: var(--space-2) var(--layout-gutter) calc(var(--space-2) + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--color-border-subtle);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-100);
+    cursor: pointer;
+    translate: 0 100%;
+    visibility: hidden;
+    transition: translate var(--motion-duration-base) var(--motion-easing-standard), visibility 0s linear var(--motion-duration-base); /* token-ok: visibility switches after the slide, no duration of its own */
+  }
+  .cs-bar.is-shown { translate: 0 0; visibility: visible; transition-delay: 0s; } /* token-ok: shown at once when it slides in */
+  /* whatever Tab reaches never hides under the bar (WCAG 2.4.11) */
+  html:has(.cs-bar.is-shown) { scroll-padding-bottom: calc(var(--size-target) + var(--space-6)); }
+}
+.cs-bar:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: drawn inside the full-width bar */
+.cs-bar__label { font-family: var(--font-family-mono); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+.cs-bar__chev { width: var(--space-2); aspect-ratio: 1; border-left: 1px solid currentColor; border-top: 1px solid currentColor; rotate: 45deg; translate: 0 25%; } /* token-ok: a chevron pointing up */
+
+/* the sheet: a real modal <dialog>, so Esc closes it, focus stays inside and comes back after */
+.cs-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh; /* token-ok: the page stays visible above it */
+  margin: 0;
+  padding: var(--space-3) var(--layout-gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cs-sheet[open] { animation: cs-sheet-in var(--motion-duration-slow) var(--motion-easing-emphasized); }
+.cs-sheet::backdrop { background: color-mix(in srgb, var(--color-bg) 75%, transparent); } /* token-ok: dims the page behind; no text is faded */
+@keyframes cs-sheet-in { from { translate: 0 100%; } }
+.cs-sheet__handle { width: var(--space-9); height: var(--space-1); margin: 0 auto var(--space-4); border-radius: var(--radius-full); background: var(--color-border); }
+.cs-sheet__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.cs-sheet__head .cs-toc__title { margin: 0; }
+.cs-sheet__close { min-height: var(--size-target); margin: 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text); font: inherit; font-size: var(--font-size-100); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } /* token-ok: underline clear of the letters */
+.cs-sheet__close:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-sheet .cs-toc__link { min-height: var(--size-target); font-size: var(--font-size-300); color: var(--color-text); border-bottom: 1px solid var(--color-border-subtle); border-radius: 0; box-shadow: none; }
+.cs-sheet .cs-toc__link[aria-current="true"] { box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the current section, not a shadow */
+.cs-sheet li:last-child .cs-toc__link { border-bottom: 0; }
+html:has(.cs-sheet[open]) { overflow: hidden; }
+
 /* ---------- reduced motion, High Contrast ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .cs-walk__tab { transition: none; }
+  .cs-walk__tab, .cs-player__tab, .cs-toc__link, .cs-rail, .cs-bar:not([hidden]) { transition: none; }
+  .cs-sheet[open] { animation: none; }
 }
 @media (forced-colors: active) {
   .cs-walk__tab[aria-selected="true"] { border-width: 2px; } /* token-ok: the selected tab is marked by more than color */
   .cs-video__toggle { box-shadow: none; }
+  .cs-player__tab[aria-selected="true"], .cs-toc__link[aria-current="true"] { text-decoration: underline; }
+  .cs-mark { forced-color-adjust: none; }
 }
 .cs-after { margin-top: var(--space-8); }
 /* nothing is bold: emphasis in text is the medium weight */

@@ -910,3 +910,34 @@ It never merges, never force pushes and never discards work.
   - "Days → hours" now reads "Days to hours", so screen readers don't announce the arrow.
   - Unselected tabs get a border you can see (3:1).
 - **One minor kept:** the Play/Pause pill stays on the clip's corner, where it's easy to find.
+
+### Revised after Alesia's read: chapters, not one long scroll
+
+**What she said:**
+- The page felt longer than the original, and the challenge felt text-heavy.
+- Images sitting in white boxes looked bad, and so did the before and after.
+- The section menu was gone, and a page this long needs one. On phones she likes the original's sheet that slides up from the bottom, because it's easy to reach with a thumb.
+
+**What the side-by-side showed:**
+- The new page was actually shorter than the original: 958 words against 1,309. It felt longer because it was one even cream stretch, with nothing marking where one chapter ended and the next began.
+- The original changed background between chapters, gave its numbers real weight, and set its screenshots straight on the page. Those were its strengths.
+- Its weak points:
+  - an empty first screen
+  - section dots with no labels
+  - eight features in the same text-and-image zigzag (the "cookie cutter" a recruiter noticed)
+
+**What changed:**
+- **Bands.** Sections alternate cream and white. The research numbers and the outcomes sit on dark panels, with the numbers in yellow. A pull quote with a yellow highlight gets its own band, between what we learned and what we decided.
+- **The challenge** is now a two-sentence lead and four short points.
+- **Images have no frame.** Screenshots drawn on a white canvas sit on the white bands.
+- **Before and after** have their labels above, and the two screens are cut to the same shape and start on one line.
+- **Section menu:**
+  - On wide screens, a labeled rail on the left marks the current section.
+  - On phones, tablets and short screens, a "Sections" bar at the bottom names the current section and opens a sheet from below. The sheet is a real modal, so Esc, a tap outside or a swipe down closes it, and picking a section takes you to its heading.
+- **Features are one player:** a numbered list beside one clip. It's deliberately not the walkthrough's pills, so the two don't read as the same control twice. Only the selected clip plays, which also settles the review's point about too many clips moving at once.
+
+**Checked:**
+- No sideways scroll at 1440, 768, 375, or 320 by 256 (400% zoom).
+- The feature list works with the arrow keys, and the clip follows the list.
+- The sheet opens on the current section and jumps to the heading you pick.
+- At 400% zoom, whatever has focus stays clear of the bar.

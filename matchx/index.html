@@ -120,51 +120,52 @@
     </header>
 
     <div class="cs-body theme-light">
-      <div class="wrap">
-        <section class="cs-section" aria-labelledby="s1">
+      <section class="cs-section" data-toc="Challenge" aria-labelledby="s1">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">01</span>
           <h2 class="cs-h2" id="s1">The challenge: life-critical work, split across tools</h2>
-          <div class="cs-prose">
-            <p>Immucor asked us to reimagine their separate DNA, Antibody and Platelet Antibody tools as one platform: MatchX. The science was complex, but what mattered most was designing tools people trust with life-critical decisions. Stepping into organ transplantation meant understanding not just what users did, but the weight of what they were responsible for.</p>
-            <p>Stakeholder interviews and lab visits showed the friction at every step:</p>
-            <ul>
-              <li><strong>Siloed tools</strong> forced technologists to jump between modules mid-analysis, raising the risk of error.</li>
-              <li><strong>Manual workarounds</strong>, from Excel worksheets to paper records and email, slowed the work and carried safety risks.</li>
-              <li><strong>Little guidance</strong> made it hard to see the data as a whole, leaving users uncertain and tired.</li>
-              <li><strong>No traceability:</strong> teams relied on manual notes to reconstruct who decided what, and why.</li>
-            </ul>
-            <p>We took a risk-driven, iterative approach: time in the labs, mapping real workflows, and testing assumptions quickly with prototypes.</p>
+          <p class="cs-lead">Immucor asked us to turn separate DNA, Antibody and Platelet Antibody tools into one platform. The science was complex, but what mattered most was tools people trust with life-critical decisions.</p>
+          <ul class="cs-points">
+            <li><h3 class="cs-h3">Siloed tools</h3><p>Jumping between modules mid-analysis raised the risk of error.</p></li>
+            <li><h3 class="cs-h3">Manual workarounds</h3><p>Excel, paper and email slowed the work and carried safety risks.</p></li>
+            <li><h3 class="cs-h3">Little guidance</h3><p>Hard to see the data as a whole, so users were uncertain and tired.</p></li>
+            <li><h3 class="cs-h3">No traceability</h3><p>Manual notes to reconstruct who decided what, and why.</p></li>
+          </ul>
+          <div class="cs-compare">
+            <figure class="cs-figure">
+              <img src="../assets/matchx/before.jpg" alt="The legacy tools: separate modules, each with its own interface, data and exports." width="1601" height="779" loading="lazy" />
+              <figcaption><span class="cs-tag">Before · legacy tools</span>Separate modules, disconnected data, held together by Excel, email and paper.</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <img src="../assets/matchx/after.jpg" alt="MatchX: one platform with a central worklist and connected results." width="2400" height="1350" loading="lazy" />
+              <figcaption><span class="cs-tag">After · MatchX</span>One platform: a central worklist, connected data and traceability at every step.</figcaption>
+            </figure>
           </div>
-          <ul class="cs-stats" aria-label="Research">
+        </div>
+      </section>
+
+      <section class="cs-section" data-toc="Research" aria-labelledby="s2">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">02</span>
+          <h2 class="cs-h2" id="s2">What the labs showed us</h2>
+          <p class="cs-lead">A risk-driven approach: time in the labs, mapping real workflows, and testing assumptions fast with prototypes.</p>
+          <ul class="cs-stats cs-panel theme-dark" aria-label="Research">
             <li><strong>100+</strong> <span>user interviews</span></li>
             <li><strong>3</strong> <span>contextual lab visits</span></li>
             <li><strong>5</strong> <span>usability tests</span></li>
             <li><strong>4</strong> <span>conference talks</span></li>
           </ul>
-          <div class="cs-compare">
-            <figure class="cs-figure">
-              <img src="../assets/matchx/before.jpg" alt="The legacy tools: separate modules, each with its own interface, data and exports." width="1601" height="779" loading="lazy" />
-              <figcaption><strong>Before:</strong> separate modules with inconsistent screens and disconnected data, held together by Excel, email and paper.</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <img src="../assets/matchx/after.jpg" alt="MatchX: one platform with a central worklist and connected results." width="2400" height="1350" loading="lazy" />
-              <figcaption><strong>After:</strong> one platform with a central worklist, data connected across workflows, and traceability at every step.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section class="cs-section" aria-labelledby="s2">
-          <span class="cs-num" aria-hidden="true">02</span>
-          <h2 class="cs-h2" id="s2">What the labs showed us</h2>
           <ul class="cs-cards cs-cards--4">
             <li class="cs-card"><h3 class="cs-h3">Too many paths</h3><p>Many ways to do the same task, and tools buried deep, led to inconsistent work.</p></li>
             <li class="cs-card"><h3 class="cs-h3">External tools</h3><p>Labs used Excel, other systems or paper, because the software didn't support the analysis.</p></li>
             <li class="cs-card"><h3 class="cs-h3">Analysis elsewhere</h3><p>Many users exported data right after processing: a sign of missing tools and connected flows.</p></li>
             <li class="cs-card"><h3 class="cs-h3">Critical gaps</h3><p>Creating a batch or analyzing a patient meant steps scattered across disconnected places.</p></li>
           </ul>
-        </section>
+        </div>
+      </section>
 
-        <section class="cs-section" aria-labelledby="s3">
+      <section class="cs-section cs-section--surface" data-toc="Assumptions" aria-labelledby="s3">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">03</span>
           <h2 class="cs-h2" id="s3">Three assumptions testing overturned</h2>
           <ol class="cs-steps">
@@ -190,10 +191,17 @@
               <figure class="cs-figure"><img src="../assets/matchx/aha-3.jpg" alt="MatchX quick view and full view of the same results." width="1741" height="1342" loading="lazy" /></figure>
             </li>
           </ol>
-          <p class="cs-big">What we learned in the field became the blueprint for every decision that followed.</p>
-        </section>
+        </div>
+      </section>
 
-        <section class="cs-section" aria-labelledby="s4">
+      <div class="cs-pull">
+        <div class="wrap">
+          <p>What we learned in the field became the blueprint for <mark class="cs-mark">every decision that followed.</mark></p>
+        </div>
+      </div>
+
+      <section class="cs-section cs-section--surface" data-toc="Decisions" aria-labelledby="s4">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">04</span>
           <h2 class="cs-h2" id="s4">Key decisions</h2>
           <ol class="cs-steps">
@@ -216,96 +224,112 @@
             <img src="../assets/matchx/layout-full.jpg" alt="The MatchX results view at full width." width="2495" height="1284" loading="lazy" />
             <figcaption>Enough structure for clarity and consistency, with tools that allow a highly flexible workflow.</figcaption>
           </figure>
-        </section>
+        </div>
+      </section>
 
-        <section class="cs-section" aria-labelledby="s5">
+      <section class="cs-section" data-toc="Features" aria-labelledby="s5">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">05</span>
           <h2 class="cs-h2" id="s5">The features users praised most</h2>
-          <ul class="cs-features">
-            <li class="cs-feature">
+          <div class="cs-player">
+            <div class="cs-player__list" aria-label="Features">
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">01</span>Summaries</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">02</span>Highlights</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">03</span>Past results</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">04</span>Antibody history</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">05</span>Profile badges</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">06</span>Patient view</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">07</span>Comments and logs</button>
+              <button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">08</span>Custom reports</button>
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/summaries.mp4" poster="../assets/matchx/summaries.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Summaries clip, silent" aria-describedby="clip-summaries"></video>
                 <button class="cs-video__toggle" type="button" data-name="summaries" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Summaries</h3>
               <p id="clip-summaries">Aggregated data to spot reactivity patterns and validate each batch faster.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/highlights.mp4" poster="../assets/matchx/highlights.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Highlights clip, silent" aria-describedby="clip-highlights"></video>
                 <button class="cs-video__toggle" type="button" data-name="highlights" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Highlights</h3>
               <p id="clip-highlights">Manual and automatic highlights trace information across results and patient history.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/past-results.mp4" poster="../assets/matchx/past-results.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Past results clip, silent" aria-describedby="clip-past-results"></video>
                 <button class="cs-video__toggle" type="button" data-name="past results" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Past results</h3>
               <p id="clip-past-results">Past data compared and highlighted against current results: no more tabs, disconnected flows or paper records.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/antibody-history.mp4" poster="../assets/matchx/antibody-history.jpg" width="1286" height="728" muted loop playsinline preload="none" aria-label="Antibody history clip, silent" aria-describedby="clip-antibody-history"></video>
                 <button class="cs-video__toggle" type="button" data-name="antibody history" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Antibody history</h3>
               <p id="clip-antibody-history">Trends plotted for the antigens that matter to this patient and donor, to support clinical decisions.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/profile-badges.mp4" poster="../assets/matchx/profile-badges.jpg" width="1152" height="648" muted loop playsinline preload="none" aria-label="Profile badges clip, silent" aria-describedby="clip-profile-badges"></video>
                 <button class="cs-video__toggle" type="button" data-name="profile badges" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Profile badges</h3>
               <p id="clip-profile-badges">Review, approval and export activity at a glance, so pending work and handoffs are clear.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/patient-view.mp4" poster="../assets/matchx/patient-view.jpg" width="1128" height="640" muted loop playsinline preload="none" aria-label="Patient view clip, silent" aria-describedby="clip-patient-view"></video>
                 <button class="cs-video__toggle" type="button" data-name="patient view" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Patient view</h3>
               <p id="clip-patient-view">One record of the patient's history, with APIs for a full virtual crossmatch.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/comments-logs.mp4" poster="../assets/matchx/comments-logs.jpg" width="864" height="486" muted loop playsinline preload="none" aria-label="Comments and logs clip, silent" aria-describedby="clip-comments-and-logs"></video>
                 <button class="cs-video__toggle" type="button" data-name="comments and logs" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Comments and logs</h3>
               <p id="clip-comments-and-logs">Manual comments and automatic activity logs, for transparency and teamwork.</p>
-            </li>
-            <li class="cs-feature">
+            </div>
+            <div class="cs-player__panel">
               <div class="cs-video">
                 <video src="../assets/matchx/custom-reports.mp4" poster="../assets/matchx/custom-reports.jpg" width="864" height="486" muted loop playsinline preload="none" aria-label="Custom reports clip, silent" aria-describedby="clip-custom-reports"></video>
                 <button class="cs-video__toggle" type="button" data-name="custom reports" hidden>Play</button>
               </div>
               <h3 class="cs-h3">Custom reports</h3>
               <p id="clip-custom-reports">Save findings during analysis and build the report as you go.</p>
-            </li>
-          </ul>
-        </section>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <section class="cs-section" aria-labelledby="s6">
+      <section class="cs-section cs-section--surface" data-toc="Training" aria-labelledby="s6">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">06</span>
           <h2 class="cs-h2" id="s6">Beyond the product: a training tool</h2>
-          <div class="cs-prose">
-            <p>Clearance wasn't the end of the experience, it was the beginning of adoption. New customers needed to trust a system they'd never used before going live. As Werfen rolls MatchX out internationally, an interactive training tool is how they introduce it: every screen has contextual overlays and guided cards, and it works as a product of its own. It has cut training from days to hours.</p>
+          <div class="cs-panel theme-dark cs-prose cs-callout">
+            <p>Clearance was the beginning of adoption, not the end. As Werfen rolls MatchX out internationally, an interactive training tool is how new customers meet it: every screen has contextual overlays and guided cards, and it works as a product of its own. It cut training from days to hours.</p>
             <p><a class="link link--standalone" href="https://embed.figma.com/proto/rMUUZWB5ISb88OdUoxXvqN/MatchX-Training-Tool-AG?page-id=0%3A1&amp;node-id=6-56458&amp;viewport=19645%2C-207%2C0.45&amp;scaling=contain&amp;content-scaling=fixed&amp;starting-point-node-id=6%3A56458&amp;embed-host=share">Try the training tool, on Figma <span aria-hidden="true">→</span></a></p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="cs-section" aria-labelledby="s7">
+      <section class="cs-section" data-toc="Outcomes" aria-labelledby="s7">
+        <div class="wrap">
           <span class="cs-num" aria-hidden="true">07</span>
           <h2 class="cs-h2" id="s7">Outcomes</h2>
-          <ul class="cs-stats" aria-label="Outcomes">
+          <ul class="cs-stats cs-panel theme-dark" aria-label="Outcomes">
             <li><strong>FDA</strong> <span>510(k) cleared</span></li>
             <li><strong>99%</strong> <span>acceptance in usability sessions</span></li>
             <li><strong>EU</strong> <span>IVDR validation in progress</span></li>
-            <li><strong>Days to hours</strong> <span>training time</span></li>
+            <li><strong>Hours</strong> <span>of training, down from days</span></li>
           </ul>
           <div class="cs-prose cs-after">
             <p>We worked closely with the client to meet medical-device guidance on human factors and usability. A summative usability study supported the submission and its clearance: <a class="link" href="https://www.fda.gov/vaccines-blood-biologics/substantially-equivalent-510k-device-information/bk241067-matchx">FDA 510(k) BK241067</a>.</p>
@@ -315,8 +339,8 @@
             <blockquote class="cs-quote"><p>“If this becomes available the way you're showing it, my lab would adopt it fully.”</p><footer>Formative-study participant</footer></blockquote>
             <blockquote class="cs-quote"><p>“When is this coming out? We need this ASAP.”</p><footer>Formative-study participant</footer></blockquote>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
 
     <section class="cs-more theme-dark" aria-labelledby="more-h">

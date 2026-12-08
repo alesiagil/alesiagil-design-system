@@ -1,18 +1,20 @@
-// Case study: the walkthrough tabs and the feature videos. Styles: case-study.css.
+// Case study: the walkthrough tabs, the feature player, the feature videos and the section menu.
+// Styles: case-study.css.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ---------- walkthrough: tabs over one screenshot ----------
-  // Markup: .cs-walk > .cs-walk__tabs (buttons .cs-walk__tab, one per panel) + .cs-walk__panel figures.
-  // Without the script every screen shows in a row; with it, one at a time. Keys: arrows, Home, End.
-  document.querySelectorAll('.cs-walk').forEach((walk, w) => {
-    const list = walk.querySelector('.cs-walk__tabs');
-    const tabs = [...list.querySelectorAll('.cs-walk__tab')];
-    const panels = [...walk.querySelectorAll('.cs-walk__panel')];
-    if (!tabs.length || tabs.length !== panels.length) return;
+  // ---------- tabs: the walkthrough (pills over a screenshot) and the feature player (a list beside a clip) ----------
+  // Markup: a list holding buttons, then one panel per button. Without the script every panel shows.
+  // Keys: arrows (either direction), Home, End.
+  const tabs = (root, n, listSel, tabSel, panelSel) => {
+    const list = root.querySelector(listSel);
+    if (!list) return;
+    const buttons = [...list.querySelectorAll(tabSel)];
+    const panels = [...root.querySelectorAll(panelSel)];
+    if (!buttons.length || buttons.length !== panels.length) return;
     list.setAttribute('role', 'tablist');
-    tabs.forEach((tab, i) => {
-      const id = `cs-walk-${w}-${i}`;
+    buttons.forEach((tab, i) => {
+      const id = `cs-tabs-${n}-${i}`;
       tab.id = `${id}-tab`;
       tab.setAttribute('role', 'tab');
       tab.setAttribute('aria-controls', `${id}-panel`);
@@ -22,36 +24,40 @@
       panels[i].tabIndex = 0;
     });
     const select = (i, focus) => {
-      tabs.forEach((tab, j) => {
+      buttons.forEach((tab, j) => {
         const on = i === j;
         tab.setAttribute('aria-selected', String(on));
         tab.tabIndex = on ? 0 : -1;
         panels[j].hidden = !on;
       });
-      if (focus) { tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      if (focus) { buttons[i].focus(); buttons[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
     };
-    tabs.forEach((tab, i) => {
+    buttons.forEach((tab, i) => {
       tab.addEventListener('click', () => select(i, false));
       tab.addEventListener('keydown', e => {
-        const n = tabs.length;
-        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        const c = buttons.length;
+        const to = { ArrowRight: (i + 1) % c, ArrowDown: (i + 1) % c, ArrowLeft: (i - 1 + c) % c, ArrowUp: (i - 1 + c) % c, Home: 0, End: c - 1 }[e.key];
         if (to === undefined) return;
         e.preventDefault();
         select(to, true);
       });
     });
     select(0, false);
-  });
+    root.classList.add('is-tabs');
+  };
+  let n = 0;
+  document.querySelectorAll('.cs-walk').forEach(w => tabs(w, n++, '.cs-walk__tabs', '.cs-walk__tab', '.cs-walk__panel'));
+  document.querySelectorAll('.cs-player').forEach(p => tabs(p, n++, '.cs-player__list', '.cs-player__tab', '.cs-player__panel'));
 
   // ---------- videos: muted loops with a visible Play / Pause ----------
   // Markup: .cs-video > video[muted loop playsinline preload="none" poster] + button.cs-video__toggle.
-  // The clip most in view plays; the rest wait. Under reduced motion nothing plays until you
-  // press Play. Once you press Pause, that clip stays paused.
+  // The clip most in view plays; the rest wait. In the feature player that's the selected one.
+  // Under reduced motion nothing plays until you press Play. Once you press Pause, that clip stays paused.
   const videos = [...document.querySelectorAll('.cs-video')].map(box => {
     const video = box.querySelector('video');
     const button = box.querySelector('.cs-video__toggle');
     const name = button.dataset.name || 'the clip';
-    const state = { box, video, button, held: false };
+    const state = { box, video, button, held: false, ratio: 0 };
     const label = () => {
       const playing = !video.paused;
       box.classList.toggle('is-playing', playing);
@@ -62,29 +68,136 @@
     video.addEventListener('pause', label);
     button.hidden = false;
     button.addEventListener('click', () => {
-      if (video.paused) { state.held = false; video.play().catch(() => {}); }
-      else { state.held = true; video.pause(); }
+      if (video.paused) {
+        state.held = false;
+        videos.forEach(o => { if (o !== state && !o.video.paused) o.video.pause(); });
+        video.play().catch(() => {});
+      } else { state.held = true; video.pause(); }
     });
     label();
     return state;
   });
-  if (!videos.length) return;
-  // Only one clip moves at a time: the one most in view. Four loops side by side are hard to read past.
-  const pick = () => {
-    if (still.matches) return;
-    const best = videos.filter(v => v.ratio >= 0.5 && !v.held).sort((a, b) => b.ratio - a.ratio)[0];
-    videos.forEach(v => { if (v !== best && !v.video.paused) v.video.pause(); });
-    if (best && best.video.paused) best.video.play().catch(() => {});
+  if (videos.length) {
+    const pick = () => {
+      videos.forEach(v => { if (v.ratio === 0 && !v.video.paused) v.video.pause(); });
+      if (still.matches) return;
+      const best = videos.filter(v => v.ratio >= 0.5 && !v.held).sort((a, b) => b.ratio - a.ratio)[0];
+      videos.forEach(v => { if (v !== best && !v.video.paused) v.video.pause(); });
+      if (best && best.video.paused) best.video.play().catch(() => {});
+    };
+    const watch = new IntersectionObserver(entries => {
+      entries.forEach(e => { videos.find(x => x.box === e.target).ratio = e.isIntersecting ? e.intersectionRatio : 0; });
+      pick();
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    videos.forEach(v => watch.observe(v.box));
+    // turning reduced motion on stops everything; nothing starts again until you press Play
+    still.addEventListener('change', () => { if (still.matches) videos.forEach(v => v.video.pause()); });
+  }
+
+  // ---------- the section menu ----------
+  // Built from every .cs-section[data-toc] (its short label) that has an h2 with an id.
+  const body = document.querySelector('.cs-body');
+  const sections = [...document.querySelectorAll('.cs-section[data-toc]')]
+    .map(s => ({ s, h: s.querySelector('h2[id]'), name: s.dataset.toc }))
+    .filter(x => x.h);
+  if (!body || sections.length < 2) return;
+
+  const makeList = () => {
+    const ul = document.createElement('ul');
+    ul.className = 'cs-toc__list';
+    sections.forEach(x => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'cs-toc__link';
+      a.href = `#${x.h.id}`;
+      a.textContent = x.name;
+      li.append(a);
+      ul.append(li);
+    });
+    return ul;
   };
-  const watch = new IntersectionObserver(entries => {
-    entries.forEach(e => { videos.find(x => x.box === e.target).ratio = e.isIntersecting ? e.intersectionRatio : 0; });
-    pick();
-  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-  videos.forEach(v => { v.ratio = 0; watch.observe(v.box); });
-  // pressing Play on a clip makes it the one that moves
-  videos.forEach(v => v.button.addEventListener('click', () => {
-    if (!v.held) videos.forEach(o => { if (o !== v && !o.video.paused) o.video.pause(); });
-  }));
-  // turning reduced motion on stops everything; nothing starts again until you press Play
-  still.addEventListener('change', () => { if (still.matches) videos.forEach(v => v.video.pause()); });
+
+  // go to a section and start reading (and tabbing) at its heading
+  const go = (e, a) => {
+    const h = document.getElementById(a.hash.slice(1));
+    if (!h) return;
+    e.preventDefault();
+    h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+    h.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', a.hash);
+  };
+
+  // wide screens: the rail
+  const rail = document.createElement('nav');
+  rail.className = 'cs-rail';
+  rail.setAttribute('aria-labelledby', 'cs-rail-title');
+  rail.innerHTML = '<p class="cs-toc__title" id="cs-rail-title">Sections</p>';
+  rail.append(makeList());
+  body.prepend(rail);
+  body.classList.add('has-rail');
+  rail.addEventListener('click', e => { const a = e.target.closest('a'); if (a) go(e, a); });
+
+  // phones, tablets, short screens: the bar and the sheet
+  const bar = document.createElement('button');
+  bar.type = 'button';
+  bar.className = 'cs-bar theme-dark';
+  bar.setAttribute('aria-haspopup', 'dialog');
+  bar.setAttribute('aria-expanded', 'false');
+  bar.innerHTML = '<span class="cs-bar__label">Sections</span><span class="cs-bar__current"></span><span class="cs-bar__chev" aria-hidden="true"></span>';
+  const sheet = document.createElement('dialog');
+  sheet.className = 'cs-sheet theme-dark';
+  sheet.setAttribute('aria-labelledby', 'cs-sheet-title');
+  sheet.innerHTML = '<div class="cs-sheet__handle" aria-hidden="true"></div><div class="cs-sheet__head"><h2 class="cs-toc__title" id="cs-sheet-title">Sections</h2><button class="cs-sheet__close" type="button">Close</button></div><nav aria-labelledby="cs-sheet-title"></nav>';
+  sheet.querySelector('nav').append(makeList());
+  body.after(bar, sheet);
+
+  bar.addEventListener('click', () => {
+    sheet.showModal();
+    bar.setAttribute('aria-expanded', 'true');
+    sheet.querySelector('[aria-current="true"]')?.focus();   // start where you are
+  });
+  sheet.addEventListener('close', () => { bar.setAttribute('aria-expanded', 'false'); sheet.style.translate = ''; });
+  sheet.querySelector('.cs-sheet__close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', e => {
+    if (e.target === sheet) { sheet.close(); return; }   // a tap on the dimmed page closes it
+    const a = e.target.closest('a');
+    if (!a) return;
+    sheet.close();
+    go(e, a);
+  });
+  // swipe the sheet down to close it
+  let y0 = null;
+  sheet.addEventListener('touchstart', e => { y0 = sheet.scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    sheet.style.translate = `0 ${Math.max(0, e.touches[0].clientY - y0)}px`;
+  }, { passive: true });
+  sheet.addEventListener('touchend', e => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0;
+    y0 = null;
+    if (dy > 80) sheet.close(); else sheet.style.translate = '';
+  });
+
+  // show the rail and the bar only while the story is on screen
+  new IntersectionObserver(([e]) => {
+    rail.classList.toggle('is-shown', e.isIntersecting);
+    bar.classList.toggle('is-shown', e.isIntersecting);
+  }, { rootMargin: '0px 0px -60% 0px' }).observe(body);
+
+  // the current section: the one crossing the upper part of the screen
+  const current = bar.querySelector('.cs-bar__current');
+  const mark = x => {
+    document.querySelectorAll('.cs-toc__link').forEach(a => {
+      if (a.hash === `#${x.h.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    current.textContent = x.name;
+  };
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) mark(sections.find(x => x.s === e.target)); });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  sections.forEach(x => spy.observe(x.s));
+  mark(sections[0]);
 })();
