@@ -666,3 +666,21 @@ It never merges, never force pushes and never discards work.
   - Esc stops play from anywhere on the page.
   - The hidden key help is only read as the button's description.
   - The screen reader hears "New best."
+
+### Not a pendulum: a boxing reflex ball
+
+**What Alesia said:** "It's cute, but not quite what I'm looking for. Please research the boxbollen game. It's a boxing game, not a pendulum."
+
+**What the research showed:** Boxbollen is a ball tied to a headband by an elastic cord. You punch it away, the cord snaps it straight back at your face, and you punch it again. Its app counts the punches you land in a row. The game is timing and rhythm, not aiming a swing. I had built the wrong game.
+
+**What changed:**
+- **The A is the head, and the ball is tied to its tip.** A punch sends the ball into the screen: it shrinks and rises toward the tip on a short cord. Then the elastic brings it back, growing as it comes at you. That answered "too flat?" better than shading did: the depth is the game itself.
+- **The cord is a spring,** so the trip out and back follows a sine. The first trip takes half of `--motion-duration-swing`, and each punch in a row makes the next one 3.5% quicker, down to 480ms, like the real rhythm.
+- **Timing:**
+  - Punch as it comes back (from 72% of the trip until it reaches your face) and it counts.
+  - Right as it gets home is the sweet spot, and you get a bigger ring.
+  - Too early is a whiff: nothing happens, and your fist needs 320ms to come back, so mashing doesn't work.
+  - Too late, it bops you: it's big in your face, the logo jolts, the streak ends, and the ball settles back into the A.
+- **Input:** a swipe through the ball, a click or a tap, or Space and Enter. The arrows are gone, since there's no direction to aim.
+- **Reduced motion:** the same timing game, in steps. A punch steps the ball far, and it steps back near you when it's time.
+- **Kept from the first version:** the signifiers (on arrival, the ball now bobs once on the cord instead of swaying), the cream pill, the page stepping back to the muted color, the light that travels with the ball, the score line, and every accessibility fix.

@@ -1,4 +1,5 @@
-/* Play: the big logo on Home is a game. Hit the pink ball and keep it swinging.
+/* Play: the big logo on Home is a game, after Boxbollen, the boxing reflex ball on an elastic cord.
+   Punch the pink ball: it flies off into the screen, the cord snaps it back at you, punch it again.
    Needs dist/tokens.css and play.js. Lives in the hero (hero.css .hero__logo sets its size).
    Demo: components/play/index.html. Home with everything: components/hero/example.html.
 
@@ -6,15 +7,17 @@
    - The logo is already in place when the page opens. Nothing moves until you reach for it.
    - Only the ball is the toy. When you come near, the pill turns cream like the rest of the mark,
      so nobody tries to play with it, and the ball turns into an object: it gets shading, its
-     string appears, and it sways a little.
-   - You play by hitting it: move the pointer through it, click or tap it, or swipe across it.
-     Keyboard: Space or Enter keeps it going, the arrow keys hit it left or right, Esc stops.
+     cord appears, and it bobs once on the cord.
+   - It's a timing game: punch it again as it comes back at you, big and close. Too early is a
+     whiff; too late and it bops you (the jolt below) and the streak is over.
+   - You punch with a swipe through it, a click or a tap. Keyboard: Space or Enter, Esc stops.
    - While you play, the rest of the page steps back (anything marked data-play-dim): its text turns
      the solid muted color, which still passes 4.5:1. Never faded with opacity. Hover or focus brings
      any part back at once; scrolling away, Esc or a finished streak ends play.
    - Depth comes from light, not shadows (the system stays flat): the ball is shaded, and the
      hero's plum light travels with it.
-   - Reduced motion: no swinging. Each hit steps the ball out to one side; it steps back home.
+   - Reduced motion: no flight and no jolt. A punch steps the ball far; it steps back near you,
+     and you punch it then. Same timing game, in steps.
    - Without the script it's simply the logo: no button, no hint, nothing promised. */
 
 .play { position: relative; -webkit-user-select: none; user-select: none; }
@@ -40,7 +43,13 @@
 /* the ring a hit leaves behind */
 .play__ring { fill: none; stroke: var(--color-accent); opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 .play__ring.is-on { animation: play-ring var(--motion-duration-slow) var(--motion-easing-standard); }
+.play__ring.is-sweet.is-on { animation-name: play-ring-sweet; } /* punched right as it got home */
 @keyframes play-ring { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } } /* token-ok: how far the ring grows */
+@keyframes play-ring-sweet { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } } /* token-ok: a bigger ring for a perfect punch */
+
+/* the miss: the ball got you, and the mark takes a small jolt */
+.play.is-bopped svg { animation: play-bop var(--motion-duration-slow) var(--motion-easing-standard); }
+@keyframes play-bop { 0%, 100% { translate: 0 0; } 20% { translate: calc(-1 * var(--space-2)) var(--space-1); } 45% { translate: var(--space-2) calc(-1 * var(--space-1)); } 70% { translate: calc(-1 * var(--space-1)) 0; } }
 
 /* ---------- the control ----------
    One real button over the whole mark, for the keyboard and screen readers. A mouse click on it

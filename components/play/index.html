@@ -57,18 +57,19 @@
   <header class="wrap">
     <p class="eyebrow">alesiagil design system · component</p>
     <h1>Play</h1>
-    <p class="muted" data-play-dim>The big logo at the top of Home is a game. The pink ball hangs from the tip of the A on a string. Hit it and keep it swinging: every hit before it settles counts. See it in place in the <a class="link" href="../hero/example.html">Home preview</a>.</p>
+    <p class="muted" data-play-dim>The big logo at the top of Home is a game, after Boxbollen, the boxing reflex ball on an elastic cord. The pink ball is tied to the tip of the A. Punch it and it flies off into the screen; the cord snaps it straight back at you; punch it again. See it in place in the <a class="link" href="../hero/example.html">Home preview</a>.</p>
     <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li><li><a class="link" href="../play/" aria-current="page">Play</a></li></ul></nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="wrap" aria-labelledby="try-h">
       <h2 id="try-h">Try it</h2>
       <ul class="notes">
-        <li><strong>Bring your pointer near the logo:</strong> the pill turns cream, the ball gets its shading and its string, and it sways a little. That's the invitation: only the ball is the toy.</li>
-        <li><strong>Hit it:</strong> swipe your pointer through the ball, or click it. On a phone, tap it or swipe across it. The harder you hit, the higher it swings.</li>
-        <li><strong>Keep it going:</strong> the line under the logo counts your hits in a row, and remembers your best in this browser. The streak ends when the ball settles.</li>
-        <li><strong>Watch the rest of the page:</strong> while you play, the text steps back. Point at it, or Tab to it, and it comes right back.</li>
-        <li><strong>Keyboard:</strong> Tab to the logo. <kbd>Space</kbd> or <kbd>Enter</kbd> hits it the way it's swinging, <kbd>←</kbd> <kbd>→</kbd> hit it left or right, <kbd>Esc</kbd> stops.</li>
+        <li><strong>Bring your pointer near the logo:</strong> the pill turns cream, the ball gets its shading and its cord, and it bobs once. That's the invitation: only the ball is the toy.</li>
+        <li><strong>Punch it:</strong> swipe your pointer through the ball, or click it. On a phone, tap it. It flies off into the screen, small, and the cord brings it back.</li>
+        <li><strong>Punch it again as it comes back</strong>, big and close. Too early and you whiff; too late and it bops you, the logo jolts, and the streak is over. Right as it gets home is the sweet spot: a bigger ring.</li>
+        <li><strong>Keep going:</strong> each punch in a row makes the next trip a little quicker. The line under the logo counts your punches and remembers your best in this browser.</li>
+        <li><strong>Watch the rest of the page:</strong> while you play, the text steps back to the muted color. Point at it, or Tab to it, and it comes right back.</li>
+        <li><strong>Keyboard:</strong> Tab to the logo. <kbd>Space</kbd> or <kbd>Enter</kbd> punches, <kbd>Esc</kbd> stops.</li>
       </ul>
     </section>
     <section class="hero theme-dark" aria-label="Play example">
@@ -87,9 +88,9 @@
             <g class="play__ball"><circle class="play__ball-flat" cx="57.05" cy="88.54" r="27.55"/><circle class="play__ball-lit" fill="url(#pg-ball-lit)" cx="57.05" cy="88.54" r="27.55"/></g>
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55" stroke-width="2"/>
           </svg>
-          <button class="play__button" type="button" aria-describedby="pg-play-help"><span class="play__sr">Play: hit the ball</span></button>
+          <button class="play__button" type="button" aria-describedby="pg-play-help"><span class="play__sr">Play: punch the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="pg-play-help" hidden>Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
+          <p class="play__sr" id="pg-play-help" hidden>Space or Enter punches it. Punch again as it comes back at you. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title" data-play-dim>Alesia Gil</h2>
@@ -98,7 +99,7 @@
     </section>
     <section class="wrap" aria-labelledby="still-h">
       <h2 id="still-h">Reduced motion</h2>
-      <p class="muted">With reduced motion on in your system settings, the ball doesn't swing. Each hit steps it out to one side; after a moment it steps back home. The score works the same. This one is set that way, so you can try it here.</p>
+      <p class="muted">With reduced motion on in your system settings, nothing flies and nothing jolts. A punch steps the ball far away; when it's time, it steps back near you, and you punch it then. The same timing game, in steps. This one is set that way, so you can try it here.</p>
     </section>
     <section class="hero theme-dark" aria-label="Play example, reduced motion">
       <div class="hero__copy">
@@ -116,9 +117,9 @@
             <g class="play__ball"><circle class="play__ball-flat" cx="57.05" cy="88.54" r="27.55"/><circle class="play__ball-lit" fill="url(#rm-ball-lit)" cx="57.05" cy="88.54" r="27.55"/></g>
             <circle class="play__ring" cx="57.05" cy="88.54" r="27.55" stroke-width="2"/>
           </svg>
-          <button class="play__button" type="button" aria-describedby="rm-play-help"><span class="play__sr">Play: hit the ball</span></button>
+          <button class="play__button" type="button" aria-describedby="rm-play-help"><span class="play__sr">Play: punch the ball</span></button>
           <p class="play__status" aria-hidden="true"></p>
-          <p class="play__sr" id="rm-play-help" hidden>Space or Enter hits it the way it's swinging. The arrow keys hit it left or right. Escape stops.</p>
+          <p class="play__sr" id="rm-play-help" hidden>Space or Enter punches it. Punch again as it comes back at you. Escape stops.</p>
           <p class="play__sr play__live" role="status"></p>
         </div>
         <h2 class="hero__title">Alesia Gil</h2>
@@ -131,16 +132,16 @@
           <thead><tr><th scope="col">State</th><th scope="col">What you see</th></tr></thead>
           <tbody>
             <tr><th scope="row">Default</th><td>The logo, still and flat, already in place when the page opens. The light sits behind the ball.</td></tr>
-            <tr><th scope="row">Pointer near (hover)</th><td>The pill turns cream so it doesn't look playable, the ball gets shading and its string, and it sways a little. "Hit the ball" appears under the logo. Nothing depends on hover: you can hit the ball without it.</td></tr>
-            <tr><th scope="row">Touch screens</th><td>There's no hover, so the logo is always ready: cream pill, string showing, and "Tap the ball" under it.</td></tr>
-            <tr><th scope="row">Focus-visible</th><td>The yellow ring around the whole logo, and the keys under it: "Space: hit · Esc: stop".</td></tr>
-            <tr><th scope="row">Hit (active)</th><td>The ball flattens for a moment where it was hit, and a pink ring spreads from it.</td></tr>
-            <tr><th scope="row">Playing</th><td>The score under the logo ("3 in a row · best 8"). The nav links and the hero text step back to the solid muted color (still 4.5:1 or better); whatever you point at or focus comes back at once.</td></tr>
-            <tr><th scope="row">Streak over</th><td>When the ball settles, the line shows your result ("New best: 9"), a screen reader hears it, and after a moment the page comes back.</td></tr>
+            <tr><th scope="row">Pointer near (hover)</th><td>The pill turns cream so it doesn't look playable, the ball gets shading and its cord, and it bobs once on the cord. "Punch the ball" appears under the logo. Nothing depends on hover: you can punch the ball without it.</td></tr>
+            <tr><th scope="row">Touch screens</th><td>There's no hover, so the logo is always ready: cream pill, cord showing, and "Tap the ball" under it.</td></tr>
+            <tr><th scope="row">Focus-visible</th><td>The yellow ring around the whole logo, and the keys under it: "Space: punch · Esc: stop".</td></tr>
+            <tr><th scope="row">Punch (active)</th><td>The ball flattens for a moment where it was punched, and a pink ring spreads from it; a bigger ring for a punch right as it got home. Too early is a whiff: nothing happens, and your fist needs a moment.</td></tr>
+            <tr><th scope="row">Playing</th><td>The score under the logo ("3 in a row · best 8"), and the ball flies out and back, quicker with every punch. The nav links and the hero text step back to the solid muted color (still 4.5:1 or better); whatever you point at or focus comes back at once.</td></tr>
+            <tr><th scope="row">Streak over</th><td>Too late: the ball bops you, big in your face, the logo jolts, and it settles back into the A. The line shows your result ("Missed · 7 in a row", or "New best: 9"), a screen reader hears it, and after a moment the page comes back.</td></tr>
             <tr><th scope="row">Stopped</th><td><kbd>Esc</kbd>, or scrolling away, ends play at once and brings the page back.</td></tr>
             <tr><th scope="row">Disabled</th><td>Not used. Without the script there's no button and no hint: it's just the logo, and nothing is promised.</td></tr>
-            <tr><th scope="row">Responsive</th><td>The game is drawn in the logo's own units, so it plays the same at 10 and 20rem wide. The ball never swings over the top, so it stays inside the hero.</td></tr>
-            <tr><th scope="row">Reduced motion</th><td>No swinging, no ring, no light moving: each hit steps the ball out, and it steps back home.</td></tr>
+            <tr><th scope="row">Responsive</th><td>The game is drawn in the logo's own units, so it plays the same at 10 and 20rem wide. The ball flies into the screen, not across it, so it always stays on the logo.</td></tr>
+            <tr><th scope="row">Reduced motion</th><td>No flight, no jolt, no ring, no light moving: the ball steps far, then steps back near you. Same timing.</td></tr>
             <tr><th scope="row">High Contrast</th><td>System colors, no shading, no ring. The game still works.</td></tr>
           </tbody>
         </table>
@@ -149,12 +150,13 @@
     <section class="wrap" aria-labelledby="a11y-h">
       <h2 id="a11y-h">Accessibility</h2>
       <ul class="notes">
-        <li><strong>One real button</strong> covers the logo, named "Play: hit the ball", with the keys as its description. The drawing itself is hidden from screen readers; the page's <code>h1</code> says the name.</li>
-        <li><strong>The score is shown, not read on every hit.</strong> A screen reader hears one line when a streak ends: "Streak over: 7 hits. Best 9."</li>
+        <li><strong>One real button</strong> covers the logo, named "Play: punch the ball", with the keys as its description. The drawing itself is hidden from screen readers; the page's <code>h1</code> says the name.</li>
+        <li><strong>The score is shown, not read on every punch.</strong> A screen reader hears one line when a streak ends: "Streak over: 7 punches. Best 9."</li>
         <li><strong>Stepping back never costs contrast:</strong> the text turns the solid muted color, not a faded one, so it stays readable. Anything you point at or Tab to is back at full strength, and <kbd>Esc</kbd> (from anywhere on the page) or scrolling ends it.</li>
-        <li><strong>Any click on the logo hits the ball,</strong> so voice control and switch access can play by pressing the button.</li>
-        <li><strong>A hit lands when you press, not when you let go.</strong> That's on purpose (WCAG 2.5.2's "essential" exception): a hit is harmless, and a real punch lands on contact.</li>
-        <li><strong>Touch:</strong> the logo takes your swipes so they hit the ball instead of scrolling, but pinch-zoom still works there. It's the only area that does; the rest of the hero scrolls as usual.</li>
+        <li><strong>Any click on the logo punches the ball,</strong> so voice control and switch access can play by pressing the button.</li>
+        <li><strong>A punch lands when you press, not when you let go.</strong> That's on purpose (WCAG 2.5.2's "essential" exception): it's a timing game, a punch is harmless, and a real punch lands on contact.</li>
+        <li><strong>It's timed, and that's the game.</strong> Nothing else on the page depends on it (WCAG 2.2.1's exception for real-time events).</li>
+        <li><strong>Touch:</strong> the logo takes your swipes so they punch the ball instead of scrolling, but pinch-zoom still works there. It's the only area that does; the rest of the hero scrolls as usual.</li>
       </ul>
     </section>
     <section class="wrap" aria-labelledby="use-h">
@@ -163,7 +165,7 @@
         <li><strong>Home only, once,</strong> as the hero's big logo (<code>hero__logo play</code>, with <code>data-play</code>). Copy the markup from this page's source and give its ids a new prefix.</li>
         <li><strong>Mark what steps back</strong> with <code>data-play-dim</code>: on Home, the nav's links and the hero text. Put it on the nav's inner <code>nav</code>, not the bar, so the bar keeps its own transition.</li>
         <li><strong>Files:</strong> link <code>components/play/play.css</code> after <code>hero.css</code>, and add <code>components/play/play.js</code> once per page with <code>defer</code>. The hero's <code>hero.js</code> leaves the light to Play.</li>
-        <li><strong>The feel lives in two places:</strong> the swing's rhythm is the token <code>--motion-duration-swing</code>; the weight, air and bounce are named at the top of <code>play.js</code>.</li>
+        <li><strong>The feel lives in two places:</strong> the first trip out and back is half of <code>--motion-duration-swing</code>; the window, the speed-up and the sizes are named at the top of <code>play.js</code>.</li>
       </ul>
     </section>
   </main>
