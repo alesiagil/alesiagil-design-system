@@ -189,10 +189,11 @@
 }
 .cs-player__num { font-family: var(--font-family-mono); letter-spacing: var(--letter-spacing-label); }
 .cs-player__tab:hover { color: var(--color-text); }
-.cs-player__tab[aria-selected="true"] { color: var(--color-text); box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the selected tab, not a shadow */
+.cs-player__tab[aria-selected="true"] { color: var(--color-text); font-weight: var(--font-weight-medium); box-shadow: inset var(--space-1) 0 0 var(--color-link); } /* token-ok: an inset bar marks the selected tab, not a shadow */
 .cs-player__tab:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-player__panel { margin: 0 0 var(--space-8); }
 .cs-player__panel[hidden] { display: none; }
+.cs-player__panel:focus-visible, .cs-h2[tabindex="-1"]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-player__panel p { max-width: var(--layout-measure); margin: var(--space-4) 0 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
 .cs-player__panel h3 { margin-top: var(--space-5); }
 .cs-player__panel h3 + p { margin-top: 0; }
@@ -261,7 +262,7 @@
   transition: color var(--motion-duration-fast) var(--motion-easing-standard), box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .cs-toc__link:hover { color: var(--color-text); }
-.cs-toc__link[aria-current="true"] { color: var(--color-text); box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the current section, not a shadow */
+.cs-toc__link[aria-current] { color: var(--color-text); font-weight: var(--font-weight-medium); box-shadow: inset var(--space-1) 0 0 var(--color-link); } /* token-ok: an inset bar marks the current section, not a shadow */
 .cs-toc__link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 
 .cs-rail { display: none; }
@@ -275,12 +276,13 @@
     top: calc(var(--nav-h, var(--space-12)) + var(--space-8));
     left: max(var(--layout-gutter-lg), calc(50% - var(--layout-max-width) / 2 + var(--layout-gutter-lg)));
     width: calc(var(--space-12) * 2);
+    visibility: hidden;
     opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility 0s linear var(--motion-duration-base); /* token-ok: visibility switches after the fade */
   }
-  /* shown while the story is on screen, and whenever a link in it has focus */
-  .cs-rail.is-shown, .cs-rail:focus-within { opacity: 1; pointer-events: auto; }
+  /* shown only while it fits inside the light story, so it never lands on the dark head or the
+     dark band after it; hidden, it's out of the Tab order too */
+  .cs-rail.is-shown { visibility: visible; opacity: 1; transition-delay: 0s; } /* token-ok: shown at once */
 }
 @media (max-width: 1023px), (max-height: 599px) {
   .cs-bar:not([hidden]) {
@@ -342,9 +344,12 @@
 .cs-sheet__close { min-height: var(--size-target); margin: 0; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm); background: none; color: var(--color-text); font: inherit; font-size: var(--font-size-100); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; } /* token-ok: underline clear of the letters */
 .cs-sheet__close:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-sheet .cs-toc__link { min-height: var(--size-target); font-size: var(--font-size-300); color: var(--color-text); border-bottom: 1px solid var(--color-border-subtle); border-radius: 0; box-shadow: none; }
-.cs-sheet .cs-toc__link[aria-current="true"] { box-shadow: inset var(--space-1) 0 0 var(--color-accent); } /* token-ok: an inset bar marks the current section, not a shadow */
+.cs-sheet .cs-toc__link[aria-current] { box-shadow: inset var(--space-1) 0 0 var(--color-link); } /* token-ok: an inset bar marks the current section, not a shadow */
 .cs-sheet li:last-child .cs-toc__link { border-bottom: 0; }
 html:has(.cs-sheet[open]) { overflow: hidden; }
+/* for the demo page: the rail and the sheet drawn in place, to show their states */
+.cs-toc--sample { display: block; position: static; width: calc(var(--space-12) * 2); visibility: visible; opacity: 1; }
+.cs-sheet.cs-toc--sample { position: static; width: auto; max-height: none; border-radius: var(--radius-md); }
 
 /* ---------- reduced motion, High Contrast ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -354,7 +359,7 @@ html:has(.cs-sheet[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   .cs-walk__tab[aria-selected="true"] { border-width: 2px; } /* token-ok: the selected tab is marked by more than color */
   .cs-video__toggle { box-shadow: none; }
-  .cs-player__tab[aria-selected="true"], .cs-toc__link[aria-current="true"] { text-decoration: underline; }
+  .cs-player__tab[aria-selected="true"], .cs-toc__link[aria-current] { text-decoration: underline; }
   .cs-mark { forced-color-adjust: none; }
 }
 .cs-after { margin-top: var(--space-8); }

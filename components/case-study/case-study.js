@@ -53,11 +53,13 @@
   // Markup: .cs-video > video[muted loop playsinline preload="none" poster] + button.cs-video__toggle.
   // The clip most in view plays; the rest wait. In the feature player that's the selected one.
   // Under reduced motion nothing plays until you press Play. Once you press Pause, that clip stays paused.
+  // a feature player where you pressed Pause stays still: picking another feature won't start it
+  const stopped = new Set();
   const videos = [...document.querySelectorAll('.cs-video')].map(box => {
     const video = box.querySelector('video');
     const button = box.querySelector('.cs-video__toggle');
     const name = button.dataset.name || 'the clip';
-    const state = { box, video, button, held: false, ratio: 0 };
+    const state = { box, video, button, held: false, ratio: 0, player: box.closest('.cs-player') };
     const label = () => {
       const playing = !video.paused;
       box.classList.toggle('is-playing', playing);
@@ -70,9 +72,10 @@
     button.addEventListener('click', () => {
       if (video.paused) {
         state.held = false;
+        if (state.player) stopped.delete(state.player);
         videos.forEach(o => { if (o !== state && !o.video.paused) o.video.pause(); });
         video.play().catch(() => {});
-      } else { state.held = true; video.pause(); }
+      } else { state.held = true; if (state.player) stopped.add(state.player); video.pause(); }
     });
     label();
     return state;
@@ -81,7 +84,7 @@
     const pick = () => {
       videos.forEach(v => { if (v.ratio === 0 && !v.video.paused) v.video.pause(); });
       if (still.matches) return;
-      const best = videos.filter(v => v.ratio >= 0.5 && !v.held).sort((a, b) => b.ratio - a.ratio)[0];
+      const best = videos.filter(v => v.ratio >= 0.5 && !v.held && !stopped.has(v.player)).sort((a, b) => b.ratio - a.ratio)[0];
       videos.forEach(v => { if (v !== best && !v.video.paused) v.video.pause(); });
       if (best && best.video.paused) best.video.play().catch(() => {});
     };
@@ -150,17 +153,22 @@
   sheet.setAttribute('aria-labelledby', 'cs-sheet-title');
   sheet.innerHTML = '<div class="cs-sheet__handle" aria-hidden="true"></div><div class="cs-sheet__head"><h2 class="cs-toc__title" id="cs-sheet-title">Sections</h2><button class="cs-sheet__close" type="button">Close</button></div><nav aria-labelledby="cs-sheet-title"></nav>';
   sheet.querySelector('nav').append(makeList());
-  body.after(bar, sheet);
+  rail.after(bar);   // early in the Tab order, though it shows at the bottom
+  body.after(sheet);
 
   bar.addEventListener('click', () => {
     sheet.showModal();
     bar.setAttribute('aria-expanded', 'true');
-    sheet.querySelector('[aria-current="true"]')?.focus();   // start where you are
+    sheet.querySelector('[aria-current]')?.focus();   // start where you are
   });
   sheet.addEventListener('close', () => { bar.setAttribute('aria-expanded', 'false'); sheet.style.translate = ''; });
   sheet.querySelector('.cs-sheet__close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', e => {
-    if (e.target === sheet) { sheet.close(); return; }   // a tap on the dimmed page closes it
+    if (e.target === sheet) {   // a tap on the dimmed page closes it; a tap on the sheet's own edge doesn't
+      const r = sheet.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) sheet.close();
+      return;
+    }
     const a = e.target.closest('a');
     if (!a) return;
     sheet.close();
@@ -180,17 +188,26 @@
     if (dy > 80) sheet.close(); else sheet.style.translate = '';
   });
 
-  // show the rail and the bar only while the story is on screen
-  new IntersectionObserver(([e]) => {
-    rail.classList.toggle('is-shown', e.isIntersecting);
-    bar.classList.toggle('is-shown', e.isIntersecting);
-  }, { rootMargin: '0px 0px -60% 0px' }).observe(body);
+  // the bar: shown while the story is on screen
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', e.isIntersecting), { rootMargin: '0px 0px -60% 0px' }).observe(body);
+  // the rail: shown only while all of it sits inside the light story, never over the dark head or the band after it
+  let ticking = false;
+  const fit = () => {
+    ticking = false;
+    const b = body.getBoundingClientRect();
+    const r = rail.getBoundingClientRect();
+    rail.classList.toggle('is-shown', r.height > 0 && b.top <= r.top && b.bottom >= r.bottom);
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(fit); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  fit();
 
   // the current section: the one crossing the upper part of the screen
   const current = bar.querySelector('.cs-bar__current');
   const mark = x => {
     document.querySelectorAll('.cs-toc__link').forEach(a => {
-      if (a.hash === `#${x.h.id}`) a.setAttribute('aria-current', 'true');
+      if (a.hash === `#${x.h.id}`) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
     current.textContent = x.name;

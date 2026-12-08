@@ -941,3 +941,15 @@ It never merges, never force pushes and never discards work.
 - The feature list works with the arrow keys, and the clip follows the list.
 - The sheet opens on the current section and jumps to the heading you pick.
 - At 400% zoom, whatever has focus stays clear of the bar.
+
+**Reviews of the revision:** the a11y-reviewer found 3 blockers. All 3 are fixed:
+- **The desktop rail could land on dark areas.** It floated over the dark head when you tabbed into it, and over the dark "More work" band at the end. There, its text and focus ring nearly vanished. It now shows only while all of it sits inside the light story. When it's hidden, it's out of the Tab order too.
+- **The pink marker for the current item was 2.99:1 on cream,** a hair under 3:1. It now uses the link color, which clears 3:1, and the current item also gets the medium weight, so color isn't the only cue.
+
+Minors fixed:
+- The Sections bar now comes early in the Tab order.
+- A tap on the sheet's own edge no longer closes it.
+- The feature panel and the heading you land on get the designed focus ring.
+- Pausing a feature clip keeps the whole player still, even when you pick another feature.
+- The current section is announced as `aria-current="location"`.
+- The demo page now shows the rail and the sheet in their states.
