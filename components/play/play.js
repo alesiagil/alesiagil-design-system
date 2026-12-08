@@ -26,6 +26,8 @@
   const BOUNCE = 0.7;                      // how much speed it keeps at the edge of its range
   const PUNCH = 250;                       // a punch dead center sends the ball off this fast (logo units a second)
   const GLANCE = 0.35;                     // a punch on the ball's edge loses this share of its power
+  const COUNTER = 0.8;                     // a punch into a ball coming back at you gains up to this much: its own speed
+  const BREEZE = 6;                        // hanging, the ball never quite stops: a faint sway (logo units a second²)
   const STOPPED = 18;                      // a ball slower than this for half a second has stopped
   const REACH = 6;                         // a click this close outside the ball still lands
   const LINKS = 14;                        // the cord is simulated as this many linked pieces
@@ -34,9 +36,9 @@
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const touchOnly = matchMedia('(hover: none)');
-  // how far the ball swings either side of straight down. Phones are narrow: a tighter swing lets the
-  // whole court, and the ball, grow to fill the screen.
-  const range = () => (touchOnly.matches ? 45 : 50) * Math.PI / 180;
+  // how far the ball swings either side of straight down, like a pendulum. The court's sides are
+  // walls too, so a narrow phone doesn't have to shrink everything to fit the widest swing.
+  const range = () => 75 * Math.PI / 180;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const readBest = () => { try { return +localStorage.getItem(BEST_KEY) || 0; } catch { return 0; } };
   const saveBest = n => { try { localStorage.setItem(BEST_KEY, n); } catch { /* private mode: keep it for this visit */ } };
@@ -80,13 +82,13 @@
     hero.append(court, board, done);
 
     // phase: rest (in the A), drop (falling out on its cord), ready (hanging), live (in play),
-    // settle (back to hanging after it stops), home (going back into the A).
+    // home (going back into the A).
     // Reduced motion uses out and back instead of live.
     let phase = 'rest', t0 = 0, from = { ...REST };
     let x = REST.x, y = REST.y, vx = 0, vy = 0;
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
-    let aWidth = 0, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
+    let aWidth = 0, walls = null, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
 
     // ---------- the court, in logo units ----------
@@ -167,8 +169,9 @@
       show(n, record ? 'new best' : why.toLowerCase(), record ? 'best' : 'over');
       announce(`${why}. ${n} ${n === 1 ? 'punch' : 'punches'}.${record ? ' New best.' : ''} Best ${best}.`);
     };
-    const flash = () => {
+    const flash = strong => {
       if (isStill()) return;
+      ring.classList.toggle('is-strong', !!strong);
       ring.setAttribute('cx', x.toFixed(2));
       ring.setAttribute('cy', y.toFixed(2));
       ring.classList.remove('is-on');
@@ -186,6 +189,7 @@
       // the cord only pulls when it's stretched past its length
       if (d > CORD) { const f = SPRING * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
       vy += WEIGHT * dt;   // the ball's weight pulls it down, away from the A
+      if (phase === 'ready') vx += BREEZE * Math.sin(performance.now() / 900) * dt;   // a faint sway, off the swing's own beat
       const air = Math.exp(-AIR * dt);
       vx *= air; vy *= air;
       x += vx * dt; y += vy * dt;
@@ -207,6 +211,11 @@
           vx = ux * vr + nx * vt; vy = uy * vr + ny * vt;
         } else { vx = rx * vr + tx * vt; vy = ry * vr + ty * vt; }
       }
+      // the court's sides: it bounces off them
+      if (walls) {
+        if (x - R < walls.left && vx < 0) { x = walls.left + R; vx = -vx * BOUNCE; }
+        if (x + R > walls.right && vx > 0) { x = walls.right - R; vx = -vx * BOUNCE; }
+      }
       // into the A: the head. That's a miss.
       const a = nearestOnA(x, y);
       if (a.inside || a.d < R) {
@@ -227,13 +236,15 @@
         const p = isStill() ? 1 : Math.min(1, t / 650);
         x = HANG.x; y = REST.y + (HANG.y - REST.y) * drop(p);
         if (p >= 1) { phase = 'ready'; x = HANG.x; y = HANG.y; }
+      } else if (phase === 'ready' && !isStill()) {
+        for (let i = 0; i < 4; i++) step(dt / 4);   // hanging: it still swings, bobs and sways on its cord
       } else if (phase === 'live') {
         for (let i = 0; i < 4; i++) step(dt / 4);   // small steps keep a fast ball from passing through the A
         if (Math.hypot(vx, vy) < STOPPED) {
           if (!slowSince) slowSince = now;
           else if (now - slowSince > 500) {
             endStreak('Stopped');
-            phase = 'settle'; t0 = now; from = { x, y }; vx = vy = 0;   // back to its hanging spot
+            phase = 'ready';   // it keeps hanging and swinging on its own: no glide back to a set spot
           }
         } else slowSince = 0;
       } else if (phase === 'out' || phase === 'back') {           // reduced motion: steps, no flight
@@ -241,15 +252,15 @@
         x = ANCHOR.x + stepDir.x * far; y = ANCHOR.y + stepDir.y * far;
         if (phase === 'out' && t > STEP_OUT) { phase = 'back'; t0 = now; }
         else if (phase === 'back' && t > STEP_BACK) { bop(); phase = 'ready'; x = HANG.x; y = HANG.y; }
-      } else if (phase === 'home' || phase === 'settle') {
-        const to = phase === 'home' ? REST : HANG, p = isStill() ? 1 : Math.min(1, t / 420);
-        x = from.x + (to.x - from.x) * easeOut(p); y = from.y + (to.y - from.y) * easeOut(p);
-        if (p >= 1) { phase = phase === 'home' ? 'rest' : 'ready'; x = to.x; y = to.y; }
+      } else if (phase === 'home') {
+        const p = isStill() ? 1 : Math.min(1, t / 420);
+        x = from.x + (REST.x - from.x) * easeOut(p); y = from.y + (REST.y - from.y) * easeOut(p);
+        if (p >= 1) { phase = 'rest'; x = REST.x; y = REST.y; }
       }
       if (isStill()) resetRope(); else stepRope();
       render();
-      const moving = ['drop', 'live', 'home', 'settle', 'out', 'back'].includes(phase);
-      // keep going a moment after the ball stops, so the cord can settle too
+      // in the game it never stops (the ball hangs and sways); at rest, a moment more for the cord
+      const moving = staged || ['drop', 'home'].includes(phase);
       raf = moving || now - t0 < 600 ? requestAnimationFrame(tick) : 0;
       if (!raf) last = 0;
     };
@@ -264,9 +275,14 @@
         if (phase === 'out') { show(streak, 'too early', 'early'); announce('Too early.'); return; }   // still far away: a whiff
         stepDir = { x: dx, y: dy }; phase = 'out'; t0 = now;
       } else {
+        // a counter: punching into a ball that's coming back at you adds its speed to the punch,
+        // so a well-timed punch sends it off harder, and it comes back sooner
+        const d = Math.hypot(x - ANCHOR.x, y - ANCHOR.y) || 1;
+        const incoming = -(vx * (x - ANCHOR.x) + vy * (y - ANCHOR.y)) / d;
+        const counter = clamp(incoming / PUNCH, 0, COUNTER);
         phase = 'live';
-        vx = dx * PUNCH * power; vy = dy * PUNCH * power;
-        flash();
+        vx = dx * PUNCH * power * (1 + counter); vy = dy * PUNCH * power * (1 + counter);
+        flash(counter > 0.3);
       }
       slowSince = 0;
       streak++;
@@ -292,12 +308,16 @@
       const nav = hero.classList.contains('hero--under-nav') ? parseFloat(getComputedStyle(hero).getPropertyValue('--nav-h')) || 0 : 0;
       const gap = 16, top = h.top + nav + gap, bottom = done.getBoundingClientRect().top - gap / 2;   // between the nav and Done
       const reach = CORD * STRETCH;
-      const span = { w: 2 * (Math.sin(range()) * reach + R), top: 2, bottom: ANCHOR.y + reach + R };
+      // the width only needs most of the swing: the court's sides are walls the ball bounces off
+      const span = { w: 2 * (Math.sin(range()) * reach * 0.7 + R), top: 2, bottom: ANCHOR.y + reach + R };
       const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
       const scale = Math.max(0.3, Math.min(1.8, fit));
       const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
       const tx = cx - s.left - scale * (ANCHOR.x - VIEW.x) * k, ty = cy - s.top - scale * (my - VIEW.y) * k;
       play.style.setProperty('--play-s', scale.toFixed(3));
+      // the court's sides, in logo units, once the A has moved
+      const toX = px => (px - (s.left + tx)) / (scale * k) + VIEW.x;
+      walls = { left: toX(h.left), right: toX(h.right) };
       play.style.setProperty('--play-x', tx.toFixed(1) + 'px');
       play.style.setProperty('--play-y', ty.toFixed(1) + 'px');
       // the scoreboard sits inside the A, a little below its middle
@@ -357,9 +377,14 @@
     hero.addEventListener('pointerdown', e => {
       lastDown = performance.now();
       if (!staged) return;
+      if (e.target.closest('.play__done')) return;
       const p = toLogo(e);
       // the ball is always at least 44px to hit, however small the court gets
-      if (Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k)) return;
+      if (Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k)) {
+        // swung and missed: in a streak, that's the end of it, as in the real game
+        if (streak && phase === 'live') endStreak('Missed');
+        return;
+      }
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
       const side = clamp((x - p.x) / R, -1, 1);

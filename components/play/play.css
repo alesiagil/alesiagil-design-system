@@ -31,6 +31,8 @@
 /* the ring a punch leaves behind */
 .play__ring { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 .play__ring.is-on { animation: play-ring var(--motion-duration-slow) var(--motion-easing-standard); }
+.play__ring.is-on.is-strong { animation-name: play-ring-strong; stroke-width: 3; } /* a counter-punch: a bigger ring */
+@keyframes play-ring-strong { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } } /* token-ok: how far the strong ring grows */
 @keyframes play-ring { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } } /* token-ok: how far the ring grows */
 
 /* the miss: the ball got the A, and the A takes a small jolt (on top of its move to the middle) */
@@ -60,16 +62,28 @@
   color: var(--color-text);
   cursor: pointer;
 }
+/* small and quiet: a mono label, like the work card's meta line, with a play triangle that echoes the A.
+   Cream on the faded logo: 6:1, 5:1 where the light sits behind it. */
 .play__start-label {
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-500);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-display);
-  line-height: var(--line-height-tight);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   translate: 0 var(--space-2);
   transition: opacity var(--motion-duration-base) var(--motion-easing-standard), translate var(--motion-duration-base) var(--motion-easing-standard);
+}
+.play__start-label::before {
+  content: "";
+  width: 0.7em; /* token-ok: the play triangle scales with the label */
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%); /* token-ok: a play triangle */
 }
 .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
 .play.is-awake .play__start-label { opacity: 1; translate: 0 0; }

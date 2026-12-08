@@ -793,3 +793,20 @@ It never merges, never force pushes and never discards work.
   - The keyboard hint says "space · esc" wherever it fits.
   - "Too early" (reduced motion) is announced to screen readers.
   - The ball can always be hit across at least 44px, however small the court gets.
+
+### Harder, livelier, quieter
+
+**What Alesia asked:** with the heavier ball and longer cord, the narrower range made the game too easy (her best was 41), so go back to the wider range. She also asked for:
+- some punches to be stronger, so the ball bounces back faster
+- a missed punch to end the game, not only hitting the A
+- the ball and cord to keep moving after a punch, not freeze in place
+- a resting ball that hangs fully, on a straight cord
+- a smaller, quieter "Tap to play"
+
+**What changed:**
+- **Range:** 75° either side again. The court's sides are now walls the ball bounces off, so a phone doesn't need to shrink everything to fit the widest swing (the ball stays 67px on a 375 phone).
+- **Counter-punches.** These follow the real Boxbollen: punch the ball while it's coming back at you, and its speed adds to your punch, up to 80% harder, with a bigger ring. Measured: a first punch drops it 168px and it's back in 0.9s; a counter sends it 198px and it's back in 0.55s. Timing raises your power and the difficulty together.
+- **A whiff ends the streak.** A click or tap that misses the ball during a streak says "missed".
+- **A living hang.** Between punches the physics keeps running. The ball swings and bobs to a stop on its cord, with a faint sway at rest, timed off the swing's own beat so it never builds up.
+- **The bent cord was a bug.** The cord's simulation stopped a moment after the ball dropped in, which froze the cord mid-wiggle. It now runs the whole game. Measured at rest: the cord is within 1 logo unit of a straight line.
+- **"Tap to play":** a small mono label, "▸ Tap to play", in the work card's meta style, with a play triangle that echoes the A. It's cream on the faded logo: 6:1, or 5:1 over the light.
