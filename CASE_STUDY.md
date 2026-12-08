@@ -500,3 +500,139 @@ It never merges, never force pushes and never discards work.
 - double-click selects
 - a single click on text opens
 - a click on the image opens
+
+## Phase 5d: Components, the hero
+
+**What I asked for.** Build the hero next, with the portrait I'd already shared.
+
+**What Claude built** ([`components/hero/`](components/hero/)): the decisions from the brand and motion studies, made into one component:
+- **Always on the dark brand surface,** like the nav.
+- **One plum light,** taken from the pink neon in my portrait. It drifts after the pointer, slowly, with the tight spread I picked, and settles back top right. It's in the hero only.
+- **Fine film grain,** so the dark isn't flat.
+- **My portrait** in natural color, cropped to 4:5.
+- **Two new tokens:** `--size-glow-spread` (32%) and `--effect-grain-opacity` (0.07), plus a new "Effect" row in CLAUDE.md's naming table.
+- **On touch, without the script, and under reduced motion,** the light stays still.
+- **If the photo fails,** a soft plum panel holds its space, and the description stays readable on it.
+
+**Checked in the browser.**
+- The light followed the pointer.
+- Text over the light still passes: 11.9:1, and 6.8:1 for the muted line.
+- No sideways scroll at 375 or 768.
+- Text first and portrait below on phones; side by side from 768px.
+
+**What broke.** The first look was grey all over. The browser had kept an old copy of the tokens file, which didn't have the new grain token yet, so the grain drew at full strength. A fresh reload fixed it. It's the same cache trap as the button circle in Phase 5b.
+
+**Reviews.**
+- **design-review:** ready to merge, with 3 Minor notes.
+- **a11y-reviewer:** passes AA, with 3 Minor notes. Contrast holds even at the light's brightest point with the grain on top: the lowest is 5.5:1, for the muted line.
+
+**Fixes:**
+- **A safety net for the grain:** if the tokens file is ever missing or stale, there's no grain, instead of a grey hero.
+- **The photo frame holds the 4:5 shape itself,** so if the photo fails, the panel keeps its size in every browser, not just Chrome.
+- **A labeling note** for Home and About: point the hero's label at the `h1`, or leave it unlabeled.
+- **The demo's second hero** reads "Alesia Gil (photo missing)", so the two headings can be told apart.
+- **The light moves at the same calm pace** on 60Hz and 120Hz screens. Before, it settled twice as fast on fast screens.
+
+### The portrait: dated or current?
+
+**My question.** Before merging, I asked whether the photo in the hero felt dated or current.
+
+**Claude's read.** The photo was fine. The treatment was dated: a rounded-corner card in its own column, the "personal site template" look. Claude suggested letting the photo bleed off the edge, a small "signature" photo, or no photo at all.
+
+**What I pushed back on.**
+- The bleed was exactly what my current site does. When I asked to see it anyway, in natural color, the first two crops cut off my face, until the photo was fitted to the hero's height.
+- The tight light didn't work on phones: either go bigger or skip it.
+- I leaned toward no photo, and asked myself whether that was a lack of confidence after a hard week.
+- A big logo in place of the photo would have taken over the Play idea, which I want to keep as its own thing. A big, playable logo above my name would also pull focus from the work, which is the point of a lead designer's portfolio.
+
+**What I decided.**
+- **The bleed, in natural color,** and a shorter hero.
+- **The nav blends into the hero:** no bar at the top, logo above my name, and "See the work" / "More about me" right under the text. The bar comes back as soon as you scroll.
+- **The logo stays small,** like the nav's, so the photo and the animated logo don't compete.
+
+**How Claude built it.**
+- The bleed became the hero's real layout. The comparison was removed.
+- **New:** `site-nav--over-hero` and `nav.js`. The script measures the nav, so the hero runs up behind it, and brings the bar back on scroll.
+- **The photo starts below the nav** and fades in from the top and the left, so its bright lights never sit behind the nav links.
+- **A Home preview** ([`components/hero/example.html`](components/hero/example.html)) puts the nav, hero and work cards together.
+
+**What broke.**
+1. **The see-through nav's first rule would have stopped it sticking** on desktop. It set a position that overrode the sticky rule. It's now scoped to small screens, where the bar doesn't stick anyway.
+2. **The photo had hard edges** under the nav and on the left. Fades were added on both.
+3. **At tablet width, the text ran into the photo's faded edge,** so the text column is narrower there.
+
+**Reviews of the new hero.**
+- **a11y-reviewer:** 1 Blocker, 1 Major and 6 Minor.
+  - **The Blocker:** the plum light follows the pointer, so it can sit right behind "More about me". Pink on full plum is 4.2:1, under the 4.5:1 minimum. The contrast checker couldn't see it, because it only compares flat colors, not a light that moves. *Fix:* the links in the hero are cream with an underline (11.9:1), and keep the pink mark on hover.
+  - **The Major:** the photo's width was tied to the hero's height, so enlarged text would make the hero taller and slide the photo under the copy. *Fix:* the photo takes a fixed share of the width (40%, or 32% on wide screens, which also brings back head-and-shoulders instead of a close-up). Checked with the text column ending at 384px and the photo starting at 461px, even in a much taller hero.
+  - **The Minors, all fixed:**
+    - The bar's fade now switches off under reduced motion.
+    - The space kept clear under the sticky nav uses its measured height.
+    - The see-through bar only switches on after the whole script has worked.
+    - `main` keeps its focus ring visible after "Skip to content".
+    - A failed photo drops its fade, so its description stays readable.
+    - The demo note moved inside the footer.
+
+### The logo takes the Home hero; the photo moves to About
+
+**What Alesia asked:** after seeing the bleed on the Home preview, she made four calls:
+- Save the portrait bleed for the About page.
+- Put the big logo above her name on Home, "not right side, so there's plenty of room to play."
+- Should the hero keep its own shortcut links, or leave them to the nav?
+- Clean up three inconsistencies:
+  - The pink highlighter was showing up on text buttons.
+  - The outline button had a different hover from everything else.
+  - "Back to the top" was underlined and had no arrow.
+
+**What I proposed, and she agreed to:**
+- **Two versions of one hero.** Home gets the big logo. About (`hero--portrait`) keeps the photo bleed. Everything else is shared: the light, the grain and the layout under the nav.
+- **No shortcut links in the hero.** The see-through nav already does what she pictured, with the links on the hero at the top and in the bar once you scroll. A second set would mean two copies of every link. Dropping them also removed the pink-on-plum contrast problem from the last review.
+- **One small logo or one big one, never both.** On Home, the nav logo steps aside while the big one is on screen and comes back with the bar. It keeps its space, so the links don't jump.
+- **Two hover behaviors, not three.** Buttons get the circle under the pointer. Text links get the highlighter mark.
+  - The outline button now has its own circle color: deep pink on dark (11:1 with cream text) and pale pink on light (14:1).
+  - "Back to the top" is now a standalone link: no underline, an arrow, and the same padded, rounded mark as "Read the case study →". Links inside sentences keep their underline, which WCAG 1.4.1 needs.
+
+**What changed:**
+- New tokens:
+  - `--color-accent-subtle`, the outline button's circle color, which adds two contrast checks
+  - `--size-logo-hero`, the big logo's width, from 10 to 20rem
+- `hero.css`:
+  - the `hero__logo`, which plays the nav's logo motion in full; pointer over it gives the echo
+  - `hero--portrait`
+- `nav.css`: `site-nav--logo-in-hero`.
+- `link.css`: `link--standalone`.
+- `button.css`: one circle rule for every button.
+
+**What broke:** the hero demo page didn't load `nav.css`, which holds the logo motion, so the logo would have sat still. The page now loads `nav.css` before `hero.css`. A shared logo component is worth pulling out when the Play prototype starts.
+
+### Second thoughts: the spotlight, the logo, and one hover for every text link
+
+**What Alesia said:**
+- She wasn't sure about having the moving spotlight and the big logo together.
+- She asked whether the big logo is childish.
+- "It's gotta be the play": the load motion alone doesn't justify the logo's size and placement.
+- The small nav logo should only appear once the big one has scrolled away completely.
+- Work and About are text links, but they didn't get the highlighter.
+
+**What changed now:**
+- **The small nav logo** appears only after the big logo has fully scrolled out from under the nav. `nav.js` checks this and adds `.is-logo-out`.
+- **Nav links get the pink mark** on hover, drawn behind the word, with the text turning dark on it. The mark is drawn on a `::before` that is only as tall as the words, so the link itself stays 44px tall.
+
+| Control | Hover | Meaning |
+|---|---|---|
+| Buttons (primary, outline, Get in touch) | Circle under the pointer | An action |
+| Every text link: in sentences, on its own line, in the nav | Pink highlighter mark | Somewhere to go |
+| Work card | Pink border, image eases in, the mark on its call to action | The whole card is one link |
+| Logo (nav, and the big one on Home) | Echo | The brand; Play builds on it |
+
+**Still open:** whether the big logo stays, and if it does, the Play toy in its place. See the next entry once decided.
+
+### Nav links: the pointer circle, not the highlighter
+
+**What Alesia asked** (while reviewing the game): Work and About shouldn't get the highlighter. They should show the spotlight circle, even though they have no border or box.
+
+**What changed:** the nav links now get the buttons' pointer circle (the deep pink of the outline buttons' circle, 48px), following the pointer, with no box around it. The word stays cream on it, a pair the token build already checks (4.5:1 or better). It shows only with a real mouse or trackpad, the same as the buttons. On touch, without the script, or in High Contrast, hover underlines the word instead. The reasoning: the nav is for getting around, like the buttons, not for reading, like the links in running text, so it takes the buttons' hover. Text links keep the highlighter mark.
+
+**The a11y review of this change found no blockers.** Two Minor fixes:
+- The circle isn't clipped, so on a narrow nav it could cover part of the next link's focus ring. The link you point at now sits below its neighbours, so their words and rings always stay on top.
+- Hovering the current page's link no longer hides its "you are here" underline.

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home preview: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="../nav/nav.css" />
+  <link rel="stylesheet" href="../hero/hero.css" />
+  <link rel="stylesheet" href="../work-card/work-card.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { display: flow-root; } /* keeps the hero's pull-up inside main, so main's focus ring isn't hidden under the nav */
+    main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring on the full-width main */
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    .section { padding: var(--space-10) 0; }
+    .section h2 { margin: 0 0 var(--space-7); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    .stack { display: grid; gap: var(--space-7); }
+    .prose p { max-width: var(--layout-measure); }
+    .muted { color: var(--color-text-muted); }
+    .note { margin: 0; padding: var(--space-3) var(--layout-gutter); font-size: var(--font-size-100); font-family: var(--font-family-mono); color: var(--color-text-muted); border-top: 1px solid var(--color-border-subtle); }
+    footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+    footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
+  </style>
+</head>
+<body>
+  <a class="skip-link theme-dark" href="#main">Skip to content</a>
+  <header class="site-nav site-nav--over-hero site-nav--logo-in-hero theme-dark">
+    <nav class="site-nav__inner" aria-label="Main">
+      <a class="site-nav__logo" href="./" aria-label="Alesia Gil, home">
+        <svg class="logo-full" viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-full-sq" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+            <mask id="nav-full-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-full-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+          <path class="ink" mask="url(#nav-full-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="pill-load"><g class="pill-echo"><rect class="pink" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+        <svg class="logo-a" viewBox="-4 -4 120 125" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-a-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-a-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+      </a>
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#work">Work</a></li>
+        <li><a class="site-nav__link" href="#about">About</a></li>
+        <li><a class="btn btn--compact" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero--under-nav theme-dark" aria-labelledby="hero-name">
+      <div class="hero__copy">
+        <div class="hero__logo" aria-hidden="true">
+        <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+        <defs>
+        <mask id="hero-logo-sq" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+        <mask id="hero-logo-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+        </defs>
+        <path class="ink" mask="url(#hero-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+        <path class="ink" mask="url(#hero-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+        <g class="pill-load"><g class="pill-echo"><rect class="pink" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g>
+        <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+        </div>
+        <h1 class="hero__title" id="hero-name">Alesia Gil</h1>
+        <p class="hero__lede">I design the software behind medical devices. The stakes are real, so the interface can't be confusing.</p>
+        <p class="hero__body">Lead product designer in regulated MedTech, where the workflows are unforgiving.</p>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h">Selected work</h2>
+        <div class="stack">
+          <article class="work-card">
+            <div class="work-card__media"><img src="../../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://alesiagil.com/matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
+              <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+          <article class="work-card work-card--reverse">
+            <div class="work-card__media"></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Design system · Built in code</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
+              <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap prose">
+        <h2 id="about-h">About</h2>
+        <p class="muted">A short, human line goes here, written by Alesia, with a link to the full About page: her story, the "where I fell in love with…" lines, experience and résumé.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="theme-dark">
+    <div class="wrap prose">
+      <h2>Get in touch</h2>
+      <p class="muted">Contact details go here.</p>
+      <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
+    </div>
+    <p class="note">Home preview built from the components: nav, hero (Home version, with the big logo), button, link and work card. Placeholder text is marked as such.</p>
+  </footer>
+
+  <script src="../button/button.js" defer></script>
+  <script src="../nav/nav.js" defer></script>
+  <script src="../hero/hero.js" defer></script>
+  <script src="../work-card/work-card.js" defer></script>
+</body>
+</html>

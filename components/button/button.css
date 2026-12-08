@@ -9,14 +9,17 @@
    - .btn--secondary  outline: for everything else (Replay, Back, Cancel).
    - .btn--compact    less side padding, for tight spots like the nav. Still 44px tall.
 
-   Hover (decided in the motion study): a crisp lighter-pink circle sits exactly under the pointer.
-   It needs button.js, which only switches it on for a real mouse or trackpad. Without the script,
-   on touch, or with the keyboard, hover is a plain color shift. */
+   Hover (decided in the motion study): a crisp circle sits exactly under the pointer, on every
+   button: lighter pink on the primary, a deep pink (pale on light pages) on the outline one, so
+   each label stays readable on its own circle. One hover for all buttons; text links have the
+   highlighter mark instead. It needs button.js, which only switches it on for a real mouse or
+   trackpad. Without the script, on touch, or with the keyboard, hover is a plain color shift. */
 
 .btn {
   --btn-bg: var(--color-accent);
   --btn-fg: var(--color-on-accent);
   --btn-border: var(--color-accent);
+  --btn-circle: var(--color-accent-soft);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -42,7 +45,7 @@
               transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .btn--compact { padding: 0 var(--space-4); }
-.btn--secondary { --btn-bg: transparent; --btn-fg: var(--color-text); --btn-border: var(--color-border); }
+.btn--secondary { --btn-bg: transparent; --btn-fg: var(--color-text); --btn-border: var(--color-border); --btn-circle: var(--color-accent-subtle); }
 
 /* the pointer circle: drawn behind the label, inside the button's rounded corners */
 .btn::before {
@@ -52,7 +55,7 @@
   z-index: -1;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle var(--size-pointer-glow) at var(--bx, 50%) var(--by, 50%), var(--color-accent-soft) 98%, transparent 100%);
+  background: radial-gradient(circle var(--size-pointer-glow) at var(--bx, 50%) var(--by, 50%), var(--btn-circle) 98%, transparent 100%);
   transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
@@ -60,9 +63,10 @@
 .btn:hover { --btn-bg: var(--color-accent-hover); --btn-border: var(--color-accent-hover); color: var(--btn-fg); }
 .btn--secondary:hover { --btn-bg: transparent; --btn-border: var(--color-accent); }
 
-/* hover with the circle: button.js puts .has-pointer-glow on <html> for a real mouse or trackpad */
+/* hover with the circle: button.js puts .has-pointer-glow on <html> for a real mouse or trackpad.
+   The fill stays put (the circle is the change); the outline button's border still turns pink. */
 .has-pointer-glow .btn:not(.btn--secondary, :disabled, [aria-disabled="true"]):hover { --btn-bg: var(--color-accent); --btn-border: var(--color-accent); }
-.has-pointer-glow .btn:not(.btn--secondary, :disabled, [aria-disabled="true"]):hover::before { opacity: 1; }
+.has-pointer-glow .btn:not(:disabled, [aria-disabled="true"]):hover::before { opacity: 1; }
 
 .btn:active { transform: scale(var(--motion-scale-press)); }
 .btn:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }

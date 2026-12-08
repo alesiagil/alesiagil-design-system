@@ -4,7 +4,7 @@
    Nav links and buttons have their own styles and don't use this: a button-styled link (.btn)
    inside .prose is left alone, so it never turns into pink text on a pink button.
 
-   - Always underlined: pink alone isn't enough to tell a link from body text (WCAG 1.4.1).
+   - Underlined in running text: pink alone isn't enough to tell a link from body text (WCAG 1.4.1).
    - Hover (decided in the motion study): a pink highlighter mark draws behind the link, left to
      right, like the yellow highlighter. The text turns dark on the pink so it stays readable (5.4:1).
      Yellow marks what matters; pink marks what you can click.
@@ -28,6 +28,22 @@
 .prose a:not(.btn):hover, .link:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-color: currentColor; }
 .prose a:not(.btn):active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 .prose a:not(.btn):focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* ---------- standalone link ----------
+   A link on its own line, never inside a sentence (there it would be pink text with no underline,
+   which fails WCAG 1.4.1). Keep it at body size, so it stays at least 24px tall: "Back to the top ↑", "See all work →". Same look as
+   the work card's "Read the case study →": no underline, an arrow, and on hover the pink mark
+   with a little room around the words. The underline isn't needed here: WCAG 1.4.1 is about
+   telling a link apart from the words around it, and this one stands alone, in pink, with an arrow.
+   Markup: <a class="link link--standalone" href="#top">Back to the top <span aria-hidden="true">↑</span></a> */
+.prose a.link--standalone, .link--standalone { /* the .prose a version matches the specificity of the running-text rule */
+  display: inline-block;
+  margin-inline: calc(-1 * var(--space-1)); /* the words line up with the text column; the mark spills past */
+  padding: 0 var(--space-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  text-decoration-line: none;
+}
 
 /* reduced motion: the mark appears at once instead of drawing in */
 @media (prefers-reduced-motion: reduce) {
