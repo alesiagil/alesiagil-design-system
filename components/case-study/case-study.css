@@ -1,0 +1,183 @@
+/* Case study: the shared layout for every case-study page (MatchX, the protected ones, the repo).
+   Needs dist/tokens.css, components/link and components/button; case-study.js runs the walkthrough
+   tabs and the feature videos. Demo: components/case-study/index.html.
+
+   Decisions behind it:
+   - Two modes, by job. The head is dark, the brand surface, like Home's hero: the title, the facts,
+     and the product itself. The story below is light, a reading surface, so long text and dark
+     product screenshots both read at their best.
+   - One measure for reading (--layout-measure); figures can go wider, up to the page.
+   - Numbered sections ("01 The challenge"), in mono, like the work card's eyebrow: a case study is
+     a sequence, and the numbers let a reviewer say "section 4".
+   - Product clips are videos, not GIFs: a tenth of the weight, a visible Pause on every one, and
+     nothing plays under reduced motion until you press Play (WCAG 2.2.2).
+   - Nothing is bold: hierarchy comes from size, the display face and the mono labels. */
+
+/* ---------- head (dark) ---------- */
+.cs-head { padding: var(--space-9) 0 var(--space-10); background: var(--color-bg); color: var(--color-text); }
+.cs-back { margin: 0 0 var(--space-7); }
+.cs-eyebrow, .cs-label {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.cs-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-display);
+}
+@media (min-width: 768px) { .cs-title { font-size: var(--font-size-800); } }
+.cs-lede { max-width: var(--layout-measure); margin: 0; font-size: var(--font-size-400); font-weight: var(--font-weight-regular); /* regular: light weight is for light surfaces only */ line-height: var(--line-height-snug); }
+
+/* the facts: role, client, timeline, team */
+.cs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); margin: var(--space-8) 0 0; padding: var(--space-6) 0 0; border-top: 1px solid var(--color-border-subtle); }
+@media (min-width: 768px) { .cs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-facts dt { margin: 0 0 var(--space-1); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+.cs-facts dd { margin: 0; line-height: var(--line-height-snug); }
+
+/* ---------- the walkthrough: tabs over one big screenshot ---------- */
+/* Without the script every screen shows, one after another; case-study.js makes it tabs. */
+.cs-walk { margin-top: var(--space-9); }
+.cs-walk__tabs { display: flex; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0 0 var(--space-2); overflow-x: auto; scrollbar-width: thin; }
+.cs-walk__tab {
+  flex: none;
+  min-height: var(--size-target);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-100);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard), background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.cs-walk__tab:hover { color: var(--color-text); border-color: var(--color-border); }
+.cs-walk__tab[aria-selected="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.cs-walk__tab:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-walk__tabs:not([role="tablist"]) { display: none; } /* no script: no tabs, every screen shows */
+.cs-walk__panel { margin: 0 0 var(--space-5); }
+.cs-walk__panel[hidden] { display: none; }
+.cs-walk__panel:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+
+/* ---------- figures (any mode) ---------- */
+/* The panel behind the image is what shows while it loads, or if it fails. */
+.cs-figure { margin: 0; }
+.cs-figure img, .cs-figure video, .cs-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.cs-figure figcaption { margin-top: var(--space-3); max-width: var(--layout-measure); font-size: var(--font-size-100); line-height: var(--line-height-normal); color: var(--color-text-muted); }
+
+/* ---------- the story (light) ---------- */
+.cs-body { background: var(--color-bg); color: var(--color-text); }
+.cs-section { padding: var(--space-10) 0; border-top: 1px solid var(--color-border-subtle); }
+.cs-section:first-child { border-top: 0; }
+.cs-num { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+.cs-h2 { margin: 0 0 var(--space-6); max-width: var(--layout-measure); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+.cs-h3 { margin: 0 0 var(--space-2); font-family: var(--font-family-display); font-size: var(--font-size-300); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+.cs-prose { max-width: var(--layout-measure); }
+.cs-prose > :first-child { margin-top: 0; }
+.cs-prose p, .cs-prose ul { margin: 0 0 var(--space-4); line-height: var(--line-height-normal); }
+.cs-prose ul { padding-left: var(--space-5); }
+.cs-prose li { margin-bottom: var(--space-2); }
+.cs-prose li::marker { color: var(--color-text-muted); }
+.cs-big { max-width: var(--layout-measure); margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
+.cs-section > * + .cs-figure, .cs-section .cs-figure + * { margin-top: var(--space-8); }
+
+/* the numbers: research done, results */
+.cs-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-stats li { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.cs-stats strong { display: block; font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+.cs-stats span { color: var(--color-text-muted); }
+
+/* before and after */
+.cs-compare { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+@media (min-width: 1024px) { .cs-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; } }
+.cs-compare .cs-figure figcaption { margin-top: var(--space-3); }
+
+/* cards: insights, principles */
+.cs-cards { display: grid; gap: var(--space-5); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cs-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-card { padding: var(--space-5); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+.cs-card p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+
+/* a question and what we found, with its picture: text beside the image on wide screens */
+.cs-steps { display: grid; gap: var(--space-10); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.cs-step { display: grid; gap: var(--space-6); }
+@media (min-width: 1024px) {
+  .cs-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; }
+  .cs-step:nth-child(even) .cs-step__text { order: 2; }
+}
+.cs-step__text p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+
+/* features: a clip and two lines each */
+.cs-features { display: grid; gap: var(--space-9) var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .cs-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-feature p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+.cs-feature .cs-video { margin-bottom: var(--space-4); }
+
+/* ---------- video with a visible Play / Pause ---------- */
+.cs-video { position: relative; }
+.cs-video__toggle {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-target);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-100);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm); /* it floats over the clip */
+}
+.cs-video__toggle:hover { border-color: var(--color-text); }
+.cs-video__toggle:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-video__toggle::before { content: ""; width: 0.75em; aspect-ratio: 1; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } /* token-ok: a play triangle */
+.cs-video.is-playing .cs-video__toggle::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); } /* token-ok: a pause sign */
+.cs-video__toggle[hidden] { display: none; }
+
+/* ---------- quotes ---------- */
+.cs-quotes { display: grid; gap: var(--space-6); margin: var(--space-8) 0 0; }
+@media (min-width: 768px) { .cs-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-quote { margin: 0; padding-left: var(--space-5); border-left: 1px solid var(--color-text); }
+.cs-quote p { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-400); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); }
+.cs-quote footer { font-size: var(--font-size-100); color: var(--color-text-muted); }
+
+/* ---------- more case studies ---------- */
+.cs-more { padding: var(--space-10) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+
+/* ---------- reduced motion, High Contrast ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cs-walk__tab { transition: none; }
+}
+@media (forced-colors: active) {
+  .cs-walk__tab[aria-selected="true"] { border-width: 2px; } /* token-ok: the selected tab is marked by more than color */
+  .cs-video__toggle { box-shadow: none; }
+}
+.cs-after { margin-top: var(--space-8); }
+/* nothing is bold: emphasis in text is the medium weight */
+.cs-head strong, .cs-body strong { font-weight: var(--font-weight-medium); }
+.cs-walk--flush { margin-top: 0; }

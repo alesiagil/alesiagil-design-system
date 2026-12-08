@@ -877,3 +877,22 @@ It never merges, never force pushes and never discards work.
   - "Unlocking…" is said once, not twice
   - the demo can open on its own page
   - a Show password button, because a long passphrase typed blind is easy to get wrong
+
+## Phase 6b: The MatchX case study, rebuilt on the system
+
+**What Alesia asked:** build MatchX first. The site is being rebuilt and republished, so what already exists comes first, then the new pages: MatchX, then the protected case study, then the repo.
+
+**What was built:**
+- **A shared case-study component** (`components/case-study/`), used by every case study:
+  - a dark head for the title, the facts and the product
+  - a light body for the story, so long reading and dark product screenshots both read at their best
+  - numbered sections in mono, stats, before and after, insight cards, question-and-answer steps beside their images, feature clips, quotes
+- **`matchx/index.html`**, at the same address as on the live site. The text comes from the live page, tightened, with the facts from her deck: FDA 510(k) BK241067, 99% acceptance, EU IVDR validation in progress, and training cut from days to hours. The three "aha" moments are rewritten as the three assumptions testing overturned.
+- **The software walkthrough is real tabs**, with arrow keys, Home and End. Without the script, every screen shows.
+
+**What changed on the way:**
+- **The 8 feature GIFs (16MB) are now short videos (6MB)** with poster frames. The GIFs looped forever with no way to stop them, which fails WCAG 2.2.2 and ignores reduced motion. Each clip now plays only while on screen, has a visible Pause, stays paused once paused, and under reduced motion waits for Play.
+- **Screenshots are resized to 2400px and saved as JPEG.** All the images and clips together are 13MB, against 22MB on the live page.
+- **The training tool is a link to the Figma prototype**, not an embedded frame. An embedded third-party prototype is heavy and hard to use with a keyboard or a screen reader.
+
+**What broke:** the clips didn't pick up the figure styles, so they rendered at full size and made the page 2018px wide at 1440. Fixed. Headless Chrome also won't make a window narrower than about 500px, so the phone check moved to the browser pane: no sideways scroll at 320, 375 or 768.
