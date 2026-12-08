@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-protected-remember="off">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample case study: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="protected.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    .sample { padding: var(--space-11) 0; max-width: var(--layout-measure); }
+    .sample h1 { font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); margin: 0 0 var(--space-4); }
+    .sample p { color: var(--color-text-muted); }
+  </style>
+</head>
+<body>
+  <main id="main">
+    <!-- protected:start -->
+    <article class="sample">
+      <h1>Unlocked: a sample case study</h1>
+      <p>This text was encrypted in the page until the password unlocked it. In the repo it's only scrambled data. The demo's password is "demo".</p>
+    </article>
+    <!-- protected:end -->
+  </main>
+  <script src="protected.js"></script>
+</body>
+</html>

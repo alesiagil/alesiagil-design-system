@@ -846,3 +846,34 @@ It never merges, never force pushes and never discards work.
 - **Minor, fixed: larger text.** The line under the logo was positioned outside the logo's box, with only 1.6px to spare before the name. Now the logo makes room for it, sized in the line's own font. Larger text gets more room, and the focus ring and tap area include the line.
 - **Minor, fixed: the demo pages scrolled sideways by 13px at 320px.** The component nav now wraps.
 
+
+## Phase 6a: Password-protected case studies
+
+**What Alesia asked:** add a third case study. A company had asked for the password to her protected work. She weighed two NDA projects, one with stronger visuals and one better organized, and picked the second. Then she decided to show both, password-protected, as two smaller thumbnails side by side under the two main case studies on Home. "Use the images and let's just password protect. It is what it is."
+
+**What Claude flagged first:** this repo is public. A password screen on a public site hides nothing: every image and line of text in the repo can be downloaded directly, whatever the page shows. So Claude offered two options: real encryption, or a cosmetic screen. Alesia chose real encryption. She also chose for the public thumbnails to show only a description, not even the project name.
+
+**What was built:**
+- **`scripts/protect.mjs`**, plain Node with no packages, like the token build. The readable page lives in `private/`, which git ignores, so it never leaves her Mac. The script encrypts the protected part of the page, images included, and writes a locked copy that's safe to commit:
+  - PBKDF2-SHA256 with 600,000 rounds turns the password into a key, and AES-256-GCM encrypts the page
+  - the password is typed hidden in her own terminal, so it never passes through Claude, the chat or the repo
+  - the script checks its own output and refuses to write if any protected word is still readable
+  - it also refuses to run if `private/` isn't ignored by git
+- **The Protected component** (`components/protected/`): a heading, one line on why, a password field and Unlock. The browser's own Web Crypto unlocks the page, and nothing is sent anywhere. The states:
+  - a wrong password gets a clear message, a thicker border and the field marked invalid, with no red
+  - "Unlocking…" for the second the key takes
+  - once unlocked, focus moves to the case study's heading
+  - the password stays in the tab, so the second case study opens without asking again
+- **A rule in CLAUDE.md:** protected work lives only in `private/` and reaches the repo encrypted. Public parts, commit messages and PR text never name the project or client.
+
+**Honest limits:** anyone can download the locked file and try passwords offline. The 600,000 rounds slow each guess down, but only a long passphrase makes guessing hopeless, so the script asks for at least 12 characters.
+
+**Reviews (design-review and a11y-reviewer):** no blockers. The a11y reviewer found 2 Major and 5 Minor issues, and all are fixed:
+- **Major: a saved password pulled focus.** After unlocking once, every later visit unlocked quietly and pulled keyboard focus to the heading, skipping the skip link and the nav. Now only a real submit moves focus. A quiet unlock just shows the content, and the demo never saves the password, so the form is always there to try.
+- **Major: errors might not be read aloud.** The message line was hidden while empty, which some screen readers (VoiceOver in Safari) treat as nothing to announce. It's now always there, just empty.
+- **Minor, all fixed:**
+  - focus returns to the field after a wrong password in every browser
+  - the "!" before an error is visual only
+  - "Unlocking…" is said once, not twice
+  - the demo can open on its own page
+  - a Show password button, because a long passphrase typed blind is easy to get wrong
