@@ -164,6 +164,13 @@
   .cs-step.cs-step--wide .cs-step__text { order: 0; max-width: var(--layout-measure); }
 }
 .cs-step__text p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+/* below 1024 a wide diagram keeps a readable size and scrolls sideways (allowed for diagrams, WCAG 1.4.10) */
+@media (max-width: 1023px) {
+  .cs-step--wide .cs-figure { overflow-x: auto; }
+  .cs-step--wide .cs-figure img { width: var(--layout-max-width); max-width: none; }
+}
+.cs-step--wide .cs-figure:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-scroll-hint { margin: var(--space-2) 0 0; font-size: var(--font-size-100); color: var(--color-text-muted); }
 
 /* ---------- the feature player: a list of features beside one clip ---------- */
 /* Not the walkthrough's pills: a numbered list, so the two don't read as the same control twice.

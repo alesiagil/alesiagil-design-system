@@ -4,7 +4,26 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // runs on load, and again when a protected page is unlocked (its content arrives then)
   const init = () => {
-  if (document.querySelector('.cs-body.has-rail')) return;   // already set up
+  // set up once: on load, or on unlock if the content wasn't there yet
+  if (document.documentElement.dataset.csReady || !document.querySelector('.cs-body')) return;
+  document.documentElement.dataset.csReady = 'true';
+
+  // ---------- wide diagrams: on narrow screens they scroll sideways, so the keyboard can reach them ----------
+  document.querySelectorAll('.cs-step--wide .cs-figure').forEach(fig => {
+    const hint = document.createElement('p');
+    hint.className = 'cs-scroll-hint';
+    hint.textContent = 'Scroll sideways to see all of it.';
+    hint.hidden = true;
+    fig.after(hint);
+    const name = (fig.querySelector('img')?.alt || 'Diagram').replace(/\.$/, '');
+    const check = () => {
+      const scrolls = fig.scrollWidth > fig.clientWidth + 1;
+      hint.hidden = !scrolls;
+      if (scrolls) { fig.tabIndex = 0; fig.setAttribute('role', 'region'); fig.setAttribute('aria-label', `${name} (scrolls sideways)`); }
+      else { fig.removeAttribute('tabindex'); fig.removeAttribute('role'); fig.removeAttribute('aria-label'); }
+    };
+    new ResizeObserver(check).observe(fig);
+  });
 
   // ---------- tabs: the walkthrough (pills over a screenshot) and the feature player (a list beside a clip) ----------
   // Markup: a list holding buttons, then one panel per button. Without the script every panel shows.

@@ -992,3 +992,11 @@ Minors fixed:
 - The section menu works.
 - No sideways scroll at 1440 or 375.
 - The lock script's leak check passed.
+
+**Reviews:**
+- **design-review on PR #18:** no blockers or majors. Two minor notes: Home has no cards for the protected studies yet, and the "already set up" check was fragile.
+- **a11y-reviewer:** passes AA (1 major, 3 minor). Fixed in this PR:
+  - **Wide diagrams were unreadable on a phone** (major): about 335px wide, with tiny labels. Below 1024 they now keep a readable size and scroll sideways, which WCAG allows for diagrams. When one scrolls, a short "Scroll sideways" hint shows, and the picture becomes a named Tab stop, so the arrow keys can scroll it too. On wide screens nothing changes.
+  - **Set-up-once check:** now a flag on the page itself, so tabs and clips can never be wired up twice.
+  - **The demo page** shows a wide step.
+  - Left for later: the bottom Sections bar can partly cover the "Back to the top" link's focus ring on phones. AA still passes. The fix is to hide the bar once the footer is on screen.
