@@ -2,6 +2,9 @@
 // Styles: case-study.css.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // runs on load, and again when a protected page is unlocked (its content arrives then)
+  const init = () => {
+  if (document.querySelector('.cs-body.has-rail')) return;   // already set up
 
   // ---------- tabs: the walkthrough (pills over a screenshot) and the feature player (a list beside a clip) ----------
   // Markup: a list holding buttons, then one panel per button. Without the script every panel shows.
@@ -220,4 +223,7 @@
   }, { rootMargin: '-30% 0px -65% 0px' });
   sections.forEach(x => spy.observe(x.s));
   mark(sections[0]);
+  };
+  init();
+  document.addEventListener('protected:open', init);
 })();

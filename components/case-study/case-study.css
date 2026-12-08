@@ -159,6 +159,9 @@
   .cs-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; }
   .cs-step:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }   /* the image keeps the wide column on either side */
   .cs-step:nth-child(even) .cs-step__text { order: 2; }
+  /* a very wide image (a diagram, two screens side by side): text above, image at full width */
+  .cs-step.cs-step--wide { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .cs-step.cs-step--wide .cs-step__text { order: 0; max-width: var(--layout-measure); }
 }
 .cs-step__text p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
 

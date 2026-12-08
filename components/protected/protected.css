@@ -13,6 +13,9 @@
   max-width: var(--layout-measure);
   padding: var(--space-11) 0 var(--space-12);
 }
+/* on a full site page the form sits straight in <main>: line it up with the page's content column */
+.site-nav ~ main > .protected { margin: 0 var(--layout-gutter); margin-left: max(var(--layout-gutter), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter))); }
+@media (min-width: 768px) { .site-nav ~ main > .protected { margin-left: max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))); } }
 .protected__title {
   margin: 0 0 var(--space-4);
   font-family: var(--font-family-display);

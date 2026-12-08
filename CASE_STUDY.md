@@ -969,3 +969,26 @@ Minors fixed:
 **Kept as is, on purpose:**
 - **The feature clips don't advance on their own.** A list that moves by itself pulls the eye away from the text, takes the choice away from the reader, and behaves like a carousel.
 - **The training tool stays a link** for now. See the note on the embedded prototype in the phase notes above.
+
+## Phase 6c: The first protected case study
+
+**What was asked:** have the protected case study ready to share with a recruiter by the next day at 5pm. It didn't exist yet, not even on the old site: its card asked for a password, then led to a missing page.
+
+**What was built:**
+- **The page**, from Alesia's written case study and her executive posters. It lives only in the gitignored `private/` folder, and reaches the repo only after she locks it with her own password. It uses the same layout as MatchX:
+  - a dark head with a collage of screens
+  - a challenge, an approach with the end-to-end workflow map, and what operators showed us
+  - a pull quote
+  - key decisions, key screens, the design library, and outcomes
+- **Screens cropped from the posters,** without the poster headings, at most 2000px wide. The lock script embeds them, so they're encrypted along with the text.
+
+**What changed in the shared layout:**
+- **The case-study script runs again after unlocking.** A locked page has no content until the password opens it, so the tabs, the clips and the section menu now set themselves up then.
+- **A wide step** (`.cs-step--wide`) puts the text above the image for very wide images, such as a diagram or two screens side by side. Squeezed beside the text, those were too small to read.
+- **The unlock form lines up with the page's content column** on a full site page. Before, it sat against the left edge.
+
+**Checked with a throwaway password,** on a preview copy git doesn't track:
+- It locks, unlocks, and remembers the password for the tab.
+- The section menu works.
+- No sideways scroll at 1440 or 375.
+- The lock script's leak check passed.
