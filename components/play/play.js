@@ -1,7 +1,7 @@
 // Play: the big logo on Home is a game, after Boxbollen, the boxing reflex ball on an elastic cord,
 // seen from above. The A is the head. The pink ball is tied to the middle of the A's base.
 //
-// "Tap to play" turns the hero into the court: the text steps aside, the G and the pill fade out,
+// Tapping the logo turns the hero into the court: the text steps aside, the G and the pill fade out,
 // the A moves to the middle, and the ball drops out of it on its cord with a soft bounce. Click or
 // tap the ball to punch it: it goes the way you hit it, the cord stretches and snaps it back, and it
 // swings within a pendulum's range below the A. Punch it again before it springs back into the A.
@@ -88,7 +88,7 @@
     let x = REST.x, y = REST.y, vx = 0, vy = 0;
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
-    let aWidth = 0, walls = null, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
+    let aWidth = 0, labelH = 0, walls = null, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
 
     // ---------- the court, in logo units ----------
@@ -306,29 +306,52 @@
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
       const { s, k } = units(), h = hero.getBoundingClientRect();
       const nav = hero.classList.contains('hero--under-nav') ? parseFloat(getComputedStyle(hero).getPropertyValue('--nav-h')) || 0 : 0;
-      const gap = 16, top = h.top + nav + gap, bottom = done.getBoundingClientRect().top - gap / 2;   // between the nav and Done
+      const gap = 16, bottom = done.getBoundingClientRect().top - gap / 2;   // between the nav and Done
       const reach = CORD * STRETCH;
       // the width only needs most of the swing: the court's sides are walls the ball bounces off
       const span = { w: 2 * (Math.sin(range()) * reach * 0.7 + R), top: 2, bottom: ANCHOR.y + reach + R };
-      const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
-      const scale = Math.max(0.3, Math.min(1.8, fit));
-      const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
-      const tx = cx - s.left - scale * (ANCHOR.x - VIEW.x) * k, ty = cy - s.top - scale * (my - VIEW.y) * k;
+      // room: space kept free above the A for the score's words, when they sit over its tip
+      const place = room => {
+        const top = h.top + nav + gap + room;
+        const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
+        const scale = Math.max(0.3, Math.min(1.8, fit));
+        const cx = h.left + h.width / 2, cy = (top + bottom) / 2, my = (span.top + span.bottom) / 2;
+        return { scale, tx: cx - s.left - scale * (ANCHOR.x - VIEW.x) * k, ty: cy - s.top - scale * (my - VIEW.y) * k };
+      };
+      let L = place(0);
+      if (fitBoard(L.scale * k)) { L = place(labelH + 8); fitBoard(L.scale * k); }
+      const { scale, tx, ty } = L, px = scale * k;   // px: logo units to screen pixels
       play.style.setProperty('--play-s', scale.toFixed(3));
       // the court's sides, in logo units, once the A has moved
-      const toX = px => (px - (s.left + tx)) / (scale * k) + VIEW.x;
+      const toX = x => (x - (s.left + tx)) / px + VIEW.x;
       walls = { left: toX(h.left), right: toX(h.right) };
       play.style.setProperty('--play-x', tx.toFixed(1) + 'px');
       play.style.setProperty('--play-y', ty.toFixed(1) + 'px');
       // the scoreboard sits inside the A, a little below its middle
-      // On a short screen (a phone on its side, 400% zoom) the A gets too small to hold it: then it
-      // sits beside the A instead, in cream on the dark hero, so it's never cut off.
-      aWidth = (A_SHAPE[1][0] - A_SHAPE[2][0]) * scale * k;
-      const beside = aWidth < 110;
-      const at = beside ? { x: A_SHAPE[1][0] + 8, y: 60 } : { x: ANCHOR.x, y: 64 };
-      hero.classList.toggle('is-board-beside', beside);
-      hero.style.setProperty('--board-x', (s.left + tx + scale * (at.x - VIEW.x) * k - h.left).toFixed(1) + 'px');
-      hero.style.setProperty('--board-y', (s.top + ty + scale * (at.y - VIEW.y) * k - h.top).toFixed(1) + 'px');
+      aWidth = (A_SHAPE[1][0] - A_SHAPE[2][0]) * px;
+      hero.style.setProperty('--board-x', (s.left + tx + px * (ANCHOR.x - VIEW.x) - h.left).toFixed(1) + 'px');
+      hero.style.setProperty('--board-y', (s.top + ty + px * (64 - VIEW.y) - h.top).toFixed(1) + 'px');
+    };
+    // A small A (a phone, a short screen) can't hold the number and the words together. Then the
+    // number stays inside, shrunk only as far as it must be, and the words move above the A's tip.
+    const widthAt = y => (y - A_SHAPE[0][1]) / (A_SHAPE[1][1] - A_SHAPE[0][1]) * (A_SHAPE[1][0] - A_SHAPE[2][0]);
+    const fitBoard = px => {
+      hero.classList.remove('is-board-split');
+      hero.style.removeProperty('--board-fit');
+      // measured with a two-digit score and the longest words, so the layout doesn't flip mid-game
+      const was = [count.textContent, label.textContent];
+      count.textContent = '88'; label.textContent = 'space · esc';
+      const bw = board.offsetWidth, bh = board.offsetHeight;
+      labelH = label.offsetHeight;
+      // the board is centered on y 64: its widest row must fit the A at the board's top edge, with a margin
+      if (bw > widthAt(64 - bh / 2 / px) * px * 0.85) {
+        hero.classList.add('is-board-split');
+        hero.style.setProperty('--board-tip', ((64 - A_SHAPE[0][1]) * px).toFixed(1) + 'px');
+        const nRoom = widthAt(64 - count.offsetHeight / 2 / px) * px * 0.8;
+        if (count.offsetWidth > nRoom) hero.style.setProperty('--board-fit', Math.max(0.5, nRoom / count.offsetWidth).toFixed(3));
+      }
+      [count.textContent, label.textContent] = was;
+      return hero.classList.contains('is-board-split');
     };
     const begin = e => {
       if (staged) return;
@@ -341,7 +364,7 @@
       hero.classList.add('is-court');
       center();
       // short: it sits inside the A. The keys' hint gets Esc too where there's room for it.
-      const keys = aWidth < 110 || aWidth > 200 ? 'space · esc' : 'space';
+      const keys = aWidth > 200 ? 'space · esc' : 'space';
       show(null, e && e.detail === 0 ? keys : touchOnly.matches ? 'tap it' : 'click it');
       document.documentElement.classList.add('is-playing');
       court.focus({ preventScroll: true });
@@ -349,7 +372,7 @@
       // the ball drops out of the A once the A has arrived
       setTimeout(() => { if (staged) { phase = 'drop'; t0 = performance.now(); run(); } }, isStill() ? 0 : ms('--motion-duration-slow'));
     };
-    // scrolled: true when scrolling away ended it, so "Tap to play" scrolls back into view with focus
+    // scrolled: true when scrolling away ended it, so "Tap the logo to play" scrolls back into view with focus
     const end = (scrolled = false) => {
       if (!staged) return;
       const hadFocus = hero.contains(document.activeElement) && document.activeElement !== start;
@@ -368,7 +391,7 @@
     };
     start.addEventListener('click', begin);
     done.addEventListener('click', () => end());
-    // Esc ends the game; over the logo at rest, it hides "Tap to play" again
+    // Esc ends the game; over the logo at rest, it dims the line under it again
     addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
 
@@ -426,7 +449,7 @@
       keyPunch();
     });
 
-    // hovering or focusing the logo wakes it: it fades back, and "Tap to play" shows in the middle
+    // hovering or focusing the logo wakes it: the line under it turns full cream
     const wake = on => { if (!staged) play.classList.toggle('is-awake', on); };
     play.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') wake(true); });
     // only hover or keyboard focus keeps it awake: a click's focus doesn't, so it never sticks
