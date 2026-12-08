@@ -712,3 +712,14 @@ It never merges, never force pushes and never discards work.
   - The arrows punch it in that direction.
 - **Removed:** the gradient, the `--color-accent-shade` token, the 3D flight, and the hint line under the logo. The button is the signifier now.
 - **Reduced motion:** the same game in steps. The ball steps out, then steps back near the A, and you punch it then.
+- **The a11y review of this version found one blocker:** the yellow focus ring on "Tap to play" sat on the cream mark at 1.07:1. It now has a dark band behind it, built from the focus tokens.
+- **Also fixed:**
+  - Starting while scrolled brings the court to the top first, so nothing sits under the sticky nav.
+  - Pinch-zoomed in, panning wins on the court, so Done stays reachable.
+  - Browser zoom or a resize re-centers the game instead of ending it.
+  - Starting from the keyboard shows "Space: punch · Esc: stop" in the bar.
+  - The `h1` stays readable by screen readers while it's out of sight.
+  - The final score is announced after focus moves.
+  - A click after Space is no longer swallowed.
+  - Esc hides "Tap to play" again.
+- **Left for Alesia:** whether "Tap to play" shows only on hover with a mouse (her design) or always, as both reviews suggest.

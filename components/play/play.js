@@ -123,7 +123,8 @@
 
     // ---------- status ----------
     const say = text => { score.textContent = text; };
-    const announce = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 50); };
+    // cleared first, so the same result twice is still read; a beat later, so a focus move doesn't cut it off
+    const announce = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 250); };
     const endStreak = why => {
       if (!streak) return;
       const n = streak, record = n > bestBefore && bestBefore > 0;
@@ -248,20 +249,27 @@
     };
 
     // ---------- starting and stopping ----------
-    const begin = () => {
-      if (staged) return;
-      staged = true;
-      scrollAt = scrollY;
-      // move the logo to the middle of the court: the logo and the hanging ball, centered together
+    // move the logo to the middle of the court: the logo and the hanging ball, centered together
+    const center = () => {
+      play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y');
       const { s, k } = units(), h = hero.getBoundingClientRect(), top = h.top + navOffset();
       const midY = top + (h.bottom - top) / 2;
       const groupMid = (VIEW.y + HANG.y + R) / 2;   // halfway between the logo's top and the hanging ball's bottom
       play.style.setProperty('--play-x', (h.left + h.width / 2 - (s.left + s.width / 2)).toFixed(1) + 'px');
       play.style.setProperty('--play-y', (midY - (s.top + (groupMid - VIEW.y) * k)).toFixed(1) + 'px');
+    };
+    const begin = e => {
+      if (staged) return;
+      staged = true;
+      // bring the whole court into view first, so nothing sits under a sticky nav
+      const heroTop = hero.getBoundingClientRect().top;
+      if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
+      scrollAt = scrollY;
+      center();
       hero.classList.add('is-court');
       document.documentElement.classList.add('is-playing');
       play.classList.add('is-awake');
-      say(touchOnly.matches ? 'Tap the ball' : 'Punch the ball');
+      say(e && e.detail === 0 ? 'Space: punch · Esc: stop' : touchOnly.matches ? 'Tap the ball' : 'Punch the ball');   // started from the keyboard: show the keys
       court.focus({ preventScroll: true });
       // the ball drops out of the A once the logo has arrived
       setTimeout(() => { if (staged) { phase = 'drop'; t0 = performance.now(); run(); } }, isStill() ? 0 : ms('--motion-duration-slow'));
@@ -269,7 +277,6 @@
     const end = () => {
       if (!staged) return;
       const hadFocus = hero.contains(document.activeElement) && document.activeElement !== start;
-      endStreak('Done');
       staged = false;
       phase = 'home'; t0 = performance.now(); from = { x, y }; vx = vy = 0;
       hero.classList.remove('is-court');
@@ -278,11 +285,13 @@
       play.style.removeProperty('--play-y');
       play.classList.remove('is-awake');
       if (hadFocus) start.focus({ preventScroll: true });
+      endStreak('Done');   // read after focus has moved
       run();
     };
     start.addEventListener('click', begin);
     done.addEventListener('click', end);
-    addEventListener('keydown', e => { if (e.key === 'Escape' && staged) end(); });
+    // Esc ends the game; over the logo at rest, it hides "Tap to play" again
+    addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(); }, { passive: true });
 
     // ---------- pointer: mouse, pen and touch ----------
@@ -322,7 +331,7 @@
         if (!e.repeat) keyPunch(arrows[e.key]);
       }
     });
-    court.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
+    court.addEventListener('keyup', e => { if (e.key === ' ') { e.preventDefault(); setTimeout(() => { keyed = false; }, 50); } });
     // a click no pointer press just made (voice control, switch access, a screen reader) punches too
     court.addEventListener('click', () => {
       if (keyed) { keyed = false; return; }
@@ -337,7 +346,14 @@
     start.addEventListener('focus', () => wake(true));
     start.addEventListener('blur', () => wake(false));
 
-    addEventListener('resize', () => { if (staged) end(); else render(); });
+    // the page's size changed (browser zoom, rotating a phone): re-center the court instead of ending
+    addEventListener('resize', () => {
+      if (!staged) { render(); return; }
+      // measured without the move, so it's from the logo's own place (the transition is skipped)
+      const svgStyle = svg.style; svgStyle.transition = 'none'; center(); void svg.offsetWidth; svgStyle.transition = '';
+    });
+    // pinch-zoomed in: let panning win on the court
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => hero.classList.toggle('is-zoomed', visualViewport.scale > 1.05));
     still.addEventListener('change', () => { if (isStill() && staged) { phase = 'ready'; x = HANG.x; y = HANG.y; vx = vy = 0; render(); } });
 
     play.classList.add('is-ready');
