@@ -33,7 +33,8 @@
     .note { margin: 0; padding: var(--space-3) var(--layout-gutter); font-size: var(--font-size-100); font-family: var(--font-family-mono); color: var(--color-text-muted); border-top: 1px solid var(--color-border-subtle); }
     footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
     footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
-  </style>
+      .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
+</style>
 </head>
 <body>
   <a class="skip-link theme-dark" href="#main">Skip to content</a>
@@ -122,8 +123,8 @@
           <article class="work-card">
             <div class="work-card__media"></div>
             <div class="work-card__body">
-              <p class="work-card__eyebrow">Design system · Built in code</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__eyebrow">Design system · On GitHub</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study on GitHub</span></a></h3>
               <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
               <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
               <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
@@ -150,7 +151,7 @@
   <footer id="contact" class="theme-dark">
     <div class="wrap prose">
       <h2>Get in touch</h2>
-      <p><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil">LinkedIn</a></p>
+      <p class="contact-links"><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil">LinkedIn</a></p>
       <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
