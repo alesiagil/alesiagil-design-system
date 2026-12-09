@@ -140,7 +140,7 @@
 @media (min-width: 768px) { .cs-stats strong { font-size: var(--font-size-700); } }
 @media (min-width: 1024px) { .cs-stats strong { font-size: var(--font-size-800); } }
 /* findings under the numbers: the plain ruled list, as in the challenge */
-.cs-stats + .cs-points { margin-top: var(--space-9); }
+.cs-section .cs-stats + * { margin-top: var(--space-10); } /* the numbers need room before what follows them */
 .cs-stats span { color: var(--color-text-muted); }
 
 /* a dark panel inside a light band: the numbers, a callout. Put .theme-dark on it. */
