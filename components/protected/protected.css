@@ -16,6 +16,17 @@
 /* on a full site page the form sits straight in <main>: line it up with the page's content column */
 .site-nav ~ main > .protected { margin: 0 var(--layout-gutter); margin-left: max(var(--layout-gutter), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter))); }
 @media (min-width: 768px) { .site-nav ~ main > .protected { margin-left: max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))); } }
+/* where you are: back to all work, then the case study's public label, as on its Home card */
+.protected__back { margin: 0 0 var(--space-7); }
+.protected__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.protected__lock { display: inline-block; width: 1em; height: 1em; margin-right: var(--space-2); vertical-align: -0.125em; } /* token-ok: the icon sits on the text line */
 .protected__title {
   margin: 0 0 var(--space-4);
   font-family: var(--font-family-display);
