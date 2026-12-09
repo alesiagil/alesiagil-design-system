@@ -27,6 +27,8 @@
       .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
     .flow-note { margin-top: var(--space-5); max-width: var(--layout-measure); color: var(--color-text-muted); }
     .cs-figure.is-inset { max-width: var(--layout-measure); } /* the old site, kept small so it never reads as the current brand */
+    .pair { display: grid; gap: var(--space-6); margin-top: var(--space-8); }
+    @media (min-width: 768px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .phases { max-width: var(--layout-measure); margin: var(--space-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border-subtle); }
     .phases li { display: grid; grid-template-columns: var(--space-9) 1fr; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-subtle); }
     .phases__n { font-family: var(--font-family-mono); font-size: var(--font-size-100); color: var(--color-text-muted); padding-top: var(--space-1); }
@@ -186,13 +188,13 @@
             <p>Claude leaned toward a new wordmark, partly because my mark read as “tech startup”. I questioned it, and we agreed it was a weak argument against a mark people already know. I kept it and refined it: real gaps instead of uneven outlines, and the G’s half-circle merged with the pill into one pink shape.</p>
             <p>A big, still logo on Home didn’t work for me: it stays only if it does something. So it became a game. Tap it and the A takes the stage, with the pink ball on its cord. Hit the ball and keep it going. I set the bar: a real game you actually hit, not a click that plays an animation, with no Play button. The page steps back while you play.</p>
           </div>
-          <div class="cs-compare">
+          <div class="pair">
             <figure class="cs-figure">
-              <img src="../assets/repo/play-ready.jpg" alt="Home with the pointer near the logo: the logo fades back and “Tap the logo to play” appears in its middle." width="1440" height="900" loading="lazy" />
+              <img src="../assets/repo/play-ready.jpg" alt="The logo with the pointer near it: it fades back and “Tap the logo to play” appears in its middle." width="960" height="720" loading="lazy" />
               <figcaption><span class="cs-tag">Ready</span>Point at the logo and it invites you in. On phones the invitation is always there.</figcaption>
             </figure>
             <figure class="cs-figure">
-              <img src="../assets/repo/play-court.jpg" alt="The game: the cream A at the top of the screen, the pink ball hanging from it on a cord, and a Done button below." width="1440" height="900" loading="lazy" />
+              <img src="../assets/repo/play-court.jpg" alt="The game: the cream A with the pink ball hanging from it on a cord." width="960" height="720" loading="lazy" />
               <figcaption><span class="cs-tag">Playing</span>The A becomes the anchor and the ball hangs from it. Where you hit decides where it goes. <a class="link" href="../">Play it on Home</a>.</figcaption>
             </figure>
           </div>
