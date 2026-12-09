@@ -31,6 +31,8 @@
   const STOPPED = 18;                      // a ball slower than this for half a second has stopped
   const REACH = 6;                         // a click this close outside the ball still lands
   const LINKS = 14;                        // the cord is simulated as this many linked pieces
+  // nobody has found the game yet: the logo shows its invitation at these times, for HINT_SHOW ms
+  const HINT_AT = [4000, 12000], HINT_SHOW = 1600;
   const STEP_OUT = 700, STEP_BACK = 750;   // reduced motion: ms out, then ms near the A before it hits
   const BEST_KEY = 'alesiagil-play-best';  // your best streak, kept in this browser only
 
@@ -78,8 +80,14 @@
     const hero = play.closest('.hero') || play.parentElement;
     const forcedStill = play.dataset.playMotion === 'off';   // the demo's reduced-motion preview
     const isStill = () => forcedStill || still.matches;
-    // the court button, the scoreboard and Done belong to the whole hero, not to the logo
-    hero.append(court, board, done);
+    // the goal in one line, above Done: two testers needed it said out loud. Hidden from screen
+    // readers, who get the full rules from the help text.
+    const rules = document.createElement('p');
+    rules.className = 'play__rules';
+    rules.setAttribute('aria-hidden', 'true');
+    rules.textContent = 'Hit the ball before it swings back into the A.';
+    // the court button, the scoreboard, the goal and Done belong to the whole hero, not to the logo
+    hero.append(court, board, rules, done);
 
     // phase: rest (in the A), drop (falling out on its cord), ready (hanging), live (in play),
     // home (going back into the A).
@@ -306,7 +314,7 @@
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
       const { s, k } = units(), h = hero.getBoundingClientRect();
       const nav = hero.classList.contains('hero--under-nav') ? parseFloat(getComputedStyle(hero).getPropertyValue('--nav-h')) || 0 : 0;
-      const gap = 16, bottom = done.getBoundingClientRect().top - gap / 2;   // between the nav and Done
+      const gap = 16, bottom = (rules.offsetParent ? rules : done).getBoundingClientRect().top - gap / 2;   // between the nav and the goal (or Done, where the goal is hidden)
       const reach = CORD * STRETCH;
       // the width only needs most of the swing: the court's sides are walls the ball bounces off
       const span = { w: 2 * (Math.sin(range()) * reach * 0.7 + R), top: 2, bottom: ANCHOR.y + reach + R };
@@ -464,6 +472,25 @@
     start.addEventListener('focus', () => { if (keyFocus()) wake(true); });
     start.addEventListener('blur', () => { if (!play.matches(':hover')) wake(false); });
     addEventListener('scroll', () => { if (!staged && !keyFocus() && !play.matches(':hover')) wake(false); }, { passive: true });
+
+    // people who never point at the logo never see the invitation. So, where the words hide until
+    // hover (a mouse, 768px and up), the logo wakes on its own for a moment, then rests: twice at
+    // most, only while it's on screen, and never once someone has pointed at it, focused it or played.
+    const hoverHides = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
+    let found = false, hints = 0;
+    const foundIt = () => { found = true; };
+    play.addEventListener('pointerenter', foundIt);
+    start.addEventListener('focus', foundIt);
+    start.addEventListener('click', foundIt);
+    const hint = () => {
+      if (found || staged || hints >= HINT_AT.length || document.hidden || !hoverHides.matches) return;
+      const r = play.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      hints++;
+      wake(true);
+      setTimeout(() => { if (!found && !staged && !keyFocus() && !play.matches(':hover')) wake(false); }, HINT_SHOW);
+    };
+    HINT_AT.forEach(t => setTimeout(hint, t));
 
     // the page's size changed (browser zoom, rotating a phone): re-center the court instead of ending
     addEventListener('resize', () => {

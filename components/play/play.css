@@ -214,7 +214,29 @@
 }
 
 /* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
-@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } .hero.is-court .play__rules { display: none; } } /* the goal gives its line to the ball */
+
+/* ---------- the goal, one line above Done ----------
+   Added by play.js. Two people tested the game and both needed it explained out loud, so the
+   goal is on screen the whole time you play. Cream mono, like the score's words. */
+.play__rules { display: none; }
+.hero.is-court .play__rules {
+  display: block;
+  position: absolute;
+  bottom: calc(var(--space-6) + var(--size-target) + var(--space-3));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - var(--layout-gutter) * 2); /* token-ok: the gutter on both sides */
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+}
 
 /* ---------- the rest of the page steps back while you play ---------- */
 [data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }

@@ -1076,3 +1076,11 @@ Minors fixed:
   - **About folded into Home.** Photo beside the experience timeline, updated from the latest résumé, with no client or device names from the confidential list.
 - **The re-lock routine.** Any change inside the protected page, even a link, means locking it again. Alesia types the password at the script's own prompt (never on the command line, where it stays in the shell's history), then Claude checks that only the lock screen is readable and commits it.
 - **Tooling fix.** The confidentiality check flagged the locked page because the encrypted text, a long run of random letters, can spell a short term by chance. It now blanks out runs of 200+ such characters before checking, and still catches a real term anywhere else.
+
+### Play: a goal on screen and an invitation that finds you
+
+**What Alesia asked:** she tested the game with two people, and both needed it explained out loud. She also worried that people who never point at the logo would never find the game.
+
+**What changed:**
+- **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers already had the full rules in the help text, so the line is hidden from them. On very short screens it gives its room to the ball.
+- **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests, and once more at 12 seconds. It only does this while it's on screen, and never again once someone has pointed at it, focused it or played. Phones already show the invitation all the time.
