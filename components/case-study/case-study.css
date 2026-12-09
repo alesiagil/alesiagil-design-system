@@ -124,6 +124,12 @@
 @media (min-width: 768px) { .cs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cs-stats li { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .cs-stats strong { display: block; font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+/* the number gets the highlighter, like the pull quote's mark: yellow behind dark text on the light
+   story, yellow text on a dark band (where --color-highlight-bg is transparent) */
+.cs-stats strong { width: fit-content; margin-bottom: var(--space-2); padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); }
+@media (min-width: 768px) { .cs-stats strong { font-size: var(--font-size-800); } }
+/* findings under the numbers: the plain ruled list, as in the challenge */
+.cs-stats + .cs-points { margin-top: var(--space-9); }
 .cs-stats span { color: var(--color-text-muted); }
 
 /* a dark panel inside a light band: the numbers, a callout. Put .theme-dark on it. */
