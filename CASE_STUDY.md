@@ -1068,3 +1068,11 @@ Minors fixed:
     - **Fix:** one catch-up PR (#19) with no new changes.
     - **Lesson:** after each merge in a stack, switch the next PR's base to main. That's step 4 of the `after-merge` skill; it just wasn't run between merges.
   - **Changing the case study's links means locking it again.** The protected page's links live inside the encrypted part too, so Alesia re-locks it after every change, even a link.
+  - **The switch to alesiagil.com.** GitHub lets only one repo use a domain, so Alesia removed it from the old site's settings first (Claude doesn't touch that repo). Then the domain moved here in one step, with HTTPS. `www` and plain `http` forward to it, and old links land on the 404 page. The DNS already pointed at GitHub, so nothing changed there.
+  - **"It still shows the old text."** GitHub Pages tells browsers to keep a page for 10 minutes, so a reload right after a merge can show the old version. A hard refresh (Cmd+Shift+R) fixes it; the live server was already right.
+- **Revised after reading Home live:**
+  - **The cards read as a set.** Each label names the platform the same way (Native desktop; Embedded and mobile), and the protected study gets the third line the others have: it's shown live, rebuilt in code. The lock icon replaced a sentence saying it's password protected.
+  - **Blurred images instead of empty panels.** The blur is baked into the file at 32×18 pixels, so nothing in it can be recovered.
+  - **About folded into Home.** Photo beside the experience timeline, updated from the latest résumé, with no client or device names from the confidential list.
+- **The re-lock routine.** Any change inside the protected page, even a link, means locking it again. Alesia types the password at the script's own prompt (never on the command line, where it stays in the shell's history), then Claude checks that only the lock screen is readable and commits it.
+- **Tooling fix.** The confidentiality check flagged the locked page because the encrypted text, a long run of random letters, can spell a short term by chance. It now blanks out runs of 200+ such characters before checking, and still catches a real term anywhere else.
