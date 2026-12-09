@@ -19,7 +19,7 @@
     const check = () => {
       const scrolls = fig.scrollWidth > fig.clientWidth + 1;
       hint.hidden = !scrolls;
-      if (scrolls) { fig.tabIndex = 0; fig.setAttribute('role', 'region'); fig.setAttribute('aria-label', `${name} (scrolls sideways)`); }
+      if (scrolls) { fig.tabIndex = 0; fig.setAttribute('role', 'region'); fig.setAttribute('aria-label', 'Diagram, scrolls sideways'); }
       else { fig.removeAttribute('tabindex'); fig.removeAttribute('role'); fig.removeAttribute('aria-label'); }
     };
     new ResizeObserver(check).observe(fig);
@@ -50,6 +50,9 @@
 //   (hold= stops the clock). A hold set by a cue plays itself through: a visible [data-live-auto="s"] control acts
 //   after that many seconds unless someone has pressed something. [data-live-after="s"] always acts (a machine step).
 // Start: data-live-start="key=value" on the box sets data-key the first time it plays (not under reduced motion).
+// Wide only: [data-live-wide] holds controls drawn at the screen's scale. Below --breakpoint-md they'd be under 24px,
+//   so there they're inert and the screen is a picture; the chapters and Play / Pause still work.
+// Pressing anything in the screen pauses the clock, so nothing a person is using changes under them.
 // Chapters: [data-live-seek="t"] jumps the clock to t, closes what's open and plays; add data-live-hold to land in
 //   a held state instead. data-live-span="a-b" (or a matching data-live-hold) marks the current one with aria-current.
   // It plays while mostly in view, like the clips; under reduced motion it stays still until you press Play.
@@ -77,6 +80,13 @@
     const css = getComputedStyle(document.documentElement);
     const tickMs = parseFloat(css.getPropertyValue('--motion-duration-base')) || 0;
     const tickEase = css.getPropertyValue('--motion-easing-standard').trim() || 'ease-out';
+    const wide = matchMedia(`(min-width: ${parseFloat(css.getPropertyValue('--breakpoint-md')) || 768}px)`);
+    const fit = () => box.querySelectorAll('[data-live-wide]').forEach(el => { el.inert = !wide.matches; });
+    wide.addEventListener('change', fit);
+    addEventListener('resize', fit, { passive: true }); // some browsers miss the change when zoom or emulation resizes the page
+    fit();
+    let lastIn = null; // the control last focused in the box: if what held it is hidden, focus moves to Play / Pause
+    box.addEventListener('focusin', e => { lastIn = e.target; });
     const draw = () => {
       const p = (t % loop) / loop;
       const jit = 0.6 * Math.sin(t * 0.9) + 0.4 * Math.sin(t * 0.37 + 1);
@@ -118,6 +128,7 @@
           : h !== 'paused' && span.length === 2 && now >= span[0] && now < span[1];
         if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
       });
+      if (lastIn && !box.contains(document.activeElement) && (document.activeElement === document.body || !document.activeElement) && !visible(lastIn)) { lastIn = null; button.focus(); }
       schedule();
     };
     const frame = now => {
@@ -205,10 +216,14 @@
     box.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b || !box.contains(b) || b === button) return;
-      if (e.isTrusted) story = false;
-      act(b);
+      if (e.isTrusted) {
+        story = false;
+        // a person is using the screen: the clock stops, so the run can't change it under them (a chapter plays on)
+        if (b.dataset.liveSeek === undefined && playing) { held = true; set(false); }
+      }
+      act(b, e.isTrusted);
     });
-    function act(b) {
+    function act(b, user = false) {
       const d = b.dataset;
       if (d.liveSeek !== undefined) {
         t = Number(d.liveSeek);
@@ -233,7 +248,8 @@
           if (screen.dataset[key] === undefined) openers[key] = b;
           screen.dataset[key] = value;
           sync(key);
-          if (d.liveFocus) requestAnimationFrame(() => box.querySelector(d.liveFocus)?.focus());
+          // focus moves into what opened only when a person pressed, or focus is already in the screen
+          if (d.liveFocus && (user || box.contains(document.activeElement))) requestAnimationFrame(() => box.querySelector(d.liveFocus)?.focus());
         }
       }
       // a step hands focus on to the next step, if focus is already in the screen (it never pulls focus in from the page)
