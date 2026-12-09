@@ -1,12 +1,75 @@
 // Nav over the hero. Include once per page, with `defer`, on pages whose nav has
 // .site-nav--over-hero and whose first section is a .hero--under-nav.
-// It does two things:
+// It does four things (the fourth works on every page with the nav, over a hero or not):
 // 1. Measures the nav's height into --nav-h, so the hero can run up behind it.
 //    The nav wraps onto two rows on very narrow screens, so it re-measures on resize.
 // 2. Brings the nav's bar back (.is-solid) as soon as the page is scrolled at all, so the hero's
 //    text never slides under bare links. Back at the very top, the bar clears again.
 // 3. On Home (.site-nav--logo-in-hero), marks .is-logo-out once the hero's big logo has scrolled
 //    fully out from under the nav, so the small logo only appears when the big one is gone.
+// 4. "Get in touch" opens a contact card instead of jumping to the footer. Without this script
+//    the link still works and lands on the footer's contact details, so nothing depends on it.
+//    The link becomes a real <button> (it opens something, it doesn't go anywhere), and the card
+//    is a modal <dialog>: Esc closes it, focus stays inside, and focus returns to the button.
+(() => {
+  const EMAIL = 'alesia@alesiagil.com';
+  const LINKEDIN = 'https://linkedin.com/in/alesiagil';
+  const links = [...document.querySelectorAll('.site-nav a.btn[href$="#contact"]')];
+  if (!links.length || !window.HTMLDialogElement) return;
+
+  const card = document.createElement('dialog');
+  card.className = 'site-contact theme-dark';
+  card.setAttribute('aria-labelledby', 'site-contact-h');
+  card.innerHTML = `
+    <div class="site-contact__head">
+      <h2 class="site-contact__title" id="site-contact-h">Get in touch</h2>
+      <button class="site-contact__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="site-contact__lede">Open to lead and senior product design roles. Email reaches me fastest.</p>
+    <div class="site-contact__email">
+      <span class="site-contact__address">${EMAIL}</span>
+      <button class="btn btn--compact btn--secondary site-contact__copy" type="button">Copy</button>
+    </div>
+    <p class="site-contact__status" role="status"></p>
+    <div class="site-contact__actions">
+      <a class="btn" href="mailto:${EMAIL}">Write an email</a>
+      <a class="btn btn--secondary" href="${LINKEDIN}">LinkedIn</a>
+    </div>`;
+  document.body.append(card);
+
+  const status = card.querySelector('.site-contact__status');
+  const copy = card.querySelector('.site-contact__copy');
+  let opener = null;
+
+  const open = (trigger) => { opener = trigger; status.textContent = ''; copy.textContent = 'Copy'; card.showModal(); };
+  card.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
+  card.querySelector('.site-contact__close').addEventListener('click', () => card.close());
+  // a click on the dimmed page around the card closes it too
+  card.addEventListener('click', (e) => { if (e.target === card) card.close(); });
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      copy.textContent = 'Copied';
+      status.textContent = 'Email address copied.';
+    } catch {
+      status.textContent = 'Copy didn’t work here. Select the address above instead.';
+    }
+  });
+
+  for (const a of links) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = a.className;
+    b.textContent = a.textContent;
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', () => open(b));
+    a.replaceWith(b);
+  }
+})();
+
 (() => {
   const nav = document.querySelector('.site-nav--over-hero');
   if (!nav) return;

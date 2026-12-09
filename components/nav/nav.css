@@ -116,7 +116,7 @@
   transition: opacity var(--motion-duration-fast) var(--motion-easing-standard), scale var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .site-nav__link:hover { text-decoration-line: underline; }
-.has-pointer-glow .site-nav__link:not([aria-current="page"]):hover { text-decoration-line: none; } /* the current page keeps its underline */
+.has-pointer-glow .site-nav__link:not([aria-current="page"], [aria-current="true"]):hover { text-decoration-line: none; } /* the current page keeps its underline */
 /* the circle isn't clipped, so the link you point at sits below its neighbours: its circle never
    covers the next link's words or focus ring */
 .site-nav__link { z-index: 1; }
@@ -124,7 +124,7 @@
 .has-pointer-glow .site-nav__link:hover::before { opacity: 1; scale: 1; }
 .has-pointer-glow .site-nav__link:active::before { scale: var(--motion-scale-press); }
 /* the page you're on: a cream underline that's always there, so it isn't shown by color alone */
-.site-nav__link[aria-current="page"] { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thick enough to read as a mark, not a link underline */
+.site-nav__link:is([aria-current="page"], [aria-current="true"]) { text-decoration-line: underline; text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline, thick enough to read as a mark, not a link underline */
 
 /* ---------- call to action ----------
    "Get in touch" is the shared primary button (components/button), compact so it fits the bar:
@@ -146,3 +146,37 @@
   .site-nav, .site-nav *, .site-nav *::before, .site-nav *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 }
 .site-nav.motion-off, .site-nav.motion-off *, .site-nav.motion-off *::before, .site-nav.motion-off *::after { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+
+/* ---------- contact card ----------
+   Opened by "Get in touch" (nav.js). A small card in the middle of the screen, not a form:
+   a portfolio has no server to send a form to, and email plus LinkedIn is what people use. */
+.site-contact {
+  width: min(100% - 2 * var(--layout-gutter), calc(var(--space-12) * 7)); /* token-ok: a card, never wider than about 448px */
+  max-height: calc(100dvh - 2 * var(--space-6)); /* token-ok: stays on screen at 400% zoom; it scrolls inside */
+  margin: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  overflow: auto;
+}
+.site-contact::backdrop { background: color-mix(in srgb, var(--color-bg) 75%, transparent); } /* token-ok: dims the page behind; no text is faded */
+.site-contact[open] { animation: site-contact-in var(--motion-duration-base) var(--motion-easing-emphasized); }
+@keyframes site-contact-in { from { opacity: 0; translate: 0 var(--space-3); } }
+.site-contact__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.site-contact__title { margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+.site-contact__close { display: inline-grid; place-items: center; flex: none; width: var(--size-target); height: var(--size-target); margin: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: none; color: var(--color-text); cursor: pointer; }
+.site-contact__close:hover { border-color: var(--color-text-muted); }
+.site-contact__close:active { transform: scale(var(--motion-scale-press)); }
+.site-contact__close:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.site-contact__lede { margin: var(--space-3) 0 var(--space-6); color: var(--color-text-muted); }
+.site-contact__email { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); }
+.site-contact__address { font-family: var(--font-family-mono); font-size: var(--font-size-100); overflow-wrap: anywhere; user-select: all; }
+.site-contact__status { min-height: var(--space-6); margin: var(--space-2) 0 var(--space-3); font-size: var(--font-size-100); color: var(--color-text-muted); }
+.site-contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (prefers-reduced-motion: reduce) {
+  .site-contact[open] { animation: none; }
+  .site-contact__close:active { transform: none; }
+}
