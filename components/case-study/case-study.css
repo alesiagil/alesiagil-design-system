@@ -340,6 +340,9 @@
      after it. Faded out, it stays in the Tab order: reaching it with the keyboard brings it back
      (case-study.js scrolls the story into place) */
   .cs-rail.is-shown, .cs-rail:focus-within { opacity: 1; pointer-events: auto; }
+  /* still focused after the page scrolls away (Home, Space, the wheel): the list brings its own light
+     surface, so it stays readable and its focus ring stays visible over the dark head or band */
+  .cs-rail:focus-within:not(.is-shown) { margin: calc(-1 * var(--space-4)); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-bg); box-shadow: var(--shadow-md); }
 }
 @media (max-width: 1023px), (max-height: 599px) {
   .cs-bar:not([hidden]) {
