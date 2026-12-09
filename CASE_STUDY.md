@@ -969,3 +969,81 @@ Minors fixed:
 **Kept as is, on purpose:**
 - **The feature clips don't advance on their own.** A list that moves by itself pulls the eye away from the text, takes the choice away from the reader, and behaves like a carousel.
 - **The training tool stays a link** for now. See the note on the embedded prototype in the phase notes above.
+
+## Phase 6c: The first protected case study
+
+**What was asked:** have the protected case study ready to share with a recruiter by the next day at 5pm. It didn't exist yet, not even on the old site: its card asked for a password, then led to a missing page.
+
+**What was built:**
+- **The page**, from Alesia's written case study and her executive posters. It lives only in the gitignored `private/` folder, and reaches the repo only after she locks it with her own password. It uses the same layout as MatchX:
+  - a dark head with a collage of screens
+  - a challenge, an approach with the end-to-end workflow map, and what operators showed us
+  - a pull quote
+  - key decisions, key screens, the design library, and outcomes
+- **Screens cropped from the posters,** without the poster headings, at most 2000px wide. The lock script embeds them, so they're encrypted along with the text.
+
+**What changed in the shared layout:**
+- **The case-study script runs again after unlocking.** A locked page has no content until the password opens it, so the tabs, the clips and the section menu now set themselves up then.
+- **A wide step** (`.cs-step--wide`) puts the text above the image for very wide images, such as a diagram or two screens side by side. Squeezed beside the text, those were too small to read.
+- **The unlock form lines up with the page's content column** on a full site page. Before, it sat against the left edge.
+
+**Checked with a throwaway password,** on a preview copy git doesn't track:
+- It locks, unlocks, and remembers the password for the tab.
+- The section menu works.
+- No sideways scroll at 1440 or 375.
+- The lock script's leak check passed.
+
+**Reviews:**
+- **design-review on PR #18:** no blockers or majors. Two minor notes: Home has no cards for the protected studies yet, and the "already set up" check was fragile.
+- **a11y-reviewer:** passes AA (1 major, 3 minor). Fixed in this PR:
+  - **Wide diagrams were unreadable on a phone** (major): about 335px wide, with tiny labels. Below 1024 they now keep a readable size and scroll sideways, which WCAG allows for diagrams. When one scrolls, a short "Scroll sideways" hint shows, and the picture becomes a named Tab stop, so the arrow keys can scroll it too. On wide screens nothing changes.
+  - **Set-up-once check:** now a flag on the page itself, so tabs and clips can never be wired up twice.
+  - **The demo page** shows a wide step.
+  - Left for later: the bottom Sections bar can partly cover the "Back to the top" link's focus ring on phones. AA still passes. The fix is to hide the bar once the footer is on screen.
+
+### Revised over several reads: the product shown live, not in screenshots
+
+**What was asked, over about ten rounds of annotated feedback:**
+- Make the top of the page show the product working, not a still: the main screen and its phone companion.
+- Add the phone experience to the story itself, not just the hero.
+- Fix what looked "pixelated", dated, crowded or random: cards, pills, toggles, headers that scrolled oddly.
+- Cut what read like a school presentation: a whole "Approach" section, a structure diagram, a long closing paragraph.
+- Keep buttons and tabs consistent with the brand, in both dark and light.
+
+**What was built (all product-specific parts stay in the private page):**
+- **A live, code-built screen.** The product's main screen, rebuilt in HTML, CSS and SVG from the design library, plays a whole run by itself about 50 times faster than life, with a paired phone following along. Chapter buttons jump to a moment; a Pause button stops it. Being code, it stays sharp at any size and every label is real text.
+- **Three phone stills** in the story: the same phone, frozen at three moments, instead of screenshots.
+- **Sharper screenshots:** the design screens were exported at the device's own size, so they looked soft on Retina screens. They were re-exported at twice the size with the same framing.
+- **A shorter story:** six sections instead of seven, and the ending turned into a short "Next steps" and a one-line takeaway with the highlighter.
+
+**What changed in the shared layout:**
+- **The case-study script can drive a live screen** (`.cs-live`): its state lives in data attributes, so the CSS draws each moment, and the script only moves time forward. It sets itself up again after a page is unlocked.
+- **Walkthrough tabs switch only when clicked.** An autoplay with a crossfade was tried and dropped: it flashed between screens and fought with the tabs for attention.
+- **Tabs and chapter buttons share one style:** an outlined pill, with a pink outline and full-color text on the selected one. The decision: pills are choices, the square-cornered button is for actions. A pink fill and a thick edge were tried first and read as dated.
+- **The lock script also locks images drawn inside SVGs** (`<image href>`), not just `<img>`.
+
+**What broke, and how it was fixed:**
+- **The crossfade flash:** removed with the autoplay (above).
+- **The phone's top bar overlapped its title and the list scrolled oddly.** The screen's content was slightly taller than the phone, so the layout squashed the bar to make room. The bar is now never squashed, and the cards were tightened so the list fits without scrolling.
+- **A scroll effect jittered** (an automatic "there's more" nudge on the phone): removed.
+- **Locking needs a 12-character passphrase,** and the script refused two shorter ones, as designed. One was then typed at the regular command line by mistake, where it isn't hidden, so it was retired and a new one used. Lesson for the README: only ever type the password at the script's own `Password:` prompt.
+- **The token hook flags the locked page** as containing a confidential term. It's a false alarm: a few short words turn up by chance inside 3 MB of encrypted text. The readable part of the page was checked by hand and is clean.
+
+**Reviews:**
+- **design-review on PR #18:** no blockers or majors. Checked at 375, 768 and 1440, with no sideways scroll and no console errors. Two minor notes:
+  - The token hook flags the locked page as containing a confidential term. It's a false alarm: a few short words turn up by chance inside the encrypted text. The readable part of the page is clean. Follow-up: have the hook skip the encrypted block.
+  - The scroll effects on the live phone, a title that fades in and a header that shrinks, work in Chrome and Edge. Safari and Firefox show the same screens without the effect.
+- **a11y-reviewer:** 3 blockers, 5 majors, 7 minors. Fixed in this PR:
+  - **Selected tab and chapter were marked by color alone** (blocker). They now have a 2px pink outline, drawn inside the pill so it doesn't change size. Hover is now quieter than selected. The chapter buttons also get a Windows High Contrast style.
+  - **Focus rings disappeared on the live screen's white panels** (blocker). The ring is yellow on dark surfaces. Those panels, and the phone, now use light mode, so the ring turns dark ink on them, following the "modes go on containers" rule. The yellow status header gets a navy ring.
+  - **The live screen's controls were under 24px on phones** (blocker). They're drawn at the screen's scale. Below 768px the screen is now a picture: its controls are inert, and the chapters and Play / Pause still work.
+  - **Focus could be pulled into the screen from elsewhere** (major). Now only a person's own press, or focus already in the screen, moves it.
+  - **The running clock could change or close what someone was using** (major). Pressing anything in the screen now pauses the run. If what held focus is hidden anyway, focus moves to Play / Pause.
+  - **The demo alert was announced as a real alert on every loop** (major). It isn't any more.
+  - **Play / Pause came after about 40 controls** (major). It's now first in the Tab order and still shows in the same place.
+  - **Phone copies shared one radio group** (minor). Each copy now has its own.
+  - **The wide-diagram scroll area was announced twice** (minor). It now has a short label.
+  - Left as is, with reasons:
+    - **Panel text is small at tablet widths** (major, "needs checking"). It's a picture of a product screen at its true proportions, and the story repeats what matters in text.
+    - **Machine steps finish after Pause** (minor). They're the device answering a press, so they complete.
+    - **Tabs sit under the picture in the code** (minor). The reviewer judged this acceptable.
