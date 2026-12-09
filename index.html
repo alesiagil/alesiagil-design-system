@@ -48,14 +48,14 @@
     .xp ul { margin: var(--space-2) 0 0; padding-left: var(--space-5); color: var(--color-text-muted); }
     .xp ul li + li { margin-top: var(--space-2); }
     .xp__award { color: var(--color-text); }
+    .work-card__lock { display: inline-block; width: 1em; height: 1em; margin-right: var(--space-2); vertical-align: -0.125em; } /* token-ok: the icon sits on the text line */
     .about { display: grid; gap: var(--space-8); }
     .about__photo { margin: 0; max-width: calc(var(--space-12) * 4); } /* token-ok: a portrait, not a banner, on phones */
-    .about__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-md); } /* token-ok: portrait crop, face kept in frame */
+    .about__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; border-radius: var(--radius-md); } /* token-ok: portrait crop, face kept in frame */
     .about__intro { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-size: var(--font-size-300); line-height: var(--line-height-snug); }
     @media (min-width: 1024px) {
       .about { grid-template-columns: 5fr 7fr; gap: var(--space-10); align-items: start; }
       .about__photo { position: sticky; top: calc(var(--nav-h, var(--space-12)) + var(--space-6)); max-width: none; } /* the photo stays beside the timeline while it scrolls */
-      .about__photo img { aspect-ratio: 3 / 4; } /* token-ok: taller crop beside the timeline */
     }
 </style>
 </head>
@@ -126,7 +126,7 @@
           <article class="work-card">
             <div class="work-card__media"><img src="assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
             <div class="work-card__body">
-              <p class="work-card__eyebrow">Transplant analytics · Regulated MedTech</p>
+              <p class="work-card__eyebrow">Transplant analytics · Enterprise platform</p>
               <h3 class="work-card__title"><a class="work-card__link" href="matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
               <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
               <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
@@ -134,17 +134,16 @@
             </div>
           </article>
           <article class="work-card work-card--reverse">
-            <div class="work-card__media"></div>
+            <div class="work-card__media"><img src="assets/cards/protected.jpg" alt="" width="1600" height="900" loading="lazy" /></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Medical device · Protected case study</p>
-              <h3 class="work-card__title"><a class="work-card__link" href="work/speed-clarity/">Speed for experts, clarity for beginners<span class="work-card__hint">, read the case study</span></a></h3>
+              <h3 class="work-card__title"><a class="work-card__link" href="work/speed-clarity/">Speed for experts, clarity for beginners<span class="work-card__hint">, read the case study, password protected</span></a></h3>
               <p class="work-card__summary">The touchscreen interface for a new medical device, and the phone app that watches a whole room of them.</p>
-              <p class="work-card__proof">Client work under NDA: the case study opens with a password.</p>
-              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+              <span class="work-card__cta" aria-hidden="true"><svg class="work-card__lock" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Read the case study →</span>
             </div>
           </article>
           <article class="work-card">
-            <div class="work-card__media"></div>
+            <div class="work-card__media"><img src="assets/cards/design-system.jpg" alt="" width="1600" height="900" loading="lazy" /></div>
             <div class="work-card__body">
               <p class="work-card__eyebrow">Design system · On GitHub</p>
               <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study on GitHub</span></a></h3>
@@ -164,94 +163,108 @@
           <h2 id="about-h">About</h2>
           <p class="about__intro">From device GUIs to enterprise platforms, I turn high-complexity, high-consequence systems into tools people trust, and actually want to use.</p>
           <ol class="xp" reversed>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2024–now</span>
-              <h3 class="xp__role">Lead Product Designer and Manager</h3>
-              <p class="xp__where">Insight by Nemera · Chicago</p>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2026–now</span>
+                <h3 class="xp__role">Independent UX/UI Design Consultant</h3>
+                <p class="xp__where">Fort Lauderdale, FL</p>
               <details open>
                 <summary>Highlights</summary>
                 <ul>
-                  <li>Led design across 5+ regulated MedTech products, from 0 to 1 through FDA submission: embedded systems, enterprise web platforms, and native desktop and mobile apps.</li>
-                  <li>Unified fragmented clinical workflows across platforms, consistently cutting training time and complexity for users.</li>
-                  <li>Led cross-disciplinary teams of up to 8 designers, researchers and technical writers.</li>
-                  <li>Built scalable design systems that outlast any one contributor, reducing engineering uncertainty by over 50%.</li>
-                  <li>Presented the MatchX design at US and EU industry conferences.</li>
-                  <li>Mentored designers at every level, with honest critique and high craft standards.</li>
-                  <li><span class="xp__award">Star Award</span>: company-wide recognition for design leadership and impact.</li>
+                    <li>Back as MatchX’s original designer, turning it into its first training experience: a multi-module interactive prototype that is the live training product, cutting onboarding from days to hours.</li>
+                    <li>Growing the design system after launch, with new patterns and components for a native desktop app used by thousands of clinical users worldwide.</li>
                 </ul>
               </details>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2022–24</span>
-              <h3 class="xp__role">Senior UX/UI Designer</h3>
-              <p class="xp__where">Insight by Nemera · Chicago</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2024–26</span>
+                <h3 class="xp__role">Lead UX/UI Designer and Manager</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
               <details>
                 <summary>Highlights</summary>
                 <ul>
-                  <li>A client filed a patent application, now pending, for a UI component I designed.</li>
-                  <li>Led a platform overhaul that replaced 5 redundant tools, cut training from days to hours, and reached 98% user satisfaction.</li>
+                    <li>Coached four designers through structured critique and growing project ownership.</li>
+                    <li>Led the interface for a next-generation medical device: an adaptive guidance system and a design library that scales across protocols and future products.</li>
+                    <li>Led service design for a patient management app, with service blueprints across trials, conversions and post-implant care.</li>
+                    <li>Started the design systems practice from scratch: custom systems for 5+ regulated products across desktop, mobile and embedded, with accessibility built in.</li>
                 </ul>
               </details>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2019–22</span>
-              <h3 class="xp__role">UX/UI Designer</h3>
-              <p class="xp__where">Insight by Nemera · Chicago</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2022–24</span>
+                <h3 class="xp__role">Senior UX/UI Designer</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
               <details>
                 <summary>Highlights</summary>
                 <ul>
-                  <li>The company’s first dedicated digital designer: introduced UX/UI to an existing design org and set the standards and process for regulated MedTech product design.</li>
-                  <li>Helped replace a waterfall process with an agile UX model that cut timelines by 67%, still running org-wide today.</li>
+                    <li>Led end-to-end design of MatchX, an FDA-cleared platform for clinical lab technologists, as the design lead in 100+ interviews, 5 usability tests and 3 lab visits.</li>
+                    <li>Unified 5 siloed tools into one workflow, cut training from days to hours, and reached 99% usability acceptance.</li>
+                    <li>Presented the redesign at ASHI (2023) and EFI (2024) to clinical scientists from around the world.</li>
+                    <li><span class="xp__award">Star Award</span>: company-wide recognition for project leadership, user-centered practice and client satisfaction.</li>
                 </ul>
               </details>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2018</span>
-              <h3 class="xp__role">Professional Studies Certificate, UX/UI Design</h3>
-              <p class="xp__where">George Washington University</p>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2016–19</span>
-              <h3 class="xp__role">Lead Designer and Project Manager</h3>
-              <p class="xp__where">Best Impressions · Washington DC</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2019–22</span>
+                <h3 class="xp__role">UX/UI Designer</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
               <details>
                 <summary>Highlights</summary>
                 <ul>
-                  <li>Ran 10+ client projects at a time, designing, selling and delivering the full loop.</li>
-                  <li>4.8/5 client satisfaction on fully custom projects, from sales and briefing through design and production.</li>
+                    <li>Co-created the company’s agile UX process for regulated MedTech, cutting project phases by 67%. Still the standard in 2026.</li>
+                    <li>Led the 0-to-1 design of an iOS app for a neurostimulation therapy, for patients, reps and physicians. On the App Store since 2021.</li>
+                    <li>A UI pattern I designed is the subject of pending patent applications in the US, Japan and China.</li>
                 </ul>
               </details>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2015–16</span>
-              <h3 class="xp__role">Designer and Illustrator</h3>
-              <p class="xp__where">Best Impressions · Washington DC</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2018</span>
+                <h3 class="xp__role">Professional Studies Certificate, UX/UI Design</h3>
+                <p class="xp__where">George Washington University</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2016–19</span>
+                <h3 class="xp__role">Lead Designer and Project Manager</h3>
+                <p class="xp__where">Best Impressions · Washington, DC</p>
               <details>
                 <summary>Highlights</summary>
                 <ul>
-                  <li>Print, graphic design and illustration: visual identities and event branding for high-end clients. Grew client relationships and increased sales 5x.</li>
+                    <li>Designed and art-directed visual identities, print and event branding, running 10+ projects at a time.</li>
+                    <li>4.8/5 client satisfaction and a 98% client return rate.</li>
                 </ul>
               </details>
-            </div>
-          </li>
-          <li>
-            <div class="xp__row">
-              <span class="xp__when">2014</span>
-              <h3 class="xp__role">Bachelor’s, Illustration and Graphic Design</h3>
-              <p class="xp__where">Centro Art Escuela de Diseño · Caracas, Venezuela</p>
-            </div>
-          </li>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2015–16</span>
+                <h3 class="xp__role">Designer and Illustrator</h3>
+                <p class="xp__where">Best Impressions · Washington, DC</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Sole designer for the stationery and event design division, growing the business with its founder.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2014</span>
+                <h3 class="xp__role">Bachelor of Arts, Illustration and Graphic Design</h3>
+                <p class="xp__where">Centro de Arte y Diseño · Caracas, Venezuela</p>
+              </div>
+            </li>
           </ol>
         </div>
       </div>
