@@ -73,7 +73,7 @@
       <ul class="site-nav__links">
         <li><a class="site-nav__link" href="/#work">Work</a></li>
         <li><a class="site-nav__link" href="/about/">About</a></li>
-        <li><a class="btn btn--compact" href="/#contact">Get in touch</a></li>
+        <li><a class="btn btn--compact" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
   </header>
@@ -89,6 +89,7 @@
         <ul class="notes">
           <li><strong>Load:</strong> on every page load the circle swings into the A, then the pill stretches in and snaps into the G. The A and G start solid, and the pink cuts into them as it arrives.</li>
           <li><strong>Hover the logo, or Tab to it:</strong> a small echo plays, the circle bobs and the pill stretches.</li>
+          <li><strong>Get in touch:</strong> opens a contact card: the email with a Copy button, "Write an email" and LinkedIn. Esc, the close button or a click outside closes it, and focus goes back to the button. Without the script it's a link to the footer's contact details.</li>
           <li><strong>Press Tab from the top of the page:</strong> "Skip to content" appears first, then the logo, Work, About and Get in touch, in that order.</li>
         </ul>
         <div class="tools">
@@ -107,8 +108,9 @@
               <tr><th scope="row">Hover</th><td>Echo: the circle bobs, the pill stretches</td><td>The buttons' pointer circle, with no box: a deep-pink circle under the pointer, the word stays cream on it. Touch and no script: the word underlines</td><td>Crisp lighter-pink circle under the pointer</td></tr>
               <tr><th scope="row">Focus-visible</th><td>2px yellow ring with a gap, plus the echo</td><td>2px yellow ring with a gap</td><td>2px yellow ring with a gap</td></tr>
               <tr><th scope="row">Active (pressed)</th><td>Follows the link</td><td>The circle shrinks a little</td><td>Sinks 3%</td></tr>
-              <tr><th scope="row">Current page</th><td>n/a (Home has no separate link)</td><td>Cream underline, 2px, always visible, plus <code>aria-current="page"</code></td><td>n/a</td></tr>
+              <tr><th scope="row">Current page</th><td>n/a (Home has no separate link)</td><td>Cream underline, 2px, always visible, plus <code>aria-current="page"</code> (or <code>"true"</code> for the section a case study belongs to, like Work)</td><td>n/a</td></tr>
               <tr><th scope="row">Disabled</th><td colspan="3">n/a: nav links always go somewhere. A page that isn't ready is left out, not greyed out.</td></tr>
+              <tr><th scope="row">Open (Get in touch)</th><td colspan="2">The page dims behind the card; focus moves into it and can't leave until it closes</td><td>The contact card, with the email, Copy, Write an email and LinkedIn. Copy confirms with "Copied", announced to screen readers</td></tr>
               <tr><th scope="row">Reduced motion</th><td>Appears finished, no swing and no echo</td><td>The circle appears at once</td><td>Instant, no sink</td></tr>
             </tbody>
           </table>
@@ -141,9 +143,13 @@
 
       <section aria-labelledby="use-h">
         <h2 id="use-h">Use it</h2>
-        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code>, <code>components/button/button.css</code> and <code>components/nav/nav.css</code>, add <code>components/button/button.js</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
+        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code>, <code>components/button/button.css</code> and <code>components/nav/nav.css</code>, add <code>components/button/button.js</code> and <code>components/nav/nav.js</code> (it turns "Get in touch" into the contact card), then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
       </section>
     </div>
+    <section class="wrap" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact fallback</h2>
+      <p class="muted">Without <code>nav.js</code>, "Get in touch" is a link to the page's contact details, like this section. With it, the button opens the contact card.</p>
+    </section>
   </main>
   <footer class="wrap demo-footer">Nav component · alesiagil design system. Built with <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>.</footer>
 
@@ -157,5 +163,6 @@
     document.getElementById('rm').addEventListener('change', e => navEl.classList.toggle('motion-off', e.target.checked));
   </script>
   <script src="../button/button.js" defer></script>
+  <script src="nav.js" defer></script>
 </body>
 </html>
