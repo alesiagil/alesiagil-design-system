@@ -149,7 +149,9 @@ function checkConfidential(file, rel) {
   let text; try { text = fs.readFileSync(file, 'utf8'); } catch { return []; }
   const out = [];
   text.split('\n').forEach((line, i) => {
-    const l = line.toLowerCase();
+    // a locked page's encrypted text is one long run of random letters, which can spell a
+    // short term by chance; blank out runs of 200+ base64 characters before checking
+    const l = line.replace(/[A-Za-z0-9+/=]{200,}/g, ' ').toLowerCase();
     if (terms.some(t => l.includes(t))) out.push([rel, i + 1, 'CONFIDENTIAL', 'this line contains a term from .claude/confidential.local.txt', 'remove it: this repo is public']);
   });
   return out;
