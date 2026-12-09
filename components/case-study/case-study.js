@@ -405,6 +405,14 @@
   body.prepend(rail);
   body.classList.add('has-rail');
   rail.addEventListener('click', e => { const a = e.target.closest('a'); if (a) go(e, a); });
+  // reached with the keyboard while it's faded out (over the dark head): bring the story up to it,
+  // so the list shows on the light page it belongs to and Tab never skips it
+  rail.addEventListener('focusin', () => {
+    if (rail.classList.contains('is-shown')) return;
+    const b = body.getBoundingClientRect(), r = rail.getBoundingClientRect();
+    if (b.top > r.top) scrollBy({ top: b.top - r.top, behavior: 'instant' });            // from above: the dark head
+    else if (b.bottom < r.bottom) scrollBy({ top: b.bottom - r.bottom, behavior: 'instant' });   // from below, with Shift+Tab
+  });
 
   // phones, tablets, short screens: the bar and the sheet
   const bar = document.createElement('button');
@@ -418,7 +426,7 @@
   sheet.setAttribute('aria-labelledby', 'cs-sheet-title');
   sheet.innerHTML = '<div class="cs-sheet__handle" aria-hidden="true"></div><div class="cs-sheet__head"><h2 class="cs-toc__title" id="cs-sheet-title">Sections</h2><button class="cs-sheet__close" type="button">Close</button></div><nav aria-labelledby="cs-sheet-title"></nav>';
   sheet.querySelector('nav').append(makeList());
-  rail.after(bar);   // early in the Tab order, though it shows at the bottom
+  rail.after(bar);   // early in the Tab order, though it shows at the bottom; focus slides it in
   body.after(sheet);
 
   bar.addEventListener('click', () => {

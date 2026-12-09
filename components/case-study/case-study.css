@@ -332,13 +332,14 @@
     top: calc(var(--nav-h, var(--space-12)) + var(--space-8));
     left: max(var(--layout-gutter-lg), calc(50% - var(--layout-max-width) / 2 + var(--layout-gutter-lg)));
     width: calc(var(--space-12) * 2);
-    visibility: hidden;
     opacity: 0;
-    transition: opacity var(--motion-duration-base) var(--motion-easing-standard), visibility 0s linear var(--motion-duration-base); /* token-ok: visibility switches after the fade */
+    pointer-events: none;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
   }
-  /* shown only while it fits inside the light story, so it never lands on the dark head or the
-     dark band after it; hidden, it's out of the Tab order too */
-  .cs-rail.is-shown { visibility: visible; opacity: 1; transition-delay: 0s; } /* token-ok: shown at once */
+  /* shown while it fits inside the light story, so it never lands on the dark head or the dark band
+     after it. Faded out, it stays in the Tab order: reaching it with the keyboard brings it back
+     (case-study.js scrolls the story into place) */
+  .cs-rail.is-shown, .cs-rail:focus-within { opacity: 1; pointer-events: auto; }
 }
 @media (max-width: 1023px), (max-height: 599px) {
   .cs-bar:not([hidden]) {
@@ -363,12 +364,12 @@
     font-size: var(--font-size-100);
     cursor: pointer;
     translate: 0 100%;
-    visibility: hidden;
-    transition: translate var(--motion-duration-base) var(--motion-easing-standard), visibility 0s linear var(--motion-duration-base); /* token-ok: visibility switches after the slide, no duration of its own */
+    transition: translate var(--motion-duration-base) var(--motion-easing-standard);
   }
-  .cs-bar.is-shown { translate: 0 0; visibility: visible; transition-delay: 0s; } /* token-ok: shown at once when it slides in */
+  /* slid away, it stays in the Tab order: reaching it with the keyboard slides it in */
+  .cs-bar.is-shown, .cs-bar:focus-visible { translate: 0 0; }
   /* whatever Tab reaches never hides under the bar (WCAG 2.4.11) */
-  html:has(.cs-bar.is-shown) { scroll-padding-bottom: calc(var(--size-target) + var(--space-6)); }
+  html:has(.cs-bar.is-shown, .cs-bar:focus-visible) { scroll-padding-bottom: calc(var(--size-target) + var(--space-6)); }
 }
 .cs-bar:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: drawn inside the full-width bar */
 .cs-bar__label { font-family: var(--font-family-mono); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
