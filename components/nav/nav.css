@@ -151,7 +151,7 @@
    Opened by "Get in touch" (nav.js). A small card in the middle of the screen, not a form:
    a portfolio has no server to send a form to, and email plus LinkedIn is what people use. */
 .site-contact {
-  width: min(100% - 2 * var(--layout-gutter), calc(var(--space-12) * 7)); /* token-ok: a card, never wider than about 448px */
+  width: min(100% - 2 * var(--layout-gutter), calc(var(--space-12) * 7)); /* token-ok: a card, never wider than 560px */
   max-height: calc(100dvh - 2 * var(--space-6)); /* token-ok: stays on screen at 400% zoom; it scrolls inside */
   margin: auto;
   padding: var(--space-6);
@@ -165,6 +165,8 @@
 .site-contact::backdrop { background: color-mix(in srgb, var(--color-bg) 75%, transparent); } /* token-ok: dims the page behind; no text is faded */
 .site-contact[open] { animation: site-contact-in var(--motion-duration-base) var(--motion-easing-emphasized); }
 @keyframes site-contact-in { from { opacity: 0; translate: 0 var(--space-3); } }
+.site-contact:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); } /* at high zoom the card scrolls and can take focus itself */
+.site-contact.motion-off[open] { animation: none; }
 .site-contact__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .site-contact__title { margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
 .site-contact__close { display: inline-grid; place-items: center; flex: none; width: var(--size-target); height: var(--size-target); margin: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-full); background: none; color: var(--color-text); cursor: pointer; }

@@ -20,6 +20,7 @@
   const card = document.createElement('dialog');
   card.className = 'site-contact theme-dark';
   card.setAttribute('aria-labelledby', 'site-contact-h');
+  card.setAttribute('aria-describedby', 'site-contact-lede');
   card.innerHTML = `
     <div class="site-contact__head">
       <h2 class="site-contact__title" id="site-contact-h">Get in touch</h2>
@@ -27,7 +28,7 @@
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
       </button>
     </div>
-    <p class="site-contact__lede">Open to lead and senior product design roles. Email reaches me fastest.</p>
+    <p class="site-contact__lede" id="site-contact-lede">Open to lead and senior product design roles. Email reaches me fastest.</p>
     <div class="site-contact__email">
       <span class="site-contact__address">${EMAIL}</span>
       <button class="btn btn--compact btn--secondary site-contact__copy" type="button">Copy</button>
@@ -43,19 +44,31 @@
   const copy = card.querySelector('.site-contact__copy');
   let opener = null;
 
-  const open = (trigger) => { opener = trigger; status.textContent = ''; copy.textContent = 'Copy'; card.showModal(); };
+  // the demo page's reduced-motion preview sets .motion-off on the nav; the card follows it
+  const open = (trigger) => {
+    opener = trigger; status.textContent = ''; copy.textContent = 'Copy';
+    card.classList.toggle('motion-off', !!trigger.closest('.motion-off'));
+    card.showModal();
+  };
   card.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
   card.querySelector('.site-contact__close').addEventListener('click', () => card.close());
-  // a click on the dimmed page around the card closes it too
-  card.addEventListener('click', (e) => { if (e.target === card) card.close(); });
+  // a click on the dimmed page around the card closes it too. Checked against the card's box,
+  // so a click in its own padding (or a text selection that ends there) never closes it
+  card.addEventListener('click', (e) => {
+    if (e.target !== card || e.detail === 0) return;
+    const r = card.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) card.close();
+  });
 
+  // clear, then write on the next frame, so a second Copy is announced again
+  const say = (text) => { status.textContent = ''; requestAnimationFrame(() => { status.textContent = text; }); };
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       copy.textContent = 'Copied';
-      status.textContent = 'Email address copied.';
+      say('Email address copied.');
     } catch {
-      status.textContent = 'Copy didn’t work here. Select the address above instead.';
+      say('Copy didn’t work here. Select the address above instead.');
     }
   });
 

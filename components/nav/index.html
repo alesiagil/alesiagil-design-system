@@ -143,9 +143,13 @@
 
       <section aria-labelledby="use-h">
         <h2 id="use-h">Use it</h2>
-        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code>, <code>components/button/button.css</code> and <code>components/nav/nav.css</code>, add <code>components/button/button.js</code>, then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
+        <p class="muted">One nav per page: the logo's masks use fixed ids. Link <code>dist/tokens.css</code>, <code>components/button/button.css</code> and <code>components/nav/nav.css</code>, add <code>components/button/button.js</code> and <code>components/nav/nav.js</code> (it turns "Get in touch" into the contact card), then paste the markup from this page's <code>&lt;header class="site-nav"&gt;</code> as the first thing in <code>&lt;body&gt;</code>, after the skip link. Put <code>aria-current="page"</code> on the link for the page you're on, and <code>id="main"</code> on the page's <code>&lt;main&gt;</code>.</p>
       </section>
     </div>
+    <section class="wrap" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact fallback</h2>
+      <p class="muted">Without <code>nav.js</code>, "Get in touch" is a link to the page's contact details, like this section. With it, the button opens the contact card.</p>
+    </section>
   </main>
   <footer class="wrap demo-footer">Nav component · alesiagil design system. Built with <code>dist/tokens.css</code> and <code>components/nav/nav.css</code>.</footer>
 
@@ -159,5 +163,6 @@
     document.getElementById('rm').addEventListener('change', e => navEl.classList.toggle('motion-off', e.target.checked));
   </script>
   <script src="../button/button.js" defer></script>
+  <script src="nav.js" defer></script>
 </body>
 </html>
