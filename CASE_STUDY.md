@@ -1091,3 +1091,25 @@ Minors fixed:
 - **The Home and MatchX cards now link to the page**, labelled "Design system · Built in Claude Code".
 
 **Not yet:** her own words on the later phases, and a decision on whether the old markdown draft stays in the repo.
+
+### Phase 8, round 2: Alesia's review of the page
+
+**What Alesia asked:**
+- Show the studies and decisions behind the work, and the logo and the game.
+- Fix the big, uneven gaps where bands of colour meet, at the root, in the system's rules.
+- Don't show the old site big and next to the new one, where it could pass for the current brand. And no screenshot of this site inside this site.
+- She liked the Repo page's numbered step cards better than MatchX's boxed cards: audit and consolidate.
+- "My role" undersold what she did.
+
+**What changed:**
+- **A system rule for bands** (new `--layout-band` token, written into CLAUDE.md):
+  - every full-width band has the same padding
+  - content adds no margin at a band's edge
+  - same-colour neighbours with no divider, like a pull quote beside a section, merge into one gap instead of stacking two paddings
+- **One card component.** The step card became the system's `.cs-card`: outlined, optional step number, optional mono label at the foot. The old filled card is gone.
+- **The page:**
+  - the hero shows the brand system board
+  - the old home page moved, smaller, into the audit section
+  - a Studies section opens five windows into the live study pages
+  - a Logo and game section tells how the kept logo became Play
+  - "My role" lists the calls she made across the project, from direction to confidentiality
