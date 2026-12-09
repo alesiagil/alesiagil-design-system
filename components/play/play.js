@@ -482,7 +482,8 @@
     start.addEventListener('focus', foundIt);
     start.addEventListener('click', foundIt);
     addEventListener('keydown', foundIt);
-    addEventListener('scroll', foundIt, { passive: true, once: true });
+    const scrollStart = scrollY;   // a real scroll, not the browser restoring the page's place
+    addEventListener('scroll', () => { if (Math.abs(scrollY - scrollStart) > 40) foundIt(); }, { passive: true });
     const hint = () => {
       if (found || staged || document.hidden || !hoverHides.matches) return;
       const r = play.getBoundingClientRect();
