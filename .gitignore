@@ -3,3 +3,6 @@ node_modules/
 .claude/settings.local.json
 *.log
 .claude/*.local.*
+
+# Readable sources for password-protected pages. Never committed: scripts/protect.mjs encrypts them.
+private/

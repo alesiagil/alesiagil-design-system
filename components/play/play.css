@@ -1,0 +1,242 @@
+/* Play: the big logo on Home is a game, after Boxbollen, the boxing reflex ball on an elastic cord,
+   seen from above. Needs dist/tokens.css, components/button (button.css, button.js) and play.js.
+   Lives in the hero (hero.css .hero__logo sets its size). Demo: components/play/index.html.
+
+   Decisions behind it:
+   - All flat, like the mark: a flat pink ball, a cream cord, no shading, no 3D. The ball is always
+     a circle; it never squashes.
+   - "Tap the logo to play". No button box: the whole logo is the button. On touch screens it's a
+     small line under the logo, always there. With a mouse it's hidden until hover or focus, which
+     fades the logo back and shows the words in its middle.
+   - Tapping the logo turns the hero into the court: the text steps aside, the G and the pill fade out,
+     the A alone moves to the middle, and the ball drops out of it on its cord with a soft bounce.
+   - Click or tap the ball to punch it the way you hit it. The cord is a real elastic: it curves when
+     slack, pulls straight and thins as it stretches, and trails behind the ball. The ball swings
+     within a pendulum's range below the A, so it's always within reach.
+   - The score sits inside the A: a big number that pops on every punch and jumps on a new best.
+     On a small A the number stays inside and the words move above the A's tip.
+     Done sits at the bottom center. Done, Esc or scrolling away ends the game.
+   - Reduced motion: no flight. A punch steps the ball out; it steps back near the A; punch it then.
+   - Without the script it's simply the logo: no button, nothing promised. */
+
+.play { position: relative; -webkit-user-select: none; user-select: none; }
+.play svg { display: block; width: 100%; height: auto; overflow: visible; transition: opacity var(--motion-duration-base) var(--motion-easing-standard); }
+
+/* ---------- the mark: flat ---------- */
+.play .ink { fill: var(--color-text); }
+.play__pill { fill: var(--color-accent); }
+.play__ball-face { fill: var(--color-accent); }
+.play__cord { fill: none; stroke: var(--color-text); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity var(--motion-duration-base) var(--motion-easing-standard); }
+.play__g { transition: opacity var(--motion-duration-slow) var(--motion-easing-standard); }
+
+/* the ring a punch leaves behind */
+.play__ring { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.play__ring.is-on { animation: play-ring var(--motion-duration-slow) var(--motion-easing-standard); }
+.play__ring.is-on.is-strong { animation-name: play-ring-strong; stroke-width: 3; } /* a counter-punch: a bigger ring */
+@keyframes play-ring-strong { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.3); } } /* token-ok: how far the strong ring grows */
+@keyframes play-ring { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } } /* token-ok: how far the ring grows */
+
+/* the miss: the ball got the A, and the A takes a small jolt (on top of its move to the middle) */
+.play.is-bopped svg { animation: play-bop var(--motion-duration-slow) var(--motion-easing-standard); }
+@keyframes play-bop {
+  0%, 100% { translate: var(--play-x, 0px) var(--play-y, 0px); } /* token-ok: 0px fallback */
+  25% { translate: calc(var(--play-x, 0px) - var(--space-2)) var(--play-y, 0px); } /* token-ok: 0px fallback */
+  55% { translate: calc(var(--play-x, 0px) + var(--space-2)) var(--play-y, 0px); } /* token-ok: 0px fallback */
+  80% { translate: calc(var(--play-x, 0px) - var(--space-1)) var(--play-y, 0px); } /* token-ok: 0px fallback */
+}
+
+/* ---------- Tap the logo to play ----------
+   A see-through button the size of the logo, so the whole logo is the button. Two looks:
+   - Touch screens (no hover): a small mono line just under the logo, always there, in muted cream.
+   - With a mouse: hidden at rest, so the logo stays clean. Hover or focus (awake) fades the logo back,
+     and the words show in its middle, in cream. */
+.play__start { display: none; }
+.play.is-ready .play__start {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+/* touch: under the logo, lined up with its left edge like the text below. The logo makes room for
+   the line (padding, sized in the label's own font so larger text gets more room), so the button,
+   its focus ring and its tap area all include it, and it can never run into the name below. */
+.play.is-ready { padding-bottom: calc(var(--space-2) + var(--font-size-100) * var(--line-height-normal)); } /* token-ok: one line of the label, from tokens */
+.play__start-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--motion-duration-base) var(--motion-easing-standard), opacity var(--motion-duration-base) var(--motion-easing-standard), translate var(--motion-duration-base) var(--motion-easing-standard);
+}
+/* a small play triangle that echoes the A */
+.play__start-label::before {
+  content: "";
+  width: 0.6em; /* token-ok: the play triangle scales with the label */
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%); /* token-ok: a play triangle */
+}
+.play.is-awake .play__start { color: var(--color-text); }
+.play__start:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.play__start:active .play__start-label { scale: 0.96; } /* token-ok: a small press */
+
+/* (High Contrast keeps the line under the logo, since the logo doesn't fade there.)
+   A mouse, on a screen wide enough for the words to fit inside the logo (from 768, the logo is 307px+): hidden at rest; awake, the logo fades back and the words show in its middle. Cream on the
+   faded logo, measured pixel by pixel: it must keep 4.5:1 at its worst pixel (--effect-play-fade-opacity). */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (forced-colors: none) {
+  .play.is-ready { padding-bottom: 0; }
+  .play__start-label { top: 50%; bottom: auto; left: 50%; translate: -50% calc(-50% + var(--space-2)); opacity: 0; color: var(--color-text); }
+  .play.is-awake .play__start-label { opacity: 1; translate: -50% -50%; }
+  .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
+}
+
+.play__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } /* token-ok: visually hidden, still read aloud */
+
+/* ---------- the court ----------
+   play.js moves .play__court, .play__board and .play__done into the hero. */
+.play__court, .play__board, .play__done { display: none; }
+
+.hero.is-court { height: 100svh; min-height: 0; touch-action: pinch-zoom; } /* token-ok: the court is exactly one screen, so Done is always on it, even on a phone on its side or at 400% zoom. Taps punch the ball; pinch-zoom still works. */
+.hero.is-court.is-zoomed { touch-action: auto; } /* zoomed in: panning wins, so you can always reach Done. Taps still punch. */
+/* the A moves to the middle and grows: play.js measures --play-x, --play-y and --play-s */
+.hero.has-play .play svg {
+  transform-origin: 0 0;
+  translate: var(--play-x, 0px) var(--play-y, 0px); /* token-ok: 0px fallback */
+  scale: var(--play-s, 1);
+  transition: translate var(--motion-duration-slow) var(--motion-easing-emphasized), scale var(--motion-duration-slow) var(--motion-easing-emphasized), opacity var(--motion-duration-base) var(--motion-easing-standard);
+}
+.hero.is-court .play svg { opacity: 1; }
+.hero.is-court .play__start { visibility: hidden; }
+.hero.is-court .play__cord { opacity: 1; }
+/* the triangle alone takes the stage: the G and the pill step out */
+.hero.is-court .play__g { opacity: 0; }
+
+/* the hero's text steps aside while you play, and comes back when you stop. Out of sight only:
+   screen readers still find the h1. */
+[data-play-hide] { transition: opacity var(--motion-duration-base) var(--motion-easing-standard); }
+.hero.is-court [data-play-hide] { opacity: 0; pointer-events: none; }
+
+/* one button over the whole court, for the keyboard and screen readers */
+.hero.is-court .play__court {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: crosshair;
+}
+.hero--under-nav.is-court .play__court { top: var(--nav-h, 0px); } /* token-ok: 0px fallback */
+.play__court:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring inside the court */
+
+/* ---------- the scoreboard, inside the A ----------
+   play.js places it (--board-x, --board-y) once the A has moved to the middle. Dark type on the
+   cream A: the A is the head, and the score is on it, which leaves the room below to the ball.
+   A new best isn't a color (pink means "you can click this", yellow means focus): the words say
+   "new best" and the number jumps higher. */
+.hero.is-court .play__board {
+  display: grid;
+  justify-items: center;
+  position: absolute;
+  left: var(--board-x, 50%);
+  top: var(--board-y, 50%);
+  translate: -50% -50%;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+  text-align: center;
+  color: var(--color-bg); /* dark type on the cream A: the same pair as cream on dark, 15:1 */
+  animation: play-board-in var(--motion-duration-base) var(--motion-easing-standard) var(--motion-duration-slow) both;
+}
+@keyframes play-board-in { from { opacity: 0; } }
+.play__count {
+  min-height: calc(1em * var(--line-height-tight)); /* token-ok: one line of the number, so the board doesn't jump before the first punch */
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-600);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-tight);
+}
+@media (min-width: 768px) { .play__count { font-size: var(--font-size-700); } }
+@media (min-width: 1024px) { .play__count { font-size: var(--font-size-800); } }
+.play__count.is-up { animation: play-count var(--motion-duration-base) var(--motion-easing-playful); }
+.play__board[data-state="best"] .play__count.is-up { animation-name: play-count-best; animation-duration: var(--motion-duration-slow); }
+@keyframes play-count { from { scale: 1.35; } to { scale: 1; } } /* token-ok: how big the number pops */
+@keyframes play-count-best { 0% { scale: 1; } 40% { scale: 1.3; translate: 0 calc(-1 * var(--space-1)); } 100% { scale: 1; } } /* token-ok: a bigger jump for a new best, still inside the A */
+/* a small A (phones, short screens): the number stays inside the A, a little smaller if it must
+   (--board-fit, from play.js), and the words move above the A's tip, centered, in cream on the dark
+   hero. --board-tip is how far the tip sits above the number's middle. */
+.hero.is-board-split .play__count { font-size: calc(var(--font-size-600) * var(--board-fit, 1)); } /* token-ok: the number shrinks with a tiny A so it stays inside */
+/* a tiny A (400% zoom): even half size won't fit, so the whole board sits above the tip, in cream */
+.hero.is-board-above .play__board { translate: -50% calc(-100% - var(--board-tip, 0px) - var(--space-2)); color: var(--color-text); } /* token-ok: 0px fallback */
+.hero.is-board-above .play__count { font-size: var(--font-size-400); }
+.hero.is-board-split:not(.is-board-above) .play__label {
+  position: absolute;
+  bottom: calc(50% + var(--board-tip, 0px) + var(--space-2)); /* token-ok: 0px fallback */
+  left: 50%;
+  translate: -50% 0;
+  color: var(--color-text);
+}
+.play__label {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: var(--line-height-normal);
+  white-space: nowrap;
+}
+
+/* ---------- Done, at the bottom center ---------- */
+.hero.is-court .play__done {
+  display: inline-flex;
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+}
+
+/* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
+
+/* ---------- the rest of the page steps back while you play ---------- */
+[data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }
+html.is-playing [data-play-dim]:not(:hover, :focus-within),
+html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: var(--color-text-muted); }
+
+/* scrolled away mid-game: everything snaps back at once, no glide while the page moves */
+.play.is-snap svg, .play.is-snap * { transition: none !important; } /* token-ok: must win over every transition */
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+  .play__ring { display: none; }
+}
+/* the demo's reduced-motion preview */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+
+/* ---------- Windows High Contrast ---------- */
+@media (forced-colors: active) {
+  .play .ink, .play__pill { fill: CanvasText; } /* token-ok: system color for forced-colors mode */
+  .play__ball-face { fill: Highlight; } /* token-ok: system color, so the ball stands apart from the mark */
+  .play__cord { stroke: CanvasText; } /* token-ok: system color for forced-colors mode */
+  .play__ring { display: none; }
+  .play.is-awake svg, .play.is-ready:not(.is-court) svg { opacity: 1; } /* High Contrast: the logo never fades */
+}

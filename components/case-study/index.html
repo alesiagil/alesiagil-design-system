@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case study: alesiagil design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../link/link.css" />
+  <link rel="stylesheet" href="case-study.css" />
+    <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    h1, h2, h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); margin: 0 0 var(--space-4); }
+    h1 { font-size: var(--font-size-700); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h2 { font-size: var(--font-size-500); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    h3 { font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    p { max-width: var(--layout-measure); }
+    code { font-family: var(--font-family-mono); font-size: var(--font-size-100); }
+    .eyebrow { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-text-muted); }
+    .skip { position: absolute; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header.wrap { padding-top: var(--space-11); padding-bottom: var(--space-7); }
+    section { padding: var(--space-9) 0; border-top: 1px solid var(--color-border-subtle); }
+    .surface { background: var(--color-bg); color: var(--color-text); padding: var(--space-7) 0; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin: var(--space-4) 0 var(--space-6); }
+    .states { width: 100%; border-collapse: collapse; font-size: var(--font-size-100); }
+    .states th, .states td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+    .states th { font-weight: var(--font-weight-medium); }
+    .states td { color: var(--color-text-muted); }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    ul.notes { padding-left: var(--space-5); max-width: var(--layout-measure); }
+    ul.notes li { margin-bottom: var(--space-2); }
+    .comp-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .comp-nav [aria-current="page"] { color: var(--color-text); text-decoration-thickness: 2px; } /* token-ok: 2px current-page underline */
+    body > footer { padding: var(--space-7) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-size-100); }
+      .sample { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+    .sample .wrap { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+    .demo-frame { display: block; width: 100%; height: 30rem; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-bg); } /* token-ok: room for the form and the unlocked sample */
+    </style>
+</head>
+<body>
+  <a class="btn skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <p class="eyebrow">alesiagil design system · component</p>
+    <h1>Case study</h1>
+    <p class="muted">The shared layout for every case-study page. A dark head for the title, the facts and the product; a light body for the story. See it in use: <a class="link" href="../../matchx/">MatchX</a>.</p>
+    <nav aria-label="Components"><ul class="comp-nav"><li><a class="link" href="../button/">Button</a></li><li><a class="link" href="../link/">Link</a></li><li><a class="link" href="../nav/">Nav</a></li><li><a class="link" href="../work-card/">Work card</a></li><li><a class="link" href="../hero/">Hero</a></li><li><a class="link" href="../play/">Play</a></li><li><a class="link" href="../protected/">Protected</a></li><li><a class="link" href="../case-study/" aria-current="page">Case study</a></li></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="wrap" aria-labelledby="parts-h">
+      <h2 id="parts-h">The parts</h2>
+      <p class="muted">Each sample below is a live piece of the component, in its own mode.</p>
+
+      <h3>Head (dark): eyebrow, title, lede, facts</h3>
+      <div class="sample theme-dark"><div class="cs-head"><div class="wrap">
+        <p class="cs-eyebrow">Transplant analytics · Regulated MedTech</p>
+        <p class="cs-title">MatchX</p>
+        <p class="cs-lede">One platform for organ transplant testing.</p>
+        <dl class="cs-facts"><div><dt>My role</dt><dd>Lead UX/UI</dd></div><div><dt>Timeline</dt><dd>2021–2025</dd></div><div><dt>Client</dt><dd>Immucor</dd></div><div><dt>With</dt><dd>Research, engineering</dd></div></dl>
+      </div></div></div>
+
+      <h3>Walkthrough: tabs over one screenshot</h3>
+      <div class="sample theme-dark"><div class="wrap"><div class="cs-walk cs-walk--flush">
+        <div class="cs-walk__tabs" aria-label="Sample screens"><button class="cs-walk__tab" type="button">Worklist</button><button class="cs-walk__tab" type="button">Lot list</button></div>
+        <figure class="cs-walk__panel cs-figure"><img src="../../assets/matchx/worklist.jpg" alt="MatchX: the worklist" width="2400" height="1350" loading="lazy" /><figcaption>The worklist.</figcaption></figure>
+        <figure class="cs-walk__panel cs-figure"><img src="../../assets/matchx/lot-list.jpg" alt="MatchX: the lot list" width="2400" height="1350" loading="lazy" /><figcaption>The lot list.</figcaption></figure>
+      </div></div></div>
+
+      <h3>Body (light): section heading, lead, points, numbers on a dark panel, cards</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap">
+        <span class="cs-num" aria-hidden="true">01</span>
+        <p class="cs-h2">A numbered section</p>
+        <p class="cs-lead">A short lead: one or two sentences, then the points.</p>
+        <ul class="cs-points"><li><p class="cs-h3">A point</p><p>A title and one line.</p></li><li><p class="cs-h3">Another</p><p>Two across from 768px.</p></li></ul>
+        <ul class="cs-stats cs-panel theme-dark"><li><strong>100+</strong> <span>user interviews</span></li><li><strong>3</strong> <span>lab visits</span></li><li><strong>5</strong> <span>usability tests</span></li><li><strong>99%</strong> <span>acceptance</span></li></ul>
+        <ul class="cs-cards"><li class="cs-card"><p class="cs-h3">A card</p><p>An insight or a principle, in two lines.</p></li><li class="cs-card"><p class="cs-h3">Another</p><p>Cards sit two across from 768px, four with <code>.cs-cards--4</code> from 1024px.</p></li></ul>
+      </div></div></div>
+
+      <h3>Pull quote</h3>
+      <div class="sample theme-light"><div class="cs-pull"><div class="wrap">
+        <p>What we learned became the blueprint for <mark class="cs-mark">every decision that followed.</mark></p>
+      </div></div></div>
+
+      <h3>Feature player: a numbered list beside one clip, with Play / Pause</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap"><div class="cs-player">
+        <div class="cs-player__list" aria-label="Sample features"><button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">01</span>Summaries</button><button class="cs-player__tab" type="button"><span class="cs-player__num" aria-hidden="true">02</span>Highlights</button></div>
+        <div class="cs-player__panel"><div class="cs-video"><video src="../../assets/matchx/summaries.mp4" poster="../../assets/matchx/summaries.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Summaries clip, silent" aria-describedby="demo-sum"></video><button class="cs-video__toggle" type="button" data-name="summaries" hidden>Play</button></div><h3 class="cs-h3">Summaries</h3><p id="demo-sum">The selected feature's clip plays while it's on screen; the others wait.</p></div>
+        <div class="cs-player__panel"><div class="cs-video"><video src="../../assets/matchx/highlights.mp4" poster="../../assets/matchx/highlights.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Highlights clip, silent" aria-describedby="demo-hl"></video><button class="cs-video__toggle" type="button" data-name="highlights" hidden>Play</button></div><h3 class="cs-h3">Highlights</h3><p id="demo-hl">Under reduced motion nothing plays until you press Play.</p></div>
+      </div></div></div></div>
+
+      <h3>Section menu</h3>
+      <p class="muted">Built by the script from every <code>.cs-section[data-toc]</code>, so it shows on a full page, not in these samples: see it on <a class="link" href="../../matchx/">MatchX</a>. From 1024px wide (and 600px tall): a labeled rail on the left, shown while the story is on screen. Narrower or shorter: a "Sections" bar at the bottom that opens a sheet from below.</p>
+      <p class="muted">Drawn in place below to show the states: the second link is the current section (full text, the medium weight and a bar in the link color, so it isn't marked by color alone). Hover brings a link's text up; Tab shows the focus ring.</p>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap"><nav class="cs-rail cs-toc--sample" aria-label="Sample rail"><p class="cs-toc__title">Sections</p><ul class="cs-toc__list"><li><a class="cs-toc__link" href="#main">Challenge</a></li><li><a class="cs-toc__link" href="#main" aria-current="location">Research</a></li><li><a class="cs-toc__link" href="#main">Assumptions</a></li><li><a class="cs-toc__link" href="#main">Decisions</a></li></ul></nav></div></div></div>
+      <div class="sample theme-dark"><div class="cs-head"><div class="wrap"><div class="cs-sheet cs-toc--sample"><div class="cs-sheet__handle" aria-hidden="true"></div><div class="cs-sheet__head"><p class="cs-toc__title">Sections</p><button class="cs-sheet__close" type="button">Close</button></div><nav aria-label="Sample sheet"><ul class="cs-toc__list"><li><a class="cs-toc__link" href="#main">Challenge</a></li><li><a class="cs-toc__link" href="#main" aria-current="location">Research</a></li><li><a class="cs-toc__link" href="#main">Assumptions</a></li><li><a class="cs-toc__link" href="#main">Decisions</a></li></ul></nav></div></div></div></div>
+
+
+      <h3>Quote</h3>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap">
+        <blockquote class="cs-quote"><p>“When is this coming out? We need this ASAP.”</p><footer>Formative-study participant</footer></blockquote>
+      </div></div></div>
+
+      <h3>Wide step</h3>
+      <p class="muted">For a very wide picture (a diagram, two screens side by side). From 1024 up, the text sits above the picture and the picture takes the full width. Below 1024 the picture keeps a readable size and scrolls sideways. A short hint appears, and the picture gets a Tab stop and a name, so you can scroll it with the arrow keys.</p>
+      <div class="sample theme-light"><div class="cs-body"><div class="wrap">
+        <ol class="cs-steps">
+          <li class="cs-step cs-step--wide">
+            <div class="cs-step__text"><h4 class="cs-h3">The layout: a fixed frame, flexible tools</h4><p>Enough structure for clarity and consistency, with tools that let each person work their own way.</p></div>
+            <figure class="cs-figure"><img src="../../assets/matchx/layout-full.jpg" alt="The MatchX results layout with callouts on its fixed and flexible areas." width="2495" height="1284" loading="lazy" /></figure>
+          </li>
+        </ol>
+      </div></div></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="states-h">
+      <h2 id="states-h">States</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="states-h">
+        <table class="states">
+          <thead><tr><th scope="col">Part</th><th scope="col">States</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Walkthrough tab</th><td>Default: outlined, muted text. Hover: the text and border come up. Selected: filled cream (dark mode), with <code>aria-selected</code>. Focus-visible: the yellow ring. Keys: Left and Right arrows, Home, End; Tab goes on to the screenshot. In High Contrast the selected tab gets a 2px border. Without the script: no tabs, every screen shows in a column.</td></tr>
+            <tr><th scope="row">Video Play / Pause</th><td>Always visible on the clip, never only on hover. Its name says what it does to which clip ("Pause summaries"), and its icon matches. Playing: on screen, motion allowed, not paused by you. Pausing one keeps it paused. Reduced motion: nothing plays until you press Play. Before loading, the poster frame shows.</td></tr>
+            <tr><th scope="row">Feature player tab</th><td>Default: muted text over a hairline. Hover: the text comes up. Selected: full text with a pink bar on the left, and <code>aria-selected</code>. Focus-visible: the ring. Keys: all four arrows, Home, End. In High Contrast the selected one is underlined. Without the script: every clip shows with its title and text.</td></tr>
+            <tr><th scope="row">Section menu</th><td>Rail link: muted, with a hairline track; the current section gets full text, a pink bar and <code>aria-current</code>. Bar: hidden until the story is on screen, shows the current section, and the page keeps room above it so focus is never hidden behind it. Sheet: a modal <code>&lt;dialog&gt;</code> that opens on the current section, keeps focus inside, closes with Esc, Close, a tap on the page or a swipe down, and takes you to the heading you picked. Reduced motion: no slide.</td></tr>
+            <tr><th scope="row">Wide step</th><td>1024 and up: text above, the picture at full width. Below 1024: the picture scrolls sideways at a readable size, with a visible hint. The keyboard can reach it (a named region with a focus ring), and the Tab stop goes away again when nothing scrolls.</td></tr>
+            <tr><th scope="row">Images</th><td>No frame: screenshots sit straight on the page. A hairline-grey block shows only while one loads or if it fails, and the alt text names the screen. Screenshots drawn on white go on the white band (<code>.cs-section--surface</code>).</td></tr>
+            <tr><th scope="row">Responsive</th><td>375: one column, facts two across, the tabs scroll sideways inside their own row. 768: facts four across, cards and points two across, the feature list two across above its clip. 1024: steps sit beside their image, before and after side by side on one line, insight cards four across, the feature list beside its clip, the section rail on the left.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><p>alesiagil design system</p></footer>
+  <script src="../button/button.js" defer></script>
+  <script src="case-study.js" defer></script>
+</body>
+</html>
