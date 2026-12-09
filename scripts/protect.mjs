@@ -84,7 +84,9 @@ async function lock(src, out, password) {
     ?.replace(/&middot;/g, '·').replace(/&amp;/g, '&');
   const ctx = { back: meta('back'), eyebrow: meta('eyebrow'), heading: meta('heading') };
   let page = html.slice(0, a) + lockMarkup(vault, ctx) + html.slice(b + END.length);
-  if (titleMatch) page = page.replace(titleMatch[0], `<title>${esc(PUBLIC_TITLE)}</title>`);
+  // the tab title: the public heading when there is one, so it matches the page's h1
+  const publicTitle = ctx.heading ? `${ctx.heading} (password protected): Alesia Gil` : PUBLIC_TITLE;
+  if (titleMatch) page = page.replace(titleMatch[0], `<title>${esc(publicTitle)}</title>`);
   // a last check: nothing readable from the protected part may survive in the locked file
   const words = inner.replace(/<[^>]*>/g, ' ').match(/[A-Za-z][A-Za-z'’-]{5,}/g) || [];
   const visible = page.replace(JSON.stringify(vault), '');   // the scrambled data itself could hold a word by chance

@@ -3,8 +3,9 @@
    Demo: components/protected/index.html.
 
    Decisions behind it:
-   - Quiet and plain: a heading, one line on why, a password field and Unlock. No lock illustration,
-     no brand moment: it's a door, not a destination.
+   - Quiet and plain: where you are (All work, the public label and title), one line on why with a
+     small lock icon, a password field and Unlock. No illustration, no brand moment: it's a door,
+     not a destination.
    - No new colors. The error isn't red: the message says what happened, the field's border gets
      thicker, and the field is marked invalid for screen readers. Color is never the only signal.
    - The field is a real <label> + <input type="password">, so password managers and autofill work. */
