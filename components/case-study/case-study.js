@@ -25,6 +25,230 @@
     new ResizeObserver(check).observe(fig);
   });
 
+  // ---------- live screens: a product screen rebuilt in code that runs by itself, with a visible Play / Pause ----------
+  // Markup: .cs-live[data-loop="60"][data-phases="a:9,b:5"] > .cs-live__screen + button.cs-video__toggle[data-name][hidden]
+  // On the screen it sets --t (seconds into the loop), --p (0 to 1 across the loop), --wob (a slow 0 to 1 swing),
+  // --jit (a slower, uneven -1 to 1 drift), --drift (0 to 1, steady), --spin (0 to 1, fast) and data-phase (the phases
+  // take turns). Numbers: [data-live-from][data-live-to] count across the loop, with optional data-live-pad (digits),
+  // data-live-decimals, data-live-clock (the value is minutes, shown as hhmm), data-live-digit (show one character),
+  // data-live-wobble (drift by up to this much, following --jit) and data-live-tick (each new value drops in).
+  // Views: buttons with [data-live-view] inside the box set data-view on the screen (for example two tabs drawn on it).
+  // States (the box's own controls, drawn over the screen; CSS shows what each state looks like):
+  //   [data-live-set="key=value"] sets data-key on the screen ("key=" clears it); add data-live-toggle to clear it on a
+  //   second press. data-live-focus="selector" moves focus there on opening; when a key clears, focus goes back to the
+  //   control that opened it. Keys listed in the box's data-live-esc close with Esc.
+  //   [data-live-cycle="key"][data-live-count][data-live-step] pages through 0 … count-1 (a carousel).
+  //   data-live-flags="key:a-b|c-d" on the box sets data-key while --t is inside one of those spans, and closes
+  //   anything opened with that key as its value when the span ends.
+  // Values: [data-live-field="name"] shows a setting; [data-live-draft="name"] its draft while editing;
+  //   [data-live-nudge="name"][data-live-by][data-live-min][data-live-max] changes the draft; [data-live-commit="name"]
+  //   saves it; data-live-reset="a,b" on an opening control starts those drafts from the saved values. Each saved value
+  //   is also --live-name on the screen, and data-live-base="name" makes a counting number start from it.
+  // Hold: [data-live-hold="value"] stops the clock and sets data-hold (for a paused state); data-live-hold="" resumes,
+  //   and data-live-restart also starts the loop over.
+// Cues: data-live-cues="46:hold=alarm 80:tp=2" on the box. When the running clock reaches a cue it sets that key
+//   (hold= stops the clock). A hold set by a cue plays itself through: a visible [data-live-auto="s"] control acts
+//   after that many seconds unless someone has pressed something. [data-live-after="s"] always acts (a machine step).
+// Start: data-live-start="key=value" on the box sets data-key the first time it plays (not under reduced motion).
+// Chapters: [data-live-seek="t"] jumps the clock to t, closes what's open and plays; add data-live-hold to land in
+//   a held state instead. data-live-span="a-b" (or a matching data-live-hold) marks the current one with aria-current.
+  // It plays while mostly in view, like the clips; under reduced motion it stays still until you press Play.
+  document.querySelectorAll('.cs-live').forEach(box => {
+    const screen = box.querySelector('.cs-live__screen');
+    const button = box.querySelector('.cs-video__toggle');
+    if (!screen || !button) return;
+    const loop = Number(box.dataset.loop) || 60;
+    const phases = (box.dataset.phases || '').split(',').filter(Boolean).map(x => { const [name, s] = x.split(':'); return { name, s: Number(s) }; });
+    const cycle = phases.reduce((a, x) => a + x.s, 0);
+    const nums = [...box.querySelectorAll('[data-live-from]')]; // on the screen or beside it (a second device following along)
+    const name = button.dataset.name || 'the screen';
+    let t = 0, last = 0, raf = 0, playing = true, held = false, story = false, inView = false, timer = 0, start = box.dataset.liveStart || '';
+    const fields = {}, drafts = {}, openers = {};
+    const flags = (box.dataset.liveFlags || '').split(/\s+/).filter(Boolean).map(x => {
+      const [key, spans] = x.split(':');
+      return { key, spans: spans.split('|').map(s => s.split('-').map(Number)) };
+    });
+    const cues = (box.dataset.liveCues || '').split(/\s+/).filter(Boolean).map(x => {
+      const [at, kv] = x.split(':');
+      const [key, value] = kv.split('=');
+      return { at: Number(at), key, value };
+    });
+    const chapters = [...box.querySelectorAll('[data-live-seek]')];
+    const css = getComputedStyle(document.documentElement);
+    const tickMs = parseFloat(css.getPropertyValue('--motion-duration-base')) || 0;
+    const tickEase = css.getPropertyValue('--motion-easing-standard').trim() || 'ease-out';
+    const draw = () => {
+      const p = (t % loop) / loop;
+      const jit = 0.6 * Math.sin(t * 0.9) + 0.4 * Math.sin(t * 0.37 + 1);
+      const put = (k, v) => { screen.style.setProperty(k, v); box.style.setProperty(k, v); }; // the box too, for anything drawn beside the screen
+      put('--t', (t % loop).toFixed(3));
+      put('--p', p.toFixed(4));
+      put('--jit', jit.toFixed(4));
+      put('--wob', ((Math.sin(t * 1.1) + 1) / 2).toFixed(4));
+      put('--drift', ((t / 5) % 1).toFixed(4));
+      put('--spin', ((t / 1.2) % 1).toFixed(4));
+      if (cycle) {
+        let c = t % cycle;
+        for (const x of phases) { if (c < x.s) { screen.dataset.phase = x.name; break; } c -= x.s; }
+      }
+      flags.forEach(f => {
+        const on = f.spans.some(([a, b]) => t % loop >= a && t % loop < b);
+        if (on === (f.key in screen.dataset)) return;
+        if (on) screen.dataset[f.key] = '';
+        else { delete screen.dataset[f.key]; Object.keys(screen.dataset).forEach(k => { if (screen.dataset[k] === f.key) clear(k); }); }
+      });
+      nums.forEach(el => {
+        const d = el.dataset;
+        const from = d.liveBase ? fields[d.liveBase] : Number(d.liveFrom), to = d.liveBase ? from : Number(d.liveTo);
+        const v = from + (to - from) * p + (Number(d.liveWobble) || 0) * jit;
+        const two = n => String(n).padStart(2, '0');
+        const s = d.liveClock !== undefined ? two(Math.floor(v / 60)) + two(Math.floor(v % 60))
+          : d.liveDecimals ? v.toFixed(Number(d.liveDecimals))
+          : String(Math.round(v)).padStart(Number(d.livePad) || 0, '0');
+        const out = d.liveDigit === undefined ? s : s[Number(d.liveDigit)];
+        if (el.textContent === out) return;
+        el.textContent = out;
+        // data-live-tick: the new value drops in, like a digit tile turning over
+        if (playing && d.liveTick !== undefined && el.animate) el.animate([{ opacity: 0, translate: '0 -0.3em' }, { opacity: 1, translate: '0 0' }], { duration: tickMs, easing: tickEase });
+      });
+      const now = t % loop, h = screen.dataset.hold;
+      chapters.forEach(c => {
+        const span = (c.dataset.liveSpan || '').split('-').map(Number);
+        const on = c.dataset.liveHold ? h === c.dataset.liveHold
+          : h !== 'paused' && span.length === 2 && now >= span[0] && now < span[1];
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      schedule();
+    };
+    const frame = now => {
+      const before = t % loop;
+      t += Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // never backwards, or a cue could fire twice
+      const after = t % loop;
+      const hits = cues.filter(c => (before <= after ? before < c.at && c.at <= after : before < c.at || c.at <= after));
+      hits.forEach(c => { if (c.key !== 'hold') { screen.dataset[c.key] = c.value; sync(c.key); } });
+      const stop = hits.find(c => c.key === 'hold');
+      if (stop) { story = true; hold(stop.value); return; }
+      draw(); raf = requestAnimationFrame(frame);
+    };
+    const set = on => {
+      if (on === playing) return;
+      playing = on;
+      box.classList.toggle('is-playing', on);
+      button.textContent = on ? 'Pause' : 'Play';
+      button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${name}`);
+      if (on) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
+    };
+    button.hidden = false;
+    button.addEventListener('click', () => { story = false; held = playing; if (!playing) delete screen.dataset.hold; set(!playing); draw(); });
+    new IntersectionObserver(([e]) => {
+      inView = e.intersectionRatio >= 0.5;
+      if (!inView) set(false);
+      else if (!held && !still.matches) {
+        // data-live-start="key=value": the first time it plays, it opens on that state (a setup step, say)
+        if (start) { const [k, v] = start.split('='); start = ''; story = true; screen.dataset[k] = v; sync(k); }
+        set(true);
+      }
+    }, { threshold: [0, 0.5] }).observe(box);
+    still.addEventListener('change', () => { if (still.matches) { held = true; set(false); } });
+    box.querySelectorAll('[data-live-view]').forEach((b, i, all) => {
+      const show = () => {
+        screen.dataset.view = b.dataset.liveView;
+        all.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      };
+      b.addEventListener('click', show);
+      if (i === 0) show();
+    });
+
+    // ---------- states, carousels, editable values and hold ----------
+    const visible = el => el && el.getClientRects().length > 0;
+    const sync = key => box.querySelectorAll(`[data-live-set^="${key}="]`).forEach(b => {
+      const on = screen.dataset[key] === b.dataset.liveSet.slice(key.length + 1) && screen.dataset[key] !== undefined;
+      if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(on));
+      if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(on));
+    });
+    const showValue = (sel, name, v) => box.querySelectorAll(`[${sel}="${name}"]`).forEach(el => { el.textContent = String(v); });
+    const saveField = (name, v) => { fields[name] = v; showValue('data-live-field', name, v); screen.style.setProperty(`--live-${name}`, v); };
+    const showDraft = name => {
+      showValue('data-live-draft', name, drafts[name]);
+      box.querySelectorAll(`[data-live-nudge="${name}"]`).forEach(b => {
+        const by = Number(b.dataset.liveBy), lim = Number(by < 0 ? b.dataset.liveMin : b.dataset.liveMax);
+        b.disabled = !Number.isNaN(lim) && (by < 0 ? drafts[name] + by < lim : drafts[name] + by > lim);
+      });
+    };
+    function clear(key) {
+      const had = screen.dataset[key] !== undefined, inside = box.contains(document.activeElement);
+      delete screen.dataset[key];
+      sync(key);
+      // focus goes back to whatever opened it, if focus was in the box and what held it just closed
+      if (had && inside && openers[key] && !visible(document.activeElement)) (visible(openers[key]) ? openers[key] : box.querySelector('.cs-video__toggle'))?.focus();
+    }
+    function hold(value) {
+      if (value) { screen.dataset.hold = value; held = true; set(false); }
+      else { story = false; if (screen.dataset.hold !== undefined) { delete screen.dataset.hold; held = false; set(true); } }
+      draw();
+    }
+    // a held state that plays itself through: the next visible step acts after its delay
+    function schedule() {
+      const next = [...box.querySelectorAll('[data-live-after], [data-live-auto]')].find(el => visible(el) && !el.disabled && getComputedStyle(el).pointerEvents !== 'none' && (el.dataset.liveAfter || story));
+      if (!next) { clearTimeout(timer && timer.id); timer = 0; return; }
+      if (timer && timer.el === next) return;
+      clearTimeout(timer && timer.id);
+      const ms = 1000 * Number(next.dataset.liveAfter || next.dataset.liveAuto);
+      const id = setTimeout(() => {
+        timer = 0;
+        if (!visible(next) || (!next.dataset.liveAfter && (!story || !inView))) return schedule();
+        act(next);
+      }, ms);
+      timer = { el: next, id };
+    }
+    box.querySelectorAll('[data-live-field]').forEach(el => { if (!(el.dataset.liveField in fields)) saveField(el.dataset.liveField, Number(el.textContent)); });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || !box.contains(b) || b === button) return;
+      if (e.isTrusted) story = false;
+      act(b);
+    });
+    function act(b) {
+      const d = b.dataset;
+      if (d.liveSeek !== undefined) {
+        t = Number(d.liveSeek);
+        (box.dataset.liveEsc || '').split(/\s+/).filter(Boolean).forEach(k => { delete screen.dataset[k]; sync(k); });
+        delete screen.dataset.hold;
+        held = false; story = true; set(true);
+      }
+      if (d.liveCommit) saveField(d.liveCommit, drafts[d.liveCommit]);
+      if (d.liveNudge) { drafts[d.liveNudge] += Number(d.liveBy); showDraft(d.liveNudge); }
+      if (d.liveCycle) {
+        const n = Number(d.liveCount), cur = Number(screen.dataset[d.liveCycle]) || 0;
+        screen.dataset[d.liveCycle] = String((cur + Number(d.liveStep) + n) % n);
+      }
+      // hold first, so focus lands on a control that is still there afterwards
+      if (d.liveRestart !== undefined) t = 0;
+      if (d.liveHold !== undefined) hold(d.liveHold);
+      if (d.liveSet) {
+        const [key, value] = d.liveSet.split('=');
+        if (!value || (d.liveToggle !== undefined && screen.dataset[key] === value)) clear(key);
+        else {
+          (d.liveReset || '').split(',').filter(Boolean).forEach(n => { drafts[n] = fields[n]; showDraft(n); });
+          if (screen.dataset[key] === undefined) openers[key] = b;
+          screen.dataset[key] = value;
+          sync(key);
+          if (d.liveFocus) requestAnimationFrame(() => box.querySelector(d.liveFocus)?.focus());
+        }
+      }
+      // a step hands focus on to the next step, if focus is already in the screen (it never pulls focus in from the page)
+      if (d.liveNext && box.contains(document.activeElement)) requestAnimationFrame(() => box.querySelector(d.liveNext)?.focus());
+      draw();
+    }
+    box.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const open = (box.dataset.liveEsc || '').split(/\s+/).filter(k => k && screen.dataset[k] !== undefined);
+      if (open.length) { e.preventDefault(); open.forEach(clear); }
+    });
+    set(false);
+    draw();
+  });
+
   // ---------- tabs: the walkthrough (pills over a screenshot) and the feature player (a list beside a clip) ----------
   // Markup: a list holding buttons, then one panel per button. Without the script every panel shows.
   // Keys: arrows (either direction), Home, End.

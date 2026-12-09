@@ -50,6 +50,9 @@
 /* ---------- the walkthrough: tabs over one big screenshot ---------- */
 /* Without the script every screen shows, one after another; case-study.js makes it tabs. */
 .cs-walk { margin-top: var(--space-9); }
+/* the hero image after the project facts gets more room, so the facts read as their own block */
+.cs-facts + .cs-figure { margin-top: var(--space-10); }
+@media (min-width: 1024px) { .cs-facts + .cs-figure { margin-top: var(--space-12); } }
 .cs-walk__tabs { display: flex; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0 0 var(--space-2); overflow-x: auto; scrollbar-width: thin; }
 .cs-walk__tab {
   flex: none;
@@ -57,22 +60,28 @@
   margin: 0;
   padding: 0 var(--space-4);
   border: 1px solid var(--color-border); /* 3:1 or more, so an unselected tab still reads as a button */
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-full); /* pills are choices; the square-cornered button is for actions */
   background: none;
   color: var(--color-text-muted);
   font: inherit;
   font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--motion-duration-fast) var(--motion-easing-standard), border-color var(--motion-duration-fast) var(--motion-easing-standard), background-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
-.cs-walk__tab:hover { color: var(--color-text); border-color: var(--color-border); }
-.cs-walk__tab[aria-selected="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.cs-walk__tab:hover { color: var(--color-text); border-color: var(--color-text); }
+.cs-walk__tab[aria-selected="true"] { border-color: var(--color-link); color: var(--color-text); } /* selected: a pink outline and full-color text (not a weight change, so the row never shifts) */
 .cs-walk__tab:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-walk__tabs:not([role="tablist"]) { display: none; } /* no script: no tabs, every screen shows */
 .cs-walk__panel { margin: 0 0 var(--space-5); }
 .cs-walk__panel[hidden] { display: none; }
 .cs-walk__panel:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+/* .cs-walk--below: the screens share one frame (no jump in height between them), with the tabs under it */
+.cs-walk--below.is-tabs > .cs-walk__panel { grid-area: 1 / 1; margin: 0 0 var(--space-4); }
+.cs-walk--below.is-tabs { display: grid; }
+.cs-walk--below.is-tabs > .cs-walk__panel[hidden] { display: block; visibility: hidden; }
+.cs-walk--below.is-tabs > .cs-walk__tabs { grid-area: 2 / 1; margin: 0; }
 
 /* ---------- figures (any mode) ---------- */
 /* The panel behind the image is what shows while it loads, or if it fails. */
@@ -156,7 +165,7 @@
 .cs-steps { display: grid; gap: var(--space-10); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
 .cs-step { display: grid; gap: var(--space-6); }
 @media (min-width: 1024px) {
-  .cs-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; }
+  .cs-step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: start; }
   .cs-step:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }   /* the image keeps the wide column on either side */
   .cs-step:nth-child(even) .cs-step__text { order: 2; }
   /* a very wide image (a diagram, two screens side by side): text above, image at full width */
@@ -215,6 +224,32 @@
   .cs-player.is-tabs .cs-player__panel { grid-column: 2; grid-row: 1; }
 }
 
+/* ---------- live screen chapters: jump to a moment, the current one marked ---------- */
+.cs-live__chapters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); padding-right: calc(var(--space-12) * 2); } /* token-ok: room for the Play / Pause beside the row */
+.cs-live__chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-target);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border); /* the same pill as the walkthrough tabs */
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard), background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.cs-live__num { font-family: var(--font-family-mono); letter-spacing: var(--letter-spacing-label); }
+.cs-live__chapter:hover { color: var(--color-text); border-color: var(--color-text); }
+.cs-live__chapter:active { background: var(--color-surface); }
+.cs-live__chapter[aria-current="true"] { border-color: var(--color-link); color: var(--color-text); }
+.cs-live__chapter:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+@media (prefers-reduced-motion: reduce) { .cs-live__chapter { transition: none; } }
+
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }
 .cs-video__toggle {
@@ -239,8 +274,11 @@
 .cs-video__toggle:hover { border-color: var(--color-text); }
 .cs-video__toggle:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-video__toggle::before { content: ""; width: 0.75em; aspect-ratio: 1; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); } /* token-ok: a play triangle */
-.cs-video.is-playing .cs-video__toggle::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); } /* token-ok: a pause sign */
+.cs-video.is-playing .cs-video__toggle::before, .cs-live.is-playing .cs-video__toggle::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); } /* token-ok: a pause sign */
 .cs-video__toggle[hidden] { display: none; }
+/* a live screen: a product screen rebuilt in code (case-study.js runs it); it shares the clips' Play / Pause */
+.cs-live { position: relative; }
+.cs-live__screen { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
 
 /* ---------- quotes ---------- */
 /* the quotes: a band of their own after the outcomes, in the pull quote's voice (display type,

@@ -67,8 +67,8 @@ async function lock(src, out, password) {
   const a = html.indexOf(START), b = html.indexOf(END);
   if (a < 0 || b < a || html.indexOf(START, a + 1) >= 0) throw new Error(`${src}: needs exactly one ${START} … ${END} pair`);
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
-  // embed local images, so they're locked with the text
-  const inner = html.slice(a + START.length, b).replace(/(<img\b[^>]*?\bsrc=")([^"]+)(")/g, (m, pre, path, post) => {
+  // embed local images (HTML <img src> and SVG <image href>), so they're locked with the text
+  const inner = html.slice(a + START.length, b).replace(/(<img\b[^>]*?\bsrc="|<image\b[^>]*?\bhref=")([^"]+)(")/g, (m, pre, path, post) => {
     if (/^(data:|https?:)/.test(path)) return m;
     const file = resolve(dirname(src), path), type = MIME[extname(file).toLowerCase()];
     if (!type) throw new Error(`${src}: unknown image type ${path}`);
