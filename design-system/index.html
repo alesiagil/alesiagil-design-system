@@ -27,7 +27,7 @@
       .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
     .flow { display: grid; gap: var(--space-3); margin: var(--space-8) 0 0; padding: 0; list-style: none; counter-reset: flow; }
     .flow li { position: relative; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); counter-increment: flow; }
-    .flow li::before { content: counter(flow, decimal-leading-zero); display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+    .flow li::before { content: counter(flow, decimal-leading-zero) / ""; display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
     .flow h3 { margin: 0 0 var(--space-1); font-size: var(--font-size-300); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
     .flow p { margin: 0; color: var(--color-text-muted); }
     .flow__when { display: inline-block; margin-top: var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
@@ -117,7 +117,7 @@
           <ul class="cs-stats cs-panel theme-dark" aria-label="What the audit found">
             <li><strong>95</strong> <span>colors, mostly one lavender faded 16 ways</span></li>
             <li><strong>32</strong> <span>font sizes, and no scale</span></li>
-            <li><strong>3.64:1</strong> <span>contrast for the brand pink, where 4.5:1 is needed</span></li>
+            <li><strong>3.64</strong> <span>to 1: the brand pink’s contrast, where 4.5 to 1 is needed</span></li>
             <li><strong>13</strong> <span>kinds of text failing WCAG AA</span></li>
           </ul>
           <div class="cs-prose cs-after">
@@ -140,7 +140,7 @@
             <p>Going in, I thought I was losing control of the process entirely. It turned out to be about moving control away from what was making me less efficient, pushing pixels, and into what makes a true product designer: <strong>process, structure and decision making.</strong></p>
             <p>In practice, that meant writing the rules before touching anything visual. <code>CLAUDE.md</code> is my design brief, and it never forgets: the token naming, the states every component ships with, a WCAG 2.2 AA checklist, and how we work. Every change gets its own branch and pull request, and I approve and merge.</p>
           </div>
-          <ol class="flow" aria-label="How every change moves through the repo">
+          <ol class="flow" role="list" aria-label="How every change moves through the repo">
             <li><h3>I set the rules</h3><p>The brief, the token names, the states and the accessibility checklist, in <code>CLAUDE.md</code>.</p><span class="flow__when">Once, then refined</span></li>
             <li><h3>Claude builds</h3><p>On its own branch, only from tokens: no color or size typed by hand.</p><span class="flow__when">Every task</span></li>
             <li><h3>The token hook checks</h3><p>Flags any hard-coded value or failing contrast, and any confidential name, and sends it back to fix.</p><span class="flow__when">After every edit</span></li>
@@ -157,7 +157,7 @@
           <span class="cs-num" aria-hidden="true">04</span>
           <h2 class="cs-h2" id="s4">How the work actually went</h2>
           <p class="cs-lead">Each phase ended with a stop for me to review in the browser. Claude proposed options; I chose, pushed back, or sent it back to try again.</p>
-          <ol class="phases">
+          <ol class="phases" role="list">
             <li><span class="phases__n">01</span><p><strong>Audit.</strong> The numbers behind the feedback.</p></li>
             <li><span class="phases__n">02</span><p><strong>Setup.</strong> The rules, the hook, the skills and the reviewer.</p></li>
             <li><span class="phases__n">03</span><p><strong>Directions.</strong> Three visual directions side by side, built with real content. I chose one and refined it.</p></li>
