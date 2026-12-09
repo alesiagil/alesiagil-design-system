@@ -13,7 +13,7 @@
      nothing plays under reduced motion until you press Play (WCAG 2.2.2).
    - Nothing is bold: hierarchy comes from size, the display face and the mono labels.
    - Chapters, not one long scroll (revised after Alesia's read): sections alternate cream and white
-     bands, the numbers sit on dark panels, and a pull quote breaks the story in two. Screenshots sit
+     bands, the numbers carry the highlighter, and a pull quote breaks the story in two. Screenshots sit
      straight on the page with no frame; the ones drawn on a white canvas go on a white band.
    - A section menu for a long page: a labeled rail on the left on wide screens, and on phones and
      tablets a bar at the bottom that opens a sheet from below, where thumbs are. */
@@ -98,10 +98,19 @@
 /* ---------- the story (light) ---------- */
 .cs-body { position: relative; background: var(--color-bg); color: var(--color-text); }
 /* each section is a full-width band; --surface is the white one, for screenshots drawn on white */
-.cs-section { padding: var(--space-11) 0; background: var(--color-bg); }
+.cs-section { padding: var(--layout-band) 0; background: var(--color-bg); }
 .cs-section--surface { background: var(--color-surface); }
 .cs-section + .cs-section:not(.cs-section--surface):not(.cs-pull), .cs-section--surface + .cs-section--surface { border-top: 1px solid var(--color-border-subtle); }
-@media (min-width: 1024px) { .cs-section { padding: var(--space-12) 0; } }
+/* How bands meet, one rule for every case study:
+   - every full-width band (story section, pull quote, quotes, more work) has the same padding,
+     --layout-band, and its content never adds margin at its edges
+   - neighbours of different colours: the colour edge sits midway, one padding on each side
+   - story sections of the same colour: a hairline sits midway instead
+   - any other neighbours of the same colour (a pull quote beside a story section) merge into one
+     gap, because with no edge between them two paddings read as an accidental hole */
+.cs-section > .wrap > :first-child, .cs-pull .wrap > :first-child, .cs-voices .wrap > :first-child, .cs-more .wrap > :first-child { margin-top: 0; }
+.cs-section > .wrap > :last-child, .cs-pull .wrap > :last-child, .cs-voices .wrap > :last-child, .cs-more .wrap > :last-child, .cs-section .wrap > :last-child > :last-child { margin-bottom: 0; }
+/* (the padding and merge rules sit at the end of this file, so they win over each band's own rule) */
 .cs-lead { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-size: var(--font-size-300); line-height: var(--line-height-normal); }
 .cs-num { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
 .cs-h2 { margin: 0 0 var(--space-6); max-width: var(--layout-measure); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
@@ -124,6 +133,14 @@
 @media (min-width: 768px) { .cs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cs-stats li { padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .cs-stats strong { display: block; font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+/* the number gets the highlighter, like the pull quote's mark: yellow behind dark text on the light
+   story, yellow text on a dark band (where --color-highlight-bg is transparent) */
+.cs-stats strong { width: fit-content; max-width: 100%; margin-bottom: var(--space-2); padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); font-size: var(--font-size-600); overflow-wrap: anywhere; }
+/* one size up per breakpoint, so a word like "Hours" keeps room in its column, even with wider text spacing */
+@media (min-width: 768px) { .cs-stats strong { font-size: var(--font-size-700); } }
+@media (min-width: 1024px) { .cs-stats strong { font-size: var(--font-size-800); } }
+/* findings under the numbers: the plain ruled list, as in the challenge */
+.cs-stats + .cs-points { margin-top: var(--space-9); }
 .cs-stats span { color: var(--color-text-muted); }
 
 /* a dark panel inside a light band: the numbers, a callout. Put .theme-dark on it. */
@@ -142,7 +159,7 @@
 .cs-points p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
 
 /* the pull quote: a band of its own, the turning point of the story */
-.cs-pull { padding: var(--space-11) 0; background: var(--color-bg); }
+.cs-pull { padding: var(--layout-band) 0; background: var(--color-bg); }
 .cs-pull p { max-width: 24em; margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); } /* token-ok: a short measure for display type */
 @media (min-width: 768px) { .cs-pull p { font-size: var(--font-size-700); } }
 .cs-mark { padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -154,12 +171,19 @@
 .cs-compare .cs-figure figcaption { order: -1; margin: 0 0 var(--space-4); }
 .cs-tag { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text); }
 
-/* cards: insights, principles */
-.cs-cards { display: grid; gap: var(--space-5); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+/* cards: the one card for steps, principles and insights. An outlined box on the story's surface,
+   a title, a line or two, and an optional mono label at the foot (when, who, how often). In an
+   <ol class="cs-cards cs-cards--numbered"> each card gets its step number, silent to screen
+   readers because the list already counts. Add role="list": with no bullets, Safari stops
+   announcing the list. One across on phones, two from 768, three or four from 1024. */
+.cs-cards { display: grid; gap: var(--space-3); margin: var(--space-8) 0 0; padding: 0; list-style: none; counter-reset: cs-card; }
 @media (min-width: 768px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .cs-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.cs-card { padding: var(--space-5); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+@media (min-width: 1024px) { .cs-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-card { display: flex; flex-direction: column; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); counter-increment: cs-card; }
+.cs-cards--numbered .cs-card::before { content: counter(cs-card, decimal-leading-zero) / ""; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+.cs-card .cs-h3 { margin-bottom: var(--space-1); }
 .cs-card p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+.cs-card__meta { margin-top: auto; padding-top: var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
 
 /* a question and what we found, with its picture: text beside the image on wide screens */
 .cs-steps { display: grid; gap: var(--space-10); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
@@ -283,8 +307,7 @@
 /* ---------- quotes ---------- */
 /* the quotes: a band of their own after the outcomes, in the pull quote's voice (display type,
    light weight), each opened by a large pink quote mark. The label ties them to the 99%. */
-.cs-voices { padding: var(--space-11) 0; background: var(--color-surface); }
-@media (min-width: 1024px) { .cs-voices { padding: var(--space-12) 0; } }
+.cs-voices { padding: var(--layout-band) 0; background: var(--color-surface); }
 .cs-voices .cs-label { margin-bottom: var(--space-8); }
 .cs-quotes { display: grid; gap: var(--space-9); margin: 0; }
 @media (min-width: 1024px) { .cs-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); } }
@@ -294,7 +317,7 @@
 .cs-quote footer { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
 
 /* ---------- more case studies ---------- */
-.cs-more { padding: var(--space-10) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+.cs-more { padding: var(--layout-band) 0; border-top: 1px solid var(--color-border-subtle); }
 
 /* ---------- the section menu ---------- */
 /* case-study.js builds it from every .cs-section[data-toc]. Wide screens: a labeled rail on the left,
@@ -422,3 +445,7 @@ html:has(.cs-sheet[open]) { overflow: hidden; }
 /* nothing is bold: emphasis in text is the medium weight */
 .cs-head strong, .cs-body strong { font-weight: var(--font-weight-medium); }
 .cs-walk--flush { margin-top: 0; }
+
+/* ---------- how bands meet (see the rule under .cs-section) ---------- */
+@media (min-width: 1024px) { .cs-section, .cs-pull, .cs-voices, .cs-more { padding-block: var(--layout-band-lg); } }
+.cs-section:not(.cs-section--surface) + .cs-pull, .cs-pull + .cs-section:not(.cs-section--surface), .cs-section--surface + .cs-voices { padding-top: 0; }
