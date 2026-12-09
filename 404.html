@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found: Alesia Gil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- served for any missing path, so every link starts at the site root -->
+  <link rel="stylesheet" href="/dist/tokens.css" />
+  <link rel="stylesheet" href="/components/button/button.css" />
+  <link rel="stylesheet" href="/components/link/link.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { max-width: var(--layout-measure); padding: var(--space-10) var(--layout-gutter); }
+    .label { margin: 0 0 var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
+    h1 { margin: 0 0 var(--space-4); font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    p { margin: 0 0 var(--space-7); }
+  </style>
+</head>
+<body class="theme-dark">
+  <main>
+    <p class="label">404</p>
+    <h1>This page isn’t here.</h1>
+    <p>The site was rebuilt, so some old links no longer lead anywhere. The work is all on the home page.</p>
+    <a class="btn" href="/">Go to the home page</a>
+  </main>
+  <script src="/components/button/button.js" defer></script>
+</body>
+</html>

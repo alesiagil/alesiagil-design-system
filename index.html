@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alesia Gil: product designer, regulated MedTech</title>
+  <meta name="description" content="Alesia Gil designs the software behind medical devices: device touchscreens, clinical platforms and the apps around them." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dist/tokens.css" />
+  <link rel="stylesheet" href="components/button/button.css" />
+  <link rel="stylesheet" href="components/link/link.css" />
+  <link rel="stylesheet" href="components/nav/nav.css" />
+  <link rel="stylesheet" href="components/hero/hero.css" />
+  <link rel="stylesheet" href="components/play/play.css" />
+  <link rel="stylesheet" href="components/work-card/work-card.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { display: flow-root; } /* keeps the hero's pull-up inside main, so main's focus ring isn't hidden under the nav */
+    main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring on the full-width main */
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    .section { padding: var(--space-10) 0; }
+    .section h2 { margin: 0 0 var(--space-7); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    .stack { display: grid; gap: var(--space-7); }
+    .prose p { max-width: var(--layout-measure); }
+    .muted { color: var(--color-text-muted); }
+    .note { margin: 0; padding: var(--space-3) var(--layout-gutter); font-size: var(--font-size-100); font-family: var(--font-family-mono); color: var(--color-text-muted); border-top: 1px solid var(--color-border-subtle); }
+    footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+    footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
+      .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
+    .xp { max-width: var(--layout-measure); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border-subtle); }
+    .xp > li { border-bottom: 1px solid var(--color-border-subtle); }
+    .xp__row { display: grid; gap: var(--space-1) var(--space-5); padding: var(--space-5) 0; }
+    @media (min-width: 768px) { .xp__row { grid-template-columns: auto 1fr; } .xp__when { grid-row: span 2; min-width: var(--space-12); padding-top: var(--space-1); } .xp details { grid-column: 2; } }
+    .xp__when { font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+    .xp__role { margin: 0; font-size: var(--font-size-300); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+    .xp__where { margin: 0; color: var(--color-text-muted); }
+    .xp details { margin-top: var(--space-2); }
+    .xp summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-target); cursor: pointer; color: var(--color-text); font-size: var(--font-size-100); list-style: none; border-radius: var(--radius-sm); }
+    .xp summary::-webkit-details-marker { display: none; }
+    .xp summary::before { content: ""; flex: none; width: var(--space-5); height: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: linear-gradient(currentColor, currentColor) center / var(--space-2) 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px var(--space-2) no-repeat; } /* token-ok: 1px strokes draw the plus */
+    .xp details[open] summary::before { background-size: var(--space-2) 1px, 0 0; } /* token-ok: the minus is the plus without its upright */
+    .xp summary:hover { text-decoration: underline; }
+    .xp summary:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+    .xp ul { margin: var(--space-2) 0 0; padding-left: var(--space-5); color: var(--color-text-muted); }
+    .xp ul li + li { margin-top: var(--space-2); }
+    .xp__award { color: var(--color-text); }
+    .work-card__lock { display: inline-block; width: 1em; height: 1em; margin-right: var(--space-2); vertical-align: -0.125em; } /* token-ok: the icon sits on the text line */
+    .about { display: grid; gap: var(--space-8); }
+    .about__photo { margin: 0; max-width: calc(var(--space-12) * 4); } /* token-ok: a portrait, not a banner, on phones */
+    .about__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; border-radius: var(--radius-md); } /* token-ok: portrait crop, face kept in frame */
+    .about__intro { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    @media (min-width: 1024px) {
+      .about { grid-template-columns: 5fr 7fr; gap: var(--space-10); align-items: start; }
+      .about__photo { position: sticky; top: calc(var(--nav-h, var(--space-12)) + var(--space-6)); max-width: none; } /* the photo stays beside the timeline while it scrolls */
+    }
+</style>
+</head>
+<body>
+  <a class="skip-link theme-dark" href="#main">Skip to content</a>
+  <header class="site-nav site-nav--over-hero site-nav--logo-in-hero theme-dark">
+    <nav class="site-nav__inner" aria-label="Main" data-play-dim>
+      <a class="site-nav__logo" href="./" aria-label="Alesia Gil, home">
+        <svg class="logo-full" viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-full-sq" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+            <mask id="nav-full-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-full-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+          <path class="ink" mask="url(#nav-full-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="pill-load"><g class="pill-echo"><rect class="pink" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+        <svg class="logo-a" viewBox="-4 -4 120 125" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-a-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-a-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+      </a>
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#work">Work</a></li>
+        <li><a class="site-nav__link" href="#about">About</a></li>
+        <li><a class="btn btn--compact" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero--under-nav theme-dark" aria-labelledby="hero-name">
+      <div class="hero__copy">
+        <div class="hero__logo play" data-play>
+          <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="home-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+              <mask id="home-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+            </defs>
+            <path class="ink play__g" mask="url(#home-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink" mask="url(#home-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
+            <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
+            <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
+          </svg>
+          <button class="play__start" type="button" aria-describedby="home-play-help"><span class="play__start-label">Tap the logo to play</span></button>
+          <p class="play__sr" id="home-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
+          <button class="play__court" type="button" aria-describedby="home-play-help"><span class="play__sr">Punch the ball</span></button>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
+          <p class="play__sr play__live" role="status"></p>
+        </div>
+        <h1 class="hero__title" id="hero-name" data-play-hide>Alesia Gil</h1>
+        <p class="hero__lede" data-play-hide>I design complex systems with clarity and intention.</p>
+        <p class="hero__body" data-play-hide>Lead product designer in regulated MedTech, where the stakes are real and the workflows are unforgiving.</p>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h">Selected work</h2>
+        <div class="stack">
+          <article class="work-card">
+            <div class="work-card__media"><img src="assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Transplant analytics · Enterprise platform</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+              <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
+              <p class="work-card__proof">FDA cleared, with a summative usability study behind the submission.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+          <article class="work-card work-card--reverse">
+            <div class="work-card__media"><img src="assets/cards/protected.jpg" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Medical device · Protected case study</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="work/speed-clarity/">Speed for experts, clarity for beginners<span class="work-card__hint">, read the case study, password protected</span></a></h3>
+              <p class="work-card__summary">The touchscreen interface for a new medical device, and the phone app that watches a whole room of them.</p>
+              <span class="work-card__cta" aria-hidden="true"><svg class="work-card__lock" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Read the case study →</span>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-card__media"><img src="assets/cards/design-system.jpg" alt="" width="1600" height="900" loading="lazy" /></div>
+            <div class="work-card__body">
+              <p class="work-card__eyebrow">Design system · On GitHub</p>
+              <h3 class="work-card__title"><a class="work-card__link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/case-studies/the-repo-behind-my-brand.md">The repo behind my brand<span class="work-card__hint">, read the case study on GitHub</span></a></h3>
+              <p class="work-card__summary">From vibe-coded to a design system, designed and built in Claude Code with no Figma.</p>
+              <p class="work-card__proof">Audit, tokens, brand, motion and components, each a reviewed pull request.</p>
+              <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap about">
+        <figure class="about__photo"><img src="assets/portrait.webp" alt="Alesia Gil smiling, in a black turtleneck, on a city street at night with pink and amber lights behind her." width="1024" height="1893" loading="lazy" /></figure>
+        <div class="about__body">
+          <h2 id="about-h">About</h2>
+          <p class="about__intro">From device GUIs to enterprise platforms, I turn high-complexity, high-consequence systems into tools people trust, and actually want to use.</p>
+          <ol class="xp" reversed>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2026–now</span>
+                <h3 class="xp__role">Independent UX/UI Design Consultant</h3>
+                <p class="xp__where">Fort Lauderdale, FL</p>
+              <details open>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Back as MatchX’s original designer, turning it into its first training experience: a multi-module interactive prototype that is the live training product, cutting onboarding from days to hours.</li>
+                    <li>Growing the design system after launch, with new patterns and components for a native desktop app used by thousands of clinical users worldwide.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2024–26</span>
+                <h3 class="xp__role">Lead UX/UI Designer and Manager</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Coached four designers through structured critique and growing project ownership.</li>
+                    <li>Led the interface for a next-generation medical device: an adaptive guidance system and a design library that scales across protocols and future products.</li>
+                    <li>Led service design for a patient management app, with service blueprints across trials, conversions and post-implant care.</li>
+                    <li>Started the design systems practice from scratch: custom systems for 5+ regulated products across desktop, mobile and embedded, with accessibility built in.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2022–24</span>
+                <h3 class="xp__role">Senior UX/UI Designer</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Led end-to-end design of MatchX, an FDA-cleared platform for clinical lab technologists, as the design lead in 100+ interviews, 5 usability tests and 3 lab visits.</li>
+                    <li>Unified 5 siloed tools into one workflow, cut training from days to hours, and reached 99% usability acceptance.</li>
+                    <li>Presented the redesign at ASHI (2023) and EFI (2024) to clinical scientists from around the world.</li>
+                    <li><span class="xp__award">Star Award</span>: company-wide recognition for project leadership, user-centered practice and client satisfaction.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2019–22</span>
+                <h3 class="xp__role">UX/UI Designer</h3>
+                <p class="xp__where">Insight by Nemera · Chicago</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Co-created the company’s agile UX process for regulated MedTech, cutting project phases by 67%. Still the standard in 2026.</li>
+                    <li>Led the 0-to-1 design of an iOS app for a neurostimulation therapy, for patients, reps and physicians. On the App Store since 2021.</li>
+                    <li>A UI pattern I designed is the subject of pending patent applications in the US, Japan and China.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2018</span>
+                <h3 class="xp__role">Professional Studies Certificate, UX/UI Design</h3>
+                <p class="xp__where">George Washington University</p>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2016–19</span>
+                <h3 class="xp__role">Lead Designer and Project Manager</h3>
+                <p class="xp__where">Best Impressions · Washington, DC</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Designed and art-directed visual identities, print and event branding, running 10+ projects at a time.</li>
+                    <li>4.8/5 client satisfaction and a 98% client return rate.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2015–16</span>
+                <h3 class="xp__role">Designer and Illustrator</h3>
+                <p class="xp__where">Best Impressions · Washington, DC</p>
+              <details>
+                <summary>Highlights</summary>
+                <ul>
+                    <li>Sole designer for the stationery and event design division, growing the business with its founder.</li>
+                </ul>
+              </details>
+              </div>
+            </li>
+            <li>
+              <div class="xp__row">
+                <span class="xp__when">2014</span>
+                <h3 class="xp__role">Bachelor of Arts, Illustration and Graphic Design</h3>
+                <p class="xp__where">Centro de Arte y Diseño · Caracas, Venezuela</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="theme-dark">
+    <div class="wrap prose">
+      <h2>Get in touch</h2>
+      <p class="contact-links"><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil">LinkedIn</a></p>
+      <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
+    </div>
+  </footer>
+
+  <script src="components/button/button.js" defer></script>
+  <script src="components/nav/nav.js" defer></script>
+  <script src="components/hero/hero.js" defer></script>
+  <script src="components/play/play.js" defer></script>
+  <script src="components/work-card/work-card.js" defer></script>
+</body>
+</html>
