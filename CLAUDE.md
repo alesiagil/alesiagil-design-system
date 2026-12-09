@@ -26,6 +26,7 @@ This repo is a design system and visual revamp of alesiagil.com, designed and bu
 - **No transparency for text color.** Muted text gets its own solid token that passes contrast; never fade a color with `rgba()` to make it "secondary".
 - **Links in running text keep their underline.** Link pink is under 3:1 against body text, so color alone can't mark a link (WCAG 1.4.1).
 - **Modes go on containers, not controls.** `.theme-light` / `.theme-dark` go on an element that paints its own background, so every focus ring lands on its own mode. Never set `outline-offset` to 0.
+- **Bands share one rhythm.** Every full-width band (story section, pull quote, quotes, more work) pads its top and bottom with `--layout-band` (`--layout-band-lg` from 1024), and its content adds no margin at the edges. Where two bands of different colours meet, the edge sits midway. Two story sections of the same colour get a hairline midway. Any other same-colour neighbours merge into one gap.
 - **Mobile first.** Base styles target 375px; add `min-width` breakpoints using the breakpoint tokens.
 - **One component, one file.** `components/<name>/<name>.css` + `components/<name>/index.html` (a demo page showing every state).
 
@@ -43,7 +44,7 @@ Pattern: `--{category}-{role}-{variant}`. Name by role, never by appearance (`--
 | Shadow | `--shadow-sm`, `--shadow-md` (overlays only: C4 is flat) |
 | Focus | `--focus-ring-width`, `--focus-ring-offset` (the offset is required) |
 | Motion | `--motion-duration-fast / base / slow`, `--motion-easing-standard / emphasized` |
-| Layout | `--layout-max-width`, `--layout-measure`, `--layout-gutter / -lg`, `--size-target`, `--breakpoint-md / lg` (768 / 1024; repeat the number inside `@media`) |
+| Layout | `--layout-max-width`, `--layout-measure`, `--layout-gutter / -lg`, `--layout-band / -lg`, `--size-target`, `--breakpoint-md / lg` (768 / 1024; repeat the number inside `@media`) |
 
 ## Component states checklist
 
