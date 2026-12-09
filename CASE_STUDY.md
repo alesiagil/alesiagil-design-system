@@ -1047,3 +1047,23 @@ Minors fixed:
     - **Panel text is small at tablet widths** (major, "needs checking"). It's a picture of a product screen at its true proportions, and the story repeats what matters in text.
     - **Machine steps finish after Pause** (minor). They're the device answering a press, so they complete.
     - **Tabs sit under the picture in the code** (minor). The reviewer judged this acceptable.
+
+### Phone widths
+
+- **Asked:** "Placement, spacing and sizing are a little weird" on phones.
+- **Changed:** Pause and the chapter buttons now share one row under the run screen, which scrolls sideways on phones instead of stacking six buttons. The phone pictures, the numbered pins and the closing line are smaller below 768px.
+
+## Phase 7: Launch on alesiagil.com
+
+- **Asked:** relaunch the whole site on alesiagil.com, replacing the old one, so a hiring manager sees the new experience end to end, not just one case study.
+- **Changed:**
+  - The Home draft (`components/hero/example.html`) became the real home page at the site root. The About text comes from Alesia's own words on the old site; the contact line is her public email and LinkedIn.
+  - The protected case study got a Home card with a description only, no project or client name.
+  - Every "home" link on the case studies now points at the new home page instead of the demo.
+  - A 404 page catches old links, and the old `/work/` address forwards to the work on Home.
+  - A `CNAME` file tells GitHub Pages to serve this repo at alesiagil.com.
+- **What broke:**
+  - **Stacked PRs merged into each other, not into main.** #15 to #18 were each built on the one before. Merging them in order put each into the branch below it, so main stopped at #14 and the first publish was missing everything after it.
+    - **Fix:** one catch-up PR (#19) with no new changes.
+    - **Lesson:** after each merge in a stack, switch the next PR's base to main. That's step 4 of the `after-merge` skill; it just wasn't run between merges.
+  - **Changing the case study's links means locking it again.** The protected page's links live inside the encrypted part too, so Alesia re-locks it after every change, even a link.
