@@ -31,8 +31,8 @@
   const STOPPED = 18;                      // a ball slower than this for half a second has stopped
   const REACH = 6;                         // a click this close outside the ball still lands
   const LINKS = 14;                        // the cord is simulated as this many linked pieces
-  // nobody has found the game yet: the logo shows its invitation at these times, for HINT_SHOW ms
-  const HINT_AT = [4000, 12000], HINT_SHOW = 1600;
+  // nobody has found the game yet: the logo shows its invitation once, at HINT_AT ms, for HINT_SHOW ms
+  const HINT_AT = 4000, HINT_SHOW = 1600;
   const STEP_OUT = 700, STEP_BACK = 750;   // reduced motion: ms out, then ms near the A before it hits
   const BEST_KEY = 'alesiagil-play-best';  // your best streak, kept in this browser only
 
@@ -80,11 +80,9 @@
     const hero = play.closest('.hero') || play.parentElement;
     const forcedStill = play.dataset.playMotion === 'off';   // the demo's reduced-motion preview
     const isStill = () => forcedStill || still.matches;
-    // the goal in one line, above Done: two testers needed it said out loud. Hidden from screen
-    // readers, who get the full rules from the help text.
+    // the goal in one line, above Done: two testers needed it said out loud
     const rules = document.createElement('p');
     rules.className = 'play__rules';
-    rules.setAttribute('aria-hidden', 'true');
     rules.textContent = 'Hit the ball before it swings back into the A.';
     // the court button, the scoreboard, the goal and Done belong to the whole hero, not to the logo
     hero.append(court, board, rules, done);
@@ -474,23 +472,25 @@
     addEventListener('scroll', () => { if (!staged && !keyFocus() && !play.matches(':hover')) wake(false); }, { passive: true });
 
     // people who never point at the logo never see the invitation. So, where the words hide until
-    // hover (a mouse, 768px and up), the logo wakes on its own for a moment, then rests: twice at
-    // most, only while it's on screen, and never once someone has pointed at it, focused it or played.
-    const hoverHides = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)');
-    let found = false, hints = 0;
+    // hover (a mouse, 768px and up), the logo wakes on its own for a moment, then rests. Once only,
+    // while it's on screen, and not at all once someone has pointed at it, focused it, played,
+    // pressed a key or scrolled (WCAG 2.2.2: nothing keeps changing by itself)
+    const hoverHides = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px) and (forced-colors: none)');
+    let found = false;
     const foundIt = () => { found = true; };
     play.addEventListener('pointerenter', foundIt);
     start.addEventListener('focus', foundIt);
     start.addEventListener('click', foundIt);
+    addEventListener('keydown', foundIt);
+    addEventListener('scroll', foundIt, { passive: true, once: true });
     const hint = () => {
-      if (found || staged || hints >= HINT_AT.length || document.hidden || !hoverHides.matches) return;
+      if (found || staged || document.hidden || !hoverHides.matches) return;
       const r = play.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
-      hints++;
       wake(true);
       setTimeout(() => { if (!found && !staged && !keyFocus() && !play.matches(':hover')) wake(false); }, HINT_SHOW);
     };
-    HINT_AT.forEach(t => setTimeout(hint, t));
+    setTimeout(hint, HINT_AT);
 
     // the page's size changed (browser zoom, rotating a phone): re-center the court instead of ending
     addEventListener('resize', () => {

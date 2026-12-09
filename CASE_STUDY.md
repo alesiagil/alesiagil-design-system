@@ -1082,5 +1082,5 @@ Minors fixed:
 **What Alesia asked:** she tested the game with two people, and both needed it explained out loud. She also worried that people who never point at the logo would never find the game.
 
 **What changed:**
-- **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers already had the full rules in the help text, so the line is hidden from them. On very short screens it gives its room to the ball.
-- **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests, and once more at 12 seconds. It only does this while it's on screen, and never again once someone has pointed at it, focused it or played. Phones already show the invitation all the time.
+- **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers read it too. On very short screens it gives its room to the ball.
+- **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests. It does this once, only while it's on screen, and not at all once someone has pointed at it, focused it, played, pressed a key or scrolled. The accessibility review first had it twice; once keeps it clear of content that keeps changing by itself. Phones already show the invitation all the time.
