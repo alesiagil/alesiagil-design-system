@@ -27,9 +27,6 @@
     .stack { display: grid; gap: var(--space-7); }
     .prose p { max-width: var(--layout-measure); }
     .muted { color: var(--color-text-muted); }
-    .about-list { max-width: var(--layout-measure); margin: var(--space-6) 0 0; padding-left: var(--space-5); }
-    .about-list li + li { margin-top: var(--space-3); }
-    .about-list li::marker { color: var(--color-text-muted); }
     .note { margin: 0; padding: var(--space-3) var(--layout-gutter); font-size: var(--font-size-100); font-family: var(--font-family-mono); color: var(--color-text-muted); border-top: 1px solid var(--color-border-subtle); }
     footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
     footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
@@ -61,7 +58,7 @@
       </a>
       <ul class="site-nav__links">
         <li><a class="site-nav__link" href="#work">Work</a></li>
-        <li><a class="site-nav__link" href="#about">About</a></li>
+        <li><a class="site-nav__link" href="about/">About</a></li>
         <li><a class="btn btn--compact" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
@@ -138,12 +135,7 @@
       <div class="wrap prose">
         <h2 id="about-h">About</h2>
         <p>I'm a lead product designer specializing in regulated MedTech, where the stakes are real and the workflows are unforgiving. From device GUIs to enterprise platforms, I turn high-complexity, high-consequence systems into tools people trust, and actually want to use.</p>
-        <ul class="about-list">
-          <li>Led design across 5+ regulated MedTech products, from 0 to 1 through FDA submission: embedded systems, enterprise web platforms, and native desktop and mobile apps.</li>
-          <li>Unified fragmented clinical workflows across platforms, consistently cutting training time and complexity.</li>
-          <li>Built design systems that outlast any one contributor, including this site's, designed and built in code.</li>
-          <li>A client filed a patent application, now pending, for a UI component I designed.</li>
-        </ul>
+        <p><a class="link link--standalone" href="about/">More about me and my experience <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>

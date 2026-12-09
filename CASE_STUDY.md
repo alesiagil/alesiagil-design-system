@@ -1058,6 +1058,7 @@ Minors fixed:
 - **Asked:** relaunch the whole site on alesiagil.com, replacing the old one, so a hiring manager sees the new experience end to end, not just one case study.
 - **Changed:**
   - The Home draft (`components/hero/example.html`) became the real home page at the site root. The About text comes from Alesia's own words on the old site; the contact line is her public email and LinkedIn.
+  - A real About page (`about/`): portrait hero, how she works, and her experience as rows that open for highlights, all from her own words on the old site. Home keeps a short About with a link to it.
   - The protected case study got a Home card with a description only, no project or client name.
   - Every "home" link on the case studies now points at the new home page instead of the demo.
   - A 404 page catches old links, and the old `/work/` address forwards to the work on Home.
