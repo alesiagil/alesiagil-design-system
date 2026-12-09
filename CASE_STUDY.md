@@ -1113,3 +1113,22 @@ Minors fixed:
   - a Studies section opens five windows into the live study pages
   - a Logo and game section tells how the kept logo became Play
   - "My role" lists the calls she made across the project, from direction to confidentiality
+
+### Phase 8, round 3: a shorter story
+
+**What Alesia asked:**
+- "If I don't want to read it, other people even less": make the Repo page concise, cohesive and more interesting.
+- Take out the paragraph about feedback on her colors; it felt too vulnerable.
+- No two coloured bands in a row: the gaps between them were too big.
+- Make the pull quote smaller, like the protected study's closing line.
+- Open the studies and GitHub links in a new tab.
+- Make the quotes at the end more insightful, drawn from our conversations.
+
+**What changed:**
+- **The page went from nine sections to seven,** and lost about half its words:
+  - the start and the audit became one section
+  - the ten-phase list was cut; the build log link covers it
+  - "My role" keeps six calls, one line each
+- **The system rule grew:** never two coloured bands side by side. The story is one colour with a hairline between sections, and the pull quote closes its section instead of being a band.
+- **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
+- **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.
