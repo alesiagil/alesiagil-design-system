@@ -171,12 +171,19 @@
 .cs-compare .cs-figure figcaption { order: -1; margin: 0 0 var(--space-4); }
 .cs-tag { display: block; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text); }
 
-/* cards: insights, principles */
-.cs-cards { display: grid; gap: var(--space-5); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+/* cards: the one card for steps, principles and insights. An outlined box on the story's surface,
+   a title, a line or two, and an optional mono label at the foot (when, who, how often). In an
+   <ol class="cs-cards cs-cards--numbered"> each card gets its step number, silent to screen
+   readers because the list already counts. Add role="list": with no bullets, Safari stops
+   announcing the list. One across on phones, two from 768, three or four from 1024. */
+.cs-cards { display: grid; gap: var(--space-3); margin: var(--space-8) 0 0; padding: 0; list-style: none; counter-reset: cs-card; }
 @media (min-width: 768px) { .cs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .cs-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.cs-card { padding: var(--space-5); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+@media (min-width: 1024px) { .cs-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs-card { display: flex; flex-direction: column; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); counter-increment: cs-card; }
+.cs-cards--numbered .cs-card::before { content: counter(cs-card, decimal-leading-zero) / ""; margin-bottom: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+.cs-card .cs-h3 { margin-bottom: var(--space-1); }
 .cs-card p { margin: 0; color: var(--color-text-muted); line-height: var(--line-height-normal); }
+.cs-card__meta { margin-top: auto; padding-top: var(--space-3); font-family: var(--font-family-mono); font-size: var(--font-size-100); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
 
 /* a question and what we found, with its picture: text beside the image on wide screens */
 .cs-steps { display: grid; gap: var(--space-10); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
