@@ -13,7 +13,7 @@
      nothing plays under reduced motion until you press Play (WCAG 2.2.2).
    - Nothing is bold: hierarchy comes from size, the display face and the mono labels.
    - Chapters, not one long scroll (revised after Alesia's read): sections alternate cream and white
-     bands, the numbers sit on dark panels, and a pull quote breaks the story in two. Screenshots sit
+     bands, the numbers carry the highlighter, and a pull quote breaks the story in two. Screenshots sit
      straight on the page with no frame; the ones drawn on a white canvas go on a white band.
    - A section menu for a long page: a labeled rail on the left on wide screens, and on phones and
      tablets a bar at the bottom that opens a sheet from below, where thumbs are. */
@@ -126,8 +126,10 @@
 .cs-stats strong { display: block; font-family: var(--font-family-display); font-size: var(--font-size-700); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
 /* the number gets the highlighter, like the pull quote's mark: yellow behind dark text on the light
    story, yellow text on a dark band (where --color-highlight-bg is transparent) */
-.cs-stats strong { width: fit-content; margin-bottom: var(--space-2); padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); }
-@media (min-width: 768px) { .cs-stats strong { font-size: var(--font-size-800); } }
+.cs-stats strong { width: fit-content; max-width: 100%; margin-bottom: var(--space-2); padding: 0 var(--space-1); background: var(--color-highlight-bg); color: var(--color-highlight-text); font-size: var(--font-size-600); overflow-wrap: anywhere; }
+/* one size up per breakpoint, so a word like "Hours" keeps room in its column, even with wider text spacing */
+@media (min-width: 768px) { .cs-stats strong { font-size: var(--font-size-700); } }
+@media (min-width: 1024px) { .cs-stats strong { font-size: var(--font-size-800); } }
 /* findings under the numbers: the plain ruled list, as in the challenge */
 .cs-stats + .cs-points { margin-top: var(--space-9); }
 .cs-stats span { color: var(--color-text-muted); }
