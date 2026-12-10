@@ -63,21 +63,36 @@
   <script src="../button/button.js" defer></script>
   <script src="play.js" defer></script>
   <script>
-    // full screen: this page goes full screen inside its frame (the iframe needs allow="fullscreen"),
-    // so the court gets the whole screen. Esc or the same button comes back.
+    // full screen: the frame grows to fill the window (the page that frames it styles
+    // .cs-embed.is-expanded), which works in every browser, iPhone included. Where the browser
+    // also allows true full screen (the iframe needs allow="fullscreen"), it asks for that too.
+    // The same button, Esc, or leaving the frame brings it back.
     (() => {
       const button = document.querySelector('.embed-full');
       const root = document.documentElement;
-      if (!root.requestFullscreen || !document.fullscreenEnabled) return;   // iPhone Safari, or the frame doesn't allow it
+      let host = null;
+      try { host = window.frameElement && window.frameElement.closest('.cs-embed'); } catch { /* another site's frame */ }
+      const real = !!(root.requestFullscreen && document.fullscreenEnabled);
+      if (!host && !real) return;
       button.hidden = false;
+      let on = false;
+      const set = v => {
+        on = v;
+        if (host) host.classList.toggle('is-expanded', v);
+        root.classList.toggle('is-full', v);
+        button.setAttribute('aria-label', v ? 'Exit full screen' : 'Play full screen');
+        if (!v && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      };
       button.addEventListener('click', () => {
-        if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {});
+        if (on) return set(false);
+        set(true);
+        if (real) root.requestFullscreen().catch(() => {});   // refused or unanswered: the frame still fills the window
       });
-      document.addEventListener('fullscreenchange', () => {
-        const on = !!document.fullscreenElement;
-        root.classList.toggle('is-full', on);
-        button.setAttribute('aria-label', on ? 'Exit full screen' : 'Play full screen');
-      });
+      // Esc in true full screen is the browser's: when it leaves, so does the expanded frame
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && on) set(false); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && on) set(false); });
+      // focus left the frame: nothing should stay on top of the page it went to
+      addEventListener('blur', () => { if (on && host) set(false); });
     })();
   </script>
 </body>
