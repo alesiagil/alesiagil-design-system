@@ -95,9 +95,10 @@
 /* while unlocking (a second or so: the key takes 600,000 rounds to make on purpose) */
 .protected.is-busy .protected__submit { cursor: progress; }
 
-/* after unlocking: focus moves to the case study's h1 so screen readers start at the top */
-[data-protected-focus]:focus { outline: none; }
-[data-protected-focus]:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+/* after unlocking: focus moves to the case study's h1 so screen readers start at the top.
+   The heading isn't a control, so it draws no ring: pressing Enter in the password field would
+   otherwise count as keyboard focus and box the title in yellow. Tab moves on from here as usual. */
+[data-protected-focus]:focus, [data-protected-focus]:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .protected *, .protected { transition: none !important; animation: none !important; } /* token-ok: reduced motion must win */

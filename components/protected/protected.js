@@ -42,7 +42,16 @@
     box.replaceWith(t.content);
     // start screen readers and keyboards at the case study's heading
     const h1 = document.querySelector('main h1, h1');
-    if (h1 && focus) { h1.setAttribute('tabindex', '-1'); h1.setAttribute('data-protected-focus', ''); h1.focus(); }
+    if (h1 && focus) { h1.setAttribute('tabindex', '-1'); h1.setAttribute('data-protected-focus', ''); h1.focus();
+      // once focus moves on within the page, the heading goes back to being plain text (no click
+      // target, no tab stop). Not on blur: switching apps or a password manager's prompt blurs it too,
+      // and pulling its tabindex then can drop Tab back to the top of the page.
+      const settle = e => {
+        if (e.target === h1) return;
+        h1.removeAttribute('tabindex'); h1.removeAttribute('data-protected-focus');
+        document.removeEventListener('focusin', settle);
+      };
+      document.addEventListener('focusin', settle); }
     document.dispatchEvent(new CustomEvent('protected:open'));   // for anything on the page that needs the content
   }
 
