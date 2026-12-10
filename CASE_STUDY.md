@@ -1132,3 +1132,15 @@ Minors fixed:
 - **The system rule grew:** never two coloured bands side by side. The story is one colour with a hairline between sections, and the pull quote closes its section instead of being a band.
 - **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
 - **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.
+
+### Phase 8, round 4: a stronger story, and the game in motion
+
+**What Alesia asked:** the role points undersold her (a contact card isn't a decision worth naming; "About folded into Home" is one decision, not structure; "my own logo over a recommended wordmark" isn't a strong story). The guardrail stories were hard to follow. Was "8 components" right? Should the game be moving? And did the yellow audit numbers read as good news?
+
+**What changed:**
+- **My role, rewritten around the calls she made:** each color given one job, how much the site moves, a structure study that cut the site to Home and three case studies, and a concrete consistency rule.
+- **The guardrails, told as stakes a reader feels:** values that drift (a callback to the audit's 95 colors), a pink that can't be text, a client name that must never go public, and conflicts that weren't real (the one Alesia had just hit).
+- **25 components, not 8.** 8 was the number of folders. Counted the way a designer would: 9 for the site (button, link, nav, skip link, contact card, hero, game, work card, lock screen) and 16 in the case study kit.
+- **The game is a clip now,** recorded from the real game: the invitation, the tap, counter-punches and level 2, in nine seconds. It uses the case study's video player: it plays when it's on screen, has a Pause button, and waits for Play under reduced motion.
+- **Audit numbers lost the highlighter.** Yellow marks a win; "95 colors" isn't one. A new plain variant, `.cs-stats--plain`, is for numbers that describe a problem.
+
