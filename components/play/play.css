@@ -104,6 +104,16 @@
   .play.is-awake svg { opacity: var(--effect-play-fade-opacity); }
 }
 
+/* .play--invite: the words always show under the logo, for every pointer. For the game framed inside
+   another page (embed.html), where nobody would hover a picture to find out it's a game. */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (forced-colors: none) {
+  .play.play--invite.is-ready { padding-bottom: calc(var(--space-2) + var(--font-size-100) * var(--line-height-normal)); } /* token-ok: one line of the label, from tokens */
+  .play.play--invite .play__start-label { top: auto; bottom: 0; left: 50%; translate: -50% 0; opacity: 1; color: var(--color-text-muted); }
+  .play.play--invite.is-awake .play__start-label { color: var(--color-text); }
+  .play.play--invite.is-awake svg { opacity: 1; }
+}
+.play--invite .play__start-label { left: 50%; translate: -50% 0; }
+
 .play__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } /* token-ok: visually hidden, still read aloud */
 
 /* ---------- the court ----------
@@ -112,6 +122,7 @@
 
 .hero.is-court { height: 100svh; min-height: 0; touch-action: pinch-zoom; } /* token-ok: the court is exactly one screen, so Done is always on it, even on a phone on its side or at 400% zoom. Taps punch the ball; pinch-zoom still works. */
 .hero.is-court.is-zoomed { touch-action: auto; } /* zoomed in: panning wins, so you can always reach Done. Taps still punch. */
+.is-framed .hero.is-court { touch-action: pan-y pinch-zoom; } /* framed in a page: a swipe up or down still scrolls that page; the punch lands on touch-down */
 /* the court is the whole screen: the hero's fade into the page is off, so the light follows the ball all the way down */
 .hero.is-court { background: radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)), var(--color-bg); }
 .hero.is-court::after { mask-image: none; }
@@ -217,17 +228,19 @@
 }
 
 /* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
-@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } .hero.is-court .play__rules { display: none; } } /* the goal gives its line to the ball */
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
 
 /* ---------- the goal, at the top of the court ----------
    Added by play.js. Two people tested the game and both needed it explained out loud, so the
-   goal is on screen the whole time you play. It sits at the top, where the eye lands after the
-   nav and before the A, in body type (a line above Done got lost). The level is a mono label. */
+   goal is on screen the whole time you play, at the top, where the eye lands after the nav.
+   It reads like a game's heads-up display: the level as a title, a pink bar that fills as your
+   streak grows, and the rule under it in quieter type. The bar is a picture only: the A says
+   "3 of 12" in words. */
 .play__rules { display: none; }
 .hero.is-court .play__rules {
   display: grid;
   justify-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   position: absolute;
   top: calc(var(--nav-h, 0px) + var(--space-4)); /* token-ok: 0px fallback, no nav */
   left: 50%;
@@ -237,17 +250,45 @@
   max-width: min(var(--layout-measure), calc(100% - var(--layout-gutter) * 2)); /* token-ok: the gutter on both sides */
   margin: 0;
   text-align: center;
-  font-size: var(--font-size-200);
-  line-height: var(--line-height-snug);
-  color: var(--color-text);
   animation: play-board-in var(--motion-duration-base) var(--motion-easing-standard) var(--motion-duration-slow) both;
 }
 .play__level {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-100);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted); /* not yellow: yellow means focus here */
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+.play__meter {
+  display: block;
+  width: calc(var(--space-12) * 2); /* token-ok: two of the largest space steps */
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-border-subtle); /* darker than the pink, so the fill reads without color too (3.8:1) */
+  overflow: hidden;
+}
+.play__meter > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left center;
+  scale: var(--play-progress, 0) 1;
+  transition: scale var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.play__goal {
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-muted);
+}
+/* short screens and frames (a phone on its side, 400% zoom, the game framed on a phone): one short
+   row, the level and its bar, so the ball keeps its room. The A still says "of 12", and screen
+   readers still hear the whole rule. */
+@media (max-height: 480px) {
+  .hero.is-court .play__rules { grid-auto-flow: column; align-items: center; gap: var(--space-3); top: calc(var(--nav-h, 0px) + var(--space-2)); } /* token-ok: 0px fallback, no nav */
+  .hero.is-court .play__level { font-size: var(--font-size-200); }
+  .hero.is-court .play__meter { width: var(--space-12); }
+  .hero.is-court .play__goal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* token-ok: visually hidden, still read aloud */
 }
 
 /* ---------- the rest of the page steps back while you play ---------- */
@@ -260,11 +301,11 @@ html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: 
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, .play__rules, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, .play__rules, .play__rules *, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
   .play__ring { display: none; }
 }
 /* the demo's reduced-motion preview */
-.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) .play__rules, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) .play__rules, .hero:has(.play[data-play-motion="off"]) .play__rules *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {

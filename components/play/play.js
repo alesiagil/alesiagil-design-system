@@ -39,13 +39,24 @@
   const LEVELS = [12, 24, 32, 48, 64, 96];  // punches in a row to clear each level; after that, 32 more each
   const goalOf = n => n <= LEVELS.length ? LEVELS[n - 1] : LEVELS[LEVELS.length - 1] + 32 * (n - LEVELS.length);
   // a finger is a blunt glove: on touch screens the punch is harder, the cord snaps back faster,
-  // where you tap on the ball matters more, and no two punches go quite the same way
+  // and no two punches go the same way. spread: how far off your aim it can go (radians). spin: a
+  // sideways kick, so the ball curves and comes back somewhere new instead of swinging side to side.
+  // vary: how much each punch's power changes, so it comes back sooner or later than the last one.
   const FEEL = {
-    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0 },
-    touch: { spring: SPRING * 1.6, punch: PUNCH * 1.45, aim: 1.8, spread: 0.3, swing: 1.1 },
+    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, spin: 0, vary: 0, paced: true },
+    touch: { spring: SPRING * 2.4, punch: PUNCH * 1.75, aim: 1.8, spread: 0.45, swing: 0.35, spin: 110, vary: 0.18, paced: true },
   };
+  // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
+  FEEL.keys = { ...FEEL.mouse, paced: false };
+  // each level is a little faster for pointers: the cord pulls harder and the punch flies faster, up to 40% by level 8
+  const paceOf = n => Math.min(1.4, 1 + 0.06 * (n - 1));
+  const jitter = amount => (Math.random() * 2 - 1) * amount;
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // shown inside another page's frame (embed.html): swipes there should still move that page
+  let framed = false;
+  try { framed = window.self !== window.top; } catch { framed = true; }
+  if (framed) document.documentElement.classList.add('is-framed');
   // how far the ball swings either side of straight down, like a pendulum. The court's sides are
   // walls too, so a narrow phone doesn't have to shrink everything to fit the widest swing.
   const range = () => 75 * Math.PI / 180;
@@ -96,7 +107,13 @@
     const levelTag = document.createElement('span');
     levelTag.className = 'play__level';
     const goalText = document.createElement('span');
-    rules.append(levelTag, ' ', goalText);
+    goalText.className = 'play__goal';
+    // how far into this level's goal you are; the A's "3 of 12" says it in words, so this is a picture only
+    const meter = document.createElement('span');
+    meter.className = 'play__meter';
+    meter.setAttribute('aria-hidden', 'true');
+    meter.append(document.createElement('span'));
+    rules.append(levelTag, meter, ' ', goalText);   // the space keeps "Level 1" and the rule apart when read aloud
     // screen readers hear the goal too: it's read with the court's own help, goal first
     const help = court.getAttribute('aria-describedby');
     rules.id = (help || 'play') + '-goal';
@@ -112,10 +129,13 @@
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
     let level = readLevel(), feel = FEEL.mouse;
+    const pace = () => feel.paced ? paceOf(level) : 1;
     const setRules = () => {
       levelTag.textContent = `Level ${level}`;
       goalText.textContent = `Punch the ball ${goalOf(level)} times in a row, before it swings back into the A.`;
+      progress();
     };
+    const progress = () => rules.style.setProperty('--play-progress', Math.min(1, streak / goalOf(level)).toFixed(3));
     setRules();
     let aWidth = 0, labelH = 0, walls = null, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
@@ -194,6 +214,7 @@
       if (!streak) return;
       const n = streak, record = n > bestBefore && bestBefore > 0;
       streak = 0;
+      progress();
       bestBefore = best;
       show(n, record ? 'new best' : why.toLowerCase(), record ? 'best' : 'over');
       announce(`${why}. ${n} ${n === 1 ? 'punch' : 'punches'}.${record ? ' New best.' : ''} Best ${best}.`);
@@ -216,8 +237,9 @@
     const step = dt => {
       let dx = x - ANCHOR.x, dy = y - ANCHOR.y, d = Math.hypot(dx, dy);
       // the cord only pulls when it's stretched past its length
-      if (d > CORD) { const f = feel.spring * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
-      vy += feel.spring * SAG * dt;   // the ball's weight pulls it down, away from the A, and hangs it at HANG
+      const spring = feel.spring * pace();
+      if (d > CORD) { const f = spring * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
+      vy += spring * SAG * dt;   // the ball's weight pulls it down, away from the A, and hangs it at HANG
       if (phase === 'ready') vx += BREEZE * Math.sin(performance.now() / 900) * dt;   // a faint sway, off the swing's own beat
       const air = Math.exp(-AIR * dt);
       vx *= air; vy *= air;
@@ -309,9 +331,11 @@
         // so a well-timed punch sends it off harder, and it comes back sooner
         const d = Math.hypot(x - ANCHOR.x, y - ANCHOR.y) || 1;
         const incoming = -(vx * (x - ANCHOR.x) + vy * (y - ANCHOR.y)) / d;
-        const counter = clamp(incoming / feel.punch, 0, COUNTER);
+        const speed = feel.punch * pace();
+        const counter = clamp(incoming / speed, 0, COUNTER);
+        const hit = speed * power * (1 + counter) * (1 + jitter(feel.vary)), spin = jitter(feel.spin);
         phase = 'live';
-        vx = dx * feel.punch * power * (1 + counter); vy = dy * feel.punch * power * (1 + counter);
+        vx = dx * hit + dy * spin; vy = dy * hit - dx * spin;
         flash(counter > 0.3);
       }
       slowSince = 0;
@@ -326,11 +350,12 @@
         announce(`Level ${level - 1} cleared, ${streak} in a row. Level ${level}: reach ${goalOf(level)}.`);
         if (!isStill()) flash(true);
       } else show(streak, `of ${goalOf(level)}`, '');
+      progress();
       run();
     };
     // the keyboard punches down, to alternating sides; the left and right arrows aim
     const keyPunch = key => {
-      feel = FEEL.mouse;   // keys, switches and screen readers keep the calmer feel, even on a touch screen
+      feel = FEEL.keys;   // keys, switches and screen readers keep the calmer feel and pace, even on a touch screen
       const lim = range();
       if (key === 'ArrowLeft') return punch(-0.8 * lim, 1, performance.now());
       if (key === 'ArrowRight') return punch(0.8 * lim, 1, performance.now());
@@ -402,7 +427,9 @@
       if (staged) return;
       staged = true;
       play.classList.remove('is-awake');   // the hover look belongs to the logo at rest, not to the game
-      // bring the whole court into view first, so nothing sits under a sticky nav
+      // bring the whole court into view first, so nothing sits under a sticky nav. Framed in another
+      // page, it's the frame that has to come into view, so Done is on screen.
+      if (framed) frameElement?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       const heroTop = hero.getBoundingClientRect().top;
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
       scrollAt = scrollY;
@@ -439,6 +466,13 @@
     // Esc ends the game; over the logo at rest, it puts the logo back to sleep
     addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
+    // framed in another page (embed.html): the page scrolls, not the frame. So the game ends when the
+    // frame is mostly scrolled out of view, or when focus leaves the frame (a click or Tab elsewhere),
+    // so it never keeps running somewhere you've left, and Esc is never needed from outside it
+    if (framed) {
+      new IntersectionObserver(([e]) => { if (staged && e.intersectionRatio < 0.5) end(true); }, { threshold: [0.5] }).observe(hero);
+      addEventListener('blur', () => { if (staged) end(); });
+    }
 
     // ---------- pointer: a click or tap on the ball punches it away from where you hit it ----------
     // pressed: a pointer press is under way, so the click it sends when it lifts is not a second punch
@@ -462,8 +496,7 @@
       // hit its left side and it goes right, its right side and it goes left, a little softer
       feel = e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;   // the feel follows the punch, not the device
       const side = clamp((x - p.x) / R * feel.aim, -1, 1);
-      const wobble = (Math.random() * 2 - 1) * feel.spread;
-      punch(side * range() + wobble, 1 - GLANCE * Math.abs(side), performance.now());
+      punch(side * range() + jitter(feel.spread), 1 - GLANCE * Math.abs(side), performance.now());
     });
     hero.addEventListener('pointermove', e => {
       if (miss && e.pointerId === miss.id && Math.hypot(e.clientX - miss.x, e.clientY - miss.y) > 10) miss = null;   // a pan
@@ -520,7 +553,7 @@
     const scrollStart = scrollY;   // a real scroll, not the browser restoring the page's place
     addEventListener('scroll', () => { if (Math.abs(scrollY - scrollStart) > 40) foundIt(); }, { passive: true });
     const hint = () => {
-      if (found || staged || document.hidden || !hoverHides.matches) return;
+      if (found || staged || document.hidden || !hoverHides.matches || play.classList.contains('play--invite')) return;   // invite: the words already show
       const r = play.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       wake(true);
