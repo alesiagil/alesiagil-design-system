@@ -63,21 +63,19 @@
   <script src="../button/button.js" defer></script>
   <script src="play.js" defer></script>
   <script>
-    // full screen: the frame on the page goes full screen (the iframe needs allow="fullscreen"),
+    // full screen: this page goes full screen inside its frame (the iframe needs allow="fullscreen"),
     // so the court gets the whole screen. Esc or the same button comes back.
     (() => {
       const button = document.querySelector('.embed-full');
-      const frame = window.frameElement;
-      const target = frame || document.documentElement;
-      const doc = frame ? frame.ownerDocument : document;
-      if (!target.requestFullscreen || !doc.fullscreenEnabled) return;   // iPhone Safari, or not allowed
+      const root = document.documentElement;
+      if (!root.requestFullscreen || !document.fullscreenEnabled) return;   // iPhone Safari, or the frame doesn't allow it
       button.hidden = false;
       button.addEventListener('click', () => {
-        if (doc.fullscreenElement) doc.exitFullscreen(); else target.requestFullscreen();
+        if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {});
       });
-      doc.addEventListener('fullscreenchange', () => {
-        const on = !!doc.fullscreenElement;
-        document.documentElement.classList.toggle('is-full', on);
+      document.addEventListener('fullscreenchange', () => {
+        const on = !!document.fullscreenElement;
+        root.classList.toggle('is-full', on);
         button.setAttribute('aria-label', on ? 'Exit full screen' : 'Play full screen');
       });
     })();
