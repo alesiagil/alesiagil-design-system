@@ -75,21 +75,23 @@
   // "Write an email" opens the visitor's email app. With none set up (common with webmail), a
   // mailto link does nothing at all. An app opening takes focus from the page; if nothing has
   // within a second, the card copies the address and says so, instead of leaving a dead button.
+  let mailCheck = 0;   // one check at a time: a second click restarts it instead of speaking twice
   card.querySelector('.site-contact__actions a[href^="mailto:"]').addEventListener('click', () => {
+    clearTimeout(mailCheck);
     let left = false;
     const away = () => { left = true; };
     addEventListener('blur', away, { once: true });
     document.addEventListener('visibilitychange', away, { once: true });
-    setTimeout(async () => {
+    mailCheck = setTimeout(async () => {
       removeEventListener('blur', away);
       document.removeEventListener('visibilitychange', away);
       if (left || !card.open) return;
       try {
         await navigator.clipboard.writeText(EMAIL);
         copy.textContent = 'Copied';
-        say('No email app opened, so the address is copied. Paste it into a new email.');
+        say('If no email app opened, the address is copied. Paste it into a new email.');
       } catch {
-        say('No email app opened. Copy the address above.');
+        say('If no email app opened, copy the address above.');
       }
     }, 1000);
   });

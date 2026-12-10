@@ -1143,3 +1143,4 @@ Minors fixed:
 - **Section titles on Home became quiet labels.** "Selected work" and "About" are small mono labels now, still headings, so screen readers and the nav's Work and About land on a named section. The About intro became the big line instead.
 - **One background.** The hero's light and grain fade into the page's own color at the bottom, so there's no edge between the hero and the work. While playing, the fade is off: the court is the whole screen.
 
+- **Review fixes:** the email fallback's message is true either way ("If no email app opened, the address is copied"), and a second click restarts the check instead of speaking twice. The button demo shows the new-tab look.
