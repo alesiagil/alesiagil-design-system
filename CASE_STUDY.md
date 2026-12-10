@@ -1132,3 +1132,18 @@ Minors fixed:
 - **The system rule grew:** never two coloured bands side by side. The story is one colour with a hairline between sections, and the pull quote closes its section instead of being a band.
 - **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
 - **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.
+
+### Play: a goal on screen and an invitation that finds you
+
+**What Alesia asked:** she tested the game with two people, and both needed it explained out loud. She also worried that people who never point at the logo would never find the game.
+
+**What changed:**
+- **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers read it too. On very short screens it gives its room to the ball.
+- **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests. It does this once, only while it's on screen, and not at all once someone has pointed at it, focused it, played, pressed a key or scrolled. The accessibility review first had it twice; once keeps it clear of content that keeps changing by itself. Phones already show the invitation all the time.
+
+**Round 2, after Alesia played it again:**
+- **The goal moved to the top.** At the bottom it got lost. Now it's the first thing under the nav, in body type: "Level 1. Punch the ball 12 times in a row, before it swings back into the A."
+- **"Punch", not "hit" or "click".** The A says "punch it" before the first punch.
+- **Levels.** 12 in a row, then 24, 32, 48, 64, 96, then 32 more each. The A shows "3 of 12"; clearing a level keeps the streak going toward the next goal. The level is kept for the visit, the best streak in the browser.
+- **Phones were too easy.** Taps all landed near the ball's middle, so every punch went straight down, and the ball mostly swung side to side without threatening the A. On touch screens the punch is now harder, the cord snaps back faster, where you tap counts for more, each punch varies a little, and the sideways swing dies sooner.
+- **Review fixes:** the accessibility review found screen reader users were never told the goal, so the court now reads it ("Level 1. Punch the ball 12 times in a row…") before its help. The level-up message says what happened: "Level 1 cleared, 12 in a row. Level 2: reach 24." The harder touch feel now follows the punch itself, not the device, so keyboard, switch and screen reader punches on a phone keep the calmer cord. A goal that wraps longer after a level-up makes room for itself.
