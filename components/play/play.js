@@ -38,13 +38,17 @@
   const LEVEL_KEY = 'alesiagil-play-level'; // your level, kept for this visit only
   const LEVELS = [12, 24, 32, 48, 64, 96];  // punches in a row to clear each level; after that, 32 more each
   const goalOf = n => n <= LEVELS.length ? LEVELS[n - 1] : LEVELS[LEVELS.length - 1] + 32 * (n - LEVELS.length);
-  // a finger is a blunt glove: on touch screens the punch is harder, the cord snaps back faster,
-  // and no two punches go the same way. spread: how far off your aim it can go (radians). spin: a
-  // sideways kick, so the ball curves and comes back somewhere new instead of swinging side to side.
-  // vary: how much each punch's power changes, so it comes back sooner or later than the last one.
+  // a finger is a blunt glove on a small court. On touch screens the punch drives the ball out and the
+  // cord snaps it straight back at you, like the real ball, instead of swinging it side to side:
+  // - steer: the widest angle a punch can go (radians). A steep punch turns the ball into a pendulum
+  //   that swings across and never comes back, so a finger's punch stays within about 25°.
+  // - aim: how much where you tap on the ball steers it. spread: how far off your aim it can go.
+  // - swing: how fast any sideways motion dies away, so it comes back along the line it went out on.
+  // - vary: how much each punch's strength changes, so it comes back sooner or later than the last
+  //   one (0.55 to 0.85 s, simulated): the challenge is timing, not chasing it across the court.
   const FEEL = {
-    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, spin: 0, vary: 0, paced: true },
-    touch: { spring: SPRING * 2.4, punch: PUNCH * 1.75, aim: 1.8, spread: 0.45, swing: 0.35, spin: 110, vary: 0.18, paced: true },
+    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: true },
+    touch: { spring: SPRING * 2.6, punch: PUNCH * 1.85, aim: 0.8, spread: 0.2, swing: 5, vary: 0.25, steer: 0.45, paced: true },
   };
   // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
   FEEL.keys = { ...FEEL.mouse, paced: false };
@@ -322,7 +326,7 @@
     // angle: where the punch sends the ball, from straight down (away from the A). power: 1 is full.
     const punch = (angle, power, now) => {
       if (!staged || phase === 'drop' || phase === 'home') return;
-      const lim = range(), a = clamp(angle, -lim, lim), dx = Math.sin(a), dy = Math.cos(a);
+      const lim = Math.min(range(), feel.steer), a = clamp(angle, -lim, lim), dx = Math.sin(a), dy = Math.cos(a);
       if (isStill()) {
         if (phase === 'out') { show(streak, 'too early', 'early'); announce('Too early.'); return; }   // still far away: a whiff
         stepDir = { x: dx, y: dy }; phase = 'out'; t0 = now;
@@ -333,9 +337,9 @@
         const incoming = -(vx * (x - ANCHOR.x) + vy * (y - ANCHOR.y)) / d;
         const speed = feel.punch * pace();
         const counter = clamp(incoming / speed, 0, COUNTER);
-        const hit = speed * power * (1 + counter) * (1 + jitter(feel.vary)), spin = jitter(feel.spin);
+        const hit = speed * power * (1 + counter) * (1 + jitter(feel.vary));
         phase = 'live';
-        vx = dx * hit + dy * spin; vy = dy * hit - dx * spin;
+        vx = dx * hit; vy = dy * hit;
         flash(counter > 0.3);
       }
       slowSince = 0;
@@ -496,7 +500,7 @@
       // hit its left side and it goes right, its right side and it goes left, a little softer
       feel = e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;   // the feel follows the punch, not the device
       const side = clamp((x - p.x) / R * feel.aim, -1, 1);
-      punch(side * range() + jitter(feel.spread), 1 - GLANCE * Math.abs(side), performance.now());
+      punch(side * Math.min(range(), feel.steer) + jitter(feel.spread), 1 - GLANCE * Math.abs(side), performance.now());
     });
     hero.addEventListener('pointermove', e => {
       if (miss && e.pointerId === miss.id && Math.hypot(e.clientX - miss.x, e.clientY - miss.y) > 10) miss = null;   // a pan

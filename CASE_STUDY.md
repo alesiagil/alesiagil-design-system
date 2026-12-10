@@ -1203,3 +1203,15 @@ Minors fixed:
 - **"19 colors and shades"**, since 19 colors on its own sounds like a lot.
 - **Phone and desktop** is now one of the game's points: a finger is a blunter tool on a smaller court, so the phone game is faster and less predictable, and the mouse game rewards aim. Weight and range share a point.
 - **A full-screen button** in the frame's corner. The first version only asked the browser for true full screen, and it did nothing for Alesia: some browsers refuse, and the app's built-in browser never answers. Now the frame grows to fill the window, which works everywhere, iPhone included, and asks for true full screen on top where allowed. The same button, Esc, or leaving the frame brings it back.
+
+### Phase 8, round 6: a punch that comes straight back
+
+**What Alesia asked:** on her phone, the new game still swung the ball from side to side with every punch. And the level label should use the mono type, the "tech" one.
+
+**What we found:** where your finger lands on the ball was multiplied almost 2× on touch, so most punches flew off at a steep angle. A steep punch turns the ball into a pendulum: in a simulation, a punch at about 50° never came back to the A, and swung side to side for over six seconds. The sideways spin added for variety made it worse.
+
+**What changed:**
+- **On touch, a punch stays within about 25° of straight down,** where you tap steers it less, and any sideways motion dies away quickly. The cord brings the ball straight back at you, like the real ball. Measured with real touch taps in headless Chrome, the ball now reaches 0.1 to 1 ball-radius to the side after a punch, down from 1.6 to 4.4.
+- **Variety comes from timing, not direction:** each punch's strength varies by up to 25%, so the ball comes back in 0.55 to 0.85 seconds. The sideways spin is gone.
+- **Levels still get stronger and faster,** as Alesia wanted. No "Start over".
+- **"LEVEL 1" is in the mono type,** uppercase like the site's other labels.
