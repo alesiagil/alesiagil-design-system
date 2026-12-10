@@ -46,10 +46,10 @@
   // - aim: how much where you tap on the ball steers it. spread: how far off your aim it can go.
   // - swing: how fast any sideways motion dies away, so it comes back along the line it went out on.
   // - vary: how much each punch's strength changes, so it comes back sooner or later than the last
-  //   one (0.55 to 0.85 s, simulated): the challenge is timing, not chasing it across the court.
+  //   one (0.45 to 0.7 s, simulated; fingers tap fast): the challenge is timing, not chasing it.
   const FEEL = {
     mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: true },
-    touch: { spring: SPRING * 2.6, punch: PUNCH * 1.85, aim: 0.6, spread: 0.06, swing: 10, vary: 0.25, steer: 0.2, paced: true },
+    touch: { spring: SPRING * 3.6, punch: PUNCH * 2.2, aim: 0.6, spread: 0.06, swing: 10, vary: 0.25, steer: 0.2, paced: true },
   };
   // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
   FEEL.keys = { ...FEEL.mouse, paced: false };
@@ -480,12 +480,14 @@
     }
 
     // ---------- pointer: a click or tap on the ball punches it away from where you hit it ----------
-    // pressed: a pointer press is under way, so the click it sends when it lifts is not a second punch
-    let pressed = false, miss = null;
+    // pressedAt: when the last pointer press began. The click a press sends when it lifts is the same
+    // punch, not a second one. Safari on iPhone sends that click well after the finger lifts, so it's
+    // judged by time, not by "the press just ended": any click within a second of a press is its echo.
+    let pressedAt = -Infinity, miss = null;
     const inPlay = () => phase === 'live' || phase === 'out' || phase === 'back';
     hero.addEventListener('pointerdown', e => {
       if (!staged || e.target.closest('.play__done')) return;
-      pressed = true;
+      pressedAt = performance.now();
       // a second finger means a pinch, not a swing: forget any miss the first finger started
       if (!e.isPrimary) { miss = null; return; }
       if (e.button !== 0) return;   // a right-click or a pen's side button is not a punch
@@ -508,11 +510,10 @@
     });
     hero.addEventListener('pointercancel', () => { miss = null; });   // the browser took over: scrolling or zooming
     hero.addEventListener('pointerup', e => {
+      if (staged) pressedAt = performance.now();   // a long press: its click comes after the lift
       if (miss && e.pointerId === miss.id && streak && inPlay()) endStreak('Missed');
       miss = null;
-      setTimeout(() => { pressed = false; });   // after the click this release sends, if it sends one
     });
-    hero.addEventListener('pointercancel', () => { pressed = false; });
 
     // ---------- keyboard, voice control and screen readers ----------
     // On the court: Space or Enter punches on key down (as quick as a click), the arrows aim.
@@ -530,7 +531,7 @@
       if (keyed) { keyed = false; return; }
       // a click that a pointer press already handled (a punch, or a miss) is not a second punch.
       // Only a click with no press before it (voice control, switch access, a screen reader) punches.
-      if (pressed) { pressed = false; return; }
+      if (performance.now() - pressedAt < 1000) return;
       keyPunch();
     });
 

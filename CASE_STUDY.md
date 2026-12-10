@@ -1233,3 +1233,16 @@ Minors fixed:
 **What changed:** a finger's punch now stays within about 11° of straight down, not 25°. Where you tap steers it even less, and any sideways motion dies twice as fast. Measured with touch taps landing anywhere on the ball, even just past its edge: the ball reaches at most a quarter of its radius to the side, down from up to 1.6 on the live game. The challenge stays in the timing: each punch is a different strength, and levels get stronger and faster.
 
 **Lesson:** the simulation said 25° was fine, and a real thumb said it wasn't. Feel has to be judged on the device.
+
+### Phase 8, round 8: one tap, one punch
+
+**What Alesia asked:** still swinging like crazy on her phone, wherever she punched, and a little slow: "fingers can tap very fast. Why is this happening?"
+
+**What we found:** the real bug, behind every phone note since the first one. On iPhone, one tap was two punches. Safari sends a "click" a moment after every tap. The game is built so a click with no finger or mouse press before it (voice control, a switch, a screen reader) still punches, and those punches alternate left and right at the calmer keyboard pace. Its guard against a tap's own click only lasted until the browser's next free moment, and Safari's click comes later than that. So every tap punched once where you aimed, then again to alternating sides, slower. That's the side-to-side swing that no amount of tuning could fix, and why the game felt too easy in the first place: every tap scored twice. Chrome sends its click right away, so every touch test in Chrome passed.
+
+**What changed:**
+- **A click within a second of a real press is ignored,** timed from the press and from the lift, so a long press can't sneak one in. Voice control, switches and screen readers still punch: their clicks come with no press.
+- **Phones are faster:** the ball comes back in about 0.45 to 0.7 seconds, down from 0.55 to 0.85.
+- **Tested the way an iPhone behaves:** a touch tap with the click sent 300 ms later. On the live game it scored 2; now it scores 1.
+
+**Lesson:** three rounds of tuning went after the wrong cause, because the tests ran in Chrome and the problem lived in Safari. When a fix measures well but the person still sees the problem, test on their device, or copy how their device behaves, before tuning again.
