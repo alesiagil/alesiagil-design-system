@@ -483,17 +483,25 @@
     // pressedAt: when the last pointer press began. The click a press sends when it lifts is the same
     // punch, not a second one. Safari on iPhone sends that click well after the finger lifts, so it's
     // judged by time, not by "the press just ended": any click within a second of a press is its echo.
-    let pressedAt = -Infinity, miss = null;
+    // assistId: a press that assistive tech made (see below), so its lift doesn't silence its click.
+    let pressedAt = -Infinity, miss = null, assistId = null;
     const inPlay = () => phase === 'live' || phase === 'out' || phase === 'back';
     hero.addEventListener('pointerdown', e => {
       if (!staged || e.target.closest('.play__done')) return;
-      pressedAt = performance.now();
+      const p = toLogo(e);
+      const off = Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k);
+      // iPhone Voice Control and Switch Control "tap" by pressing the exact middle of the court, then
+      // clicking. If that press misses the ball, it isn't a swing: let its click punch instead.
+      const c = court.getBoundingClientRect();
+      if (off && Math.abs(e.clientX - (c.left + c.width / 2)) < 1 && Math.abs(e.clientY - (c.top + c.height / 2)) < 1) {
+        assistId = e.pointerId; return;
+      }
+      if (e.target.closest('.play__court')) pressedAt = performance.now();
       // a second finger means a pinch, not a swing: forget any miss the first finger started
       if (!e.isPrimary) { miss = null; return; }
       if (e.button !== 0) return;   // a right-click or a pen's side button is not a punch
-      const p = toLogo(e);
       // the ball is always at least 44px to hit, however small the court gets
-      if (Math.hypot(x - p.x, y - p.y) > Math.max(R + REACH, 22 / units().k)) {
+      if (off) {
         // swung and missed: in a streak, that ends it, as in the real game. But only a real swing:
         // it's judged when the finger lifts, and a pan, a pinch or zooming in doesn't count.
         if (streak && inPlay() && !hero.classList.contains('is-zoomed')) miss = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -510,7 +518,9 @@
     });
     hero.addEventListener('pointercancel', () => { miss = null; });   // the browser took over: scrolling or zooming
     hero.addEventListener('pointerup', e => {
-      if (staged) pressedAt = performance.now();   // a long press: its click comes after the lift
+      // a long press: its click comes after the lift, so the window restarts there
+      if (e.pointerId === assistId) assistId = null;
+      else if (staged && pressedAt > -Infinity && e.target.closest('.play__court')) pressedAt = performance.now();
       if (miss && e.pointerId === miss.id && streak && inPlay()) endStreak('Missed');
       miss = null;
     });
@@ -531,7 +541,8 @@
       if (keyed) { keyed = false; return; }
       // a click that a pointer press already handled (a punch, or a miss) is not a second punch.
       // Only a click with no press before it (voice control, switch access, a screen reader) punches.
-      if (performance.now() - pressedAt < 1000) return;
+      // each press sends at most one click, so it silences one click and no more
+      if (performance.now() - pressedAt < 1000) { pressedAt = -Infinity; return; }
       keyPunch();
     });
 

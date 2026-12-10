@@ -1242,6 +1242,7 @@ Minors fixed:
 
 **What changed:**
 - **A click within a second of a real press is ignored,** timed from the press and from the lift, so a long press can't sneak one in. Voice control, switches and screen readers still punch: their clicks come with no press.
+- **Assistive taps still punch.** The a11y-reviewer caught a Major: iPhone Voice Control and Switch Control "tap" by pressing the exact middle of the court, then clicking. With the new guard, a press there that missed the ball became a swing and a miss, and its click was silenced. Now a press at the exact middle that misses the ball is treated as an assistive tap: no miss, and its click punches. Each press also silences only its own click, one and no more, so mixing a finger and a switch never loses a punch.
 - **Phones are faster:** the ball comes back in about 0.45 to 0.7 seconds, down from 0.55 to 0.85.
 - **Tested the way an iPhone behaves:** a touch tap with the click sent 300 ms later. On the live game it scored 2; now it scores 1.
 
