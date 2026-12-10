@@ -1197,3 +1197,9 @@ Minors fixed:
   - The frame could be taller than a phone held sideways. Now it never gets taller than the screen, so Done is always in view.
   - The frame is named "The logo game, playable", and the caption keeps a link to play it on Home in case the frame doesn't run.
 - **Open:** your level, and its speed, last for the visit, with no way back to level 1 except closing the tab.
+
+**After the reviews, Alesia's last notes:**
+- **Tokens are back in Outcomes.** She meant design tokens, which belong in the story more than a color count: 86 tokens, the only source of every value.
+- **"19 colors and shades"**, since 19 colors on its own sounds like a lot.
+- **Phone and desktop** is now one of the game's points: a finger is a blunter tool on a smaller court, so the phone game is faster and less predictable, and the mouse game rewards aim. Weight and range share a point.
+- **A full-screen button** in the frame's corner. It only shows where the browser allows full screen (not on iPhone). Automated browsers can't open full screen, so Alesia checks this one by hand.
