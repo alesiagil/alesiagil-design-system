@@ -261,7 +261,7 @@ html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: 
   .play__ring { display: none; }
 }
 /* the demo's reduced-motion preview */
-.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) .play__rules, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {

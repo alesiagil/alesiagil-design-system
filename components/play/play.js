@@ -54,7 +54,6 @@
   const saveBest = n => { try { localStorage.setItem(BEST_KEY, n); } catch { /* private mode: keep it for this visit */ } };
   const readLevel = () => { try { return Math.max(1, +sessionStorage.getItem(LEVEL_KEY) || 1); } catch { return 1; } };
   const saveLevel = n => { try { sessionStorage.setItem(LEVEL_KEY, n); } catch { /* keep it in memory */ } };
-  const coarse = matchMedia('(pointer: coarse)');
   const ms = name => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 || 0; };
   const easeOut = t => 1 - (1 - t) ** 3;
   const drop = t => {                       // falls, then one soft bounce
@@ -98,6 +97,10 @@
     levelTag.className = 'play__level';
     const goalText = document.createElement('span');
     rules.append(levelTag, ' ', goalText);
+    // screen readers hear the goal too: it's read with the court's own help, goal first
+    const help = court.getAttribute('aria-describedby');
+    rules.id = (help || 'play') + '-goal';
+    court.setAttribute('aria-describedby', help ? `${rules.id} ${help}` : rules.id);
     // the court button, the scoreboard, the goal and Done belong to the whole hero, not to the logo
     hero.append(court, board, rules, done);
 
@@ -316,15 +319,18 @@
       if (streak > best) { best = streak; saveBest(best); }
       if (streak >= goalOf(level)) {
         // level cleared: the streak keeps going, toward the next goal
+        const tall = rules.offsetHeight;
         level++; saveLevel(level); setRules();
+        if (rules.offsetHeight !== tall) center();   // a longer goal that wraps: make room for it
         show(streak, `level ${level}`, 'best');
-        announce(`Level ${level}. Now ${goalOf(level)} in a row.`);
+        announce(`Level ${level - 1} cleared, ${streak} in a row. Level ${level}: reach ${goalOf(level)}.`);
         if (!isStill()) flash(true);
       } else show(streak, `of ${goalOf(level)}`, '');
       run();
     };
     // the keyboard punches down, to alternating sides; the left and right arrows aim
     const keyPunch = key => {
+      feel = FEEL.mouse;   // keys, switches and screen readers keep the calmer feel, even on a touch screen
       const lim = range();
       if (key === 'ArrowLeft') return punch(-0.8 * lim, 1, performance.now());
       if (key === 'ArrowRight') return punch(0.8 * lim, 1, performance.now());
@@ -396,7 +402,6 @@
       if (staged) return;
       staged = true;
       play.classList.remove('is-awake');   // the hover look belongs to the logo at rest, not to the game
-      feel = coarse.matches ? FEEL.touch : FEEL.mouse;
       // bring the whole court into view first, so nothing sits under a sticky nav
       const heroTop = hero.getBoundingClientRect().top;
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
@@ -455,6 +460,7 @@
       }
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
+      feel = e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;   // the feel follows the punch, not the device
       const side = clamp((x - p.x) / R * feel.aim, -1, 1);
       const wobble = (Math.random() * 2 - 1) * feel.spread;
       punch(side * range() + wobble, 1 - GLANCE * Math.abs(side), performance.now());
