@@ -1132,3 +1132,14 @@ Minors fixed:
 - **The system rule grew:** never two coloured bands side by side. The story is one colour with a hairline between sections, and the pull quote closes its section instead of being a band.
 - **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
 - **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.
+
+### Site polish: links, the contact card and one background on Home
+
+**What Alesia asked:** every link should open in a new tab; "Write an email" did nothing for her; is the "Selected work" title needed; should the hero and the page be one background?
+
+**What changed:**
+- **Links that leave the site open in a new tab,** marked ↗ and announced as "opens in a new tab": LinkedIn, the FDA listing, the Figma prototype, GitHub. Buttons get the same cue as links now. Links between pages of the site still open in place: a new tab for every click would pile tabs up and break the Back button, which people expect inside one site.
+- **"Write an email" never dead-ends.** It's a mailto link, which does nothing when no email app is set up, common with webmail. If no app takes over within a second, the card copies the address and says so.
+- **Section titles on Home became quiet labels.** "Selected work" and "About" are small mono labels now, still headings, so screen readers and the nav's Work and About land on a named section. The About intro became the big line instead.
+- **One background.** The hero's light and grain fade into the page's own color at the bottom, so there's no edge between the hero and the work. While playing, the fade is off: the court is the whole screen.
+

@@ -112,6 +112,9 @@
 
 .hero.is-court { height: 100svh; min-height: 0; touch-action: pinch-zoom; } /* token-ok: the court is exactly one screen, so Done is always on it, even on a phone on its side or at 400% zoom. Taps punch the ball; pinch-zoom still works. */
 .hero.is-court.is-zoomed { touch-action: auto; } /* zoomed in: panning wins, so you can always reach Done. Taps still punch. */
+/* the court is the whole screen: the hero's fade into the page is off, so the light follows the ball all the way down */
+.hero.is-court { background: radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)), var(--color-bg); }
+.hero.is-court::after { mask-image: none; }
 /* the A moves to the middle and grows: play.js measures --play-x, --play-y and --play-s */
 .hero.has-play .play svg {
   transform-origin: 0 0;

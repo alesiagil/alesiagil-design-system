@@ -48,6 +48,8 @@
 .btn--secondary { --btn-bg: transparent; --btn-fg: var(--color-text); --btn-border: var(--color-border); --btn-circle: var(--color-accent-subtle); }
 
 /* the pointer circle: drawn behind the label, inside the button's rounded corners */
+/* a button that opens a new tab says so, like a link: an arrow you can see, and words a screen reader hears */
+.btn[target="_blank"]::after { content: "\00a0\2197" / " (opens in a new tab)"; }
 .btn::before {
   content: "";
   position: absolute;
