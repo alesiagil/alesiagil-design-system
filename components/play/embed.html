@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The logo game: Alesia Gil</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/tokens.css" />
+  <link rel="stylesheet" href="../button/button.css" />
+  <link rel="stylesheet" href="../hero/hero.css" />
+  <link rel="stylesheet" href="play.css" />
+  <style>
+    /* The game on its own, to frame inside another page (the Repo case study shows it live).
+       No nav and no copy: the frame is the court. The words stay under the logo for every
+       pointer (.play--invite), since nobody hovers a figure to find out it's a game. */
+    html, body { height: 100%; margin: 0; background: var(--color-bg); }
+    .hero { min-height: 100%; padding: var(--space-6) var(--layout-gutter); }
+    .hero__copy { display: grid; justify-items: center; }
+    .hero .hero__logo { width: min(var(--size-logo-hero), 60vw); margin: 0; } /* token-ok: a narrow frame keeps a margin */
+  </style>
+</head>
+<body>
+  <main class="hero" aria-label="The logo game">
+    <div class="hero__copy">
+<div class="hero__logo play play--invite" data-play>
+          <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="embed-logo-sq" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+              <mask id="embed-logo-tri" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1000" height="900"><rect x="-400" y="-400" width="1000" height="900" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="play__ball"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></mask>
+            </defs>
+            <path class="ink play__g" mask="url(#embed-logo-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+            <path class="ink" mask="url(#embed-logo-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+            <rect class="play__pill play__g" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/>
+            <path class="play__cord" d="M57.05 100.7"/>
+            <g class="play__ball"><circle class="play__ball-face" cx="57.05" cy="88.54" r="27.55"/></g>
+            <circle class="play__ring" cx="57.05" cy="88.54" r="27.55"/>
+          </svg>
+          <button class="play__start" type="button" aria-describedby="embed-play-help"><span class="play__start-label">Tap the logo to play</span></button>
+          <p class="play__sr" id="embed-play-help" hidden>A visual timing game. Space or Enter punches the ball down, away from the A, and the left and right arrow keys aim it. Punch it again before it springs back into the A. Escape stops.</p>
+          <button class="play__court" type="button" aria-describedby="embed-play-help"><span class="play__sr">Punch the ball</span></button>
+          <p class="play__board" aria-hidden="true"><span class="play__count"></span><span class="play__label"></span></p>
+          <button class="btn btn--compact btn--secondary play__done" type="button">Done</button>
+          <p class="play__sr play__live" role="status"></p>
+        </div>
+    </div>
+  </main>
+  <script src="../button/button.js" defer></script>
+  <script src="play.js" defer></script>
+</body>
+</html>
