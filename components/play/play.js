@@ -53,6 +53,10 @@
   const jitter = amount => (Math.random() * 2 - 1) * amount;
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // shown inside another page's frame (embed.html): swipes there should still move that page
+  let framed = false;
+  try { framed = window.self !== window.top; } catch { framed = true; }
+  if (framed) document.documentElement.classList.add('is-framed');
   // how far the ball swings either side of straight down, like a pendulum. The court's sides are
   // walls too, so a narrow phone doesn't have to shrink everything to fit the widest swing.
   const range = () => 75 * Math.PI / 180;
@@ -423,7 +427,9 @@
       if (staged) return;
       staged = true;
       play.classList.remove('is-awake');   // the hover look belongs to the logo at rest, not to the game
-      // bring the whole court into view first, so nothing sits under a sticky nav
+      // bring the whole court into view first, so nothing sits under a sticky nav. Framed in another
+      // page, it's the frame that has to come into view, so Done is on screen.
+      if (framed) frameElement?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       const heroTop = hero.getBoundingClientRect().top;
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
       scrollAt = scrollY;
@@ -460,6 +466,13 @@
     // Esc ends the game; over the logo at rest, it puts the logo back to sleep
     addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (staged) end(); else play.classList.remove('is-awake'); });
     addEventListener('scroll', () => { if (staged && Math.abs(scrollY - scrollAt) > 48) end(true); }, { passive: true });
+    // framed in another page (embed.html): the page scrolls, not the frame. So the game ends when the
+    // frame is mostly scrolled out of view, or when focus leaves the frame (a click or Tab elsewhere),
+    // so it never keeps running somewhere you've left, and Esc is never needed from outside it
+    if (framed) {
+      new IntersectionObserver(([e]) => { if (staged && e.intersectionRatio < 0.5) end(true); }, { threshold: [0.5] }).observe(hero);
+      addEventListener('blur', () => { if (staged) end(); });
+    }
 
     // ---------- pointer: a click or tap on the ball punches it away from where you hit it ----------
     // pressed: a pointer press is under way, so the click it sends when it lifts is not a second punch
