@@ -284,9 +284,11 @@
 /* ---------- a live embed: something real to use, framed on the page ----------
    For a working piece of the site shown inside a study (the logo game on the Repo study), instead
    of a recording of it. Square on phones, so a game has room to play; 4:3 from 768. Its mode
-   follows what's inside it, like a clip. The frame's own page brings its focus ring. */
-.cs-embed { overflow: hidden; border-radius: var(--radius-md); background: var(--color-bg); aspect-ratio: 1; }
-@media (min-width: 768px) { .cs-embed { aspect-ratio: 4 / 3; } } /* token-ok: the frame's proportion */
+   follows what's inside it, like a clip. The frame's own page brings its focus ring.
+   It never gets taller than the screen less room for the bars, so Done is always on screen, even on
+   a phone held sideways or at 400% zoom: on a short screen it narrows and keeps its shape. */
+.cs-embed { --embed-room: calc(100svh - var(--space-12) - var(--space-8)); width: min(100%, var(--embed-room)); margin-inline: auto; overflow: hidden; border-radius: var(--radius-md); background: var(--color-bg); aspect-ratio: 1; } /* token-ok: the screen less the Sections bar and a margin */
+@media (min-width: 768px) { .cs-embed { width: min(100%, var(--embed-room) * 4 / 3); aspect-ratio: 4 / 3; } } /* token-ok: the frame's proportion */
 .cs-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- video with a visible Play / Pause ---------- */

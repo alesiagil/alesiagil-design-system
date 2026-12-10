@@ -1187,3 +1187,13 @@ Minors fixed:
 - **Outcomes tell the before and after:** 30+ pull requests; 19 colors, down from the audit's 95; 9 font sizes on one scale, down from 32; 0 Figma files. "25 components" was honest but didn't say anything on its own, and "100+ tokens" made a big number out of plumbing.
 
 **What broke:** the clip's removal slipped into the game's commit, which would have broken the Repo page if the game merged first. Caught before pushing and moved to the Repo page's branch. The framed game was a little taller than its frame, so Done was cut off: the court now takes the frame's height, not the screen's.
+
+**Reviews:** three accessibility reviews, no blockers.
+- **The title fix:** the heading went back to plain text on blur, and switching apps counts as blur. It now waits for focus to move somewhere else on the page.
+- **The game (one Major):** the level speed-up reached keyboard, switch and screen-reader players too, wearing away the calmer feel they get on purpose. Keys now keep the level 1 pace at every level. The progress bar's track got darker, so the pink fill reads without color. Short screens and small frames now show a one-row goal instead of none. The framed page got a hidden h1.
+- **The Repo page (two Majors, both about phones):**
+  - Mid-game, a swipe on the frame didn't scroll the page. Now it does.
+  - Starting a game brings the frame into view, and scrolling it away or leaving it ends the game.
+  - The frame could be taller than a phone held sideways. Now it never gets taller than the screen, so Done is always in view.
+  - The frame is named "The logo game, playable", and the caption keeps a link to play it on Home in case the frame doesn't run.
+- **Open:** your level, and its speed, last for the visit, with no way back to level 1 except closing the tab.
