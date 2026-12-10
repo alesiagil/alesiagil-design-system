@@ -43,10 +43,12 @@
   // sideways kick, so the ball curves and comes back somewhere new instead of swinging side to side.
   // vary: how much each punch's power changes, so it comes back sooner or later than the last one.
   const FEEL = {
-    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, spin: 0, vary: 0 },
-    touch: { spring: SPRING * 2.4, punch: PUNCH * 1.75, aim: 1.8, spread: 0.45, swing: 0.35, spin: 110, vary: 0.18 },
+    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, spin: 0, vary: 0, paced: true },
+    touch: { spring: SPRING * 2.4, punch: PUNCH * 1.75, aim: 1.8, spread: 0.45, swing: 0.35, spin: 110, vary: 0.18, paced: true },
   };
-  // each level is a little faster: the cord pulls harder and the punch flies faster, up to 40% by level 8
+  // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
+  FEEL.keys = { ...FEEL.mouse, paced: false };
+  // each level is a little faster for pointers: the cord pulls harder and the punch flies faster, up to 40% by level 8
   const paceOf = n => Math.min(1.4, 1 + 0.06 * (n - 1));
   const jitter = amount => (Math.random() * 2 - 1) * amount;
 
@@ -107,7 +109,7 @@
     meter.className = 'play__meter';
     meter.setAttribute('aria-hidden', 'true');
     meter.append(document.createElement('span'));
-    rules.append(levelTag, meter, goalText);
+    rules.append(levelTag, meter, ' ', goalText);   // the space keeps "Level 1" and the rule apart when read aloud
     // screen readers hear the goal too: it's read with the court's own help, goal first
     const help = court.getAttribute('aria-describedby');
     rules.id = (help || 'play') + '-goal';
@@ -123,6 +125,7 @@
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
     let level = readLevel(), feel = FEEL.mouse;
+    const pace = () => feel.paced ? paceOf(level) : 1;
     const setRules = () => {
       levelTag.textContent = `Level ${level}`;
       goalText.textContent = `Punch the ball ${goalOf(level)} times in a row, before it swings back into the A.`;
@@ -230,7 +233,7 @@
     const step = dt => {
       let dx = x - ANCHOR.x, dy = y - ANCHOR.y, d = Math.hypot(dx, dy);
       // the cord only pulls when it's stretched past its length
-      const spring = feel.spring * paceOf(level);
+      const spring = feel.spring * pace();
       if (d > CORD) { const f = spring * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
       vy += spring * SAG * dt;   // the ball's weight pulls it down, away from the A, and hangs it at HANG
       if (phase === 'ready') vx += BREEZE * Math.sin(performance.now() / 900) * dt;   // a faint sway, off the swing's own beat
@@ -324,7 +327,7 @@
         // so a well-timed punch sends it off harder, and it comes back sooner
         const d = Math.hypot(x - ANCHOR.x, y - ANCHOR.y) || 1;
         const incoming = -(vx * (x - ANCHOR.x) + vy * (y - ANCHOR.y)) / d;
-        const speed = feel.punch * paceOf(level);
+        const speed = feel.punch * pace();
         const counter = clamp(incoming / speed, 0, COUNTER);
         const hit = speed * power * (1 + counter) * (1 + jitter(feel.vary)), spin = jitter(feel.spin);
         phase = 'live';
@@ -348,7 +351,7 @@
     };
     // the keyboard punches down, to alternating sides; the left and right arrows aim
     const keyPunch = key => {
-      feel = FEEL.mouse;   // keys, switches and screen readers keep the calmer feel, even on a touch screen
+      feel = FEEL.keys;   // keys, switches and screen readers keep the calmer feel and pace, even on a touch screen
       const lim = range();
       if (key === 'ArrowLeft') return punch(-0.8 * lim, 1, performance.now());
       if (key === 'ArrowRight') return punch(0.8 * lim, 1, performance.now());
