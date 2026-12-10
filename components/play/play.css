@@ -233,7 +233,7 @@
 /* ---------- the goal, at the top of the court ----------
    Added by play.js. Two people tested the game and both needed it explained out loud, so the
    goal is on screen the whole time you play, at the top, where the eye lands after the nav.
-   It reads like a game's heads-up display: the level as a title, a pink bar that fills as your
+   It reads like a game's heads-up display: the level as a title in the mono type, a pink bar that fills as your
    streak grows, and the rule under it in quieter type. The bar is a picture only: the A says
    "3 of 12" in words. */
 .play__rules { display: none; }
@@ -253,11 +253,11 @@
   animation: play-board-in var(--motion-duration-base) var(--motion-easing-standard) var(--motion-duration-slow) both;
 }
 .play__level {
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-500);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--letter-spacing-display);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-400);
+  letter-spacing: var(--letter-spacing-label);
   line-height: var(--line-height-tight);
+  text-transform: uppercase;
   color: var(--color-text);
 }
 .play__meter {
