@@ -6,6 +6,7 @@
 // tap the ball to punch it: it goes the way you hit it, the cord stretches and snaps it back, and it
 // swings within a pendulum's range below the A. Punch it again before it springs back into the A.
 // Every punch in a row counts; let it hit the A, or let it come to a stop, and the streak is over.
+// Levels: 12 in a row, then 24, then 32 and up. The level is kept for this visit.
 // Done or Esc ends the game.
 // Include once per page, with `defer`. Markup and states: components/play/index.html.
 //
@@ -21,7 +22,6 @@
   const R = 27.55;                         // the ball
   const A_SHAPE = [[57.1, 2], [112.5, 100.7], [1.6, 100.7]];   // the head, for the miss
   const SPRING = 12;                       // how hard a stretched cord pulls back
-  const WEIGHT = SPRING * SAG;             // the ball's weight: what makes it hang at HANG
   const AIR = 0.3;                         // per second: how fast the ball slows down
   const BOUNCE = 0.7;                      // how much speed it keeps at the edge of its range
   const PUNCH = 250;                       // a punch dead center sends the ball off this fast (logo units a second)
@@ -35,15 +35,26 @@
   const HINT_AT = 4000, HINT_SHOW = 1600;
   const STEP_OUT = 700, STEP_BACK = 750;   // reduced motion: ms out, then ms near the A before it hits
   const BEST_KEY = 'alesiagil-play-best';  // your best streak, kept in this browser only
+  const LEVEL_KEY = 'alesiagil-play-level'; // your level, kept for this visit only
+  const LEVELS = [12, 24, 32, 48, 64, 96];  // punches in a row to clear each level; after that, 32 more each
+  const goalOf = n => n <= LEVELS.length ? LEVELS[n - 1] : LEVELS[LEVELS.length - 1] + 32 * (n - LEVELS.length);
+  // a finger is a blunt glove: on touch screens the punch is harder, the cord snaps back faster,
+  // where you tap on the ball matters more, and no two punches go quite the same way
+  const FEEL = {
+    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0 },
+    touch: { spring: SPRING * 1.6, punch: PUNCH * 1.45, aim: 1.8, spread: 0.3, swing: 1.1 },
+  };
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const touchOnly = matchMedia('(hover: none)');
   // how far the ball swings either side of straight down, like a pendulum. The court's sides are
   // walls too, so a narrow phone doesn't have to shrink everything to fit the widest swing.
   const range = () => 75 * Math.PI / 180;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const readBest = () => { try { return +localStorage.getItem(BEST_KEY) || 0; } catch { return 0; } };
   const saveBest = n => { try { localStorage.setItem(BEST_KEY, n); } catch { /* private mode: keep it for this visit */ } };
+  const readLevel = () => { try { return Math.max(1, +sessionStorage.getItem(LEVEL_KEY) || 1); } catch { return 1; } };
+  const saveLevel = n => { try { sessionStorage.setItem(LEVEL_KEY, n); } catch { /* keep it in memory */ } };
+  const coarse = matchMedia('(pointer: coarse)');
   const ms = name => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000 || 0; };
   const easeOut = t => 1 - (1 - t) ** 3;
   const drop = t => {                       // falls, then one soft bounce
@@ -80,10 +91,13 @@
     const hero = play.closest('.hero') || play.parentElement;
     const forcedStill = play.dataset.playMotion === 'off';   // the demo's reduced-motion preview
     const isStill = () => forcedStill || still.matches;
-    // the goal in one line, above Done: two testers needed it said out loud
+    // the goal, at the top of the court where the eye lands first: two testers needed it said out loud
     const rules = document.createElement('p');
     rules.className = 'play__rules';
-    rules.textContent = 'Hit the ball before it swings back into the A.';
+    const levelTag = document.createElement('span');
+    levelTag.className = 'play__level';
+    const goalText = document.createElement('span');
+    rules.append(levelTag, ' ', goalText);
     // the court button, the scoreboard, the goal and Done belong to the whole hero, not to the logo
     hero.append(court, board, rules, done);
 
@@ -94,6 +108,12 @@
     let x = REST.x, y = REST.y, vx = 0, vy = 0;
     let raf = 0, last = 0, slowSince = 0;
     let streak = 0, best = readBest(), bestBefore = best;
+    let level = readLevel(), feel = FEEL.mouse;
+    const setRules = () => {
+      levelTag.textContent = `Level ${level}`;
+      goalText.textContent = `Punch the ball ${goalOf(level)} times in a row, before it swings back into the A.`;
+    };
+    setRules();
     let aWidth = 0, labelH = 0, walls = null, staged = false, scrollAt = 0, stepDir = { x: 0, y: 1 }, nextAngle = 0.3;
     let rope = [];
 
@@ -193,8 +213,8 @@
     const step = dt => {
       let dx = x - ANCHOR.x, dy = y - ANCHOR.y, d = Math.hypot(dx, dy);
       // the cord only pulls when it's stretched past its length
-      if (d > CORD) { const f = SPRING * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
-      vy += WEIGHT * dt;   // the ball's weight pulls it down, away from the A
+      if (d > CORD) { const f = feel.spring * (d - CORD) / d; vx -= dx * f * dt; vy -= dy * f * dt; }
+      vy += feel.spring * SAG * dt;   // the ball's weight pulls it down, away from the A, and hangs it at HANG
       if (phase === 'ready') vx += BREEZE * Math.sin(performance.now() / 900) * dt;   // a faint sway, off the swing's own beat
       const air = Math.exp(-AIR * dt);
       vx *= air; vy *= air;
@@ -203,6 +223,7 @@
       if (d > 1) {
         const rx = dx / d, ry = dy / d, tx = ry, ty = -rx;   // along the cord, and across it
         let vr = vx * rx + vy * ry, vt = vx * tx + vy * ty;
+        vt *= Math.exp(-feel.swing * dt);   // touch: the side-to-side swing dies sooner, so the snap back is the threat
         // the cord can only stretch so far
         if (d > CORD * STRETCH) { d = CORD * STRETCH; x = ANCHOR.x + rx * d; y = ANCHOR.y + ry * d; if (vr > 0) vr *= -0.4; }
         // and the ball only swings so far either side, like a pendulum
@@ -285,16 +306,21 @@
         // so a well-timed punch sends it off harder, and it comes back sooner
         const d = Math.hypot(x - ANCHOR.x, y - ANCHOR.y) || 1;
         const incoming = -(vx * (x - ANCHOR.x) + vy * (y - ANCHOR.y)) / d;
-        const counter = clamp(incoming / PUNCH, 0, COUNTER);
+        const counter = clamp(incoming / feel.punch, 0, COUNTER);
         phase = 'live';
-        vx = dx * PUNCH * power * (1 + counter); vy = dy * PUNCH * power * (1 + counter);
+        vx = dx * feel.punch * power * (1 + counter); vy = dy * feel.punch * power * (1 + counter);
         flash(counter > 0.3);
       }
       slowSince = 0;
       streak++;
-      const record = streak > bestBefore && bestBefore > 0;
       if (streak > best) { best = streak; saveBest(best); }
-      show(streak, record ? 'new best' : best > streak ? `best ${best}` : 'in a row', record ? 'best' : '');
+      if (streak >= goalOf(level)) {
+        // level cleared: the streak keeps going, toward the next goal
+        level++; saveLevel(level); setRules();
+        show(streak, `level ${level}`, 'best');
+        announce(`Level ${level}. Now ${goalOf(level)} in a row.`);
+        if (!isStill()) flash(true);
+      } else show(streak, `of ${goalOf(level)}`, '');
       run();
     };
     // the keyboard punches down, to alternating sides; the left and right arrows aim
@@ -312,13 +338,14 @@
       play.style.removeProperty('--play-x'); play.style.removeProperty('--play-y'); play.style.removeProperty('--play-s');
       const { s, k } = units(), h = hero.getBoundingClientRect();
       const nav = hero.classList.contains('hero--under-nav') ? parseFloat(getComputedStyle(hero).getPropertyValue('--nav-h')) || 0 : 0;
-      const gap = 16, bottom = (rules.offsetParent ? rules : done).getBoundingClientRect().top - gap / 2;   // between the nav and the goal (or Done, where the goal is hidden)
+      const gap = 16, bottom = done.getBoundingClientRect().top - gap / 2;   // between the goal (or the nav, where the goal is hidden) and Done
+      const head = rules.offsetParent ? rules.getBoundingClientRect().bottom - h.top : nav;
       const reach = CORD * STRETCH;
       // the width only needs most of the swing: the court's sides are walls the ball bounces off
       const span = { w: 2 * (Math.sin(range()) * reach * 0.7 + R), top: 2, bottom: ANCHOR.y + reach + R };
       // room: space kept free above the A for the score's words, when they sit over its tip
       const place = room => {
-        const top = h.top + nav + gap + room;
+        const top = h.top + head + gap + room;
         const fit = Math.min((bottom - top) / ((span.bottom - span.top) * k), h.width * 0.92 / (span.w * k));
         const scale = Math.max(0.3, Math.min(1.8, fit));
         const my = (span.top + span.bottom) / 2, cx = h.left + h.width / 2;
@@ -369,6 +396,7 @@
       if (staged) return;
       staged = true;
       play.classList.remove('is-awake');   // the hover look belongs to the logo at rest, not to the game
+      feel = coarse.matches ? FEEL.touch : FEEL.mouse;
       // bring the whole court into view first, so nothing sits under a sticky nav
       const heroTop = hero.getBoundingClientRect().top;
       if (Math.abs(heroTop) > 1) scrollTo({ top: scrollY + heroTop, behavior: 'instant' });
@@ -377,7 +405,7 @@
       center();
       // short: it sits inside the A. The keys' hint gets Esc too where there's room for it.
       const keys = aWidth > 200 ? 'space · esc' : 'space';
-      show(null, e && e.detail === 0 ? keys : touchOnly.matches ? 'tap it' : 'click it');
+      show(null, e && e.detail === 0 ? keys : 'punch it');
       document.documentElement.classList.add('is-playing');
       court.focus({ preventScroll: true });
       resetRope();
@@ -427,8 +455,9 @@
       }
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
-      const side = clamp((x - p.x) / R, -1, 1);
-      punch(side * range(), 1 - GLANCE * Math.abs(side), performance.now());
+      const side = clamp((x - p.x) / R * feel.aim, -1, 1);
+      const wobble = (Math.random() * 2 - 1) * feel.spread;
+      punch(side * range() + wobble, 1 - GLANCE * Math.abs(side), performance.now());
     });
     hero.addEventListener('pointermove', e => {
       if (miss && e.pointerId === miss.id && Math.hypot(e.clientX - miss.x, e.clientY - miss.y) > 10) miss = null;   // a pan

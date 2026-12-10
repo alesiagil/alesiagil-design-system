@@ -1140,3 +1140,9 @@ Minors fixed:
 **What changed:**
 - **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers read it too. On very short screens it gives its room to the ball.
 - **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests. It does this once, only while it's on screen, and not at all once someone has pointed at it, focused it, played, pressed a key or scrolled. The accessibility review first had it twice; once keeps it clear of content that keeps changing by itself. Phones already show the invitation all the time.
+
+**Round 2, after Alesia played it again:**
+- **The goal moved to the top.** At the bottom it got lost. Now it's the first thing under the nav, in body type: "Level 1. Punch the ball 12 times in a row, before it swings back into the A."
+- **"Punch", not "hit" or "click".** The A says "punch it" before the first punch.
+- **Levels.** 12 in a row, then 24, 32, 48, 64, 96, then 32 more each. The A shows "3 of 12"; clearing a level keeps the streak going toward the next goal. The level is kept for the visit, the best streak in the browser.
+- **Phones were too easy.** Taps all landed near the ball's middle, so every punch went straight down, and the ball mostly swung side to side without threatening the A. On touch screens the punch is now harder, the cord snaps back faster, where you tap counts for more, each punch varies a little, and the sideways swing dies sooner.
