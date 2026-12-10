@@ -280,6 +280,14 @@
 .cs-live__chapter:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 @media (prefers-reduced-motion: reduce) { .cs-live__chapter { transition: none; } }
 
+/* ---------- a live embed: something real to use, framed on the page ----------
+   For a working piece of the site shown inside a study (the logo game on the Repo study), instead
+   of a recording of it. Square on phones, so a game has room to play; 4:3 from 768. Its mode
+   follows what's inside it, like a clip. The frame's own page brings its focus ring. */
+.cs-embed { overflow: hidden; border-radius: var(--radius-md); background: var(--color-bg); aspect-ratio: 1; }
+@media (min-width: 768px) { .cs-embed { aspect-ratio: 4 / 3; } } /* token-ok: the frame's proportion */
+.cs-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }
 /* a clip's mode follows its footage, not the band it sits in: dark footage gets .theme-dark, so the
