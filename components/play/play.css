@@ -227,7 +227,7 @@
 }
 
 /* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
-@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } .hero.is-court .play__rules { display: none; } } /* the goal gives its line to the ball */
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
 
 /* ---------- the goal, at the top of the court ----------
    Added by play.js. Two people tested the game and both needed it explained out loud, so the
@@ -264,7 +264,7 @@
   width: calc(var(--space-12) * 2); /* token-ok: two of the largest space steps */
   height: var(--space-1);
   border-radius: var(--radius-full);
-  background: var(--color-border);
+  background: var(--color-border-subtle); /* darker than the pink, so the fill reads without color too (3.8:1) */
   overflow: hidden;
 }
 .play__meter > span {
@@ -279,6 +279,15 @@
   font-size: var(--font-size-200);
   line-height: var(--line-height-snug);
   color: var(--color-text-muted);
+}
+/* short screens and frames (a phone on its side, 400% zoom, the game framed on a phone): one short
+   row, the level and its bar, so the ball keeps its room. The A still says "of 12", and screen
+   readers still hear the whole rule. */
+@media (max-height: 480px) {
+  .hero.is-court .play__rules { grid-auto-flow: column; align-items: center; gap: var(--space-3); top: calc(var(--nav-h, 0px) + var(--space-2)); } /* token-ok: 0px fallback, no nav */
+  .hero.is-court .play__level { font-size: var(--font-size-200); }
+  .hero.is-court .play__meter { width: var(--space-12); }
+  .hero.is-court .play__goal { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* token-ok: visually hidden, still read aloud */
 }
 
 /* ---------- the rest of the page steps back while you play ---------- */
