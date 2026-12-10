@@ -1215,3 +1215,13 @@ Minors fixed:
 - **Variety comes from timing, not direction:** each punch's strength varies by up to 25%, so the ball comes back in 0.55 to 0.85 seconds. The sideways spin is gone.
 - **Levels still get stronger and faster,** as Alesia wanted. No "Start over".
 - **"LEVEL 1" is in the mono type,** uppercase like the site's other labels.
+
+### The favicon
+
+**What Alesia asked:** should we update the favicon?
+
+**What we found:** the brand study had settled it on 2026-12-07 (the A alone, charcoal on the logo's pink tile), but it was never added. The site had no favicon at all: browsers asked for one and got a 404.
+
+**What changed:** `favicon.svg` (the A on the pink tile, sharp at any size), `favicon.ico` (32px, for older browsers) and `apple-touch-icon.png` (180px, for a phone's home screen; iOS rounds the corners itself), linked from every page.
+
+**What broke:** the first SVG didn't render at all. Its comment named the tokens, and XML doesn't allow two hyphens inside a comment. The comment now says "the accent and on-accent tokens".
