@@ -41,14 +41,15 @@
   // a finger is a blunt glove on a small court. On touch screens the punch drives the ball out and the
   // cord snaps it straight back at you, like the real ball, instead of swinging it side to side:
   // - steer: the widest angle a punch can go (radians). A steep punch turns the ball into a pendulum
-  //   that swings across and never comes back, so a finger's punch stays within about 25°.
+  //   that swings across and never comes back, so a finger's punch stays within about 11°: nearly
+  //   straight out, nearly straight back. Even 25° still read as swinging on a real phone.
   // - aim: how much where you tap on the ball steers it. spread: how far off your aim it can go.
   // - swing: how fast any sideways motion dies away, so it comes back along the line it went out on.
   // - vary: how much each punch's strength changes, so it comes back sooner or later than the last
   //   one (0.55 to 0.85 s, simulated): the challenge is timing, not chasing it across the court.
   const FEEL = {
     mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: true },
-    touch: { spring: SPRING * 2.6, punch: PUNCH * 1.85, aim: 0.8, spread: 0.2, swing: 5, vary: 0.25, steer: 0.45, paced: true },
+    touch: { spring: SPRING * 2.6, punch: PUNCH * 1.85, aim: 0.6, spread: 0.06, swing: 10, vary: 0.25, steer: 0.2, paced: true },
   };
   // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
   FEEL.keys = { ...FEEL.mouse, paced: false };
