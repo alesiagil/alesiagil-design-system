@@ -21,11 +21,22 @@
     .hero.is-court { height: 100%; } /* the court is the frame, not the screen */
     .hero__copy { display: grid; justify-items: center; }
     .hero .hero__logo { width: min(var(--size-logo-hero), 60vw); margin: 0; } /* token-ok: a narrow frame keeps a margin */
+    /* full screen: an icon button in the top right corner, for a bigger court. Shown only where the
+       browser can put the frame full screen (not on iPhone, for one). */
+    .embed-full { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; width: var(--size-target); padding: 0; }
+    .embed-full[hidden] { display: none; }
+    .embed-full svg { width: var(--space-5); height: var(--space-5); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } /* token-ok: icon stroke */
+    .embed-full .exit, .is-full .embed-full .enter { display: none; }
+    .is-full .embed-full .exit { display: block; }
   </style>
 </head>
 <body>
   <div class="hero" role="region" aria-label="The logo game">
     <h1 class="play__sr">The logo game</h1>
+    <button class="btn btn--compact btn--secondary embed-full" type="button" aria-label="Play full screen" hidden>
+      <svg class="enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      <svg class="exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+    </button>
     <div class="hero__copy">
 <div class="hero__logo play play--invite" data-play>
           <svg viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
@@ -51,5 +62,25 @@
   </div>
   <script src="../button/button.js" defer></script>
   <script src="play.js" defer></script>
+  <script>
+    // full screen: the frame on the page goes full screen (the iframe needs allow="fullscreen"),
+    // so the court gets the whole screen. Esc or the same button comes back.
+    (() => {
+      const button = document.querySelector('.embed-full');
+      const frame = window.frameElement;
+      const target = frame || document.documentElement;
+      const doc = frame ? frame.ownerDocument : document;
+      if (!target.requestFullscreen || !doc.fullscreenEnabled) return;   // iPhone Safari, or not allowed
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        if (doc.fullscreenElement) doc.exitFullscreen(); else target.requestFullscreen();
+      });
+      doc.addEventListener('fullscreenchange', () => {
+        const on = !!doc.fullscreenElement;
+        document.documentElement.classList.toggle('is-full', on);
+        button.setAttribute('aria-label', on ? 'Exit full screen' : 'Play full screen');
+      });
+    })();
+  </script>
 </body>
 </html>
