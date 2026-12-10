@@ -28,7 +28,10 @@
   gap: var(--space-6);
   align-content: center;
   padding: var(--hero-top) var(--layout-gutter) var(--space-10);
+  /* the bottom fades into the page's own color: the light and the grain end softly, so the hero and
+     the page are one background with no edge between them */
   background:
+    linear-gradient(to bottom, transparent 65%, var(--color-bg)), /* token-ok: where the fade starts */
     radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)),
     var(--color-bg);
   color: var(--color-text);
@@ -43,6 +46,7 @@
   z-index: -1;
   pointer-events: none;
   opacity: var(--effect-grain-opacity, 0); /* if the tokens file is missing or stale: no grain, not a grey hero */
+  mask-image: linear-gradient(to bottom, black 55%, transparent); /* token-ok: mask alpha, not a color; the grain fades out with the light */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* token-ok: the grain texture itself */
 }
 

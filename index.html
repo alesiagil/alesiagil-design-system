@@ -23,7 +23,9 @@
     .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
     @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
     .section { padding: var(--space-10) 0; }
-    .section h2 { margin: 0 0 var(--space-7); font-family: var(--font-family-display); font-size: var(--font-size-600); font-weight: var(--font-weight-medium); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-display); }
+    /* a section's title is a quiet label: the work and the words under it do the talking. Still an h2,
+       so the page keeps its outline and the nav's Work and About land on a named section */
+    .section h2 { margin: 0 0 var(--space-6); font-family: var(--font-family-mono); font-size: var(--font-size-100); font-weight: var(--font-weight-regular); line-height: var(--line-height-normal); letter-spacing: var(--letter-spacing-label); text-transform: uppercase; color: var(--color-text-muted); }
     .stack { display: grid; gap: var(--space-7); }
     .prose p { max-width: var(--layout-measure); }
     .muted { color: var(--color-text-muted); }
@@ -52,7 +54,7 @@
     .about { display: grid; gap: var(--space-8); }
     .about__photo { margin: 0; max-width: calc(var(--space-12) * 4); } /* token-ok: a portrait, not a banner, on phones */
     .about__photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; border-radius: var(--radius-md); } /* token-ok: portrait crop, face kept in frame */
-    .about__intro { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-size: var(--font-size-300); line-height: var(--line-height-snug); }
+    .about__intro { max-width: var(--layout-measure); margin: 0 0 var(--space-8); font-family: var(--font-family-display); font-size: var(--font-size-400); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
     @media (min-width: 1024px) {
       .about { grid-template-columns: 5fr 7fr; gap: var(--space-10); align-items: start; }
       .about__photo { position: sticky; top: calc(var(--nav-h, var(--space-12)) + var(--space-6)); max-width: none; } /* the photo stays beside the timeline while it scrolls */
@@ -275,7 +277,7 @@
   <footer id="contact" class="theme-dark">
     <div class="wrap prose">
       <h2>Get in touch</h2>
-      <p class="contact-links"><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil">LinkedIn</a></p>
+      <p class="contact-links"><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil" target="_blank" rel="noopener">LinkedIn</a></p>
       <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>

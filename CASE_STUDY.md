@@ -1147,3 +1147,15 @@ Minors fixed:
 - **Levels.** 12 in a row, then 24, 32, 48, 64, 96, then 32 more each. The A shows "3 of 12"; clearing a level keeps the streak going toward the next goal. The level is kept for the visit, the best streak in the browser.
 - **Phones were too easy.** Taps all landed near the ball's middle, so every punch went straight down, and the ball mostly swung side to side without threatening the A. On touch screens the punch is now harder, the cord snaps back faster, where you tap counts for more, each punch varies a little, and the sideways swing dies sooner.
 - **Review fixes:** the accessibility review found screen reader users were never told the goal, so the court now reads it ("Level 1. Punch the ball 12 times in a row…") before its help. The level-up message says what happened: "Level 1 cleared, 12 in a row. Level 2: reach 24." The harder touch feel now follows the punch itself, not the device, so keyboard, switch and screen reader punches on a phone keep the calmer cord. A goal that wraps longer after a level-up makes room for itself.
+
+### Site polish: links, the contact card and one background on Home
+
+**What Alesia asked:** every link should open in a new tab; "Write an email" did nothing for her; is the "Selected work" title needed; should the hero and the page be one background?
+
+**What changed:**
+- **Links that leave the site open in a new tab,** marked ↗ and announced as "opens in a new tab": LinkedIn, the FDA listing, the Figma prototype, GitHub. Buttons get the same cue as links now. Links between pages of the site still open in place: a new tab for every click would pile tabs up and break the Back button, which people expect inside one site.
+- **"Write an email" never dead-ends.** It's a mailto link, which does nothing when no email app is set up, common with webmail. If no app takes over within a second, the card copies the address and says so.
+- **Section titles on Home became quiet labels.** "Selected work" and "About" are small mono labels now, still headings, so screen readers and the nav's Work and About land on a named section. The About intro became the big line instead.
+- **One background.** The hero's light and grain fade into the page's own color at the bottom, so there's no edge between the hero and the work. While playing, the fade is off: the court is the whole screen.
+
+- **Review fixes:** the email fallback's message is true either way ("If no email app opened, the address is copied"), and a second click restarts the check instead of speaking twice. The button demo shows the new-tab look.
