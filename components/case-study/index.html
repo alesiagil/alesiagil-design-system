@@ -101,6 +101,13 @@
 
       <p class="muted">A clip's mode follows its footage, not the band: put <code>.theme-dark</code> on a <code>.cs-video</code> whose footage is dark, so the Play/Pause button and its yellow focus ring stand out against it.</p>
 
+      <h3>Live embed</h3>
+      <p class="muted">When the real thing can be shown, show it instead of a recording: <code>.cs-embed</code> frames a working piece of the site in an iframe, square on phones and 4:3 from 768. Give the iframe a <code>title</code> that says what it is; leave the instructions to what's inside and the caption. It never gets taller than the screen, so whatever ends it (a Done button) stays in view. If what's inside asks for full screen (the game's corner button), it adds <code>.is-expanded</code>: the frame fills the window, over the nav, and the page behind stops scrolling. Its mode follows what's inside it, and the framed page brings its own focus ring.</p>
+      <figure class="cs-figure">
+        <div class="cs-embed theme-dark"><iframe src="../play/embed.html" title="The logo game, playable" loading="lazy" allow="fullscreen"></iframe></div>
+        <figcaption>The logo game, framed live.</figcaption>
+      </figure>
+
       <h3>Section menu</h3>
       <p class="muted">Built by the script from every <code>.cs-section[data-toc]</code>, so it shows on a full page, not in these samples: see it on <a class="link" href="../../matchx/">MatchX</a>. From 1024px wide (and 600px tall): a labeled rail on the left, shown while the story is on screen. Faded out, it stays in the Tab order: reaching it scrolls the story into place, and if the page scrolls away while it has focus, it keeps its own light surface. Narrower or shorter: a "Sections" bar at the bottom that opens a sheet from below.</p>
       <p class="muted">Drawn in place below to show the states: the second link is the current section (full text, the medium weight and a bar in the link color, so it isn't marked by color alone). Hover brings a link's text up; Tab shows the focus ring.</p>

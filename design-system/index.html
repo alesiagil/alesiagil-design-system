@@ -157,11 +157,18 @@
           <h2 class="cs-h2" id="s4">The logo became a game</h2>
           <div class="cs-prose">
             <p>Claude recommended a new wordmark. I kept my mark, because people already know it, and refined it instead: cleaner gaps, and one pink shape where there were two.</p>
-            <p>Then I set a rule for Home: the logo stays only if it does something. Tap it and the A holds a ball on a cord. Punch it and keep it swinging. It’s a real game, not an animation.</p>
+            <p>Then I set a rule for Home: the logo stays only if it does something. Tap it and the A holds a ball on a cord. Punch it and keep it swinging.</p>
+            <p>Making it feel right was motion and interaction design, done in code instead of a prototyping tool. I played it, told Claude what felt off, and played it again, until every part felt real:</p>
           </div>
+          <ul class="cs-points">
+            <li><h3 class="cs-h3">The cord</h3><p>It curves when slack, stretches to almost three times its length, thins as it stretches, and snaps back.</p></li>
+            <li><h3 class="cs-h3">Weight and range</h3><p>The ball hangs heavy, so it sags on the cord and never quite stops swaying. It swings like a pendulum and bounces off the sides, so it’s never out of reach.</p></li>
+            <li><h3 class="cs-h3">The rules</h3><p>What counts as a miss, and levels that each get a little faster.</p></li>
+            <li><h3 class="cs-h3">Phone and desktop</h3><p>A finger is a blunter tool than a mouse, on a smaller court. So on a phone the ball flies faster, the cord snaps back harder, and no punch goes the same way twice. With a mouse it’s steadier, and rewards aim.</p></li>
+          </ul>
           <figure class="cs-figure">
-            <div class="cs-video theme-dark"><video src="../assets/repo/play.mp4" poster="../assets/repo/play.jpg" width="1280" height="960" muted loop playsinline preload="none" aria-label="Clip of the logo game being played, no sound" aria-describedby="game-clip"></video><button class="cs-video__toggle" type="button" data-name="the game" hidden>Play</button></div>
-            <figcaption id="game-clip">Point at the logo and it invites you in. Tap it, and punch the ball before it swings back into the A: 12 in a row clears level 1, and level 2 asks for 24. <a class="link" href="../">Play it on Home</a>.</figcaption>
+            <div class="cs-embed theme-dark"><iframe src="../components/play/embed.html" title="The logo game, playable" loading="lazy" allow="fullscreen"></iframe></div>
+            <figcaption>The real game, not a recording. Tap the logo, then punch the ball before it swings back into the A: 12 in a row clears level 1. Done stops it; the corner button plays it full screen. <a class="link" href="../">Or play it on Home</a>.</figcaption>
           </figure>
         </div>
       </section>
@@ -173,7 +180,7 @@
           <ul class="cs-points">
             <li><h3 class="cs-h3">Direction</h3><p>Who the site is for, how we’d work, and when each phase was done.</p></li>
             <li><h3 class="cs-h3">Brand</h3><p>Chose C4 out of four rounds of directions, and gave each color one job: pink to act, yellow to highlight.</p></li>
-            <li><h3 class="cs-h3">Interaction</h3><p>Turned the logo into a game, and set how much the site moves: a light that follows the ball, a highlighter that draws under links, all of it still when you ask for less motion.</p></li>
+            <li><h3 class="cs-h3">Motion and interaction</h3><p>Designed how the game feels: the cord’s stretch and snap, the ball’s weight, speed and range, and its rules. And set how much the whole site moves, all of it still when you ask for less motion.</p></li>
             <li><h3 class="cs-h3">Structure</h3><p>Ran a structure study, then cut the site to Home and three case studies. About folded in, and every study ends by pointing to the next.</p></li>
             <li><h3 class="cs-h3">Consistency</h3><p>Every inconsistency I caught became a rule, not a one-off fix. Two colored bands in a row, for one, are now banned everywhere.</p></li>
             <li><h3 class="cs-h3">Confidentiality</h3><p>NDA work shown only behind real encryption, with no client named in public.</p></li>
@@ -197,9 +204,9 @@
           <span class="cs-num" aria-hidden="true">07</span>
           <h2 class="cs-h2" id="s7">Outcomes</h2>
           <ul class="cs-stats" aria-label="Outcomes">
-            <li><strong>29</strong> <span>pull requests, each one reviewed</span></li>
-            <li><strong>100+</strong> <span>tokens, the only source of values</span></li>
-            <li><strong>25</strong> <span>components, every state shipped</span></li>
+            <li><strong>30+</strong> <span>pull requests, each one reviewed</span></li>
+            <li><strong>86</strong> <span>design tokens, the only source of every value</span></li>
+            <li><strong>19</strong> <span>colors and shades, down from 95</span></li>
             <li><strong>0</strong> <span>Figma files</span></li>
           </ul>
           <p class="cs-lead">Every phase is logged: what I asked for, what changed, what broke and how we fixed it. <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">Read the build log</a> or <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/pulls?q=is%3Apr" target="_blank" rel="noopener">browse the pull requests</a>.</p>
