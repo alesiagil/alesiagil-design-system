@@ -36,7 +36,7 @@
     <p class="site-contact__status" role="status"></p>
     <div class="site-contact__actions">
       <a class="btn" href="mailto:${EMAIL}">Write an email</a>
-      <a class="btn btn--secondary" href="${LINKEDIN}">LinkedIn</a>
+      <a class="btn btn--secondary" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
     </div>`;
   document.body.append(card);
 
@@ -70,6 +70,30 @@
     } catch {
       say('Copy didn’t work here. Select the address above instead.');
     }
+  });
+
+  // "Write an email" opens the visitor's email app. With none set up (common with webmail), a
+  // mailto link does nothing at all. An app opening takes focus from the page; if nothing has
+  // within a second, the card copies the address and says so, instead of leaving a dead button.
+  let mailCheck = 0;   // one check at a time: a second click restarts it instead of speaking twice
+  card.querySelector('.site-contact__actions a[href^="mailto:"]').addEventListener('click', () => {
+    clearTimeout(mailCheck);
+    let left = false;
+    const away = () => { left = true; };
+    addEventListener('blur', away, { once: true });
+    document.addEventListener('visibilitychange', away, { once: true });
+    mailCheck = setTimeout(async () => {
+      removeEventListener('blur', away);
+      document.removeEventListener('visibilitychange', away);
+      if (left || !card.open) return;
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        copy.textContent = 'Copied';
+        say('If no email app opened, the address is copied. Paste it into a new email.');
+      } catch {
+        say('If no email app opened, copy the address above.');
+      }
+    }, 1000);
   });
 
   for (const a of links) {

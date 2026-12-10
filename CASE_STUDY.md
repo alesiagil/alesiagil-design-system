@@ -1133,6 +1133,33 @@ Minors fixed:
 - **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
 - **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.
 
+### Play: a goal on screen and an invitation that finds you
+
+**What Alesia asked:** she tested the game with two people, and both needed it explained out loud. She also worried that people who never point at the logo would never find the game.
+
+**What changed:**
+- **The goal is on screen the whole time you play:** one line above Done, "Hit the ball before it swings back into the A." Screen readers read it too. On very short screens it gives its room to the ball.
+- **The logo invites you in by itself.** With a mouse, "Tap the logo to play" only shows on hover. Now, after 4 seconds, the logo wakes on its own for a moment, then rests. It does this once, only while it's on screen, and not at all once someone has pointed at it, focused it, played, pressed a key or scrolled. The accessibility review first had it twice; once keeps it clear of content that keeps changing by itself. Phones already show the invitation all the time.
+
+**Round 2, after Alesia played it again:**
+- **The goal moved to the top.** At the bottom it got lost. Now it's the first thing under the nav, in body type: "Level 1. Punch the ball 12 times in a row, before it swings back into the A."
+- **"Punch", not "hit" or "click".** The A says "punch it" before the first punch.
+- **Levels.** 12 in a row, then 24, 32, 48, 64, 96, then 32 more each. The A shows "3 of 12"; clearing a level keeps the streak going toward the next goal. The level is kept for the visit, the best streak in the browser.
+- **Phones were too easy.** Taps all landed near the ball's middle, so every punch went straight down, and the ball mostly swung side to side without threatening the A. On touch screens the punch is now harder, the cord snaps back faster, where you tap counts for more, each punch varies a little, and the sideways swing dies sooner.
+- **Review fixes:** the accessibility review found screen reader users were never told the goal, so the court now reads it ("Level 1. Punch the ball 12 times in a row…") before its help. The level-up message says what happened: "Level 1 cleared, 12 in a row. Level 2: reach 24." The harder touch feel now follows the punch itself, not the device, so keyboard, switch and screen reader punches on a phone keep the calmer cord. A goal that wraps longer after a level-up makes room for itself.
+
+### Site polish: links, the contact card and one background on Home
+
+**What Alesia asked:** every link should open in a new tab; "Write an email" did nothing for her; is the "Selected work" title needed; should the hero and the page be one background?
+
+**What changed:**
+- **Links that leave the site open in a new tab,** marked ↗ and announced as "opens in a new tab": LinkedIn, the FDA listing, the Figma prototype, GitHub. Buttons get the same cue as links now. Links between pages of the site still open in place: a new tab for every click would pile tabs up and break the Back button, which people expect inside one site.
+- **"Write an email" never dead-ends.** It's a mailto link, which does nothing when no email app is set up, common with webmail. If no app takes over within a second, the card copies the address and says so.
+- **Section titles on Home became quiet labels.** "Selected work" and "About" are small mono labels now, still headings, so screen readers and the nav's Work and About land on a named section. The About intro became the big line instead.
+- **One background.** The hero's light and grain fade into the page's own color at the bottom, so there's no edge between the hero and the work. While playing, the fade is off: the court is the whole screen.
+
+- **Review fixes:** the email fallback's message is true either way ("If no email app opened, the address is copied"), and a second click restarts the check instead of speaking twice. The button demo shows the new-tab look.
+
 ### Phase 8, round 4: a stronger story, and the game in motion
 
 **What Alesia asked:** the role points undersold her (a contact card isn't a decision worth naming; "About folded into Home" is one decision, not structure; "my own logo over a recommended wordmark" isn't a strong story). The guardrail stories were hard to follow. Was "8 components" right? Should the game be moving? And did the yellow audit numbers read as good news?

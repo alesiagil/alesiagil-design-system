@@ -112,6 +112,9 @@
 
 .hero.is-court { height: 100svh; min-height: 0; touch-action: pinch-zoom; } /* token-ok: the court is exactly one screen, so Done is always on it, even on a phone on its side or at 400% zoom. Taps punch the ball; pinch-zoom still works. */
 .hero.is-court.is-zoomed { touch-action: auto; } /* zoomed in: panning wins, so you can always reach Done. Taps still punch. */
+/* the court is the whole screen: the hero's fade into the page is off, so the light follows the ball all the way down */
+.hero.is-court { background: radial-gradient(circle at var(--hero-light-x) var(--hero-light-y), var(--color-glow), transparent var(--size-glow-spread)), var(--color-bg); }
+.hero.is-court::after { mask-image: none; }
 /* the A moves to the middle and grows: play.js measures --play-x, --play-y and --play-s */
 .hero.has-play .play svg {
   transform-origin: 0 0;
@@ -214,7 +217,38 @@
 }
 
 /* short screens (a phone on its side, 400% zoom): Done hugs the bottom, so the ball keeps its room */
-@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } }
+@media (max-height: 480px) { .hero.is-court .play__done { bottom: var(--space-2); } .hero.is-court .play__rules { display: none; } } /* the goal gives its line to the ball */
+
+/* ---------- the goal, at the top of the court ----------
+   Added by play.js. Two people tested the game and both needed it explained out loud, so the
+   goal is on screen the whole time you play. It sits at the top, where the eye lands after the
+   nav and before the A, in body type (a line above Done got lost). The level is a mono label. */
+.play__rules { display: none; }
+.hero.is-court .play__rules {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  position: absolute;
+  top: calc(var(--nav-h, 0px) + var(--space-4)); /* token-ok: 0px fallback, no nav */
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(var(--layout-measure), calc(100% - var(--layout-gutter) * 2)); /* token-ok: the gutter on both sides */
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-200);
+  line-height: var(--line-height-snug);
+  color: var(--color-text);
+  animation: play-board-in var(--motion-duration-base) var(--motion-easing-standard) var(--motion-duration-slow) both;
+}
+.play__level {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted); /* not yellow: yellow means focus here */
+}
 
 /* ---------- the rest of the page steps back while you play ---------- */
 [data-play-dim], [data-play-dim] a:not(.btn) { transition: color var(--motion-duration-slow) var(--motion-easing-standard); }
@@ -226,11 +260,11 @@ html.is-playing [data-play-dim]:not(:hover, :focus-within) a:not(.btn) { color: 
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+  .play *, .play svg, .hero.has-play .play svg, .play__board, .play__board *, .play__rules, [data-play-hide], [data-play-dim] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
   .play__ring { display: none; }
 }
 /* the demo's reduced-motion preview */
-.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
+.hero.has-play .play[data-play-motion="off"] svg, .play[data-play-motion="off"] *, .hero:has(.play[data-play-motion="off"]) .play__board, .hero:has(.play[data-play-motion="off"]) .play__board *, .hero:has(.play[data-play-motion="off"]) .play__rules, .hero:has(.play[data-play-motion="off"]) [data-play-hide] { animation: none !important; transition: none !important; } /* token-ok: reduced motion must win over every rule */
 
 /* ---------- Windows High Contrast ---------- */
 @media (forced-colors: active) {
