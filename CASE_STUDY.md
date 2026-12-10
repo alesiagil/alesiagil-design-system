@@ -1159,3 +1159,16 @@ Minors fixed:
 - **One background.** The hero's light and grain fade into the page's own color at the bottom, so there's no edge between the hero and the work. While playing, the fade is off: the court is the whole screen.
 
 - **Review fixes:** the email fallback's message is true either way ("If no email app opened, the address is copied"), and a second click restarts the check instead of speaking twice. The button demo shows the new-tab look.
+
+### Phase 8, round 4: a stronger story, and the game in motion
+
+**What Alesia asked:** the role points undersold her (a contact card isn't a decision worth naming; "About folded into Home" is one decision, not structure; "my own logo over a recommended wordmark" isn't a strong story). The guardrail stories were hard to follow. Was "8 components" right? Should the game be moving? And did the yellow audit numbers read as good news?
+
+**What changed:**
+- **My role, rewritten around the calls she made:** each color given one job, how much the site moves, a structure study that cut the site to Home and three case studies, and a concrete consistency rule.
+- **The guardrails, told as stakes a reader feels:** values that drift (a callback to the audit's 95 colors), a pink that can't be text, a client name that must never go public, and conflicts that weren't real (the one Alesia had just hit).
+- **25 components, not 8.** 8 was the number of folders. Counted the way a designer would: 9 for the site (button, link, nav, skip link, contact card, hero, game, work card, lock screen) and 16 in the case study kit.
+- **The game is a clip now,** recorded from the real game: the invitation, the tap, counter-punches and level 2, in nine seconds. It uses the case study's video player: it plays when it's on screen, has a Pause button, and waits for Play under reduced motion.
+- **Audit numbers lost the highlighter.** Yellow marks a win; "95 colors" isn't one. A new plain variant, `.cs-stats--plain`, is for numbers that describe a problem.
+
+- **Review fix:** the accessibility review caught the clip's Play/Pause focus ring, dark on the dark game footage. A new rule for the kit: a clip's mode follows its footage, not the band it sits in, so the game clip is `.theme-dark` and its ring is yellow. The caption now covers level 2 too.

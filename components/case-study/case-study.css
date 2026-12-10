@@ -142,6 +142,9 @@
 /* findings under the numbers: the plain ruled list, as in the challenge */
 .cs-section .cs-stats + * { margin-top: var(--space-10); } /* the numbers need room before what follows them */
 .cs-stats span { color: var(--color-text-muted); }
+/* plain: numbers that describe a problem (an audit, the before). The highlighter marks a win, so
+   a problem doesn't get it: yellow on "95 colors" reads like something to celebrate */
+.cs-stats--plain strong { padding: 0; background: none; color: var(--color-text); }
 
 /* a dark panel inside a light band: the numbers, a callout. Put .theme-dark on it. */
 .cs-panel { margin: var(--space-8) 0 0; padding: var(--space-8) var(--space-6); border-radius: var(--radius-md); background: var(--color-bg); color: var(--color-text); }
@@ -279,6 +282,9 @@
 
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }
+/* a clip's mode follows its footage, not the band it sits in: dark footage gets .theme-dark, so the
+   Play/Pause button and its focus ring (yellow) stand out against it. It paints its own background. */
+.cs-video.theme-dark { border-radius: var(--radius-md); background: var(--color-bg); }
 .cs-video__toggle {
   position: absolute;
   left: var(--space-3);

@@ -81,6 +81,8 @@
         <p class="cs-lead">A short lead: one or two sentences, then the points.</p>
         <ul class="cs-points"><li><p class="cs-h3">A point</p><p>A title and one line.</p></li><li><p class="cs-h3">Another</p><p>Two across from 768px.</p></li></ul>
         <ul class="cs-stats"><li><strong>100+</strong> <span>user interviews</span></li><li><strong>3</strong> <span>lab visits</span></li><li><strong>5</strong> <span>usability tests</span></li><li><strong>99%</strong> <span>acceptance</span></li></ul>
+        <p class="muted">Plain (<code>.cs-stats--plain</code>): numbers that describe a problem, like an audit. The highlighter marks a win, so a problem doesn't get it.</p>
+        <ul class="cs-stats cs-stats--plain"><li><strong>95</strong> <span>colors</span></li><li><strong>32</strong> <span>font sizes</span></li><li><strong>3.64</strong> <span>to 1 contrast</span></li><li><strong>13</strong> <span>text styles failing AA</span></li></ul>
         <ol class="cs-cards cs-cards--numbered cs-cards--3" role="list"><li class="cs-card"><p class="cs-h3">A step</p><p>A title and a line or two. Numbered in an <code>ol</code> with <code>.cs-cards--numbered</code>.</p><span class="cs-card__meta">Every task</span></li><li class="cs-card"><p class="cs-h3">Another</p><p>One across on phones, two from 768px, three with <code>.cs-cards--3</code> from 1024px.</p><span class="cs-card__meta">Optional label</span></li><li class="cs-card"><p class="cs-h3">A third</p><p>Without the label, the card ends with its text.</p></li></ol>
       </div></div></div>
 
@@ -96,6 +98,8 @@
         <div class="cs-player__panel"><div class="cs-video"><video src="../../assets/matchx/summaries.mp4" poster="../../assets/matchx/summaries.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Summaries clip, silent" aria-describedby="demo-sum"></video><button class="cs-video__toggle" type="button" data-name="summaries" hidden>Play</button></div><h3 class="cs-h3">Summaries</h3><p id="demo-sum">The selected feature's clip plays while it's on screen; the others wait.</p></div>
         <div class="cs-player__panel"><div class="cs-video"><video src="../../assets/matchx/highlights.mp4" poster="../../assets/matchx/highlights.jpg" width="1132" height="640" muted loop playsinline preload="none" aria-label="Highlights clip, silent" aria-describedby="demo-hl"></video><button class="cs-video__toggle" type="button" data-name="highlights" hidden>Play</button></div><h3 class="cs-h3">Highlights</h3><p id="demo-hl">Under reduced motion nothing plays until you press Play.</p></div>
       </div></div></div></div>
+
+      <p class="muted">A clip's mode follows its footage, not the band: put <code>.theme-dark</code> on a <code>.cs-video</code> whose footage is dark, so the Play/Pause button and its yellow focus ring stand out against it.</p>
 
       <h3>Section menu</h3>
       <p class="muted">Built by the script from every <code>.cs-section[data-toc]</code>, so it shows on a full page, not in these samples: see it on <a class="link" href="../../matchx/">MatchX</a>. From 1024px wide (and 600px tall): a labeled rail on the left, shown while the story is on screen. Faded out, it stays in the Tab order: reaching it scrolls the story into place, and if the page scrolls away while it has focus, it keeps its own light surface. Narrower or shorter: a "Sections" bar at the bottom that opens a sheet from below.</p>

@@ -26,9 +26,6 @@
     .muted { color: var(--color-text-muted); }
       .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
     .cs-figure.is-inset { max-width: var(--layout-measure); } /* the old site, kept small so it never reads as the current brand */
-    .pair { display: grid; gap: var(--space-6); margin-top: var(--space-8); }
-    @media (min-width: 768px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
-    .pair > .cs-figure { margin: 0; } /* both shots start on one line */
 </style>
 </head>
 <body class="theme-dark">
@@ -88,7 +85,7 @@
           <span class="cs-num" aria-hidden="true">01</span>
           <h2 class="cs-h2" id="s1">A site that worked, but didn’t hold together</h2>
           <p class="cs-lead">I mocked up my home page in Figma, handed it to Claude and vibe coded the rest. It got me a portfolio fast. But every page carried its own copy of the styles, and each copy drifted a little further. So before changing anything, Claude audited the live site.</p>
-          <ul class="cs-stats" aria-label="What the audit found">
+          <ul class="cs-stats cs-stats--plain" aria-label="What the audit found">
             <li><strong>95</strong> <span>colors, mostly one lavender faded 16 ways</span></li>
             <li><strong>32</strong> <span>font sizes, and no scale</span></li>
             <li><strong>3.64</strong> <span>to 1: the brand pink’s contrast, where 4.5 to 1 is needed</span></li>
@@ -160,18 +157,12 @@
           <h2 class="cs-h2" id="s4">The logo became a game</h2>
           <div class="cs-prose">
             <p>Claude recommended a new wordmark. I kept my mark, because people already know it, and refined it instead: cleaner gaps, and one pink shape where there were two.</p>
-            <p>Then I set a rule for Home: the logo stays only if it does something. Tap it and the A holds a ball on a cord. Hit it and keep it swinging. It’s a real game, not an animation.</p>
+            <p>Then I set a rule for Home: the logo stays only if it does something. Tap it and the A holds a ball on a cord. Punch it and keep it swinging. It’s a real game, not an animation.</p>
           </div>
-          <div class="pair">
-            <figure class="cs-figure">
-              <img src="../assets/repo/play-ready.jpg" alt="The logo with the pointer near it: it fades back and “Tap the logo to play” appears in its middle." width="960" height="720" loading="lazy" />
-              <figcaption><span class="cs-tag">Ready</span>Point at the logo and it invites you in.</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <img src="../assets/repo/play-court.jpg" alt="The game: the cream A with the pink ball hanging from it on a cord." width="960" height="720" loading="lazy" />
-              <figcaption><span class="cs-tag">Playing</span>Where you hit decides where it goes. <a class="link" href="../">Play it on Home</a>.</figcaption>
-            </figure>
-          </div>
+          <figure class="cs-figure">
+            <div class="cs-video theme-dark"><video src="../assets/repo/play.mp4" poster="../assets/repo/play.jpg" width="1280" height="960" muted loop playsinline preload="none" aria-label="Clip of the logo game being played, no sound" aria-describedby="game-clip"></video><button class="cs-video__toggle" type="button" data-name="the game" hidden>Play</button></div>
+            <figcaption id="game-clip">Point at the logo and it invites you in. Tap it, and punch the ball before it swings back into the A: 12 in a row clears level 1, and level 2 asks for 24. <a class="link" href="../">Play it on Home</a>.</figcaption>
+          </figure>
         </div>
       </section>
       <section class="cs-section" data-toc="My role" aria-labelledby="s5">
@@ -181,10 +172,10 @@
           <p class="cs-lead">Claude wrote the code. Every decision a visitor sees went through me.</p>
           <ul class="cs-points">
             <li><h3 class="cs-h3">Direction</h3><p>Who the site is for, how we’d work, and when each phase was done.</p></li>
-            <li><h3 class="cs-h3">Brand</h3><p>C4 after four rounds, and my own logo over a recommended wordmark.</p></li>
-            <li><h3 class="cs-h3">Interaction</h3><p>A real game on Home, and a contact card instead of a bare email link.</p></li>
-            <li><h3 class="cs-h3">Structure</h3><p>About folded into Home, so everything is one scroll away.</p></li>
-            <li><h3 class="cs-h3">Consistency</h3><p>Every inconsistency I caught became a system rule, not a one-off fix.</p></li>
+            <li><h3 class="cs-h3">Brand</h3><p>Chose C4 out of four rounds of directions, and gave each color one job: pink to act, yellow to highlight.</p></li>
+            <li><h3 class="cs-h3">Interaction</h3><p>Turned the logo into a game, and set how much the site moves: a light that follows the ball, a highlighter that draws under links, all of it still when you ask for less motion.</p></li>
+            <li><h3 class="cs-h3">Structure</h3><p>Ran a structure study, then cut the site to Home and three case studies. About folded in, and every study ends by pointing to the next.</p></li>
+            <li><h3 class="cs-h3">Consistency</h3><p>Every inconsistency I caught became a rule, not a one-off fix. Two colored bands in a row, for one, are now banned everywhere.</p></li>
             <li><h3 class="cs-h3">Confidentiality</h3><p>NDA work shown only behind real encryption, with no client named in public.</p></li>
           </ul>
         </div>
@@ -194,9 +185,10 @@
           <span class="cs-num" aria-hidden="true">06</span>
           <h2 class="cs-h2" id="s6">What the guardrails caught</h2>
           <ul class="cs-points">
-            <li><h3 class="cs-h3">A card that never disappeared</h3><p>A style overrode “hidden”, so keyboard users could still reach a leftover button.</p></li>
-            <li><h3 class="cs-h3">A password that stole focus</h3><p>Every return visit pulled focus past the skip link. Now only a real unlock moves it.</p></li>
-            <li><h3 class="cs-h3">Work that never reached main</h3><p>Stacked pull requests merged into each other. A routine after every merge now prevents it.</p></li>
+            <li><h3 class="cs-h3">Values that drift</h3><p>The old site ended up with 95 colors. Now every edit is checked for hard-coded colors and sizes before it lands.</p></li>
+            <li><h3 class="cs-h3">A pink that can’t be text</h3><p>The brand pink fails contrast as text. The check blocks any pair under 4.5 to 1, so pink became the color you click, and links keep their underline.</p></li>
+            <li><h3 class="cs-h3">A client name in public</h3><p>This repo is public and my client work isn’t. Every edit is checked against a private list of names; it even flagged encrypted text that spelled one by chance.</p></li>
+            <li><h3 class="cs-h3">Conflicts that weren’t real</h3><p>Squash merges made GitHub report conflicts on work that was fine. A routine now runs after every merge and clears them first.</p></li>
           </ul>
         </div>
       </section>
@@ -205,9 +197,9 @@
           <span class="cs-num" aria-hidden="true">07</span>
           <h2 class="cs-h2" id="s7">Outcomes</h2>
           <ul class="cs-stats" aria-label="Outcomes">
-            <li><strong>28</strong> <span>pull requests, each one reviewed</span></li>
+            <li><strong>29</strong> <span>pull requests, each one reviewed</span></li>
             <li><strong>100+</strong> <span>tokens, the only source of values</span></li>
-            <li><strong>8</strong> <span>components, every state shipped</span></li>
+            <li><strong>25</strong> <span>components, every state shipped</span></li>
             <li><strong>0</strong> <span>Figma files</span></li>
           </ul>
           <p class="cs-lead">Every phase is logged: what I asked for, what changed, what broke and how we fixed it. <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">Read the build log</a> or <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/pulls?q=is%3Apr" target="_blank" rel="noopener">browse the pull requests</a>.</p>
