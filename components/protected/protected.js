@@ -42,7 +42,9 @@
     box.replaceWith(t.content);
     // start screen readers and keyboards at the case study's heading
     const h1 = document.querySelector('main h1, h1');
-    if (h1 && focus) { h1.setAttribute('tabindex', '-1'); h1.setAttribute('data-protected-focus', ''); h1.focus(); }
+    if (h1 && focus) { h1.setAttribute('tabindex', '-1'); h1.setAttribute('data-protected-focus', ''); h1.focus();
+      // once focus moves on, the heading goes back to being plain text (no click target, no tab stop)
+      h1.addEventListener('blur', () => { h1.removeAttribute('tabindex'); h1.removeAttribute('data-protected-focus'); }, { once: true }); }
     document.dispatchEvent(new CustomEvent('protected:open'));   // for anything on the page that needs the content
   }
 
