@@ -493,7 +493,7 @@
       // iPhone Voice Control and Switch Control "tap" by pressing the exact middle of the court, then
       // clicking. If that press misses the ball, it isn't a swing: let its click punch instead.
       const c = court.getBoundingClientRect();
-      if (off && Math.abs(e.clientX - (c.left + c.width / 2)) < 1 && Math.abs(e.clientY - (c.top + c.height / 2)) < 1) {
+      if (off && Math.abs(e.clientX - (c.left + c.width / 2)) < 2 && Math.abs(e.clientY - (c.top + c.height / 2)) < 2) {
         assistId = e.pointerId; return;
       }
       if (e.target.closest('.play__court')) pressedAt = performance.now();
