@@ -1144,3 +1144,4 @@ Minors fixed:
 - **The game is a clip now,** recorded from the real game: the invitation, the tap, counter-punches and level 2, in nine seconds. It uses the case study's video player: it plays when it's on screen, has a Pause button, and waits for Play under reduced motion.
 - **Audit numbers lost the highlighter.** Yellow marks a win; "95 colors" isn't one. A new plain variant, `.cs-stats--plain`, is for numbers that describe a problem.
 
+- **Review fix:** the accessibility review caught the clip's Play/Pause focus ring, dark on the dark game footage. A new rule for the kit: a clip's mode follows its footage, not the band it sits in, so the game clip is `.theme-dark` and its ring is yellow. The caption now covers level 2 too.

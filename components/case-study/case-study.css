@@ -282,6 +282,9 @@
 
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }
+/* a clip's mode follows its footage, not the band it sits in: dark footage gets .theme-dark, so the
+   Play/Pause button and its focus ring (yellow) stand out against it. It paints its own background. */
+.cs-video.theme-dark { border-radius: var(--radius-md); background: var(--color-bg); }
 .cs-video__toggle {
   position: absolute;
   left: var(--space-3);
