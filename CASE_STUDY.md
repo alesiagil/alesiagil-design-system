@@ -1172,3 +1172,18 @@ Minors fixed:
 - **Audit numbers lost the highlighter.** Yellow marks a win; "95 colors" isn't one. A new plain variant, `.cs-stats--plain`, is for numbers that describe a problem.
 
 - **Review fix:** the accessibility review caught the clip's Play/Pause focus ring, dark on the dark game footage. A new rule for the kit: a clip's mode follows its footage, not the band it sits in, so the game clip is `.theme-dark` and its ring is yellow. The caption now covers level 2 too.
+
+### Phase 8, round 5: the game, live on the page, and harder on phones
+
+**What Alesia asked:** after playing it on her phone: still too easy, the ball felt slow, and each punch swung it to the other side on a predictable beat. On the locked case study, the title showed up boxed in yellow after unlocking, as if something were selected. On the Repo page: the goal at the top of the game felt like an afterthought; the clip felt "inception-y" and dated, so could the game itself be on the page?; the motion and interaction work she did on the game deserved credit; 29 pull requests was out of date; "100+ tokens" didn't add to the story; and was 25 components a good number?
+
+**What changed:**
+- **The title after unlocking has no ring** (its own PR). Focus still moves to the case study's heading, so screen readers start at the top. But pressing Enter in the password field counts as keyboard use, so the browser drew a focus ring on the heading. A heading isn't a control, so it now draws none, and goes back to plain text once focus moves on.
+- **Phones: faster and less predictable.** The cord snaps back faster and the punch flies faster, so the ball comes back in about 0.6 to 0.9 seconds instead of 0.9 (simulated). Each punch varies a little in power, angle and a sideways spin, so the ball curves and comes back sooner or later, from somewhere new. Mouse play is unchanged at level 1.
+- **Levels get faster,** 6% a level, up to 40% by level 8, so clearing one means something.
+- **The goal reads like a game's heads-up display:** "Level 1" as a title, a pink bar that fills with the streak, and the rule underneath in quieter type. The bar is a picture only; the A still says "3 of 12" in words.
+- **The game is live on the Repo page,** not a clip. `components/play/embed.html` is the game on its own, with no nav and no copy, framed in an iframe by a new kit piece, `.cs-embed`. Its invitation always shows under the logo (`.play--invite`), since nobody hovers a picture to find out it's a game. The clip and its poster are gone.
+- **Credit for the motion design.** Section 04 now lists what was tuned, play by play: the cord, the weight, speed and range, and the rules. In My role, "Interaction" became "Motion and interaction."
+- **Outcomes tell the before and after:** 30+ pull requests; 19 colors, down from the audit's 95; 9 font sizes on one scale, down from 32; 0 Figma files. "25 components" was honest but didn't say anything on its own, and "100+ tokens" made a big number out of plumbing.
+
+**What broke:** the clip's removal slipped into the game's commit, which would have broken the Repo page if the game merged first. Caught before pushing and moved to the Repo page's branch. The framed game was a little taller than its frame, so Done was cut off: the court now takes the frame's height, not the screen's.

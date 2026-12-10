@@ -141,6 +141,7 @@
 @media (min-width: 1024px) { .cs-stats strong { font-size: var(--font-size-800); } }
 /* findings under the numbers: the plain ruled list, as in the challenge */
 .cs-section .cs-stats + * { margin-top: var(--space-10); } /* the numbers need room before what follows them */
+.cs-section .cs-points + .cs-figure { margin-top: var(--space-8); } /* a list of points ends a thought: room before the figure */
 .cs-stats span { color: var(--color-text-muted); }
 /* plain: numbers that describe a problem (an audit, the before). The highlighter marks a win, so
    a problem doesn't get it: yellow on "95 colors" reads like something to celebrate */
