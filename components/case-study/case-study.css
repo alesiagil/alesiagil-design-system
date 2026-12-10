@@ -290,6 +290,10 @@
 .cs-embed { --embed-room: calc(100svh - var(--space-12) - var(--space-8)); width: min(100%, var(--embed-room)); margin-inline: auto; overflow: hidden; border-radius: var(--radius-md); background: var(--color-bg); aspect-ratio: 1; } /* token-ok: the screen less the Sections bar and a margin */
 @media (min-width: 768px) { .cs-embed { width: min(100%, var(--embed-room) * 4 / 3); aspect-ratio: 4 / 3; } } /* token-ok: the frame's proportion */
 .cs-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* expanded: what's inside asked for full screen (the game's corner button). The frame fills the
+   window, over the nav and the Sections bar, and the page behind it stops scrolling. */
+.cs-embed.is-expanded { position: fixed; inset: 0; z-index: 3; width: auto; margin: 0; border-radius: 0; aspect-ratio: auto; } /* token-ok: above the sticky nav and Sections bar (1) */
+html:has(.cs-embed.is-expanded) { overflow: hidden; }
 
 /* ---------- video with a visible Play / Pause ---------- */
 .cs-video { position: relative; }

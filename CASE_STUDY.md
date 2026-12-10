@@ -1202,4 +1202,4 @@ Minors fixed:
 - **Tokens are back in Outcomes.** She meant design tokens, which belong in the story more than a color count: 86 tokens, the only source of every value.
 - **"19 colors and shades"**, since 19 colors on its own sounds like a lot.
 - **Phone and desktop** is now one of the game's points: a finger is a blunter tool on a smaller court, so the phone game is faster and less predictable, and the mouse game rewards aim. Weight and range share a point.
-- **A full-screen button** in the frame's corner. It only shows where the browser allows full screen (not on iPhone). Automated browsers can't open full screen, so Alesia checks this one by hand.
+- **A full-screen button** in the frame's corner. The first version only asked the browser for true full screen, and it did nothing for Alesia: some browsers refuse, and the app's built-in browser never answers. Now the frame grows to fill the window, which works everywhere, iPhone included, and asks for true full screen on top where allowed. The same button, Esc, or leaving the frame brings it back.
