@@ -1247,3 +1247,11 @@ Minors fixed:
 - **Tested the way an iPhone behaves:** a touch tap with the click sent 300 ms later. On the live game it scored 2; now it scores 1.
 
 **Lesson:** three rounds of tuning went after the wrong cause, because the tests ran in Chrome and the problem lived in Safari. When a fix measures well but the person still sees the problem, test on their device, or copy how their device behaves, before tuning again.
+
+### Phase 8, round 9: back to aiming
+
+**What Alesia asked:** "LOL omg now it's too fast and too straight. It does need to react to where the ball is hit. And it does need to give the user a chance to hit it."
+
+**What changed:** with the phantom punch gone (round 8), the tuning from rounds 6 and 7 was fixing a problem that no longer existed, and it overshot. Where your finger hits the ball steers it again, as with a mouse, within about 35° of straight down (wide enough to aim, short of the angle where the ball swings across instead of coming back). The ball comes back in about 0.9 seconds at level 1 (simulated), up from 0.6, and still speeds up with each level.
+
+**Lesson:** after finding the real cause, undo the workarounds made for the wrong one.
