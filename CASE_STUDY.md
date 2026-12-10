@@ -1076,3 +1076,59 @@ Minors fixed:
   - **About folded into Home.** Photo beside the experience timeline, updated from the latest résumé, with no client or device names from the confidential list.
 - **The re-lock routine.** Any change inside the protected page, even a link, means locking it again. Alesia types the password at the script's own prompt (never on the command line, where it stays in the shell's history), then Claude checks that only the lock screen is readable and commits it.
 - **Tooling fix.** The confidentiality check flagged the locked page because the encrypted text, a long run of random letters, can spell a short term by chance. It now blanks out runs of 200+ such characters before checking, and still catches a real term anywhere else.
+
+## Phase 8: The repo case study, as a site page
+
+**What Alesia asked:** start the Repo case study, and make it a real page on the site rather than a document on GitHub.
+
+**What was built** (`design-system/index.html`):
+- **The same case-study layout as MatchX.** A hiring manager clicking a portfolio card expects a case study page, and this page is itself built from the system it describes.
+- **A before and after of the home page**, using the audit's own screenshot of the old site and a fresh one of the new site.
+- **The audit numbers as an outcome panel:** 95 colors, 32 font sizes, 3.64:1 pink contrast, and 13 kinds of text failing AA.
+- **The working loop as six steps:** rules → Claude builds → the hook checks → two reviewers report → Alesia reviews in the browser → everything resyncs after merge.
+- **All ten phases in one short list**, through components, Play, real password protection, the case studies and the launch.
+- **Alesia's own words**, taken unchanged from her interview answers in the first draft. New phases have no quotes yet; she adds them.
+- **The Home and MatchX cards now link to the page**, labelled "Design system · Built in Claude Code".
+
+**Not yet:** her own words on the later phases, and a decision on whether the old markdown draft stays in the repo.
+
+### Phase 8, round 2: Alesia's review of the page
+
+**What Alesia asked:**
+- Show the studies and decisions behind the work, and the logo and the game.
+- Fix the big, uneven gaps where bands of colour meet, at the root, in the system's rules.
+- Don't show the old site big and next to the new one, where it could pass for the current brand. And no screenshot of this site inside this site.
+- She liked the Repo page's numbered step cards better than MatchX's boxed cards: audit and consolidate.
+- "My role" undersold what she did.
+
+**What changed:**
+- **A system rule for bands** (new `--layout-band` token, written into CLAUDE.md):
+  - every full-width band has the same padding
+  - content adds no margin at a band's edge
+  - same-colour neighbours with no divider, like a pull quote beside a section, merge into one gap instead of stacking two paddings
+- **One card component.** The step card became the system's `.cs-card`: outlined, optional step number, optional mono label at the foot. The old filled card is gone.
+- **The page:**
+  - the hero shows the brand system board
+  - the old home page moved, smaller, into the audit section
+  - a Studies section opens five windows into the live study pages
+  - a Logo and game section tells how the kept logo became Play
+  - "My role" lists the calls she made across the project, from direction to confidentiality
+
+### Phase 8, round 3: a shorter story
+
+**What Alesia asked:**
+- "If I don't want to read it, other people even less": make the Repo page concise, cohesive and more interesting.
+- Take out the paragraph about feedback on her colors; it felt too vulnerable.
+- No two coloured bands in a row: the gaps between them were too big.
+- Make the pull quote smaller, like the protected study's closing line.
+- Open the studies and GitHub links in a new tab.
+- Make the quotes at the end more insightful, drawn from our conversations.
+
+**What changed:**
+- **The page went from nine sections to seven,** and lost about half its words:
+  - the start and the audit became one section
+  - the ten-phase list was cut; the build log link covers it
+  - "My role" keeps six calls, one line each
+- **The system rule grew:** never two coloured bands side by side. The story is one colour with a hairline between sections, and the pull quote closes its section instead of being a band.
+- **Links that leave the story open in a new tab,** marked with ↗ and announced to screen readers.
+- **New quotes,** drafted from things Alesia said while we worked, for her to confirm in her own voice.

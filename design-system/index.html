@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The repo behind my brand: Alesia Gil</title>
+  <meta name="description" content="How Alesia Gil took her portfolio from vibe-coded to a design system, designed and built in Claude Code with no Figma: rules, guardrails and reviews in one repo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/tokens.css" />
+  <link rel="stylesheet" href="../components/button/button.css" />
+  <link rel="stylesheet" href="../components/link/link.css" />
+  <link rel="stylesheet" href="../components/nav/nav.css" />
+  <link rel="stylesheet" href="../components/work-card/work-card.css" />
+  <link rel="stylesheet" href="../components/case-study/case-study.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-family-body); font-size: var(--font-size-200); line-height: var(--line-height-normal); }
+    main { display: flow-root; }
+    main:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset)); } /* token-ok: inset ring on the full-width main */
+    .wrap { max-width: var(--layout-max-width); margin: 0 auto; padding: 0 var(--layout-gutter); }
+    @media (min-width: 768px) { .wrap { padding: 0 var(--layout-gutter-lg); } }
+    body > footer { padding: var(--space-9) 0 var(--space-11); border-top: 1px solid var(--color-border-subtle); }
+    body > footer h2 { margin: 0 0 var(--space-3); font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-medium); }
+    .muted { color: var(--color-text-muted); }
+      .contact-links a { display: inline-block; padding-block: var(--space-1); } /* taller tap targets: the links a hiring manager is meant to tap */
+    .cs-figure.is-inset { max-width: var(--layout-measure); } /* the old site, kept small so it never reads as the current brand */
+    .pair { display: grid; gap: var(--space-6); margin-top: var(--space-8); }
+    @media (min-width: 768px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+    .pair > .cs-figure { margin: 0; } /* both shots start on one line */
+</style>
+</head>
+<body class="theme-dark">
+  <a class="skip-link theme-dark" href="#main">Skip to content</a>
+  <header class="site-nav theme-dark">
+    <nav class="site-nav__inner" aria-label="Main" data-play-dim>
+      <a class="site-nav__logo" href="../" aria-label="Alesia Gil, home">
+        <svg class="logo-full" viewBox="-4 -4 212 126" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-full-sq" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8" stroke-linejoin="round"><path d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/><g class="pill-load"><g class="pill-echo"><rect x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+            <mask id="nav-full-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-full-sq)" d="M87.9946 14.2416C87.9946 7.48076 93.4758 2 100.237 2H174.458C181.219 2 186.701 7.48076 186.701 14.2416V88.4564C186.701 95.2172 181.219 100.698 174.458 100.698H100.237C93.4758 100.698 87.9946 95.2172 87.9946 88.4564V14.2416Z"/>
+          <path class="ink" mask="url(#nav-full-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="pill-load"><g class="pill-echo"><rect class="pink" x="122.43" y="18.07" width="79.57" height="50.5" rx="25.25"/></g></g>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+        <svg class="logo-a" viewBox="-4 -4 120 125" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="nav-a-tri" maskUnits="userSpaceOnUse" x="-200" y="-220" width="600" height="480"><rect x="-200" y="-220" width="600" height="480" fill="white"/><g fill="black" stroke="black" stroke-width="8"><g class="dot-load"><g class="dot-echo"><circle cx="57.05" cy="88.54" r="27.55"/></g></g></g></mask>
+          </defs>
+          <path class="ink" mask="url(#nav-a-tri)" d="M46.4757 8.13268C51.1956 -0.0442398 62.9953 -0.0442208 67.7152 8.1327L110.526 82.2999C115.246 90.4769 109.346 100.698 99.9062 100.698H14.2847C4.8449 100.698 -1.05492 90.4768 3.66496 82.2999L46.4757 8.13268Z"/>
+          <g class="dot-load"><g class="dot-echo"><circle class="pink" cx="57.05" cy="88.54" r="27.55"/></g></g>
+        </svg>
+      </a>
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="../#work" aria-current="true">Work</a></li>
+        <li><a class="site-nav__link" href="../#about">About</a></li>
+        <li><a class="btn btn--compact" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-head theme-dark">
+      <div class="wrap">
+        <p class="cs-back"><a class="link link--standalone" href="../#work"><span aria-hidden="true">←</span> All work</a></p>
+        <p class="cs-eyebrow">Design system · Built in Claude Code</p>
+        <h1 class="cs-title">The repo behind my brand</h1>
+        <p class="cs-lede">I rebuilt my portfolio as a design system in Claude Code, with no Figma. I set the rules and made the calls; Claude built. You’re looking at the result.</p>
+        <dl class="cs-facts">
+          <div><dt>My role</dt><dd>Lead designer: direction, decisions, review</dd></div>
+          <div><dt>Built by</dt><dd>Claude Code, from my brief</dd></div>
+          <div><dt>Timeline</dt><dd>December 2026</dd></div>
+          <div><dt>The repo</dt><dd><a class="link" href="https://github.com/alesiagil/alesiagil-design-system" target="_blank" rel="noopener">alesiagil-design-system on GitHub</a></dd></div>
+        </dl>
+        <figure class="cs-figure">
+          <img src="../assets/cards/design-system.jpg" alt="The brand system on one board: the logo and name with the yellow highlighter, color tokens from background to emphasis yellow, the Geist type scale, buttons with the yellow focus ring, and the 4px spacing scale." width="1600" height="900" />
+          <figcaption><span class="cs-tag">The system</span>One palette, one type scale, every value from a token.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="cs-body theme-light">
+      <section class="cs-section" data-toc="Start" aria-labelledby="s1">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">01</span>
+          <h2 class="cs-h2" id="s1">A site that worked, but didn’t hold together</h2>
+          <p class="cs-lead">I mocked up my home page in Figma, handed it to Claude and vibe coded the rest. It got me a portfolio fast. But every page carried its own copy of the styles, and each copy drifted a little further. So before changing anything, Claude audited the live site.</p>
+          <ul class="cs-stats" aria-label="What the audit found">
+            <li><strong>95</strong> <span>colors, mostly one lavender faded 16 ways</span></li>
+            <li><strong>32</strong> <span>font sizes, and no scale</span></li>
+            <li><strong>3.64</strong> <span>to 1: the brand pink’s contrast, where 4.5 to 1 is needed</span></li>
+            <li><strong>13</strong> <span>kinds of text failing WCAG AA</span></li>
+          </ul>
+          <figure class="cs-figure is-inset">
+            <img src="../assets/repo/before.jpg" alt="The old home page: bold pink type over a purple gradient, with a tinted portrait on the right." width="1440" height="900" loading="lazy" />
+            <figcaption><span class="cs-tag">Before · the old site</span>The home page the audit measured. <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/AUDIT.md" target="_blank" rel="noopener">Read the full audit</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="Control" aria-labelledby="s2">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">02</span>
+          <h2 class="cs-h2" id="s2">I thought I’d lose control. I moved it.</h2>
+          <p class="cs-lead">Away from pushing pixels, into what a product designer owns: the process, the structure and the decisions. I wrote the rules first, in <code>CLAUDE.md</code>, then designed the loop every change goes through.</p>
+          <ol class="cs-cards cs-cards--numbered cs-cards--3" role="list" aria-label="How every change moves through the repo">
+            <li class="cs-card"><h3 class="cs-h3">I set the rules</h3><p>Tokens, component states and an accessibility checklist, in one brief.</p><span class="cs-card__meta">Once, then refined</span></li>
+            <li class="cs-card"><h3 class="cs-h3">Claude builds</h3><p>On its own branch, from tokens only.</p><span class="cs-card__meta">Every task</span></li>
+            <li class="cs-card"><h3 class="cs-h3">A hook checks</h3><p>Hard-coded values, failing contrast and confidential names go straight back.</p><span class="cs-card__meta">After every edit</span></li>
+            <li class="cs-card"><h3 class="cs-h3">Two reviewers report</h3><p>A design review, then an independent accessibility review.</p><span class="cs-card__meta">Every pull request</span></li>
+            <li class="cs-card"><h3 class="cs-h3">I review in the browser</h3><p>I choose, push back or send it back. Nothing merges without me.</p><span class="cs-card__meta">Every phase</span></li>
+            <li class="cs-card"><h3 class="cs-h3">Everything resyncs</h3><p>Open work updates itself after each merge.</p><span class="cs-card__meta">After every merge</span></li>
+          </ol>
+          <div class="cs-pull">
+            <p>I stopped pushing pixels and started <mark class="cs-mark">designing the system that pushes them.</mark></p>
+          </div>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="Studies" aria-labelledby="s3">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">03</span>
+          <h2 class="cs-h2" id="s3">Every decision, made on a live page</h2>
+          <p class="cs-lead">No static mockups. Claude built the options with real content; I chose, combined or sent them back. Each study is still live.</p>
+          <div class="cs-walk cs-walk--flush">
+            <div class="cs-walk__tabs" aria-label="Studies">
+              <button class="cs-walk__tab" type="button">Directions</button>
+              <button class="cs-walk__tab" type="button">Round 4</button>
+              <button class="cs-walk__tab" type="button">Logo</button>
+              <button class="cs-walk__tab" type="button">Structure</button>
+              <button class="cs-walk__tab" type="button">Motion</button>
+            </div>
+            <figure class="cs-walk__panel cs-figure">
+              <img src="../assets/repo/study-directions.jpg" alt="The visual directions study: three complete directions side by side, Clinical Precision, Night Editorial and Warm Systems, each with its type, palette and reasoning." width="1440" height="900" loading="lazy" />
+              <figcaption>Three complete directions, built with the same MatchX content. <a class="link" href="../directions/" target="_blank" rel="noopener">Open the directions study</a>.</figcaption>
+            </figure>
+            <figure class="cs-walk__panel cs-figure">
+              <img src="../assets/repo/study-round-4.jpg" alt="Round 4 of the directions: two finalists, B2 Night Editorial Sans and C4 Warm Systems Highlighter, side by side." width="1440" height="900" loading="lazy" />
+              <figcaption>Four rounds later, I chose C4: warm charcoal, hot pink and a yellow highlighter. <a class="link" href="../directions/round-4.html" target="_blank" rel="noopener">Open round 4</a>.</figcaption>
+            </figure>
+            <figure class="cs-walk__panel cs-figure">
+              <img src="../assets/repo/study-logo.jpg" alt="The logo study: three options, my mark redrawn, a wordmark with the highlighter, and a one-color lockup, each on dark, on light and at favicon size." width="1440" height="810" loading="lazy" />
+              <figcaption>Three logo directions, tested from billboard to favicon. I kept my mark. <a class="link" href="../directions/brand.html" target="_blank" rel="noopener">Open the brand study</a>.</figcaption>
+            </figure>
+            <figure class="cs-walk__panel cs-figure">
+              <img src="../assets/repo/study-ia.jpg" alt="The information architecture study: a map of the old site’s pages and four ways to organize them." width="1440" height="900" loading="lazy" />
+              <figcaption>The old site mapped, then four ways to organize it. <a class="link" href="../directions/ia.html" target="_blank" rel="noopener">Open the structure study</a>.</figcaption>
+            </figure>
+            <figure class="cs-walk__panel cs-figure">
+              <img src="../assets/repo/study-motion.jpg" alt="The motion study: four rules for how things move, with live demos and a reduced-motion preview switch." width="1440" height="900" loading="lazy" />
+              <figcaption>Four rules for motion, every demo live. <a class="link" href="../directions/motion.html" target="_blank" rel="noopener">Open the motion study</a>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="Logo &amp; game" aria-labelledby="s4">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">04</span>
+          <h2 class="cs-h2" id="s4">The logo became a game</h2>
+          <div class="cs-prose">
+            <p>Claude recommended a new wordmark. I kept my mark, because people already know it, and refined it instead: cleaner gaps, and one pink shape where there were two.</p>
+            <p>Then I set a rule for Home: the logo stays only if it does something. Tap it and the A holds a ball on a cord. Hit it and keep it swinging. It’s a real game, not an animation.</p>
+          </div>
+          <div class="pair">
+            <figure class="cs-figure">
+              <img src="../assets/repo/play-ready.jpg" alt="The logo with the pointer near it: it fades back and “Tap the logo to play” appears in its middle." width="960" height="720" loading="lazy" />
+              <figcaption><span class="cs-tag">Ready</span>Point at the logo and it invites you in.</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <img src="../assets/repo/play-court.jpg" alt="The game: the cream A with the pink ball hanging from it on a cord." width="960" height="720" loading="lazy" />
+              <figcaption><span class="cs-tag">Playing</span>Where you hit decides where it goes. <a class="link" href="../">Play it on Home</a>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="My role" aria-labelledby="s5">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">05</span>
+          <h2 class="cs-h2" id="s5">My role: the direction, the calls and the bar</h2>
+          <p class="cs-lead">Claude wrote the code. Every decision a visitor sees went through me.</p>
+          <ul class="cs-points">
+            <li><h3 class="cs-h3">Direction</h3><p>Who the site is for, how we’d work, and when each phase was done.</p></li>
+            <li><h3 class="cs-h3">Brand</h3><p>C4 after four rounds, and my own logo over a recommended wordmark.</p></li>
+            <li><h3 class="cs-h3">Interaction</h3><p>A real game on Home, and a contact card instead of a bare email link.</p></li>
+            <li><h3 class="cs-h3">Structure</h3><p>About folded into Home, so everything is one scroll away.</p></li>
+            <li><h3 class="cs-h3">Consistency</h3><p>Every inconsistency I caught became a system rule, not a one-off fix.</p></li>
+            <li><h3 class="cs-h3">Confidentiality</h3><p>NDA work shown only behind real encryption, with no client named in public.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="Caught" aria-labelledby="s6">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">06</span>
+          <h2 class="cs-h2" id="s6">What the guardrails caught</h2>
+          <ul class="cs-points">
+            <li><h3 class="cs-h3">A card that never disappeared</h3><p>A style overrode “hidden”, so keyboard users could still reach a leftover button.</p></li>
+            <li><h3 class="cs-h3">A password that stole focus</h3><p>Every return visit pulled focus past the skip link. Now only a real unlock moves it.</p></li>
+            <li><h3 class="cs-h3">Work that never reached main</h3><p>Stacked pull requests merged into each other. A routine after every merge now prevents it.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="cs-section" data-toc="Outcomes" aria-labelledby="s7">
+        <div class="wrap">
+          <span class="cs-num" aria-hidden="true">07</span>
+          <h2 class="cs-h2" id="s7">Outcomes</h2>
+          <ul class="cs-stats" aria-label="Outcomes">
+            <li><strong>28</strong> <span>pull requests, each one reviewed</span></li>
+            <li><strong>100+</strong> <span>tokens, the only source of values</span></li>
+            <li><strong>8</strong> <span>components, every state shipped</span></li>
+            <li><strong>0</strong> <span>Figma files</span></li>
+          </ul>
+          <p class="cs-lead">Every phase is logged: what I asked for, what changed, what broke and how we fixed it. <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">Read the build log</a> or <a class="link" href="https://github.com/alesiagil/alesiagil-design-system/pulls?q=is%3Apr" target="_blank" rel="noopener">browse the pull requests</a>.</p>
+        </div>
+      </section>
+    </div>
+    <section class="cs-voices" aria-labelledby="voices-h">
+      <div class="wrap">
+        <h2 class="cs-label" id="voices-h">In my words</h2>
+        <div class="cs-quotes">
+          <blockquote class="cs-quote"><p>When something looks off, I don’t patch the page. I fix the rule that let it happen.</p><footer>On reviewing</footer></blockquote>
+          <blockquote class="cs-quote"><p>Claude can build anything I can describe. My job is knowing what’s worth describing.</p><footer>On working with AI</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-more theme-dark" aria-labelledby="more-h">
+      <div class="wrap">
+        <h2 class="cs-h2" id="more-h">More work</h2>
+        <article class="work-card">
+          <div class="work-card__media"><img src="../assets/matchx/antibody-results.png" alt="" width="1600" height="900" loading="lazy" /></div>
+          <div class="work-card__body">
+            <p class="work-card__eyebrow">Transplant analytics · Native desktop</p>
+            <h3 class="work-card__title"><a class="work-card__link" href="../matchx/">MatchX<span class="work-card__hint">, read the case study</span></a></h3>
+            <p class="work-card__summary">The full immunogenetic story of every patient, in one place for the first time.</p>
+            <span class="work-card__cta" aria-hidden="true">Read the case study →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="theme-dark">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="contact-links"><a class="link" href="mailto:alesia@alesiagil.com">alesia@alesiagil.com</a> · <a class="link" href="https://linkedin.com/in/alesiagil">LinkedIn</a></p>
+      <p><a class="link link--standalone" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
+    </div>
+  </footer>
+
+  <script src="../components/button/button.js" defer></script>
+  <script src="../components/nav/nav.js" defer></script>
+  <script src="../components/work-card/work-card.js" defer></script>
+  <script src="../components/case-study/case-study.js" defer></script>
+</body>
+</html>
