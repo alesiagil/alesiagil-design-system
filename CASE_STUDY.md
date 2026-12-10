@@ -1225,3 +1225,11 @@ Minors fixed:
 **What changed:** `favicon.svg` (the A on the pink tile, sharp at any size), `favicon.ico` (32px, for older browsers) and `apple-touch-icon.png` (180px, for a phone's home screen; iOS rounds the corners itself), linked from every page.
 
 **What broke:** the first SVG didn't render at all. Its comment named the tokens, and XML doesn't allow two hyphens inside a comment. The comment now says "the accent and on-accent tokens".
+
+### Phase 8, round 7: nearly straight
+
+**What Alesia asked:** better on her phone, but the ball still swung annoyingly.
+
+**What changed:** a finger's punch now stays within about 11° of straight down, not 25°. Where you tap steers it even less, and any sideways motion dies twice as fast. Measured with touch taps landing anywhere on the ball, even just past its edge: the ball reaches at most a quarter of its radius to the side, down from up to 1.6 on the live game. The challenge stays in the timing: each punch is a different strength, and levels get stronger and faster.
+
+**Lesson:** the simulation said 25° was fine, and a real thumb said it wasn't. Feel has to be judged on the device.
