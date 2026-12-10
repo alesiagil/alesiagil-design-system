@@ -28,6 +28,8 @@
 .prose a:not(.btn):hover, .link:hover { background-size: 100% 100%; color: var(--color-on-accent); text-decoration-color: currentColor; }
 .prose a:not(.btn):active, .link:active { background-image: linear-gradient(var(--color-accent-hover), var(--color-accent-hover)); }
 .prose a:not(.btn):focus-visible, .link:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+/* a link that opens a new tab says so: an arrow you can see, and words a screen reader hears */
+.prose a[target="_blank"]:not(.btn)::after, .link[target="_blank"]::after { content: "\00a0\2197" / " (opens in a new tab)"; }
 
 /* ---------- standalone link ----------
    A link on its own line, never inside a sentence (there it would be pink text with no underline,

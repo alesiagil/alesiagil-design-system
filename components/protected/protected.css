@@ -3,8 +3,9 @@
    Demo: components/protected/index.html.
 
    Decisions behind it:
-   - Quiet and plain: a heading, one line on why, a password field and Unlock. No lock illustration,
-     no brand moment: it's a door, not a destination.
+   - Quiet and plain: where you are (All work, the public label and title), one line on why with a
+     small lock icon, a password field and Unlock. No illustration, no brand moment: it's a door,
+     not a destination.
    - No new colors. The error isn't red: the message says what happened, the field's border gets
      thicker, and the field is marked invalid for screen readers. Color is never the only signal.
    - The field is a real <label> + <input type="password">, so password managers and autofill work. */
@@ -16,6 +17,17 @@
 /* on a full site page the form sits straight in <main>: line it up with the page's content column */
 .site-nav ~ main > .protected { margin: 0 var(--layout-gutter); margin-left: max(var(--layout-gutter), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter))); }
 @media (min-width: 768px) { .site-nav ~ main > .protected { margin-left: max(var(--layout-gutter-lg), calc((100% - var(--layout-max-width)) / 2 + var(--layout-gutter-lg))); } }
+/* where you are: back to all work, then the case study's public label, as on its Home card */
+.protected__back { margin: 0 0 var(--space-7); }
+.protected__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-100);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.protected__lock { display: inline-block; width: 1em; height: 1em; margin-right: var(--space-2); vertical-align: -0.125em; } /* token-ok: the icon sits on the text line */
 .protected__title {
   margin: 0 0 var(--space-4);
   font-family: var(--font-family-display);

@@ -57,6 +57,8 @@
   --layout-measure: 38em;
   --layout-gutter: 20px;
   --layout-gutter-lg: 40px;
+  --layout-band: 64px;
+  --layout-band-lg: 80px;
   --size-target: 44px;
   --size-pointer-glow: 24px;
   --size-logo-hero: clamp(10rem, 40vw, 20rem);

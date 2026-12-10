@@ -20,6 +20,11 @@
 // Everything outside the markers stays public, so keep it generic: the nav, the footer. The <title>
 // is replaced with a generic one and the real title is locked inside. Local images (<img src>)
 // inside the markers are embedded, so they're locked too.
+// So the locked page still says where you are, the <head> can name what's already public (the
+// Home card's label and title) and where "All work" goes back to. They stay readable:
+//   <meta name="protected:back" content="../../#work">
+//   <meta name="protected:eyebrow" content="Medical device · Embedded and mobile">
+//   <meta name="protected:heading" content="Speed for experts, clarity for beginners">
 
 import { webcrypto } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
@@ -44,9 +49,9 @@ async function encrypt(password, text) {
 }
 
 // the unlock form that takes the protected part's place (styled by components/protected/protected.css)
-const lockMarkup = vault => `<section class="protected" aria-labelledby="protected-title">
-  <h1 class="protected__title" id="protected-title">This case study is password protected</h1>
-  <p class="protected__lede">It covers client work under NDA. If you were given a password, enter it here.</p>
+const lockMarkup = (vault, ctx = {}) => `<section class="protected" aria-labelledby="protected-title">
+${ctx.back ? `  <p class="protected__back"><a class="link link--standalone" href="${esc(ctx.back)}"><span aria-hidden="true">←</span> All work</a></p>\n` : ''}${ctx.eyebrow ? `  <p class="protected__eyebrow">${esc(ctx.eyebrow)}</p>\n` : ''}  <h1 class="protected__title" id="protected-title">${ctx.heading ? esc(ctx.heading) : 'This case study is password protected'}</h1>
+  <p class="protected__lede">${ctx.heading ? '<svg class="protected__lock" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Password protected. It' : 'It'} covers client work under NDA. If you were given a password, enter it here.</p>
   <form class="protected__form" novalidate>
     <div class="protected__head">
       <label class="protected__label" for="protected-password">Password</label>
@@ -75,12 +80,17 @@ async function lock(src, out, password) {
     return pre + `data:${type};base64,` + readFileSync(file).toString('base64') + post;
   });
   const vault = await encrypt(password, JSON.stringify({ title: titleMatch ? titleMatch[1].trim() : '', html: inner }));
-  let page = html.slice(0, a) + lockMarkup(vault) + html.slice(b + END.length);
-  if (titleMatch) page = page.replace(titleMatch[0], `<title>${esc(PUBLIC_TITLE)}</title>`);
+  const meta = name => (html.slice(0, a).match(new RegExp(`<meta name="protected:${name}" content="([^"]*)"`)) || [])[1]
+    ?.replace(/&middot;/g, '·').replace(/&amp;/g, '&');
+  const ctx = { back: meta('back'), eyebrow: meta('eyebrow'), heading: meta('heading') };
+  let page = html.slice(0, a) + lockMarkup(vault, ctx) + html.slice(b + END.length);
+  // the tab title: the public heading when there is one, so it matches the page's h1
+  const publicTitle = ctx.heading ? `${ctx.heading} (password protected): Alesia Gil` : PUBLIC_TITLE;
+  if (titleMatch) page = page.replace(titleMatch[0], `<title>${esc(publicTitle)}</title>`);
   // a last check: nothing readable from the protected part may survive in the locked file
   const words = inner.replace(/<[^>]*>/g, ' ').match(/[A-Za-z][A-Za-z'’-]{5,}/g) || [];
   const visible = page.replace(JSON.stringify(vault), '');   // the scrambled data itself could hold a word by chance
-  const leaks = [...new Set(words)].filter(w => visible.includes(w) && !lockMarkup({}).includes(w) && !html.slice(0, a).includes(w) && !html.slice(b).includes(w));
+  const leaks = [...new Set(words)].filter(w => visible.includes(w) && !lockMarkup({}, ctx).includes(w) && !html.slice(0, a).includes(w) && !html.slice(b).includes(w));
   if (leaks.length) throw new Error(`${src}: protected words still readable in the output: ${leaks.slice(0, 5).join(', ')}`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, page);
