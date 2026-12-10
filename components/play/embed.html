@@ -17,7 +17,8 @@
        No nav and no copy: the frame is the court. The words stay under the logo for every
        pointer (.play--invite), since nobody hovers a figure to find out it's a game. */
     html, body { height: 100%; margin: 0; background: var(--color-bg); }
-    .hero { min-height: 100%; padding: var(--space-6) var(--layout-gutter); }
+    .hero { box-sizing: border-box; min-height: 100%; padding: var(--space-6) var(--layout-gutter); }
+    .hero.is-court { height: 100%; } /* the court is the frame, not the screen */
     .hero__copy { display: grid; justify-items: center; }
     .hero .hero__logo { width: min(var(--size-logo-hero), 60vw); margin: 0; } /* token-ok: a narrow frame keeps a margin */
   </style>
