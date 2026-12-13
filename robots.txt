@@ -1,0 +1,12 @@
+# Search engines: the portfolio is Home, MatchX and the repo case study (see the sitemap).
+# The design-system scaffolding (directions, components, tokens) stays reachable from the case
+# study, but its pages carry noindex. These files can't carry a tag, so they're kept out here:
+User-agent: *
+Disallow: /AUDIT.md
+Disallow: /CASE_STUDY.md
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /audit/
+Disallow: /scripts/
+
+Sitemap: https://alesiagil.com/sitemap.xml

@@ -1255,3 +1255,17 @@ Minors fixed:
 **What changed:** with the phantom punch gone (round 8), the tuning from rounds 6 and 7 was fixing a problem that no longer existed, and it overshot. Where your finger hits the ball steers it again, as with a mouse, within about 35° of straight down (wide enough to aim, short of the angle where the ball swings across instead of coming back). The ball comes back in about 0.9 seconds at level 1 (simulated), up from 0.6, and still speeds up with each level.
 
 **Lesson:** after finding the real cause, undo the workarounds made for the wrong one.
+
+## Phase 9: an outside review
+
+**What happened:** a relative's Claude reviewed the live site and the public repo and wrote a work order: 4 Blockers, 11 Majors and 8 Minors, grouped into PRs, with the questions only Alesia could answer. Claude checked each public finding against the code before planning (all reproduced), asked Alesia the questions in batches, and kept her answers in the gitignored `private/` folder. The review itself stays out of the repo, because it describes the locked case study.
+
+**Why it matters for the case study:** the setup worked as a second opinion. The review used the same severity scale and the same rules (verify first, never invent numbers, one PR per group), so its findings dropped straight into the workflow.
+
+### PR 1: link previews and search
+
+**What changed:**
+- **Link previews.** Home, MatchX and the repo case study get Open Graph and Twitter tags and a 1200×630 share image, so a link pasted into LinkedIn, Slack or WhatsApp shows a card. The images are made from the site's own type, colors and logo (`scripts/og/card.html`, rendered by `scripts/og/build.mjs`). The locked page gets the generic Home card, with no project details.
+- **Search.** The 21 scaffolding pages (directions, components, tokens, the 404) get `noindex`, so a search for Alesia's name lands on the portfolio. They stay reachable from the case study. `robots.txt` keeps the Markdown files and audit screenshots out, and `sitemap.xml` lists the real pages.
+
+**What almost broke:** the lock step rebuilds the locked page from its private copy and only swaps the `<title>` for a public one. The private copy's real title names the project, so copying it into the preview tags would have leaked that name at the next re-lock. The private copy now carries the public title in its preview tags, and the favicon lines that were pending from #36.
