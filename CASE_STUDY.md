@@ -1269,3 +1269,10 @@ Minors fixed:
 - **Search.** The 21 scaffolding pages (directions, components, tokens, the 404) get `noindex`, so a search for Alesia's name lands on the portfolio. They stay reachable from the case study. `robots.txt` keeps the Markdown files and audit screenshots out, and `sitemap.xml` lists the real pages.
 
 **What almost broke:** the lock step rebuilds the locked page from its private copy and only swaps the `<title>` for a public one. The private copy's real title names the project, so copying it into the preview tags would have leaked that name at the next re-lock. The private copy now carries the public title in its preview tags, and the favicon lines that were pending from #36.
+
+### PR 2: accessibility and weight
+
+**What changed:**
+- **Tap targets.** Links inside figure captions ("Read the full audit", "Or play it on Home", "Open the directions study" and four more) were 18px tall, under the repo's own 24px rule. Padding on an inline link grows the tappable area without moving the text: they're 26px now.
+- **The walkthrough's tab panels.** The tabs script put `role="tabpanel"` on each `<figure>`, a role figures can't take (the one issue axe-core found site-wide). Each figure now sits in a `<div>` that carries the role. Same layout, same keyboard behavior.
+- **Phone-sized images for MatchX.** The 16 large screenshots (up to 2400px wide) now come with a 1200px version, and the browser picks the one it needs. On a phone the screenshots weigh about 1.3 MB instead of 5.4 MB.

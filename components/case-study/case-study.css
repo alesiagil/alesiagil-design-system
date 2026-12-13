@@ -94,6 +94,9 @@
   background: var(--color-border-subtle); /* only seen while it loads, or if it fails: no frame */
 }
 .cs-figure figcaption { margin-top: var(--space-3); max-width: var(--layout-measure); font-size: var(--font-size-100); line-height: var(--line-height-normal); color: var(--color-text-muted); }
+/* links in captions: taller tap targets (at least 24px, WCAG 2.5.8). Padding on an inline link grows
+   the area you can tap without moving the text around it. */
+.cs-figure figcaption a { padding-block: var(--space-1); }
 
 /* ---------- the story (light) ---------- */
 .cs-body { position: relative; background: var(--color-bg); color: var(--color-text); }
