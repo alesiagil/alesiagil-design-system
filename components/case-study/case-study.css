@@ -74,7 +74,7 @@
 .cs-walk__tab[aria-selected="true"] { border-color: var(--color-link); box-shadow: inset 0 0 0 1px var(--color-link); color: var(--color-text); } /* token-ok: selected is a 2px pink outline, marked by its weight as well as its color; drawn inside, so the pill keeps its size */
 .cs-walk__tab:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-walk__tabs:not([role="tablist"]) { display: none; } /* no script: no tabs, every screen shows */
-.cs-walk__panel { margin: 0 0 var(--space-5); }
+.cs-walk__panel { margin: 0; }   /* the band ends at its content: no margin at the edge */
 .cs-walk__panel[hidden] { display: none; }
 .cs-walk__panel:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 /* .cs-walk--below: the screens share one frame (no jump in height between them), with the tabs under it */
@@ -125,7 +125,7 @@
 .cs-prose li { margin-bottom: var(--space-2); }
 .cs-prose li::marker { color: var(--color-text-muted); }
 .cs-big { max-width: var(--layout-measure); margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
-.cs-section > * + .cs-figure, .cs-section .cs-figure + * { margin-top: var(--space-8); }
+.cs-section > * + .cs-figure, .cs-section .cs-figure + *, .cs-section .cs-walk__panel + * { margin-top: var(--space-8); }
 /* a showcase image: room above, and its one line centered over it, not lost underneath */
 .cs-showcase { margin: var(--space-12) 0 0; }
 .cs-showcase figcaption { max-width: 30em; margin: 0 auto var(--space-7); font-family: var(--font-family-display); font-size: var(--font-size-400); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); text-align: center; color: var(--color-text); } /* token-ok: a short centered measure */
