@@ -1276,3 +1276,12 @@ Minors fixed:
 - **Tap targets.** Links inside figure captions ("Read the full audit", "Or play it on Home", "Open the directions study" and four more) were 18px tall, under the repo's own 24px rule. Padding on an inline link grows the tappable area without moving the text: they're 26px now.
 - **The walkthrough's tab panels.** The tabs script put `role="tabpanel"` on each `<figure>`, a role figures can't take (the one issue axe-core found site-wide). Each figure now sits in a `<div>` that carries the role. Same layout, same keyboard behavior.
 - **Phone-sized images for MatchX.** The 16 large screenshots (up to 2400px wide) now come with a 1200px version, and the browser picks the one it needs. On a phone the screenshots weigh about 1.3 MB instead of 5.4 MB.
+
+### PR 3: Home copy
+
+**What Alesia decided:** keep her hero line, "I design complex systems with clarity and intention.", with no second line: an FDA line under it would tie her too closely to healthcare. Keep "regulated MedTech" in the page title and description, where it's proof, not identity.
+
+**What changed:**
+- About: "tools people trust, and actually want to use" became "tools people trust and want to use".
+- The Lead UX/UI Designer and Manager highlights (2024–26) now open by default, next to 2026. A recruiter skimming the page sees the coaching, the design-systems practice and the device work without clicking.
+- The locked card no longer says "Shown live, not in screenshots". Only its opening is live code, so it now says "Opens with both screens rebuilt in code, running live."
