@@ -1285,3 +1285,14 @@ Minors fixed:
 - About: "tools people trust, and actually want to use" became "tools people trust and want to use".
 - The Lead UX/UI Designer and Manager highlights (2024–26) now open by default, next to 2026. A recruiter skimming the page sees the coaching, the design-systems practice and the device work without clicking.
 - The locked card no longer says "Shown live, not in screenshots". Only its opening is live code, so it now says "Opens with both screens rebuilt in code, running live."
+
+### PR 4: MatchX, said the same way everywhere
+
+**What Alesia decided:** she led UX/UI on MatchX from 2021 to 2025, while her title grew from UX/UI Designer to Lead UX/UI Designer and Manager. The 99% means participants who approved the design, and she didn't have the study name or the number of people, so the page says only what she knows. The talks are "4, including ASHI 2023 and EFI 2024", everywhere.
+
+**What changed:**
+- **Role.** "Lead UX/UI product designer" became "UX/UI discipline lead, start to finish", which stays true across the title changes.
+- **The 99%.** "Acceptance in usability sessions" became "of usability participants approved it", on MatchX, on Home and in the case-study component demo.
+- **Talks.** MatchX said "a major industry conference and several symposiums"; Home named two conferences. Both now say 4 talks, including ASHI 2023 and EFI 2024.
+- **Before and after.** The "after" image is the same file as the DNA results screen higher up the page, and its caption promised "a central worklist". Alesia pointed out that the "before" is the legacy DNA results screen, so the pair already compares the same task. The fix was the words: both captions and alt texts now describe what each screen shows.
+- **What I owned.** A short list at the end of Outcomes: the role, the research, the design scope, the usability evidence and the training tool. Claude drafted it; Alesia corrects it.
