@@ -124,6 +124,7 @@
 .cs-prose ul { padding-left: var(--space-5); }
 .cs-prose li { margin-bottom: var(--space-2); }
 .cs-prose li::marker { color: var(--color-text-muted); }
+.cs-prose > * + .cs-h3 { margin-top: var(--space-8); }   /* a heading inside prose starts a new part: more room above than between paragraphs */
 .cs-big { max-width: var(--layout-measure); margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
 .cs-section > * + .cs-figure, .cs-section .cs-figure + *, .cs-section .cs-walk__panel + * { margin-top: var(--space-8); }
 /* a showcase image: room above, and its one line centered over it, not lost underneath */
