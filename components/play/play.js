@@ -495,9 +495,8 @@
       // iPhone Voice Control and Switch Control "tap" by pressing the exact middle of the court, then
       // clicking. If that press misses the ball, it isn't a swing: let its click punch instead.
       const c = court.getBoundingClientRect();
-      if (off && Math.abs(e.clientX - (c.left + c.width / 2)) < 2 && Math.abs(e.clientY - (c.top + c.height / 2)) < 2) {
-        assistId = e.pointerId; return;
-      }
+      const center = Math.abs(e.clientX - (c.left + c.width / 2)) < 2 && Math.abs(e.clientY - (c.top + c.height / 2)) < 2;
+      if (off && center) { assistId = e.pointerId; return; }
       if (e.target.closest('.play__court')) pressedAt = performance.now();
       // a second finger means a pinch, not a swing: forget any miss the first finger started
       if (!e.isPrimary) { miss = null; return; }
@@ -511,7 +510,9 @@
       }
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
-      feel = e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;   // the feel follows the punch, not the device
+      // the feel follows the punch, not the device. A press at the court's exact middle is assistive
+      // (Voice Control, Switch Control) even when the ball is there: it keeps the gentle pace.
+      feel = center ? FEEL.keys : e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;
       const side = clamp((x - p.x) / R * feel.aim, -1, 1);
       punch(side * Math.min(range(), feel.steer) + jitter(feel.spread), 1 - GLANCE * Math.abs(side), performance.now());
     });
