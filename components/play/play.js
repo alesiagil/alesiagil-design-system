@@ -48,11 +48,13 @@
   // - vary: how much each punch's strength changes, so it comes back sooner or later than the last
   //   one (about 0.9 s at level 1, simulated, faster with each level): time to see it and react.
   const FEEL = {
-    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: true },
+    // mouse: quicker than it was, now that the phone game is harder. It comes back about a fifth sooner and
+    // each punch varies a little, so you can't settle into one rhythm.
+    mouse: { spring: SPRING * 1.6, punch: PUNCH * 1.3, aim: 1, spread: 0, swing: 0, vary: 0.12, steer: Infinity, paced: true },
     touch: { spring: SPRING * 2, punch: PUNCH * 1.5, aim: 1, spread: 0.1, swing: 3, vary: 0.15, steer: 0.6, paced: true },
   };
-  // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
-  FEEL.keys = { ...FEEL.mouse, paced: false };
+  // keys, switches, voice control and screen readers: the original, gentler pace, the same at every level
+  FEEL.keys = { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: false };
   // each level is a little faster for pointers: the cord pulls harder and the punch flies faster, up to 40% by level 8
   const paceOf = n => Math.min(1.4, 1 + 0.06 * (n - 1));
   const jitter = amount => (Math.random() * 2 - 1) * amount;
