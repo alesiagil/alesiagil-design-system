@@ -48,11 +48,13 @@
   // - vary: how much each punch's strength changes, so it comes back sooner or later than the last
   //   one (about 0.9 s at level 1, simulated, faster with each level): time to see it and react.
   const FEEL = {
-    mouse: { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: true },
+    // mouse: quicker than it was, now that the phone game is harder. It comes back about a fifth sooner and
+    // each punch varies a little, so you can't settle into one rhythm.
+    mouse: { spring: SPRING * 1.6, punch: PUNCH * 1.3, aim: 1, spread: 0, swing: 0, vary: 0.12, steer: Infinity, paced: true },
     touch: { spring: SPRING * 2, punch: PUNCH * 1.5, aim: 1, spread: 0.1, swing: 3, vary: 0.15, steer: 0.6, paced: true },
   };
-  // keys, switches, voice control and screen readers: the mouse's feel, and it stays that pace at every level
-  FEEL.keys = { ...FEEL.mouse, paced: false };
+  // keys, switches, voice control and screen readers: the original, gentler pace, the same at every level
+  FEEL.keys = { spring: SPRING, punch: PUNCH, aim: 1, spread: 0, swing: 0, vary: 0, steer: Infinity, paced: false };
   // each level is a little faster for pointers: the cord pulls harder and the punch flies faster, up to 40% by level 8
   const paceOf = n => Math.min(1.4, 1 + 0.06 * (n - 1));
   const jitter = amount => (Math.random() * 2 - 1) * amount;
@@ -493,9 +495,8 @@
       // iPhone Voice Control and Switch Control "tap" by pressing the exact middle of the court, then
       // clicking. If that press misses the ball, it isn't a swing: let its click punch instead.
       const c = court.getBoundingClientRect();
-      if (off && Math.abs(e.clientX - (c.left + c.width / 2)) < 2 && Math.abs(e.clientY - (c.top + c.height / 2)) < 2) {
-        assistId = e.pointerId; return;
-      }
+      const center = Math.abs(e.clientX - (c.left + c.width / 2)) < 2 && Math.abs(e.clientY - (c.top + c.height / 2)) < 2;
+      if (off && center) { assistId = e.pointerId; return; }
       if (e.target.closest('.play__court')) pressedAt = performance.now();
       // a second finger means a pinch, not a swing: forget any miss the first finger started
       if (!e.isPrimary) { miss = null; return; }
@@ -509,7 +510,9 @@
       }
       // like a glove on the real ball: dead center sends it straight down and hardest;
       // hit its left side and it goes right, its right side and it goes left, a little softer
-      feel = e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;   // the feel follows the punch, not the device
+      // the feel follows the punch, not the device. A press at the court's exact middle is assistive
+      // (Voice Control, Switch Control) even when the ball is there: it keeps the gentle pace.
+      feel = center ? FEEL.keys : e.pointerType === 'touch' ? FEEL.touch : FEEL.mouse;
       const side = clamp((x - p.x) / R * feel.aim, -1, 1);
       punch(side * Math.min(range(), feel.steer) + jitter(feel.spread), 1 - GLANCE * Math.abs(side), performance.now());
     });
