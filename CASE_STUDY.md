@@ -1311,7 +1311,6 @@ Nothing about the locked study goes in this repo, including what the fixes were.
 
 In general terms: numbers on its screens that didn't agree now agree, placeholder text in a screenshot became realistic, a few claims were narrowed to what's true, and her role and years now match Home. Where a figure in a screenshot was wrong, Claude corrected it using the digits already on that screen, so the type still matches.
 
-- **What I owned.** A short list at the end of Outcomes: the role, the research, the design scope, the usability evidence and the training tool. Claude drafted it; Alesia corrects it.
 
 ### PR 6: "What I owned", collapsed
 
