@@ -51,8 +51,8 @@
 /* Without the script every screen shows, one after another; case-study.js makes it tabs. */
 .cs-walk { margin-top: var(--space-9); }
 /* the hero image after the project facts gets more room, so the facts read as their own block */
-.cs-facts + .cs-figure { margin-top: var(--space-10); }
-@media (min-width: 1024px) { .cs-facts + .cs-figure { margin-top: var(--space-12); } }
+.cs-facts + .cs-figure, .cs-owned + .cs-figure { margin-top: var(--space-10); }
+@media (min-width: 1024px) { .cs-facts + .cs-figure, .cs-owned + .cs-figure { margin-top: var(--space-12); } }
 .cs-walk__tabs { display: flex; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0 0 var(--space-2); overflow-x: auto; scrollbar-width: thin; }
 .cs-walk__tab {
   flex: none;
@@ -124,7 +124,22 @@
 .cs-prose ul { padding-left: var(--space-5); }
 .cs-prose li { margin-bottom: var(--space-2); }
 .cs-prose li::marker { color: var(--color-text-muted); }
-.cs-prose > * + .cs-h3 { margin-top: var(--space-8); }   /* a heading inside prose starts a new part: more room above than between paragraphs */
+/* "What I owned": an accordion under the role facts, closed by default, so the role is answered
+   first and the detail is one click away. The WAI-ARIA accordion pattern: a heading that holds a
+   button which says whether it's open. Full-width row between hairlines, plus or minus at the end.
+   Without JavaScript the list simply shows. Mode tokens make it work on the dark head and light bands. */
+.cs-owned { margin-top: var(--space-6); border-block: 1px solid var(--color-border-subtle); }
+.cs-facts + .cs-owned { margin-top: var(--space-6); }
+.cs-owned__title { margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-300); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+.cs-owned__toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: var(--size-target); padding: var(--space-3) 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cs-owned__toggle::after { content: ""; flex: none; width: var(--space-5); height: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: linear-gradient(currentColor, currentColor) center / var(--space-2) 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px var(--space-2) no-repeat; } /* token-ok: 1px strokes draw the plus, as on Home's experience rows */
+.cs-owned__toggle[aria-expanded="true"]::after { background-size: var(--space-2) 1px, 0 0; } /* token-ok: the minus is the plus without its upright */
+.cs-owned__toggle:hover { text-decoration: underline; }
+.cs-owned__toggle:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-owned ul { max-width: var(--layout-measure); margin: 0; padding: 0 0 var(--space-5) var(--space-5); line-height: var(--line-height-normal); }
+.cs-owned li { margin-bottom: var(--space-2); }
+.cs-owned li:last-child { margin-bottom: 0; }
+.cs-owned li::marker { color: var(--color-text-muted); }
 .cs-big { max-width: var(--layout-measure); margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
 .cs-section > * + .cs-figure, .cs-section .cs-figure + *, .cs-section .cs-walk__panel + * { margin-top: var(--space-8); }
 /* a showcase image: room above, and its one line centered over it, not lost underneath */

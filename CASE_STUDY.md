@@ -1310,3 +1310,15 @@ Minors fixed:
 Nothing about the locked study goes in this repo, including what the fixes were. Its readable copy lives in the gitignored `private/` folder. The fixes reach the site only when Alesia re-locks it herself.
 
 In general terms: numbers on its screens that didn't agree now agree, placeholder text in a screenshot became realistic, a few claims were narrowed to what's true, and her role and years now match Home. Where a figure in a screenshot was wrong, Claude corrected it using the digits already on that screen, so the type still matches.
+
+### PR 6: "What I owned", collapsed
+
+**What Alesia asked:** the "What I owned" list got lost at the end of a long case study. She suggested a collapsed accordion, and rewrote the locked study's list herself.
+
+**What changed:** a new `.cs-owned` pattern in the case-study component. It starts closed and uses the same plus and minus as the experience rows on Home. The first version was a `<details>` with the heading inside its summary. The accessibility reviewer pointed out that most screen readers flatten a heading inside a summary, so it would vanish from the headings list. It's now the standard accordion: a real heading holding a button that says whether it's open. Without JavaScript the list simply shows.
+
+**Round 2:** Alesia found the first version looked like a stray button, not part of the system, and asked for a true accordion. It's now a full-width row between hairlines, the title at the start and the plus or minus at the end, and the list keeps a readable line length. She also asked whether it belongs at the start or the end. It moved to the start, right under the role facts. The role is the first thing a hiring panel asks about, so the detail sits next to it, closed, one click away.
+
+**Round 3:** Alesia rewrote the MatchX bullets. She co-designed the research with human factors researchers and co-moderated the complex usability studies, rather than running it alone. The 510(k) line went, and she added the new tools she identified, the design system, client communication and her talks. The figure after the accordion now gets the same space it had after the facts. MatchX uses it too, so both case studies close the same way. The spacing rule added in #43 for a heading inside prose is gone, because nothing uses it now.
+
+**Also fixed, in the locked study's private copy:** its live screen demo kept its own layers (above the site header's), so parts of it slid over the header while scrolling. Each demo now keeps its layers inside itself, so the header always stays on top. The public pages were checked the same way: nothing on them rises above the header.

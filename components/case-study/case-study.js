@@ -311,6 +311,16 @@
   document.querySelectorAll('.cs-walk').forEach(w => tabs(w, n++, '.cs-walk__tabs', '.cs-walk__tab', '.cs-walk__panel'));
   document.querySelectorAll('.cs-player').forEach(p => tabs(p, n++, '.cs-player__list', '.cs-player__tab', '.cs-player__panel'));
 
+  // ---------- "What I owned": starts closed; the button opens and closes the list ----------
+  document.querySelectorAll('.cs-owned').forEach(box => {
+    const btn = box.querySelector('.cs-owned__toggle');
+    const list = document.getElementById(btn?.getAttribute('aria-controls'));
+    if (!list) return;
+    const set = open => { btn.setAttribute('aria-expanded', String(open)); list.hidden = !open; };
+    set(false);
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  });
+
   // ---------- videos: muted loops with a visible Play / Pause ----------
   // Markup: .cs-video > video[muted loop playsinline preload="none" poster] + button.cs-video__toggle.
   // The clip most in view plays; the rest wait. In the feature player that's the selected one.
