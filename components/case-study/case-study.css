@@ -124,16 +124,16 @@
 .cs-prose ul { padding-left: var(--space-5); }
 .cs-prose li { margin-bottom: var(--space-2); }
 .cs-prose li::marker { color: var(--color-text-muted); }
-/* "What I owned": collapsed by default, so the story reads first. The plus and minus match the
-   experience rows on Home. The heading stays a real heading inside the summary. */
+/* "What I owned": collapsed by default, so the story reads first. A heading that holds a button
+   (the standard accordion), so screen readers list it with the headings and announce open or closed.
+   Without JavaScript the list simply shows. The plus and minus match the experience rows on Home. */
 .cs-owned { max-width: var(--layout-measure); margin-top: var(--space-8); }
-.cs-owned summary { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); cursor: pointer; list-style: none; border-radius: var(--radius-sm); }
-.cs-owned summary::-webkit-details-marker { display: none; }
-.cs-owned summary::before { content: ""; flex: none; width: var(--space-5); height: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: linear-gradient(currentColor, currentColor) center / var(--space-2) 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px var(--space-2) no-repeat; } /* token-ok: 1px strokes draw the plus */
-.cs-owned[open] summary::before { background-size: var(--space-2) 1px, 0 0; } /* token-ok: the minus is the plus without its upright */
-.cs-owned summary .cs-h3 { margin: 0; }
-.cs-owned summary:hover .cs-h3 { text-decoration: underline; }
-.cs-owned summary:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-owned__title { margin: 0; }
+.cs-owned__toggle { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cs-owned__toggle::before { content: ""; flex: none; width: var(--space-5); height: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: linear-gradient(currentColor, currentColor) center / var(--space-2) 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px var(--space-2) no-repeat; } /* token-ok: 1px strokes draw the plus */
+.cs-owned__toggle[aria-expanded="true"]::before { background-size: var(--space-2) 1px, 0 0; } /* token-ok: the minus is the plus without its upright */
+.cs-owned__toggle:hover { text-decoration: underline; }
+.cs-owned__toggle:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
 .cs-owned ul { margin: var(--space-4) 0 0; padding-left: var(--space-5); line-height: var(--line-height-normal); }
 .cs-owned li { margin-bottom: var(--space-2); }
 .cs-owned li:last-child { margin-bottom: 0; }
