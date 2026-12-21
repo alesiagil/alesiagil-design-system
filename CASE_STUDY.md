@@ -1296,3 +1296,11 @@ Minors fixed:
 - **Talks.** MatchX said "a major industry conference and several symposiums"; Home named two conferences. Both now say 4 talks, including ASHI 2023 and EFI 2024.
 - **Before and after.** The "after" image is the same file as the DNA results screen higher up the page, and its caption promised "a central worklist". Alesia pointed out that the "before" is the legacy DNA results screen, so the pair already compares the same task. The fix was the words: both captions and alt texts now describe what each screen shows.
 - **What I owned.** A short list at the end of Outcomes: the role, the research, the design scope, the usability evidence and the training tool. Claude drafted it; Alesia corrects it.
+
+### PR 6: "What I owned", collapsed
+
+**What Alesia asked:** the "What I owned" list got lost at the end of a long case study. She suggested a collapsed accordion, and rewrote the locked study's list herself.
+
+**What changed:** a new `.cs-owned` pattern in the case-study component: a `<details>` that starts closed, with the same plus and minus as the experience rows on Home, and the heading kept as a real heading inside the summary. MatchX uses it too, so both case studies close the same way. The spacing rule added in #43 for a heading inside prose is gone, because nothing uses it now.
+
+**Also fixed, in the locked study's private copy:** its live screen demo kept its own layers (above the site header's), so parts of it slid over the header while scrolling. Each demo now keeps its layers inside itself, so the header always stays on top. The public pages were checked the same way: nothing on them rises above the header.

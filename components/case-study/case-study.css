@@ -124,7 +124,20 @@
 .cs-prose ul { padding-left: var(--space-5); }
 .cs-prose li { margin-bottom: var(--space-2); }
 .cs-prose li::marker { color: var(--color-text-muted); }
-.cs-prose > * + .cs-h3 { margin-top: var(--space-8); }   /* a heading inside prose starts a new part: more room above than between paragraphs */
+/* "What I owned": collapsed by default, so the story reads first. The plus and minus match the
+   experience rows on Home. The heading stays a real heading inside the summary. */
+.cs-owned { max-width: var(--layout-measure); margin-top: var(--space-8); }
+.cs-owned summary { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-target); cursor: pointer; list-style: none; border-radius: var(--radius-sm); }
+.cs-owned summary::-webkit-details-marker { display: none; }
+.cs-owned summary::before { content: ""; flex: none; width: var(--space-5); height: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-full); background: linear-gradient(currentColor, currentColor) center / var(--space-2) 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px var(--space-2) no-repeat; } /* token-ok: 1px strokes draw the plus */
+.cs-owned[open] summary::before { background-size: var(--space-2) 1px, 0 0; } /* token-ok: the minus is the plus without its upright */
+.cs-owned summary .cs-h3 { margin: 0; }
+.cs-owned summary:hover .cs-h3 { text-decoration: underline; }
+.cs-owned summary:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: var(--focus-ring-offset); }
+.cs-owned ul { margin: var(--space-4) 0 0; padding-left: var(--space-5); line-height: var(--line-height-normal); }
+.cs-owned li { margin-bottom: var(--space-2); }
+.cs-owned li:last-child { margin-bottom: 0; }
+.cs-owned li::marker { color: var(--color-text-muted); }
 .cs-big { max-width: var(--layout-measure); margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-500); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); letter-spacing: var(--letter-spacing-display); }
 .cs-section > * + .cs-figure, .cs-section .cs-figure + *, .cs-section .cs-walk__panel + * { margin-top: var(--space-8); }
 /* a showcase image: room above, and its one line centered over it, not lost underneath */
