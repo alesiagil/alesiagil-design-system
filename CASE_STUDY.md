@@ -1295,6 +1295,22 @@ Minors fixed:
 - **The 99%.** "Acceptance in usability sessions" became "of usability participants approved it", on MatchX, on Home and in the case-study component demo.
 - **Talks.** MatchX said "a major industry conference and several symposiums"; Home named two conferences. Both now say 4 talks, including ASHI 2023 and EFI 2024.
 - **Before and after.** The "after" image is the same file as the DNA results screen higher up the page, and its caption promised "a central worklist". Alesia pointed out that the "before" is the legacy DNA results screen, so the pair already compares the same task. The fix was the words: both captions and alt texts now describe what each screen shows.
+- **What I owned.** A short list at the end of Outcomes: the role, the research, the design scope, the usability evidence and the training tool. Claude drafted it; Alesia confirmed it as written.
+
+### PR 5: a quicker desktop game
+
+**What Alesia asked:** the desktop game felt slow and easy next to the phone one.
+
+**Why:** the mouse settings hadn't changed since the game launched. Every later round tuned the phone, so the phone got harder and desktop stayed put.
+
+**What changed:** with a mouse, the cord pulls back 60% harder and the punch flies 30% faster, and each punch varies a little in strength (the phone already did), so the ball doesn't settle into one beat. Keyboard, switch and voice players used to share the mouse's settings. They now keep the original, gentler pace on purpose, so the change doesn't make the game harder for people who can't aim a pointer.
+
+### The locked study, fixed in its private copy
+
+Nothing about the locked study goes in this repo, including what the fixes were. Its readable copy lives in the gitignored `private/` folder. The fixes reach the site only when Alesia re-locks it herself.
+
+In general terms: numbers on its screens that didn't agree now agree, placeholder text in a screenshot became realistic, a few claims were narrowed to what's true, and her role and years now match Home. Where a figure in a screenshot was wrong, Claude corrected it using the digits already on that screen, so the type still matches.
+
 - **What I owned.** A short list at the end of Outcomes: the role, the research, the design scope, the usability evidence and the training tool. Claude drafted it; Alesia corrects it.
 
 ### PR 6: "What I owned", collapsed
